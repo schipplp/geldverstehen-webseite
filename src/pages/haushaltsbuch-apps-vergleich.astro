@@ -1,0 +1,523 @@
+---
+// PROTOTYP — Vergleichsseite für Haushaltsbuch-Apps.
+//
+// Noch nicht veröffentlicht: Die Seite steht auf `noindex`, ist nirgends
+// verlinkt und fehlt bewusst in Sitemap und llms.txt. Vor dem Livegang:
+//   1. TODO(Per): Texte dieser Seite freigeben (neu geschrieben, nicht aus dem Designpaket).
+//   2. TODO(Per): Alle Felder mit Status „offen“ in der jeweiligen App prüfen.
+//   3. Prototyp-Banner und `noindex` entfernen, Seite in Sitemap, llms.txt und
+//      auf der App-Seite verlinken.
+import Base from '../layouts/Base.astro';
+import StoreButtons from '../components/StoreButtons.astro';
+import { img } from '../lib/images';
+import { u } from '../lib/url';
+
+const STAND = 'November 2026';
+const BILD_ARTIKEL =
+  'https://www.bild.de/bild-plus/ratgeber/2023/ratgeber/digitales-haushaltsbuch-bild-testet-apps-im-vergleich-83484730.bild.html';
+
+// Status je Feld: ja | nein | teils | offen (= noch nicht belegt, vor Livegang prüfen)
+type Status = 'ja' | 'nein' | 'teils' | 'offen';
+type Feld = { s: Status; t?: string };
+type App = {
+  name: string;
+  wir?: boolean;
+  ansatz: 'Selbst eintragen' | 'Bankanbindung' | 'Budget-Methode';
+  registrierung: Feld; // ohne Registrierung nutzbar?
+  bank: Feld; // ohne Bankzugang nutzbar?
+  kostenlos: Feld; // dauerhaft kostenlos nutzbar?
+  preis: string; // Kosten der Vollversion
+  passt: string; // „Für wen passt was?“
+  quelle?: { titel: string; url: string };
+};
+
+const apps: App[] = [
+  {
+    name: 'GELD VERSTEHEN',
+    wir: true,
+    ansatz: 'Selbst eintragen',
+    registrierung: { s: 'ja', t: 'App auf und los' },
+    bank: { s: 'ja', t: 'Keine PIN, keine TAN' },
+    kostenlos: { s: 'ja', t: 'Kern bleibt kostenlos' },
+    preis: 'Premium optional',
+    passt:
+      'Wenn du dein Geld bewusst im Griff haben willst: Ausgaben in zwei Sekunden eintragen, ohne Konto, ohne Bankzugang — und jeden Tag sehen, was übrig bleibt.',
+  },
+  {
+    name: 'Finanzguru',
+    ansatz: 'Bankanbindung',
+    registrierung: { s: 'offen' },
+    bank: { s: 'offen', t: 'Laut Nutzerhinweis nur mit Kontoanbindung' },
+    kostenlos: { s: 'ja', t: 'Basisversion' },
+    preis: 'Plus: 2,99 € / Monat (App Store), Preise variieren',
+    passt:
+      'Wenn du deine Bankkonten anbinden und Umsätze sowie Verträge automatisch erkennen lassen willst.',
+    quelle: { titel: 'App Store', url: 'https://apps.apple.com/de/app/id1214803607' },
+  },
+  {
+    name: 'Finanzblick',
+    ansatz: 'Bankanbindung',
+    registrierung: { s: 'nein', t: 'Buhl-Konto nötig' },
+    bank: { s: 'teils', t: 'Voller Umfang nur mit verknüpftem Konto' },
+    kostenlos: { s: 'ja', t: 'Laut Anbieter dauerhaft' },
+    preis: 'Keine In-App-Käufe (laut Anbieter)',
+    passt:
+      'Wenn du Online-Banking und Haushaltsbuch in einer kostenlosen App willst und dafür ein Konto beim Anbieter anlegst.',
+    quelle: { titel: 'buhl.de', url: 'https://www.buhl.de/finanzblick/' },
+  },
+  {
+    name: 'Outbank',
+    ansatz: 'Bankanbindung',
+    registrierung: { s: 'offen' },
+    bank: { s: 'offen' },
+    kostenlos: { s: 'offen', t: 'Angaben widersprüchlich' },
+    preis: '39,99 € / Jahr (laut konto.org, 04/2026)',
+    passt: 'Wenn du vor allem eine Banking-App für mehrere Konten suchst.',
+    quelle: { titel: 'konto.org', url: 'https://www.konto.org/software/outbank/' },
+  },
+  {
+    name: 'Wallet (BudgetBakers)',
+    ansatz: 'Selbst eintragen',
+    registrierung: { s: 'nein', t: 'Anmeldung per E-Mail oder Facebook' },
+    bank: { s: 'ja', t: 'Bank-Sync nur in Premium' },
+    kostenlos: { s: 'ja', t: 'Basisversion' },
+    preis: 'Premium: Preise je Store unterschiedlich',
+    passt:
+      'Wenn du viele Auswertungen willst und später optional eine Bankanbindung dazubuchen möchtest.',
+    quelle: { titel: 'App Store', url: 'https://apps.apple.com/de/app/id1032467659' },
+  },
+  {
+    name: 'YNAB',
+    ansatz: 'Budget-Methode',
+    registrierung: { s: 'offen' },
+    bank: { s: 'ja', t: 'Laut Testbericht keine EU-Bankanbindung' },
+    kostenlos: { s: 'nein', t: '34 Tage testen, dann Abo' },
+    preis: 'Abo, rund 119 € / Jahr (App Store, älterer Stand)',
+    passt:
+      'Wenn du eine feste Budget-Methode lernen willst und dich eine englischsprachige App nicht stört.',
+    quelle: { titel: 'App Store', url: 'https://apps.apple.com/de/app/ynab/id1010865877' },
+  },
+  {
+    name: 'Money Manager',
+    ansatz: 'Selbst eintragen',
+    registrierung: { s: 'offen' },
+    bank: { s: 'ja', t: 'Keine Bankanbindung' },
+    kostenlos: { s: 'ja', t: 'Mit Werbung' },
+    preis: 'Ohne Werbung: 6,99 € (App Store)',
+    passt: 'Wenn du selbst eintragen willst und dich Werbung in der kostenlosen Version nicht stört.',
+    quelle: { titel: 'App Store', url: 'https://apps.apple.com/de/app/id564730202' },
+  },
+  {
+    name: 'Monefy',
+    ansatz: 'Selbst eintragen',
+    registrierung: { s: 'offen' },
+    bank: { s: 'ja', t: 'Keine Bankanbindung' },
+    kostenlos: { s: 'ja', t: 'Basisfunktionen' },
+    preis: 'Pro/Premium: Angaben uneinheitlich',
+    passt: 'Wenn du nur schnell Ausgaben notieren willst.',
+    quelle: { titel: 'App Store', url: 'https://apps.apple.com/de/app/id1212024409' },
+  },
+  {
+    name: 'MoneyControl',
+    ansatz: 'Selbst eintragen',
+    registrierung: { s: 'offen', t: 'Für die Web-App ist ein Konto nötig' },
+    bank: { s: 'ja', t: 'Bewusst ohne Bankanbindung' },
+    kostenlos: { s: 'teils', t: 'Bis 20 Buchungen im Monat' },
+    preis: 'Vollversion: 14,99 € einmalig (Stand 2025)',
+    passt: 'Wenn du selbst eintragen willst und zusätzlich am Rechner im Browser arbeiten möchtest.',
+    quelle: { titel: 'App Store', url: 'https://apps.apple.com/de/app/haushaltsbuch-moneycontrol/id465909912' },
+  },
+];
+
+const zeichen: Record<Status, string> = { ja: '✓', nein: '✕', teils: '~', offen: '?' };
+const wort: Record<Status, string> = { ja: 'Ja', nein: 'Nein', teils: 'Teilweise', offen: 'Offen' };
+
+const arten = [
+  {
+    titel: 'Selbst eintragen',
+    text: 'Du tippst jede Ausgabe selbst ein. Das dauert Sekunden — und genau dadurch merkst du, wo dein Geld hingeht. Kein Bankzugang nötig.',
+    wir: true,
+  },
+  {
+    titel: 'Mit Bankanbindung',
+    text: 'Die App liest deine Kontoumsätze automatisch ein und sortiert sie. Bequem — dafür gibst du der App Zugriff auf dein Bankkonto.',
+  },
+  {
+    titel: 'Budget-Methode',
+    text: 'Die App gibt eine feste Methode vor: Jeder Euro bekommt vorab eine Aufgabe. Wirkungsvoll, braucht aber Einarbeitung.',
+  },
+];
+
+// Wörtlich von der App-Seite übernommen.
+const staerken = [
+  { titel: 'In zwei Sekunden eingetragen', text: 'Kaffee, Einkauf, Tanken — in zwei Sekunden getippt.' },
+  { titel: 'Echte Monatsbilanz', text: 'Jährliche Versicherungen oder Quartalsbeiträge rechnet die App automatisch auf den Monat um.' },
+  { titel: 'Ohne Registrierung', text: 'Du kannst ohne Registrierung sofort starten und die App komplett anonym nutzen.' },
+  { titel: 'Ohne Bankzugang', text: 'Du gibst keine Bankdaten, keine PIN und keine TAN preis.' },
+  { titel: 'Mehrere Haushaltsbücher', text: 'Trenne „Persönlich“, „Familie“ und „Haushalt“ sauber voneinander.' },
+  { titel: 'Gemeinsam nutzen', text: 'Teile ein Buch per QR-Code mit deinem Partner oder deiner Familie — in Sekunden, ohne Konto.' },
+];
+
+// Wörtlich aus den App-Store-Rezensionen (wie auf der App-Seite).
+const stimmen = [
+  {
+    titel: 'Sehr einfache Handhabung',
+    text: 'Dank Stern-TV auf diese App aufmerksam geworden. Die sehr einfache Handhabung und die überschaubaren Funktionen machen sie im Gegensatz zu vielen anderen Apps zu einem angenehmen täglichen Begleiter.',
+  },
+  {
+    titel: 'Minimalistisch und deshalb sehr effektiv',
+    text: 'Es ist super übersichtlich und sehr einfach gehalten und somit genau das was ich brauche. Minimalistisch und deshalb sehr effektiv und mittlerweile nicht mehr wegzudenken aus meinem Alltag. Ich habe meine Finanzen durch die App fest im Griff.',
+  },
+  {
+    titel: 'Beste App für die private Buchführung',
+    text: 'Ich find die App genial. Ohne Schnick Schnack. Intuitive Funktionsweise. Beste App für die private Buchführung.',
+  },
+];
+
+const faq = [
+  {
+    frage: 'Welche Haushaltsbuch-App ist die beste?',
+    antwort:
+      'Die, die du nach drei Monaten noch führst. Wenn du deine Umsätze automatisch einlesen willst, passt eine App mit Bankanbindung. Wenn du ohne Bankzugang und ohne Registrierung starten willst, passt eine App zum Selbst-Eintragen — so wie unsere.',
+  },
+  {
+    frage: 'Muss ich mein Bankkonto verbinden?',
+    antwort:
+      'Bei unserer App nicht. Du trägst deine Einnahmen und Ausgaben selbst ein — eine Kontoanbindung ist nicht nötig. Du gibst keine Bankdaten, keine PIN und keine TAN preis.',
+  },
+  {
+    frage: 'Muss ich mich registrieren?',
+    antwort:
+      'Bei unserer App nicht. Du kannst ohne Registrierung sofort starten und die App komplett anonym nutzen — ohne Konto, ohne Daten zu hinterlegen.',
+  },
+  {
+    frage: 'Was kostet die App von GELD VERSTEHEN?',
+    antwort:
+      'Der Kern und die Hauptfunktionen sind und bleiben kostenlos. Zusätzlich gibt es Premium-Funktionen für alle, die mehr wollen.',
+  },
+];
+
+const quellen = [
+  { titel: 'Finanztip: Haushaltsbuch', url: 'https://www.finanztip.de/haushaltsbuch/' },
+  { titel: 'Stiftung Warentest: Haushaltsbuch per App (Finanztest 11/2023)', url: 'https://www.test.de/Haushaltsbuch-App-Test-5600647-0/' },
+  { titel: 'Handelsblatt: Kostenlose Haushaltsbuch-Apps im Vergleich', url: 'https://www.handelsblatt.com/vergleich/kostenlose-haushaltsbuch-apps-vergleich/' },
+  { titel: 'finanzwissen.de: Haushaltsbuch-App-Vergleich', url: 'https://finanzwissen.de/vergleich/haushaltsbuch-apps/' },
+  { titel: 'financer.de: Beste Haushaltsbuch-App', url: 'https://financer.de/persoenliche-finanzen/haushaltsbuch-app/' },
+];
+---
+<Base
+  title="Haushaltsbuch-Apps im Vergleich"
+  description="Haushaltsbuch-Apps im Vergleich: selbst eintragen, Bankanbindung oder Budget-Methode — und welche App zu dir passt."
+  active="app"
+  noindex
+>
+  <!-- PROTOTYP-HINWEIS (vor Livegang entfernen) -->
+  <div class="vg-proto">
+    <div class="gv-wrap">
+      <strong>PROTOTYP</strong> — nicht veröffentlicht. Felder mit „?“ sind noch nicht belegt und werden vor dem Livegang geprüft.
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div style="background:var(--gv-blue);">
+    <div class="gv-wrap" style="padding-top:64px; padding-bottom:72px;">
+      <div class="gv-split" style="display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center;">
+        <div>
+          <div style="font-family:var(--font-display); font-size:17px; letter-spacing:.12em; color:var(--gv-yellow); margin-bottom:18px;">HAUSHALTSBUCH-APPS IM VERGLEICH</div>
+          <h1 style="font-family:var(--font-display); font-weight:400; line-height:1.0; letter-spacing:.01em; color:#fff; margin:0; font-size:clamp(40px,5.4vw,72px);">Welche App führst du in drei Monaten <span style="color:var(--gv-yellow);">noch?</span></h1>
+          <p style="font-size:19px; line-height:1.6; color:#FFFFFF; max-width:540px; margin:24px 0 0;">Die Kurzfassung: Soll eine App deine Kontoumsätze automatisch einlesen, brauchst du eine mit Bankanbindung. Willst du ohne Bankzugang und ohne Registrierung starten, trägst du selbst ein. Dafür haben wir unsere App gebaut.</p>
+          <div class="vg-badge">
+            <img src={img.bildLogo} alt="BILD" width="700" height="743" style="width:44px; height:auto; display:block; border-radius:6px;" />
+            <span><strong>BILD-Testsieger</strong><br />Beste Haushaltsbuch-App · <a href={BILD_ARTIKEL} target="_blank" rel="noopener">05/2023</a></span>
+          </div>
+          <p style="font-size:14px; color:#FFFFFF; opacity:.8; margin:22px 0 0;">Stand: {STAND} · {apps.length} Apps</p>
+        </div>
+        <img
+          src={img.appHeroPhones}
+          fetchpriority="high"
+          alt="Die App von GELD VERSTEHEN auf zwei Smartphones"
+          width="640"
+          height="840"
+          style="width:100%; max-width:400px; height:auto; display:block; margin:0 auto;"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- DREI ARTEN -->
+  <section style="background:#fff;">
+    <div class="gv-wrap" style="padding-top:96px; padding-bottom:96px;">
+      <div class="gv-bar"></div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">ERST DER ANSATZ, DANN DIE APP</p>
+      <h2 class="gv-h2 vg-h2" style="max-width:640px;">Es gibt drei Arten von Haushaltsbuch-Apps</h2>
+      <div class="vg-arten">
+        {arten.map((a, i) => (
+          <div class:list={['vg-art', a.wir && 'vg-art-wir']}>
+            <div class="vg-art-num">{i + 1}</div>
+            <h3>{a.titel}</h3>
+            <p>{a.text}</p>
+            {a.wir && <span class="vg-tag">UNSER ANSATZ</span>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TABELLE -->
+  <section style="background:var(--gv-surface); border-top:1px solid var(--gv-border); border-bottom:1px solid var(--gv-border);">
+    <div class="gv-wrap" style="padding-top:96px; padding-bottom:96px;">
+      <div class="gv-bar"></div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">DER VERGLEICH</p>
+      <h2 class="gv-h2 vg-h2" style="max-width:640px;">{apps.length} Apps, vier harte Fragen</h2>
+      <p style="font-size:17px; line-height:1.6; color:var(--gv-ink-soft); max-width:620px; margin:16px 0 40px;">Keine Noten, keine Sterne — nur das, was du nachprüfen kannst.</p>
+
+      <div class="vg-tabelle" role="table" aria-label="Haushaltsbuch-Apps im Vergleich">
+        <div class="vg-kopf" role="row">
+          <div role="columnheader">App</div>
+          <div role="columnheader">Ohne Registrierung</div>
+          <div role="columnheader">Ohne Bankzugang</div>
+          <div role="columnheader">Kostenlos nutzbar</div>
+          <div role="columnheader">Vollversion</div>
+        </div>
+        {apps.map((a) => (
+          <div class:list={['vg-zeile', a.wir && 'vg-zeile-wir']} role="row">
+            <div class="vg-app" role="cell">
+              <strong>{a.name}</strong>
+              <span>{a.ansatz}</span>
+              {a.wir && <span class="vg-tag">BILD-TESTSIEGER 05/2023</span>}
+            </div>
+            {[
+              { l: 'Ohne Registrierung', f: a.registrierung },
+              { l: 'Ohne Bankzugang', f: a.bank },
+              { l: 'Kostenlos nutzbar', f: a.kostenlos },
+            ].map(({ l, f }) => (
+              <div class="vg-feld" role="cell" data-label={l}>
+                <span class:list={['vg-chip', `vg-${f.s}`]} aria-hidden="true">{zeichen[f.s]}</span>
+                <span class="vg-feldtext"><b>{wort[f.s]}</b>{f.t && <small>{f.t}</small>}</span>
+              </div>
+            ))}
+            <div class="vg-feld vg-preis" role="cell" data-label="Vollversion">
+              <span class="vg-feldtext"><small>{a.preis}</small></span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p style="font-size:14px; line-height:1.6; color:var(--gv-ink-soft); margin:24px 0 0; max-width:760px;">Stand: {STAND}. Angaben zu den anderen Apps stammen aus den Store-Einträgen und von den Anbietern; Preise und Funktionen können sich ändern. „Offen“ heißt: dazu haben wir keine belastbare Angabe gefunden.</p>
+    </div>
+  </section>
+
+  <!-- FÜR WEN PASST WAS -->
+  <section style="background:#fff;">
+    <div class="gv-wrap" style="padding-top:96px; padding-bottom:96px;">
+      <div class="gv-bar"></div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">EHRLICH GESAGT</p>
+      <h2 class="gv-h2 vg-h2" style="max-width:640px;">Für wen passt welche App?</h2>
+      <div class="vg-passt">
+        {apps.map((a) => (
+          <div class:list={['vg-karte', a.wir && 'vg-karte-wir']}>
+            <div class="vg-karte-ansatz">{a.ansatz.toUpperCase()}</div>
+            <h3>{a.name}</h3>
+            <p>{a.passt}</p>
+            {a.quelle && <a href={a.quelle.url} target="_blank" rel="noopener nofollow">Quelle: {a.quelle.titel}</a>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WAS UNSERE APP AUSMACHT -->
+  <section style="background:var(--gv-blue);">
+    <div class="gv-wrap" style="padding-top:104px; padding-bottom:104px;">
+      <div class="gv-bar"></div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-yellow); margin:18px 0 8px;">WARUM WIR ES SO GEBAUT HABEN</p>
+      <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(32px,4.6vw,54px); line-height:1.02; color:#fff; margin:0; max-width:640px;">Das Haushaltsbuch, das du wirklich führst</h2>
+      <div class="vg-staerken">
+        {staerken.map((s) => (
+          <div class="vg-staerke">
+            <span class="vg-chip vg-gelb" aria-hidden="true">✓</span>
+            <div>
+              <h3>{s.titel}</h3>
+              <p>{s.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div style="margin-top:48px;"><StoreButtons /></div>
+    </div>
+  </section>
+
+  <!-- BELEGE -->
+  <section style="background:var(--gv-surface);">
+    <div class="gv-wrap" style="padding-top:96px; padding-bottom:96px;">
+      <div class="vg-bild">
+        <img src={img.bildLogo} alt="BILD" width="700" height="743" loading="lazy" decoding="async" style="width:110px; height:auto; display:block; border-radius:12px; flex:none;" />
+        <div>
+          <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(32px,4.4vw,52px); line-height:1; color:var(--gv-ink); margin:0 0 6px;">BILD-TESTSIEGER</h2>
+          <p style="font-family:var(--font-display); font-size:18px; letter-spacing:.06em; color:#E3000F; margin:0 0 16px;">BESTE HAUSHALTSBUCH-APP · <a href={BILD_ARTIKEL} target="_blank" rel="noopener" style="color:#E3000F; text-decoration:underline; text-underline-offset:3px;">05/2023</a></p>
+          <p style="font-size:17px; line-height:1.55; color:var(--gv-ink); margin:0; max-width:620px;">„Die schlichteste und nützlichste Haushaltsbuch App, die wir im BILD-Test für iPhones gefunden haben, ist OnePeek.“</p>
+        </div>
+      </div>
+      <div class="vg-stimmen">
+        {stimmen.map((b) => (
+          <figure>
+            <div class="vg-sterne" aria-hidden="true">★★★★★</div>
+            <h3>{b.titel}</h3>
+            <blockquote>{b.text}</blockquote>
+          </figure>
+        ))}
+      </div>
+      <p style="font-size:15px; color:var(--gv-ink-soft); margin:20px 0 0;">Ein Auszug einiger App-Store-Bewertungen unserer Nutzer · 4,7 Sterne im App Store und bei Google Play</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background:#fff;">
+    <div class="gv-wrap" style="padding-top:96px; padding-bottom:96px;">
+      <div class="gv-bar"></div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">HÄUFIGE FRAGEN</p>
+      <h2 class="gv-h2 vg-h2" style="max-width:600px; margin-bottom:36px;">Fragen zum Vergleich</h2>
+      <div class="vg-faq">
+        {faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.frage}</summary>
+            <p>{f.antwort}</p>
+          </details>
+        ))}
+      </div>
+      <p style="margin:32px 0 0; font-size:17px; line-height:1.6; color:var(--gv-ink-soft); max-width:640px;">Mehr zur App findest du auf der <a href={u('/app')} style="color:var(--gv-blue); text-decoration:underline;">App-Seite</a>. Wie du ein Haushaltsbuch sinnvoll führst, erkläre ich im Ratgeber <a href={u('/haushaltsbuch-fuehren')} style="color:var(--gv-blue); text-decoration:underline;">Haushaltsbuch führen</a>.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:var(--gv-blue);">
+    <div class="gv-wrap" style="padding-top:88px; padding-bottom:88px; text-align:center;">
+      <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(34px,4.6vw,52px); line-height:1; color:#fff; margin:0 0 16px;">Probier es selbst aus</h2>
+      <p style="font-size:18px; line-height:1.6; color:#FFFFFF; margin:0 auto 32px; max-width:460px;">Lade die App von GELD VERSTEHEN und sieh, was am Monatsende wirklich übrig bleibt.</p>
+      <div style="display:flex; justify-content:center;"><StoreButtons /></div>
+    </div>
+  </section>
+
+  <!-- METHODE & QUELLEN -->
+  <section style="background:#fff;">
+    <div class="gv-wrap" style="padding-top:72px; padding-bottom:96px;">
+      <h2 style="font-family:var(--font-display); font-weight:400; font-size:26px; color:var(--gv-ink); margin:0 0 14px;">So ist dieser Vergleich entstanden</h2>
+      <p style="font-size:15px; line-height:1.65; color:var(--gv-ink-soft); max-width:760px; margin:0 0 14px;">Wir sind selbst Anbieter einer der Apps — deshalb vergeben wir keine Noten. Aufgenommen haben wir die Apps, die in den bekannten Vergleichen am häufigsten genannt werden. Verglichen wird nur, was sich nachprüfen lässt.</p>
+      <ul style="font-size:15px; line-height:1.8; color:var(--gv-ink-soft); margin:0; padding-left:20px;">
+        {quellen.map((q) => (
+          <li><a href={q.url} target="_blank" rel="noopener nofollow" style="color:var(--gv-blue); text-decoration:underline;">{q.titel}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .vg-proto { background: var(--gv-yellow); color: #101820; font-size: 14px; line-height: 1.5; padding: 10px 0; }
+  .vg-h2 { font-size: clamp(30px, 4.2vw, 48px); }
+
+  .vg-badge {
+    display: inline-flex; align-items: center; gap: 14px; margin-top: 30px;
+    background: #fff; border-radius: 12px; padding: 12px 18px 12px 12px;
+    font-size: 14px; line-height: 1.4; color: var(--gv-ink);
+  }
+  .vg-badge strong { font-family: var(--font-display); font-weight: 400; font-size: 20px; letter-spacing: .03em; }
+  .vg-badge a { color: #E3000F; text-decoration: underline; }
+
+  .vg-tag {
+    display: inline-block; width: fit-content; background: var(--gv-yellow); color: #101820;
+    font-family: var(--font-body); font-size: 11px; font-weight: 700; letter-spacing: .1em;
+    padding: 4px 9px; border-radius: 999px;
+  }
+
+  /* Drei Arten */
+  .vg-arten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+  .vg-art { border: 1px solid var(--gv-border); border-radius: 16px; padding: 28px 26px 30px; display: flex; flex-direction: column; }
+  .vg-art-num { font-family: var(--font-display); font-size: 64px; line-height: .8; color: var(--gv-border); }
+  .vg-art h3 { font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1.05; color: var(--gv-ink); margin: 20px 0 10px; }
+  .vg-art p { font-size: 15px; line-height: 1.65; color: var(--gv-ink-soft); margin: 0 0 18px; }
+  .vg-art .vg-tag { margin-top: auto; }
+  .vg-art-wir { background: var(--gv-blue); border-color: var(--gv-blue); }
+  .vg-art-wir .vg-art-num { color: var(--gv-yellow); }
+  .vg-art-wir h3, .vg-art-wir p { color: #fff; }
+
+  /* Tabelle */
+  .vg-tabelle { display: grid; gap: 10px; }
+  .vg-kopf, .vg-zeile { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr 1.1fr; gap: 18px; align-items: center; }
+  .vg-kopf { padding: 0 24px 6px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gv-ink-soft); }
+  .vg-zeile { background: #fff; border: 1px solid var(--gv-border); border-radius: 14px; padding: 18px 24px; }
+  .vg-zeile-wir { border: 2px solid var(--gv-blue); box-shadow: 0 18px 44px rgba(16,32,56,.10); padding: 24px; }
+  .vg-app { display: grid; gap: 4px; }
+  .vg-app strong { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.05; color: var(--gv-ink); }
+  .vg-zeile-wir .vg-app strong { color: var(--gv-blue); font-size: 28px; }
+  .vg-app > span:not(.vg-tag) { font-size: 13px; color: var(--gv-ink-soft); }
+  .vg-app .vg-tag { margin-top: 6px; }
+  .vg-feld { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+  .vg-feldtext { display: grid; gap: 2px; font-size: 15px; line-height: 1.3; color: var(--gv-ink); }
+  .vg-feldtext b { font-weight: 700; }
+  .vg-feldtext small { font-size: 13px; line-height: 1.4; color: var(--gv-ink-soft); }
+  .vg-chip {
+    flex: none; width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; line-height: 1;
+  }
+  .vg-ja { background: var(--gv-blue); color: #fff; }
+  .vg-nein { background: #101820; color: #fff; }
+  .vg-teils { background: #fff; color: #101820; border: 2px solid #101820; }
+  .vg-offen { background: #fff; color: var(--gv-ink-soft); border: 2px dashed var(--gv-border); }
+  .vg-gelb { background: var(--gv-yellow); color: #101820; }
+
+  /* Für wen passt was */
+  .vg-passt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+  .vg-karte { border: 1px solid var(--gv-border); border-radius: 16px; padding: 24px 24px 26px; }
+  .vg-karte-ansatz { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: var(--gv-blue); }
+  .vg-karte h3 { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.05; color: var(--gv-ink); margin: 10px 0 10px; }
+  .vg-karte p { font-size: 15px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0; }
+  .vg-karte a { display: inline-block; margin-top: 12px; font-size: 13px; color: var(--gv-ink-soft); text-decoration: underline; }
+  .vg-karte-wir { background: var(--gv-yellow); border-color: var(--gv-yellow); }
+  .vg-karte-wir .vg-karte-ansatz, .vg-karte-wir h3 { color: #101820; }
+  .vg-karte-wir p { color: #3A3320; }
+
+  /* Stärken */
+  .vg-staerken { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; margin-top: 48px; }
+  .vg-staerke { display: flex; gap: 14px; align-items: flex-start; }
+  .vg-staerke h3 { font-family: var(--font-display); font-weight: 400; font-size: 23px; line-height: 1.05; color: #fff; margin: 2px 0 8px; }
+  .vg-staerke p { font-size: 15px; line-height: 1.6; color: #FFFFFF; margin: 0; }
+
+  /* Belege */
+  .vg-bild { display: flex; gap: 36px; align-items: center; background: #fff; border: 1px solid var(--gv-border); border-radius: 14px; padding: 40px; box-shadow: 0 18px 44px rgba(16,32,56,.08); }
+  .vg-stimmen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; align-items: start; }
+  .vg-stimmen figure { margin: 0; background: #fff; border: 1px solid var(--gv-border); border-radius: 18px; padding: 28px 26px 30px; }
+  .vg-sterne { letter-spacing: .14em; font-size: 13px; color: #F5B301; }
+  .vg-stimmen h3 { font-family: var(--font-display); font-weight: 400; font-size: 23px; line-height: 1.05; color: var(--gv-ink); margin: 12px 0 10px; }
+  .vg-stimmen blockquote { font-size: 15px; line-height: 1.65; color: var(--gv-ink-soft); margin: 0; }
+
+  /* FAQ */
+  .vg-faq details { border-bottom: 1px solid var(--gv-border); }
+  .vg-faq summary {
+    cursor: pointer; font-family: var(--font-display); font-weight: 400; font-size: 19px;
+    color: var(--gv-ink); padding: 22px 0; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .vg-faq summary::-webkit-details-marker { display: none; }
+  .vg-faq summary::after { content: "+"; flex: none; font-size: 24px; color: var(--gv-blue); transition: transform .15s ease; }
+  .vg-faq details[open] summary::after { transform: rotate(45deg); }
+  .vg-faq p { margin: 0 0 26px; font-size: 15px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 760px; }
+
+  @media (max-width: 860px) {
+    .gv-split { grid-template-columns: 1fr !important; gap: 36px !important; }
+    .gv-split > * { min-width: 0; }
+    .vg-arten, .vg-passt, .vg-staerken, .vg-stimmen { grid-template-columns: 1fr; }
+    .vg-bild { flex-direction: column; align-items: flex-start; padding: 28px; gap: 24px; }
+
+    /* Tabelle wird zu Karten: jede App ein Block, Kriterien untereinander */
+    .vg-kopf { display: none; }
+    .vg-zeile, .vg-zeile-wir { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; }
+    .vg-app { padding-bottom: 14px; border-bottom: 1px solid var(--gv-border); }
+    .vg-feld { display: grid; grid-template-columns: 24px 1fr; column-gap: 10px; }
+    .vg-feld::before {
+      content: attr(data-label); grid-column: 1 / -1; margin-bottom: 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gv-ink-soft);
+    }
+    .vg-preis { grid-template-columns: 1fr; }
+  }
+</style>
