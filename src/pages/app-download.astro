@@ -1,0 +1,77 @@
+---
+// Kurzlink zum App-Download: https://geldverstehen.de/app-download
+//
+// Ein Link für alle Geräte (QR-Code, Podcast-Shownotes, Social, Newsletter):
+//   iPhone/iPad  → App Store
+//   Android      → Google Play
+//   alles andere → App-Seite (/app)
+//
+// GitHub Pages kann nicht serverseitig weiterleiten, deshalb entscheidet ein
+// kleines Skript im <head> — es läuft, bevor irgendetwas gezeichnet wird.
+// Ohne JavaScript geht es per <noscript>-Weiterleitung auf die App-Seite.
+//
+// Kanal-Kennung wie auf der App-Seite: ?k=podcast usw. wird an die Store-Links
+// gehängt (Apple `ct`, Google Play `referrer`). Die Liste der erlaubten Kanäle
+// muss zu der in src/pages/app.astro passen. Auf dem Desktop wird die komplette
+// Abfrage (k, utm_*) an die App-Seite durchgereicht.
+//
+// Bewusst ohne Base-Layout: keine Navigation, kein Consent-Banner, keine Fonts
+// — die Seite ist nur Durchgangsstation und soll sofort weiterleiten.
+import StoreButtons from '../components/StoreButtons.astro';
+import { u } from '../lib/url';
+const appSeite = u('/app');
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>App laden · GELD VERSTEHEN</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#1E73BE" />
+  <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+  <script is:inline define:vars={{ appSeite }}>
+    (function () {
+      var ERLAUBT = ['podcast', 'newsletter', 'social', 'buch', 'startseite', 'direkt'];
+      var roh = (new URLSearchParams(window.location.search).get('k') || '').trim().toLowerCase();
+      var kanal = ERLAUBT.indexOf(roh) !== -1 ? roh : 'direkt';
+
+      var ua = navigator.userAgent || '';
+      // iPadOS meldet sich als „Macintosh" — erkennbar am Touchscreen.
+      var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      var android = /Android/i.test(ua);
+
+      var ziel;
+      if (ios) {
+        ziel = 'https://apps.apple.com/de/app/id1571656912?pt=89869204&mt=8&ct=' + encodeURIComponent(kanal);
+      } else if (android) {
+        ziel =
+          'https://play.google.com/store/apps/details?id=app.onepeek&referrer=' +
+          encodeURIComponent('utm_source=' + kanal + '&utm_medium=link');
+      } else {
+        ziel = appSeite + window.location.search;
+      }
+      // replace statt assign: „Zurück" führt nicht wieder auf diese Seite.
+      window.location.replace(ziel);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content={`0;url=${appSeite}`} /></noscript>
+  <style>
+    body {
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 24px; padding: 24px;
+      box-sizing: border-box; text-align: center;
+      background: #1E73BE; color: #FFFFFF;
+      font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    p { margin: 0; }
+    a.seite { color: #FFFFFF; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  {/* Nur sichtbar, falls die Weiterleitung nicht greift. */}
+  <p>Du wirst weitergeleitet …</p>
+  <StoreButtons />
+  <p><a class="seite" href={appSeite}>Zur App-Seite</a></p>
+</body>
+</html>
