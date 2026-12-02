@@ -225,6 +225,7 @@ const presse = [
         <span>Express</span>
         <span>stern TV</span>
       </div>
+      <p class="gv-press-award">Ausgezeichnet: <a href={u('/podcast')}>3. Platz beim Black Bull Award 2026</a> &middot; Kategorie Finanz-Podcast</p>
     </div>
   </div>
 
@@ -262,6 +263,8 @@ const presse = [
 <style>
   .gv-press { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 40px; }
   .gv-press span { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 21px; color: #7c8794; }
+  .gv-press-award { font-size: 14px; line-height: 1.5; color: var(--gv-muted); text-align: center; margin: 22px 0 0; }
+  .gv-press-award a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
   /* In den Medien: eine Zeile pro Bericht */
   .gv-medien { list-style: none; margin: 36px 0 0; padding: 0; border-top: 1px solid var(--gv-border); }

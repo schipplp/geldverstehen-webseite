@@ -49,6 +49,7 @@ import '@fontsource/playfair-display/600.css'; // „Bekannt aus"-Band
           <span>Express</span>
           <span>stern TV</span>
         </div>
+        <p class="gv-press-award">Ausgezeichnet: <a href={u('/podcast')}>3. Platz beim Black Bull Award 2026</a> &middot; Kategorie Finanz-Podcast</p>
       </div>
     </div>
 
@@ -164,6 +165,8 @@ import '@fontsource/playfair-display/600.css'; // „Bekannt aus"-Band
 <style>
   .gv-press { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 40px; }
   .gv-press span { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 21px; color: #7c8794; }
+  .gv-press-award { font-size: 14px; line-height: 1.5; color: var(--gv-muted); text-align: center; margin: 0 0 0; }
+  .gv-press-award a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
   /* „Worum es geht" — Text + hervorgehobenes Zitat als visueller Anker */
   .gv-worum { max-width: 1000px; }
