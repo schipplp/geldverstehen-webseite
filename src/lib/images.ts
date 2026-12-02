@@ -9,6 +9,8 @@ import perHero from '../../design/uploads/per-hero-freisteller.webp?url';
 // Web-Fassungen (verkleinert, WebP): Die Originale waren 1920 px breit und
 // bremsten die Startseite auf dem Handy.
 import podcastCover from '../../design/uploads/podcast-cover-web.webp?url';
+// Auszeichnung: Black Bull Award 2026, Finalist Finanz-Podcast (Podcast-Seite)
+import blackBullFinalist from '../../design/uploads/black-bull-award-2026-finalist.webp?url';
 import appScreenshot from '../../design/uploads/1de-web.webp?url';
 import buchCover from '../../design/uploads/md.jpeg?url';
 import perUeberSplit from '../../design/uploads/DSC00065-web.webp?url';
@@ -31,6 +33,7 @@ import sternTvCover from '../../design/uploads/stern-tv-cover.webp?url';
 export const img = {
   perHero,
   podcastCover,
+  blackBullFinalist,
   appScreenshot,
   buchCover,
   perUeberSplit,

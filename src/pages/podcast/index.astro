@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { u } from '../../lib/url';
 import { img } from '../../lib/images';
 import { RSS_URL, ALLE_PLATTFORMEN, SPOTIFY, APPLE, PODCAST_NAME, alleFolgen } from '../../lib/podcast';
-import { organisation, person } from '../../lib/strukturdaten';
+import { organisation, person, PODCAST_AWARD } from '../../lib/strukturdaten';
 
 // Folgen kommen beim Build aus dem RSS-Feed (siehe src/lib/podcast.ts).
 // Jede Folge hat eine eigene Seite unter /podcast/<slug>/, das Archiv liegt
@@ -30,6 +30,7 @@ const podcastLd = {
       image: new URL(img.podcastCover, Astro.site).href,
       inLanguage: 'de',
       webFeed: RSS_URL,
+      award: PODCAST_AWARD,
       author: { '@id': person['@id'] },
       publisher: { '@id': organisation['@id'] },
       sameAs: [SPOTIFY, APPLE, allEpisodes],
@@ -51,7 +52,7 @@ const podcastLd = {
 ---
 <Base
   title="Der Podcast — Jede Woche ein Stück mehr Klarheit"
-  description="Der GELD VERSTEHEN Podcast: konkrete Impulse und praktische Tipps rund um Geld — kurze Folgen zum Mitnehmen, jede Woche neu."
+  description="Der GELD VERSTEHEN Podcast: konkrete Impulse und praktische Tipps rund um Geld — kurze Folgen zum Mitnehmen, jede Woche neu. 3. Platz beim Black Bull Award 2026."
   active="podcast"
   bild="/og/podcast.png"
 >
@@ -149,6 +150,19 @@ const podcastLd = {
     </div>
   </section>
 
+  <!-- AUSZEICHNUNG -->
+  <section style="background:var(--gv-surface); border-top:1px solid var(--gv-border);">
+    <div class="gv-wrap gv-award" style="padding-top:64px; padding-bottom:64px;">
+      <img src={img.blackBullFinalist} alt="Siegel: Black Bull Award 2026, Finanz-Podcast, Finalist" width="480" height="480" loading="lazy" decoding="async" style="width:150px; height:auto; flex-shrink:0;" />
+      <div>
+        <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:0 0 8px;">AUSZEICHNUNG</p>
+        <h2 class="gv-h2" style="margin:0;">3. Platz beim Black Bull Award 2026</h2>
+        <p style="font-size:17px; line-height:1.6; color:var(--gv-ink-soft); margin:10px 0 0;">Kategorie Finanz-Podcast</p>
+        <p style="margin:14px 0 0;"><a href="https://finanzkongress.de/" target="_blank" rel="noopener" style="font-family:var(--font-body); font-weight:700; font-size:16px; color:var(--gv-blue); text-decoration:none;">Zum Finanzkongress &rarr;</a></p>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <section style="background:var(--gv-blue);">
     <div class="gv-wrap" style="padding-top:80px; padding-bottom:80px; text-align:center;">
@@ -165,6 +179,8 @@ const podcastLd = {
   .gv-topic-h { font-family: var(--font-display); font-weight: 400; font-size: 24px; color: var(--gv-ink); margin: 0 0 8px; }
   .gv-topic-p { font-size: 15px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0; }
 
+  .gv-award { display: flex; align-items: center; gap: 36px; }
+
   .gv-ep { display: flex; align-items: center; gap: 22px; padding: 22px 0; border-bottom: 1px solid var(--gv-border); cursor: pointer; }
   .gv-ep:focus-visible { outline: 2px solid var(--gv-blue); outline-offset: 4px; border-radius: 8px; }
   .gv-ep-no { font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--gv-blue); min-width: 74px; }
@@ -175,6 +191,7 @@ const podcastLd = {
     .gv-split { grid-template-columns: 1fr !important; gap: 32px !important; }
     .gv-3 { grid-template-columns: 1fr !important; }
     .gv-ep { flex-wrap: wrap; gap: 10px 18px; }
+    .gv-award { flex-direction: column; align-items: flex-start; gap: 20px; }
   }
 </style>
 
