@@ -19,6 +19,10 @@ export const themen = [
   'Haushaltsbuch-App',
 ];
 
+// Auszeichnung des Podcasts (Angabe von Per, Dezember 2026). Steht am Podcast
+// und an Per als Host — Suchmaschinen und KI-Systeme lesen `award` als Beleg.
+export const PODCAST_AWARD = 'Black Bull Award 2026: 3. Platz in der Kategorie Finanz-Podcast';
+
 export const organisation = {
   '@type': 'Organization',
   '@id': `${SITE}/#organisation`,
@@ -50,5 +54,6 @@ export const person = {
   url: `${SITE}/ueber/`,
   worksFor: { '@id': `${SITE}/#organisation` },
   knowsAbout: themen,
+  award: PODCAST_AWARD,
   sameAs: ['https://www.amazon.de/stores/Per-Schippl/author/B0HB7CD56L'],
 };

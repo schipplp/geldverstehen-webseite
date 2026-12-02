@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { u } from '../../lib/url';
 import { img } from '../../lib/images';
 import { RSS_URL, ALLE_PLATTFORMEN, SPOTIFY, APPLE, PODCAST_NAME, alleFolgen } from '../../lib/podcast';
-import { organisation, person } from '../../lib/strukturdaten';
+import { organisation, person, PODCAST_AWARD } from '../../lib/strukturdaten';
 
 // Folgen kommen beim Build aus dem RSS-Feed (siehe src/lib/podcast.ts).
 // Jede Folge hat eine eigene Seite unter /podcast/<slug>/, das Archiv liegt
@@ -30,6 +30,7 @@ const podcastLd = {
       image: new URL(img.podcastCover, Astro.site).href,
       inLanguage: 'de',
       webFeed: RSS_URL,
+      award: PODCAST_AWARD,
       author: { '@id': person['@id'] },
       publisher: { '@id': organisation['@id'] },
       sameAs: [SPOTIFY, APPLE, allEpisodes],
