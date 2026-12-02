@@ -85,7 +85,10 @@ const podcastLd = {
           </div>
         </div>
         <div style="display:flex; justify-content:center;">
-          <img src={img.podcastCover} alt="Cover des GELD VERSTEHEN Podcasts" width="800" height="800" style="width:100%; max-width:420px; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:18px; display:block; box-shadow:0 24px 60px rgba(0,0,0,.34);" />
+          <div style="position:relative; width:100%; max-width:420px;">
+            <img src={img.podcastCover} alt="Cover des GELD VERSTEHEN Podcasts" width="800" height="800" style="width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:18px; display:block; box-shadow:0 24px 60px rgba(0,0,0,.34);" />
+            <img class="gv-award" src={img.blackBullFinalist} alt="Black Bull Award 2026 — Finalist in der Kategorie Finanz-Podcast" width="480" height="480" />
+          </div>
         </div>
       </div>
     </div>
@@ -165,6 +168,8 @@ const podcastLd = {
   .gv-topic-h { font-family: var(--font-display); font-weight: 400; font-size: 24px; color: var(--gv-ink); margin: 0 0 8px; }
   .gv-topic-p { font-size: 15px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0; }
 
+  .gv-award { position: absolute; right: -5%; bottom: -7%; width: 36%; height: auto; border-radius: 50%; filter: drop-shadow(0 10px 24px rgba(0,0,0,.32)); }
+
   .gv-ep { display: flex; align-items: center; gap: 22px; padding: 22px 0; border-bottom: 1px solid var(--gv-border); cursor: pointer; }
   .gv-ep:focus-visible { outline: 2px solid var(--gv-blue); outline-offset: 4px; border-radius: 8px; }
   .gv-ep-no { font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--gv-blue); min-width: 74px; }
@@ -173,6 +178,7 @@ const podcastLd = {
 
   @media (max-width: 860px) {
     .gv-split { grid-template-columns: 1fr !important; gap: 32px !important; }
+    .gv-award { right: -3%; bottom: -5%; }
     .gv-3 { grid-template-columns: 1fr !important; }
     .gv-ep { flex-wrap: wrap; gap: 10px 18px; }
   }
