@@ -83,7 +83,6 @@ const podcastLd = {
             </a>
             <a class="gv-store" href={allEpisodes} target="_blank" rel="noopener">Alle Plattformen</a>
           </div>
-          <img class="gv-award" src={img.blackBullFinalist} alt="Black Bull Award 2026 — Finalist in der Kategorie Finanz-Podcast" width="480" height="480" loading="lazy" decoding="async" />
         </div>
         <div style="display:flex; justify-content:center;">
           <img src={img.podcastCover} alt="Cover des GELD VERSTEHEN Podcasts" width="800" height="800" style="width:100%; max-width:420px; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:18px; display:block; box-shadow:0 24px 60px rgba(0,0,0,.34);" />
@@ -150,6 +149,18 @@ const podcastLd = {
     </div>
   </section>
 
+  <!-- AUSZEICHNUNG -->
+  <section style="background:var(--gv-surface); border-top:1px solid var(--gv-border);">
+    <div class="gv-wrap gv-award" style="padding-top:64px; padding-bottom:64px;">
+      <img src={img.blackBullFinalist} alt="Siegel: Black Bull Award 2026, Finanz-Podcast, Finalist" width="480" height="480" loading="lazy" decoding="async" style="width:150px; height:auto; flex-shrink:0;" />
+      <div>
+        <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:0 0 8px;">AUSZEICHNUNG</p>
+        <h2 class="gv-h2" style="margin:0;">Finalist beim Black Bull Award 2026</h2>
+        <p style="font-size:17px; line-height:1.6; color:var(--gv-ink-soft); margin:10px 0 0;">Kategorie Finanz-Podcast</p>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <section style="background:var(--gv-blue);">
     <div class="gv-wrap" style="padding-top:80px; padding-bottom:80px; text-align:center;">
@@ -166,7 +177,7 @@ const podcastLd = {
   .gv-topic-h { font-family: var(--font-display); font-weight: 400; font-size: 24px; color: var(--gv-ink); margin: 0 0 8px; }
   .gv-topic-p { font-size: 15px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0; }
 
-  .gv-award { display: block; width: 84px; height: auto; margin-top: 28px; }
+  .gv-award { display: flex; align-items: center; gap: 36px; }
 
   .gv-ep { display: flex; align-items: center; gap: 22px; padding: 22px 0; border-bottom: 1px solid var(--gv-border); cursor: pointer; }
   .gv-ep:focus-visible { outline: 2px solid var(--gv-blue); outline-offset: 4px; border-radius: 8px; }
@@ -178,6 +189,7 @@ const podcastLd = {
     .gv-split { grid-template-columns: 1fr !important; gap: 32px !important; }
     .gv-3 { grid-template-columns: 1fr !important; }
     .gv-ep { flex-wrap: wrap; gap: 10px 18px; }
+    .gv-award { flex-direction: column; align-items: flex-start; gap: 20px; }
   }
 </style>
 
