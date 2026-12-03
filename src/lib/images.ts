@@ -13,6 +13,8 @@ import podcastCover from '../../design/uploads/podcast-cover-web.webp?url';
 import blackBullFinalist from '../../design/uploads/black-bull-award-2026-finalist.webp?url';
 import appScreenshot from '../../design/uploads/1de-web.webp?url';
 import buchCover from '../../design/uploads/md.jpeg?url';
+// Flaches Buchcover (Hero der Startseite)
+import buchCoverFlach from '../../design/uploads/buchcover-handbuch-web.webp?url';
 import perUeberSplit from '../../design/uploads/DSC00065-web.webp?url';
 import perUeberHero from '../../design/uploads/DSC00117-web.webp?url';
 import perStory from '../../design/uploads/DSC00058-web.webp?url';
@@ -36,6 +38,7 @@ export const img = {
   blackBullFinalist,
   appScreenshot,
   buchCover,
+  buchCoverFlach,
   perUeberSplit,
   perUeberHero,
   perStory,
