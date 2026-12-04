@@ -116,9 +116,17 @@ const GMX =
         <figure><img src={f('g-telefon')} alt="Per Schippl telefoniert am Fenster, das Team filmt von hinten" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
         <figure><img src={f('g-set')} alt="Der Besprechungsraum als Fernsehset: vorne ein Scheinwerfer, hinten Per Schippl am Laptop" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
       </div>
-      <h3 class="st-h3">Und dann raus auf den Markt</h3>
-      <p class="st-text" style="max-width:680px;">Ein großer Teil ist draußen entstanden: unten im Lambertihof und auf dem Markt vor der Tür.</p>
-      {!LIVE && <p class="st-luecke">Hier fehlen noch die Fotos aus dem Lambertihof-Flur und vom Markt. Im Drive-Ordner liegen nur Fotos aus dem Büro. Per sucht die anderen heraus (Markt, Café).</p>}
+      <div class="st-markt">
+        <div>
+          <h3 class="st-h3">Und dann raus auf den Markt</h3>
+          <p class="st-text">Ein großer Teil ist draußen entstanden: unten im Lambertihof und auf dem Markt vor der Tür. Im Regen, zwischen den Ständen.</p>
+          {!LIVE && <p class="st-luecke">Hier kommen noch mehr Fotos dazu: Lambertihof-Flur, Markt, Café. Per sucht sie heraus.</p>}
+        </div>
+        <figure class="st-foto st-f4">
+          <img src={f('markt-dreh')} alt="Dreh auf dem Markt im Regen: Die Kamerafrau filmt von hinten ein Gespräch an einem Marktstand, darüber die Tonangel" width="685" height="1270" loading="lazy" decoding="async" />
+          <figcaption>Dreh auf dem Markt.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -294,6 +302,9 @@ const GMX =
   .st-frage { font-family: var(--font-display); font-size: clamp(30px, 3.8vw, 46px); line-height: 1.04; color: var(--gv-blue); margin: 28px 0; padding-left: 22px; border-left: 6px solid var(--gv-yellow); }
   .st-spalten { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; max-width: 1000px; }
   .st-oben { align-items: start; }
+  .st-markt { display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center; margin-top: 56px; }
+  .st-markt .st-h3 { margin-top: 0; }
+  .st-markt .st-foto { max-width: 340px; justify-self: center; box-shadow: 0 16px 36px rgba(16,32,56,.18); }
   .st-luecke { border: 2px dashed var(--gv-border); border-radius: 12px; padding: 22px 24px; font-size: 15px; color: var(--gv-ink); margin: 20px 0 0; max-width: 680px; }
   .st-zitat { margin: 0; background: var(--gv-surface); border: 1px solid var(--gv-border); border-radius: 16px; padding: 32px; }
   .st-zitat p { font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 42px); line-height: 1.05; color: var(--gv-ink); margin: 0 0 16px; }
@@ -335,6 +346,7 @@ const GMX =
     .st-kopf-bilder { padding: 0 6px; }
     .st-galerie { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .st-spalten { grid-template-columns: 1fr; }
+    .st-markt { grid-template-columns: 1fr; gap: 28px; }
     .st-tv { grid-template-columns: 1fr 1fr; gap: 20px; }
     .st-tv-gross { grid-column: 1 / -1; grid-row: auto; }
     .st-tv .st-f7 { grid-column: 1 / -1; width: 80%; }
