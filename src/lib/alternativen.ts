@@ -696,11 +696,9 @@ export const alternativen: Alternative[] = [
     anbieter: 'Outbank GmbH',
     stand: 'Dezember 2026',
     standIso: '2026-12-04',
-    // TODO(Per): Vor dem Livegang Texte freigeben (neu geschrieben, nicht aus
-    // dem Designpaket). Die Outbank-Angaben sind am 04.12.2026 an
-    // outbankapp.com, am Outbank-Helpdesk und am deutschen App-Store-Eintrag
-    // geprüft. Danach `live: true` setzen.
-    live: false,
+    // Die Outbank-Angaben sind am 04.12.2026 an outbankapp.com, am
+    // Outbank-Helpdesk und am deutschen App-Store-Eintrag geprüft.
+    live: true,
     title: 'Outbank-Alternative kostenlos und ohne Abo im Vergleich',
     description:
       'Outbank-Alternative gesucht? Outbank und GELD VERSTEHEN im direkten Vergleich: Kosten, Bankzugang, Registrierung und Funktionen nebeneinander.',
