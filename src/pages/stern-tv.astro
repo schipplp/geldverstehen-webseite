@@ -37,13 +37,6 @@ const GMX =
   'https://www.gmx.net/magazine/unterhaltung/tv-shows/stern-tv-spezial-teuer-deutschland-experte-rechnet-benzinpreis-hoffnung-36414250';
 
 // App-Store-Charts, Kategorie Finanzen (aus Pers Screenshot).
-const charts = [
-  { platz: 1, name: 'PayPal' },
-  { platz: 2, name: 'OnePeek', wir: true },
-  { platz: 3, name: 'S-pushTAN' },
-  { platz: 4, name: 'Sparkasse' },
-  { platz: 5, name: 'VR SecureGo plus' },
-];
 
 ---
 <Base
@@ -192,19 +185,8 @@ const charts = [
         </figure>
         <p class="st-vn-pfeil" aria-hidden="true">→</p>
         <div class="st-vn-karte">
-          <p class="st-vn-zeit">Danach im App Store</p>
-          <div class="st-charts" role="img" aria-label="App-Store-Charts, Kategorie Finanzen: Platz 1 PayPal, Platz 2 OnePeek, Platz 3 S-pushTAN, Platz 4 Sparkasse, Platz 5 VR SecureGo plus">
-            <p class="st-charts-h">Charts <span>Finanzen</span></p>
-            <ol>
-              {charts.map((c) => (
-                <li class:list={[{ 'st-wir': c.wir }]}>
-                  <span class="st-platz">{c.platz}</span>
-                  {c.wir && <img src={u('/app-icons/geld-verstehen.webp')} alt="" width="120" height="120" loading="lazy" decoding="async" />}
-                  <span class="st-name">{c.name}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <p class="st-vn-zeit">07:42 Uhr, im App Store</p>
+          <img class="st-charts-bild" src={f('charts')} alt="Screenshot aus dem App Store um 07:42 Uhr, Charts der Kategorie Finanzen: Platz 1 PayPal, Platz 2 OnePeek, Platz 3 S-pushTAN, Platz 4 Sparkasse, Platz 5 VR SecureGo plus, Platz 6 VR Banking" width="474" height="680" loading="lazy" decoding="async" />
           <p class="st-vn-zahl"><b>2</b><span>Platz 2 in Finanzen, direkt hinter PayPal</span></p>
         </div>
       </div>
@@ -213,7 +195,6 @@ const charts = [
         <p class="st-text">Und dann kam die Post. Hunderte E-Mails von Menschen, die die App gerade zum ersten Mal ausprobiert hatten. Dazu Bewertung um Bewertung in den Stores.</p>
       </div>
       <p class="st-frage" style="max-width:820px;">Später hat sich auch RTL gemeldet: Nach keinem Thema der Sendung wurde auf Social Media so viel gefragt wie nach unserer App.</p>
-      <p class="st-klein" style="margin-top:8px;">Die Charts-Liste ist nach unserem Screenshot aus dem App Store nachgebaut.</p>
     </div>
   </section>
 
@@ -345,15 +326,7 @@ const charts = [
   .st-vn-zahl b { font-family: var(--font-display); font-weight: 400; font-size: clamp(90px, 10vw, 140px); line-height: .8; color: var(--gv-blue); }
   .st-vn-zahl span { font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--gv-ink); }
   .st-vn-pfeil { align-self: center; font-family: var(--font-display); font-size: 72px; color: var(--gv-blue); margin: 0; }
-  .st-charts { border: 1px solid var(--gv-border); border-radius: 18px; padding: 20px 22px 12px; }
-  .st-charts-h { display: flex; justify-content: space-between; align-items: baseline; font-size: 26px; font-weight: 800; color: var(--gv-ink); margin: 0 0 10px; }
-  .st-charts-h span { font-size: 15px; font-weight: 700; color: var(--gv-blue); }
-  .st-charts ol { list-style: none; margin: 0; padding: 0; }
-  .st-charts li { display: flex; align-items: center; gap: 14px; padding: 11px 10px; border-top: 1px solid var(--gv-border); font-size: 16px; color: var(--gv-ink); }
-  .st-platz { font-weight: 800; width: 16px; }
-  .st-charts li.st-wir { background: var(--gv-yellow); border-radius: 14px; border-top-color: transparent; padding: 12px; margin: 2px -6px; font-size: 21px; font-weight: 800; }
-  .st-charts li.st-wir + li { border-top-color: transparent; }
-  .st-charts li img { width: 44px; height: 44px; border-radius: 22.5%; display: block; }
+  .st-vn-karte > img.st-charts-bild { width: 62%; margin: 0 auto; border: 1px solid var(--gv-border); border-radius: 22px; }
 
   @media (max-width: 900px) {
     .st-kopf-in { grid-template-columns: 1fr; gap: 44px; padding-top: 40px; padding-bottom: 72px; }
