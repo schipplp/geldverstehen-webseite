@@ -6,7 +6,7 @@
 import type { APIRoute } from 'astro';
 import { alternativen, type Alternative, type Zelle } from '../lib/alternativen';
 
-const WIR = 'GELD VERSTEHEN App';
+const WIR = 'GELD VERSTEHEN';
 const wort = { ja: 'Ja', nein: 'Nein', teils: 'Teilweise' };
 
 export function getStaticPaths() {
@@ -71,7 +71,7 @@ export const GET: APIRoute = ({ props, site }) => {
     '',
     ...a.wuensche.filter((w) => w.fuer === 'andere').map((w) => `- ${w.text}`),
     '',
-    `Für die ${WIR} spricht:`,
+    `Für ${WIR} spricht:`,
     '',
     ...a.wuensche.filter((w) => w.fuer === 'wir').map((w) => `- ${w.text}`),
     '',
@@ -82,7 +82,7 @@ export const GET: APIRoute = ({ props, site }) => {
     '',
     ...a.quellen.map((q, i) => `${i + 1}. [${q.titel}](${q.url})`),
     '',
-    `Die Angaben zur ${WIR} stammen von GELD VERSTEHEN (${url('/app/')}). ${a.name} ist eine Marke der ${a.anbieter}. GELD VERSTEHEN steht in keiner Verbindung zu diesem Anbieter.`,
+    `Die Angaben zu ${WIR} stammen von GELD VERSTEHEN (${url('/app/')}). ${a.name} ist eine Marke der ${a.anbieter}. GELD VERSTEHEN steht in keiner Verbindung zu diesem Anbieter.`,
     '',
     `Weitere Apps: [Haushaltsbuch-Apps im Vergleich](${url('/haushaltsbuch-apps-vergleich/')})`,
     '',

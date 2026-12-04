@@ -60,7 +60,7 @@ export const alleApps: App[] = [
     quelle: { titel: 'App Store', url: 'https://apps.apple.com/de/app/id936422955' },
   },
   {
-    name: 'GELD VERSTEHEN App',
+    name: 'GELD VERSTEHEN',
     icon: 'geld-verstehen',
     wir: true,
     ansatz: 'Selbst eintragen',

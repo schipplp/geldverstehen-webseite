@@ -28,7 +28,7 @@ const direktZu = (name: string) => {
   const d = direkte.find((x) => x.name === name);
   return d ? `/${d.slug}` : null;
 };
-const WIR = 'GELD VERSTEHEN App';
+const WIR = 'GELD VERSTEHEN';
 // Eine Liste, alphabetisch.
 const liste = [...alleApps].sort((a, b) => a.name.localeCompare(b.name, 'de'));
 const seite = new URL('/haushaltsbuch-apps-vergleich/', Astro.site).href;
@@ -89,7 +89,7 @@ const svg = (n: string) =>
                   <div class="vg-app">
                     <img class="vg-icon" src={u(`/app-icons/${a.icon}.webp`)} alt="" width="44" height="44" loading="lazy" decoding="async" />
                     <span class="vg-app-text">
-                    <strong>{a.wir ? 'GELD VERSTEHEN' : a.name}</strong>
+                    <strong>{a.name}</strong>
                     </span>
                   </div>
                   {[
@@ -173,7 +173,7 @@ const svg = (n: string) =>
         </div>
         <div>
           <p class="gv-eyebrow-plain" style="color:var(--gv-yellow); margin:0 0 12px;">IN EIGENER SACHE</p>
-          <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(32px,4.4vw,50px); line-height:1; color:#fff; margin:0 0 14px;">Die {WIR} ausprobieren</h2>
+          <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(32px,4.4vw,50px); line-height:1; color:#fff; margin:0 0 14px;">{WIR} ausprobieren</h2>
           <p style="font-size:18px; line-height:1.6; color:#FFFFFF; margin:0 0 10px; max-width:520px;">Ohne Bankzugang, ohne Registrierung. Der Kern bleibt kostenlos.</p>
           <p style="font-size:15px; line-height:1.6; color:#FFFFFF; margin:0 0 28px;">BILD-Testsieger <a href={BILD_ARTIKEL} target="_blank" rel="noopener" style="color:#fff; text-decoration:underline;">05/2023</a> · 4,7 Sterne im App Store und bei Google Play</p>
           <StoreButtons />

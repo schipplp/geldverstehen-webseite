@@ -83,13 +83,13 @@ export const alternativen: Alternative[] = [
     live: true,
     title: 'Finanzguru-Alternative ohne Bankzugang im Vergleich',
     description:
-      'Finanzguru-Alternative gesucht? Finanzguru und die GELD VERSTEHEN App im direkten Vergleich: Bankzugang, Registrierung, Kosten und Funktionen.',
-    h1: 'Finanzguru oder GELD VERSTEHEN App?',
+      'Finanzguru-Alternative gesucht? Finanzguru und GELD VERSTEHEN im direkten Vergleich: Bankzugang, Registrierung, Kosten und Funktionen.',
+    h1: 'Finanzguru oGELD VERSTEHEN?',
     lead: 'Zwei Apps für den Überblick über dein Geld — mit zwei verschiedenen Wegen dorthin. Der Vergleich Punkt für Punkt.',
     kurz: [
       'Finanzguru liest dein Bankkonto aus und sortiert die Umsätze automatisch. Dafür brauchst du ein Benutzerkonto und ein Girokonto mit Online-Banking.',
-      'Die GELD VERSTEHEN App ist ein Haushaltsbuch zum Selbst-Eintragen: ohne Bankzugang, ohne Registrierung, der Kern bleibt kostenlos.',
-      'Finanzguru passt, wenn du nichts von Hand eintragen willst. Die GELD VERSTEHEN App passt, wenn du dein Konto nicht verknüpfen und jede Ausgabe bewusst wahrnehmen willst.',
+      'GELD VERSTEHEN ist ein Haushaltsbuch zum Selbst-Eintragen: ohne Bankzugang, ohne Registrierung, der Kern bleibt kostenlos.',
+      'Finanzguru passt, wenn du nichts von Hand eintragen willst. GELD VERSTEHEN passt, wenn du dein Konto nicht verknüpfen und jede Ausgabe bewusst wahrnehmen willst.',
     ],
     duell: {
       andere: { satz: 'Liest dein Bankkonto aus und sortiert die Umsätze.', q: [1, 2] },
@@ -236,17 +236,17 @@ export const alternativen: Alternative[] = [
       {
         frage: 'Gibt es eine Alternative zu Finanzguru ohne Bankzugang?',
         antwort:
-          'Ja. Die GELD VERSTEHEN App ist ein Haushaltsbuch zum Selbst-Eintragen. Du verknüpfst kein Konto und gibst keine Bankdaten, keine PIN und keine TAN preis.',
+          'Ja. GELD VERSTEHEN ist ein Haushaltsbuch zum Selbst-Eintragen. Du verknüpfst kein Konto und gibst keine Bankdaten, keine PIN und keine TAN preis.',
       },
       {
-        frage: 'Was ist der Unterschied zwischen Finanzguru und der GELD VERSTEHEN App?',
+        frage: 'Was ist der Unterschied zwischen Finanzguru und GELD VERSTEHEN?',
         antwort:
-          'Finanzguru liest die Umsätze automatisch von deinem Bankkonto ein und braucht dafür ein Benutzerkonto und den Zugang zu deinem Online-Banking. In die GELD VERSTEHEN App trägst du jede Ausgabe selbst ein — ohne Bankzugang und ohne Registrierung.',
+          'Finanzguru liest die Umsätze automatisch von deinem Bankkonto ein und braucht dafür ein Benutzerkonto und den Zugang zu deinem Online-Banking. In GELD VERSTEHEN trägst du jede Ausgabe selbst ein — ohne Bankzugang und ohne Registrierung.',
       },
       {
-        frage: 'Für wen passt Finanzguru, für wen die GELD VERSTEHEN App?',
+        frage: 'Für wen passt Finanzguru, für wen GELD VERSTEHEN?',
         antwort:
-          'Finanzguru passt, wenn du nichts von Hand eintragen, alle Bankkonten in einer App sehen und laufende Verträge automatisch erkennen lassen willst. Die GELD VERSTEHEN App passt, wenn du dein Bankkonto nicht verknüpfen, ohne Anmeldung starten und ein Haushaltsbuch gemeinsam mit Partner oder Familie führen willst.',
+          'Finanzguru passt, wenn du nichts von Hand eintragen, alle Bankkonten in einer App sehen und laufende Verträge automatisch erkennen lassen willst. GELD VERSTEHEN passt, wenn du dein Bankkonto nicht verknüpfen, ohne Anmeldung starten und ein Haushaltsbuch gemeinsam mit Partner oder Familie führen willst.',
       },
       {
         frage: 'Kann ich Finanzguru ohne Bankkonto nutzen?',
@@ -254,14 +254,14 @@ export const alternativen: Alternative[] = [
           'Nein. Laut Anbieter brauchst du ein Girokonto bei einer Bank in Deutschland oder Österreich mit Online-Banking-Zugang. Ohne ist die Nutzung nicht möglich (Stand: Dezember 2026).',
       },
       {
-        frage: 'Muss ich mich bei der GELD VERSTEHEN App registrieren?',
+        frage: 'Muss ich mich bei GELD VERSTEHEN registrieren?',
         antwort:
           'Nein. Du kannst ohne Registrierung sofort starten und die App komplett anonym nutzen — ohne Konto, ohne Daten zu hinterlegen. Ein Konto ist freiwillig.',
       },
       {
-        frage: 'Was kostet die GELD VERSTEHEN App im Vergleich zu Finanzguru?',
+        frage: 'Was kostet GELD VERSTEHEN im Vergleich zu Finanzguru?',
         antwort:
-          'Beide Apps haben eine kostenlose Grundversion. In der GELD VERSTEHEN App sind und bleiben der Kern und die Hauptfunktionen kostenlos, Premium ist freiwillig. Bei Finanzguru gehören Statistik, Prognose und Budgets zum Plus-Abo; es kostet laut Anbieter regulär 0,99 € pro Woche (Stand: Dezember 2026).',
+          'Beide Apps haben eine kostenlose Grundversion. Bei GELD VERSTEHEN sind und bleiben der Kern und die Hauptfunktionen kostenlos, Premium ist freiwillig. Bei Finanzguru gehören Statistik, Prognose und Budgets zum Plus-Abo; es kostet laut Anbieter regulär 0,99 € pro Woche (Stand: Dezember 2026).',
       },
       {
         frage: 'Warum gibt es hier keine Noten?',
@@ -306,13 +306,13 @@ export const alternativen: Alternative[] = [
     live: true,
     title: 'Finanzblick-Alternative ohne Registrierung im Vergleich',
     description:
-      'Finanzblick-Alternative gesucht? Finanzblick und die GELD VERSTEHEN App im direkten Vergleich: Registrierung, Bankanbindung, Kosten und Funktionen.',
-    h1: 'Finanzblick oder GELD VERSTEHEN App?',
+      'Finanzblick-Alternative gesucht? Finanzblick und GELD VERSTEHEN im direkten Vergleich: Registrierung, Bankanbindung, Kosten und Funktionen.',
+    h1: 'Finanzblick oGELD VERSTEHEN?',
     lead: 'Eine Banking-App mit Haushaltsbuch und ein reines Haushaltsbuch zum Selbst-Eintragen. Der Vergleich Punkt für Punkt.',
     kurz: [
       'Finanzblick ist eine kostenlose Banking-App mit Haushaltsbuch vom Anbieter Buhl. Du brauchst ein buhl:Konto; für den vollen Umfang verknüpfst du dein Bankkonto.',
-      'Die GELD VERSTEHEN App ist ein reines Haushaltsbuch zum Selbst-Eintragen: ohne Registrierung, ohne Bankzugang, der Kern bleibt kostenlos.',
-      'Finanzblick passt, wenn du Banking und Haushaltsbuch in einer App willst. Die GELD VERSTEHEN App passt, wenn du ohne Anmeldung starten und ein Haushaltsbuch gemeinsam führen willst.',
+      'GELD VERSTEHEN ist ein reines Haushaltsbuch zum Selbst-Eintragen: ohne Registrierung, ohne Bankzugang, der Kern bleibt kostenlos.',
+      'Finanzblick passt, wenn du Banking und Haushaltsbuch in einer App willst. GELD VERSTEHEN passt, wenn du ohne Anmeldung starten und ein Haushaltsbuch gemeinsam führen willst.',
     ],
     duell: {
       andere: { satz: 'Banking-App mit Haushaltsbuch: liest deine Konten aus.', q: [1, 2] },
@@ -453,17 +453,17 @@ export const alternativen: Alternative[] = [
       {
         frage: 'Gibt es eine Alternative zu Finanzblick ohne Registrierung?',
         antwort:
-          'Ja. Die GELD VERSTEHEN App ist ein Haushaltsbuch zum Selbst-Eintragen. Du kannst ohne Registrierung sofort starten und die App komplett anonym nutzen. Für Finanzblick brauchst du laut Anbieter ein kostenloses buhl:Konto.',
+          'Ja. GELD VERSTEHEN ist ein Haushaltsbuch zum Selbst-Eintragen. Du kannst ohne Registrierung sofort starten und die App komplett anonym nutzen. Für Finanzblick brauchst du laut Anbieter ein kostenloses buhl:Konto.',
       },
       {
-        frage: 'Was ist der Unterschied zwischen Finanzblick und der GELD VERSTEHEN App?',
+        frage: 'Was ist der Unterschied zwischen Finanzblick und GELD VERSTEHEN?',
         antwort:
-          'Finanzblick ist eine Banking-App mit Haushaltsbuch: Sie liest verknüpfte Bankkonten aus, führt Überweisungen aus und braucht ein buhl:Konto. Die GELD VERSTEHEN App ist ein reines Haushaltsbuch, in das du jede Ausgabe selbst einträgst — ohne Registrierung und ohne Bankzugang.',
+          'Finanzblick ist eine Banking-App mit Haushaltsbuch: Sie liest verknüpfte Bankkonten aus, führt Überweisungen aus und braucht ein buhl:Konto. GELD VERSTEHEN ist ein reines Haushaltsbuch, in das du jede Ausgabe selbst einträgst — ohne Registrierung und ohne Bankzugang.',
       },
       {
-        frage: 'Für wen passt Finanzblick, für wen die GELD VERSTEHEN App?',
+        frage: 'Für wen passt Finanzblick, für wen GELD VERSTEHEN?',
         antwort:
-          'Finanzblick passt, wenn du alle Bankkonten in einer App sehen, aus der App heraus überweisen und für keine Funktion bezahlen willst. Die GELD VERSTEHEN App passt, wenn du ohne Anmeldung starten, Privates und Gemeinsames in getrennten Büchern führen und ein Haushaltsbuch per QR-Code teilen willst.',
+          'Finanzblick passt, wenn du alle Bankkonten in einer App sehen, aus der App heraus überweisen und für keine Funktion bezahlen willst. GELD VERSTEHEN passt, wenn du ohne Anmeldung starten, Privates und Gemeinsames in getrennten Büchern führen und ein Haushaltsbuch per QR-Code teilen willst.',
       },
       {
         frage: 'Kann ich Finanzblick ohne Bankkonto nutzen?',
@@ -476,9 +476,9 @@ export const alternativen: Alternative[] = [
           'Laut Anbieter ja: kein Abo, keine In-App-Käufe und keine Bezahlversion mit Zusatzfunktionen (Stand: Dezember 2026).',
       },
       {
-        frage: 'Was kostet die GELD VERSTEHEN App im Vergleich zu Finanzblick?',
+        frage: 'Was kostet GELD VERSTEHEN im Vergleich zu Finanzblick?',
         antwort:
-          'In der GELD VERSTEHEN App sind und bleiben der Kern und die Hauptfunktionen kostenlos, Premium ist freiwillig. Finanzblick hat laut Anbieter keine Bezahlversion.',
+          'Bei GELD VERSTEHEN sind und bleiben der Kern und die Hauptfunktionen kostenlos, Premium ist freiwillig. Finanzblick hat laut Anbieter keine Bezahlversion.',
       },
       {
         frage: 'Warum gibt es hier keine Noten?',
@@ -508,13 +508,13 @@ export const alternativen: Alternative[] = [
     live: false,
     title: 'YNAB-Alternative auf Deutsch und kostenlos im Vergleich',
     description:
-      'YNAB-Alternative gesucht? YNAB und die GELD VERSTEHEN App im direkten Vergleich: Sprache, Registrierung, Kosten und Funktionen nebeneinander.',
-    h1: 'YNAB oder GELD VERSTEHEN App?',
+      'YNAB-Alternative gesucht? YNAB und GELD VERSTEHEN im direkten Vergleich: Sprache, Registrierung, Kosten und Funktionen nebeneinander.',
+    h1: 'YNAB oGELD VERSTEHEN?',
     lead: 'Eine Budget-Methode im Abo und ein Haushaltsbuch zum Selbst-Eintragen. Der Vergleich Punkt für Punkt.',
     kurz: [
       'YNAB ist eine Budget-App mit eigener Methode: Du gibst deinem Geld vorab eine Aufgabe. Nach 34 Tagen Testphase brauchst du ein Abo; die App gibt es laut App Store nur auf Englisch.',
-      'Die GELD VERSTEHEN App ist ein Haushaltsbuch auf Deutsch zum Selbst-Eintragen: ohne Registrierung, ohne Bankzugang, der Kern bleibt kostenlos.',
-      'YNAB passt, wenn du eine feste Budget-Methode lernen willst und dich Englisch und ein Abo nicht stören. Die GELD VERSTEHEN App passt, wenn du kostenlos und ohne Anmeldung starten willst.',
+      'GELD VERSTEHEN ist ein Haushaltsbuch auf Deutsch zum Selbst-Eintragen: ohne Registrierung, ohne Bankzugang, der Kern bleibt kostenlos.',
+      'YNAB passt, wenn du eine feste Budget-Methode lernen willst und dich Englisch und ein Abo nicht stören. GELD VERSTEHEN passt, wenn du kostenlos und ohne Anmeldung starten willst.',
     ],
     duell: {
       andere: { satz: 'Budget-App mit eigener Methode, im Abo.', q: [3, 4], icon: 'euro' },
@@ -655,22 +655,22 @@ export const alternativen: Alternative[] = [
       {
         frage: 'Gibt es eine YNAB-Alternative auf Deutsch?',
         antwort:
-          'Ja. Die GELD VERSTEHEN App ist ein Haushaltsbuch auf Deutsch. YNAB gibt es laut App Store nur auf Englisch (Stand: Dezember 2026).',
+          'Ja. GELD VERSTEHEN ist ein Haushaltsbuch auf Deutsch. YNAB gibt es laut App Store nur auf Englisch (Stand: Dezember 2026).',
       },
       {
         frage: 'Gibt es eine kostenlose Alternative zu YNAB?',
         antwort:
-          'Ja. In der GELD VERSTEHEN App sind und bleiben der Kern und die Hauptfunktionen kostenlos, Premium ist freiwillig. YNAB lässt sich 34 Tage kostenlos testen, danach brauchst du ein Abo.',
+          'Ja. Bei GELD VERSTEHEN sind und bleiben der Kern und die Hauptfunktionen kostenlos, Premium ist freiwillig. YNAB lässt sich 34 Tage kostenlos testen, danach brauchst du ein Abo.',
       },
       {
-        frage: 'Was ist der Unterschied zwischen YNAB und der GELD VERSTEHEN App?',
+        frage: 'Was ist der Unterschied zwischen YNAB und GELD VERSTEHEN?',
         antwort:
-          'YNAB ist eine Budget-App mit eigener Methode: Du gibst deinem Geld vorab eine Aufgabe und planst deine Ausgaben im Voraus. Die GELD VERSTEHEN App ist ein Haushaltsbuch: Du trägst deine Ausgaben ein und siehst, wo dein Geld hingeht — ohne Registrierung und ohne Bankzugang.',
+          'YNAB ist eine Budget-App mit eigener Methode: Du gibst deinem Geld vorab eine Aufgabe und planst deine Ausgaben im Voraus. GELD VERSTEHEN ist ein Haushaltsbuch: Du trägst deine Ausgaben ein und siehst, wo dein Geld hingeht — ohne Registrierung und ohne Bankzugang.',
       },
       {
-        frage: 'Für wen passt YNAB, für wen die GELD VERSTEHEN App?',
+        frage: 'Für wen passt YNAB, für wen GELD VERSTEHEN?',
         antwort:
-          'YNAB passt, wenn du eine feste Budget-Methode lernen, Bankumsätze importieren und ein Abo mit bis zu sechs Personen teilen willst. Die GELD VERSTEHEN App passt, wenn du eine App auf Deutsch suchst, ohne Anmeldung starten und kein Abo abschließen willst.',
+          'YNAB passt, wenn du eine feste Budget-Methode lernen, Bankumsätze importieren und ein Abo mit bis zu sechs Personen teilen willst. GELD VERSTEHEN passt, wenn du eine App auf Deutsch suchst, ohne Anmeldung starten und kein Abo abschließen willst.',
       },
       {
         frage: 'Was kostet YNAB?',
