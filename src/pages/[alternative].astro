@@ -18,7 +18,7 @@ export function getStaticPaths() {
 }
 
 const { a } = Astro.props as { a: Alternative };
-const WIR = 'GELD VERSTEHEN App';
+const WIR = 'GELD VERSTEHEN';
 const BILD_ARTIKEL =
   'https://www.bild.de/bild-plus/ratgeber/2023/ratgeber/digitales-haushaltsbuch-bild-testet-apps-im-vergleich-83484730.bild.html';
 
@@ -38,6 +38,7 @@ const icons: Record<string, string> = {
   blitz: '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
   buecher: '<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="9.5" y="4" width="5" height="16" rx="1"/><path d="m16.5 6 4-1 3 14-4 1z" transform="translate(-2.5 0)"/>',
   teilen: '<circle cx="8" cy="9" r="3.2"/><circle cx="17" cy="10" r="2.6"/><path d="M2 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5M15 15c3.3-.6 7 .9 7 4.5"/>',
+  sprache: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3.2 2.8 14.8 0 18M12 3c-2.8 3.2-2.8 14.8 0 18"/>',
   schloss: '<rect x="4.5" y="10.5" width="15" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5M12 15v2.5"/>',
 };
 const svg = (n: string) =>
@@ -74,7 +75,7 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
         <div class="al-buehne" aria-hidden="true">
           <!-- Schema, kein Screenshot: Umsätze laufen von der Bank in die App -->
           <div class="al-bild">
-            <span class="al-bild-quelle" set:html={svg('bank')} />
+            <span class="al-bild-quelle" set:html={svg(a.duell.andere.icon ?? 'bank')} />
             <span class="al-bild-pfeil"><i></i><i></i><i></i></span>
             <span class="al-handy">
               <span class="al-handy-kopf"></span>
@@ -103,7 +104,7 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
             <p>{a.duell.andere.satz}{fussnoten(a.duell.andere).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</p>
           </div>
           <div class="al-namen-wir">
-            <img class="al-icon al-icon-gross" src={ICON_WIR} alt={`App-Icon der ${WIR}`} width="72" height="72" decoding="async" />
+            <img class="al-icon al-icon-gross" src={ICON_WIR} alt={`App-Icon von ${WIR}`} width="72" height="72" decoding="async" />
             <h2>{WIR}</h2>
             <p>{a.duell.wir.satz}</p>
           </div>
@@ -317,7 +318,7 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
           <img src={img.appDashboard} alt="Dashboard der App mit dem Überblick über den laufenden Monat" width="660" height="1293" loading="lazy" decoding="async" />
         </div>
         <div>
-          <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(32px,4.4vw,50px); line-height:1; color:#fff; margin:0 0 14px;">Die {WIR} ausprobieren</h2>
+          <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(32px,4.4vw,50px); line-height:1; color:#fff; margin:0 0 14px;">{WIR} ausprobieren</h2>
           <p style="font-size:18px; line-height:1.6; color:#FFFFFF; margin:0 0 10px; max-width:520px;">Ohne Bankzugang, ohne Registrierung. Der Kern bleibt kostenlos.</p>
           <p style="font-size:15px; line-height:1.6; color:#FFFFFF; margin:0 0 28px;">BILD-Testsieger <a href={BILD_ARTIKEL} target="_blank" rel="noopener" style="color:#fff; text-decoration:underline;">05/2023</a> · 4,7 Sterne im App Store und bei Google Play</p>
           <StoreButtons />
@@ -348,7 +349,7 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
   <section style="background:var(--gv-surface); border-top:1px solid var(--gv-border);">
     <div class="gv-wrap" style="padding-top:72px; padding-bottom:88px;">
       <h2 style="font-family:var(--font-display); font-weight:400; font-size:26px; color:var(--gv-ink); margin:0 0 14px;">Quellen und Hinweise</h2>
-      <p class="al-klein" style="max-width:760px; margin:0 0 14px;">Die Angaben zu {a.name} stammen von den Seiten des Anbieters und aus Berichten (Stand: {a.stand}). Die Angaben zur {WIR} stammen von uns. Du hast einen Fehler gefunden? Schreib uns an <a href="mailto:mail@geldverstehen.de">mail@geldverstehen.de</a>.</p>
+      <p class="al-klein" style="max-width:760px; margin:0 0 14px;">Die Angaben zu {a.name} stammen von den Seiten des Anbieters und aus Berichten (Stand: {a.stand}). Die Angaben zu {WIR} stammen von uns. Du hast einen Fehler gefunden? Schreib uns an <a href="mailto:mail@geldverstehen.de">mail@geldverstehen.de</a>.</p>
       <ol class="al-quellen">
         {a.quellen.map((q, i) => (
           <li id={`quelle-${i + 1}`}><a href={q.url} target="_blank" rel="noopener nofollow">{q.titel}</a></li>
@@ -384,7 +385,7 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
           : z.wir === z.andere
             ? 'Unentschieden. Beide Apps sind in der Grundversion kostenlos — probier beide aus.'
             : z.wir > z.andere
-              ? 'Deine Kreuze sprechen eher für die ' + n.wir + '.'
+              ? 'Deine Kreuze sprechen eher für ' + n.wir + '.'
               : 'Deine Kreuze sprechen eher für ' + n.andere + '.';
       }
       boxen.forEach(function (b) { b.addEventListener('change', rechne); });

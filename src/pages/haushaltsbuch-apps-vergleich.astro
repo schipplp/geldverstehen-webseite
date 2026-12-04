@@ -28,7 +28,9 @@ const direktZu = (name: string) => {
   const d = direkte.find((x) => x.name === name);
   return d ? `/${d.slug}` : null;
 };
-const WIR = 'GELD VERSTEHEN App';
+const WIR = 'GELD VERSTEHEN';
+// Eine Liste, alphabetisch.
+const liste = [...alleApps].sort((a, b) => a.name.localeCompare(b.name, 'de'));
 const seite = new URL('/haushaltsbuch-apps-vergleich/', Astro.site).href;
 
 // Linien-Icons (24er-Raster, erben die Textfarbe).
@@ -50,85 +52,28 @@ const svg = (n: string) =>
   <link slot="head" rel="alternate" type="text/markdown" href={u('/haushaltsbuch-apps-vergleich.md')} title="Dieser Vergleich als Markdown" />
   <!-- KOPF: die drei Ansätze auf einer Tafel, bewusst ohne App-Werbung -->
   <div class="vg-kopf-band">
-    <div class="gv-wrap" style="padding-top:64px; padding-bottom:72px;">
+    <div class="gv-wrap" style="padding-top:56px; padding-bottom:48px;">
       <p class="gv-eyebrow-plain" style="color:var(--gv-yellow); margin:0 0 16px; text-align:center;">{alleApps.length} APPS · STAND <time datetime={STAND_ISO}>{STAND.toUpperCase()}</time></p>
       <h1 class="vg-h1">Haushaltsbuch-Apps <span>im Vergleich</span></h1>
-      <p class="vg-sub">Erst der Ansatz, dann die App: Es gibt drei Arten von Haushaltsbuch-Apps. Such dir deine aus.</p>
-
-      <div class="vg-tafel">
-        {gruppen.map((g) => (
-          <a class="vg-tafel-art" href={`#gruppe-${slug(g.name)}`} data-filter-link={slug(g.name)}>
-            <span class="vg-tafel-icon" set:html={svg(g.icon)} />
-            <span class="vg-tafel-name">{g.name}</span>
-            <span class="vg-tafel-kurz">{g.kurz}</span>
-            <span class="vg-tafel-zahl"><b>{g.apps.length}</b> Apps ansehen</span>
-          </a>
-        ))}
-      </div>
-      <p class="vg-transparenz"><strong>Transparenz:</strong> Dieser Vergleich stammt von GELD VERSTEHEN. Eine der Apps ist unsere eigene — sie ist als „unsere App“ gekennzeichnet. Deshalb vergeben wir keine Noten und vergleichen nur, was du nachprüfen kannst.</p>
+      <p class="vg-sub">Registrierung, Bankzugang und Preis nebeneinander. Ohne Noten, ohne Sterne.</p>
+      <p class="vg-transparenz"><strong>Transparenz:</strong> Dieser Vergleich stammt von GELD VERSTEHEN. Eine der Apps ist unsere eigene — sie ist in der Liste blau hinterlegt. Deshalb vergeben wir keine Noten und vergleichen nur, was du nachprüfen kannst.</p>
     </div>
   </div>
 
-  <!-- DREI ANSÄTZE als Schaubild -->
-  <section id="ansaetze" style="background:#fff;">
-    <div class="gv-wrap" style="padding-top:72px; padding-bottom:88px;">
-      <!-- Kurzantwort: drei Sätze für eilige Leser, Suchmaschinen und KI-Systeme -->
-      <div class="vg-kurz" id="kurz">
-        <h2>Kurz gesagt</h2>
-        <ul>{kurz.map((k) => <li>{k}</li>)}</ul>
-      </div>
-      <div class="gv-bar"></div>
-      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">DER GRUNDUNTERSCHIED</p>
-      <h2 class="gv-h2 vg-h2">Die drei Arten von Haushaltsbuch-Apps</h2>
-      <div class="vg-wege">
-        {gruppen.map((g) => (
-          <div class="vg-weg">
-            <div class="vg-weg-kopf">
-              <h3>{g.name}</h3>
-              <p>{g.kurz}</p>
-            </div>
-            <div>
-              <ol>
-                {g.weg.map((schritt, i) => (
-                  <li class:list={[i === 1 && 'vg-weg-mitte']}>{schritt}</li>
-                ))}
-              </ol>
-              <ul class="vg-pm">
-                {g.plus.map((p) => <li class="vg-p">{p}</li>)}
-                {g.minus.map((p) => <li class="vg-m">{p}</li>)}
-              </ul>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- TABELLE: jede Zeile lässt sich aufklappen (Kurzporträt + Quelle) -->
-  <section id="tabelle" style="background:var(--gv-surface); border-top:1px solid var(--gv-border);">
-    <div class="gv-wrap" style="padding-top:88px; padding-bottom:88px;">
-      <div class="gv-bar"></div>
-      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">DER VERGLEICH</p>
-      <h2 class="gv-h2 vg-h2">{alleApps.length} Apps in der Übersicht</h2>
-      <p class="vg-lead">Sortiert nach Ansatz, innerhalb der Gruppen alphabetisch. Keine Noten, keine Sterne. Tipp auf eine App für mehr.</p>
+  <section id="tabelle" style="background:var(--gv-surface); ">
+    <div class="gv-wrap" style="padding-top:56px; padding-bottom:88px;">
+      <h2 class="gv-h2 vg-h2" style="margin-bottom:20px;">{alleApps.length} Apps in der Übersicht</h2>
 
-      <div class="vg-filter" role="group" aria-label="Nach Ansatz filtern">
-        <button type="button" data-filter="alle" aria-pressed="true">Alle ({alleApps.length})</button>
-        {gruppen.map((g) => (
-          <button type="button" data-filter={slug(g.name)} aria-pressed="false">{g.name} ({g.apps.length})</button>
-        ))}
-      </div>
-
-      <div class="vg-legende" aria-hidden="true">
+      <div class="vg-legende" aria-hidden="true" style="margin-bottom:24px;">
         <span><i class="vg-chip vg-ja">✓</i> Ja</span>
         <span><i class="vg-chip vg-teils">~</i> Teilweise</span>
         <span><i class="vg-chip vg-nein">✕</i> Nein</span>
         <span><i class="vg-chip vg-offen">–</i> Keine Angabe</span>
       </div>
 
-      {gruppen.map((g) => (
-        <div class="vg-gruppe" id={`gruppe-${slug(g.name)}`} data-gruppe={slug(g.name)}>
-          <h3 class="vg-gruppe-h"><span class="vg-gruppe-icon" set:html={svg(g.icon)} />{g.name} <small>{g.apps.length} Apps</small></h3>
+      <div>
+        <div>
           <div class="vg-tabelle">
             <div class="vg-kopf" aria-hidden="true">
               <div>App</div>
@@ -138,15 +83,13 @@ const svg = (n: string) =>
               <div>Vollversion</div>
               <div></div>
             </div>
-            {g.apps.map((a) => (
+            {liste.map((a) => (
               <details class:list={['vg-app-d', a.wir && 'vg-app-wir']}>
                 <summary class="vg-zeile">
                   <div class="vg-app">
                     <img class="vg-icon" src={u(`/app-icons/${a.icon}.webp`)} alt="" width="44" height="44" loading="lazy" decoding="async" />
                     <span class="vg-app-text">
                     <strong>{a.name}</strong>
-                    {a.wir && <span class="vg-tag">Unsere App</span>}
-                    {direktZu(a.name) && <span class="vg-tag vg-tag-hell">Direkter Vergleich</span>}
                     </span>
                   </div>
                   {[
@@ -165,7 +108,7 @@ const svg = (n: string) =>
                   <span class="vg-auf" aria-hidden="true"></span>
                 </summary>
                 <div class="vg-mehr">
-                  <p><b>Passt, wenn</b> {a.passt}</p>
+                  <p><b>Ansatz:</b> {a.ansatz}. <b>Passt, wenn</b> {a.passt}</p>
                   <ul>{a.wissen.map((w) => <li>{w}</li>)}</ul>
                   <div class="vg-mehr-links">
                     {direktZu(a.name) && <a class="vg-mehr-direkt" href={u(direktZu(a.name)!)}>{a.name} und {WIR} im direkten Vergleich</a>}
@@ -180,8 +123,14 @@ const svg = (n: string) =>
             ))}
           </div>
         </div>
-      ))}
-      <p class="vg-klein" style="margin:28px 0 0; max-width:760px;">Stand: {STAND}. Die Angaben stammen aus den Store-Einträgen, von den Anbietern und aus Fachberichten; Preise und Funktionen können sich ändern. „Teilweise“ heißt: Es gibt eine spürbare Einschränkung. „Keine Angabe“ heißt: Dazu haben wir keine belastbare Angabe gefunden.</p>
+      </div>
+      <p class="vg-klein" style="margin:28px 0 0; max-width:760px;">Tipp auf eine App für mehr. Stand: {STAND}. Die Angaben stammen aus den Store-Einträgen, von den Anbietern und aus Fachberichten; Preise und Funktionen können sich ändern. „Teilweise“ heißt: Es gibt eine spürbare Einschränkung. „Keine Angabe“ heißt: Dazu haben wir keine belastbare Angabe gefunden.</p>
+
+      <!-- Kurzantwort: drei Sätze für eilige Leser, Suchmaschinen und KI-Systeme -->
+      <div class="vg-kurz" id="kurz" style="margin:40px 0 0;">
+        <h2>Kurz gesagt</h2>
+        <ul>{kurz.map((k) => <li>{k}</li>)}</ul>
+      </div>
     </div>
   </section>
 
@@ -224,7 +173,7 @@ const svg = (n: string) =>
         </div>
         <div>
           <p class="gv-eyebrow-plain" style="color:var(--gv-yellow); margin:0 0 12px;">IN EIGENER SACHE</p>
-          <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(32px,4.4vw,50px); line-height:1; color:#fff; margin:0 0 14px;">Die {WIR} ausprobieren</h2>
+          <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(32px,4.4vw,50px); line-height:1; color:#fff; margin:0 0 14px;">{WIR} ausprobieren</h2>
           <p style="font-size:18px; line-height:1.6; color:#FFFFFF; margin:0 0 10px; max-width:520px;">Ohne Bankzugang, ohne Registrierung. Der Kern bleibt kostenlos.</p>
           <p style="font-size:15px; line-height:1.6; color:#FFFFFF; margin:0 0 28px;">BILD-Testsieger <a href={BILD_ARTIKEL} target="_blank" rel="noopener" style="color:#fff; text-decoration:underline;">05/2023</a> · 4,7 Sterne im App Store und bei Google Play</p>
           <StoreButtons />
@@ -266,29 +215,6 @@ const svg = (n: string) =>
   </section>
 
   <!-- Filter der Tabelle. Ohne JavaScript sind alle Gruppen sichtbar. -->
-  <script is:inline>
-    (function () {
-      var knoepfe = document.querySelectorAll('.vg-filter button');
-      var gruppen = document.querySelectorAll('.vg-gruppe');
-      function filtern(f) {
-        knoepfe.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.filter === f ? 'true' : 'false'); });
-        gruppen.forEach(function (g) { g.hidden = f !== 'alle' && g.dataset.gruppe !== f; });
-      }
-      knoepfe.forEach(function (k) {
-        k.addEventListener('click', function () { filtern(k.dataset.filter); });
-      });
-      // Links aus der Kopf-Tafel: Gruppe einblenden, dann zur Tabelle springen.
-      document.querySelectorAll('[data-filter-link]').forEach(function (l) {
-        l.addEventListener('click', function (e) {
-          e.preventDefault();
-          filtern(l.dataset.filterLink);
-          document.getElementById('tabelle').scrollIntoView();
-        });
-      });
-    })();
-  </script>
-
-  <!-- Kanal-Kennung für die Store-Links, wie auf der App-Seite (siehe dort). -->
   <script is:inline>
     (function () {
       var ERLAUBT = ['podcast', 'newsletter', 'social', 'buch', 'startseite', 'direkt'];

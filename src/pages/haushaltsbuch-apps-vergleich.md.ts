@@ -13,7 +13,7 @@ export const GET: APIRoute = ({ site }) => {
   const text = [
     '# Haushaltsbuch-Apps im Vergleich',
     '',
-    `> ${alleApps.length} Haushaltsbuch-Apps im Vergleich. Stand: ${STAND}. Dieser Vergleich stammt von GELD VERSTEHEN. Eine der Apps ist unsere eigene (GELD VERSTEHEN App). Deshalb vergeben wir keine Noten und vergleichen nur, was sich nachprüfen lässt.`,
+    `> ${alleApps.length} Haushaltsbuch-Apps im Vergleich. Stand: ${STAND}. Dieser Vergleich stammt von GELD VERSTEHEN. Eine der Apps ist unsere eigene (GELD VERSTEHEN). Deshalb vergeben wir keine Noten und vergleichen nur, was sich nachprüfen lässt.`,
     '',
     `Seite: ${url('/haushaltsbuch-apps-vergleich/')}`,
     '',
