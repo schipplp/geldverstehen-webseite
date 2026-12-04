@@ -29,8 +29,8 @@ const direktZu = (name: string) => {
   return d ? `/${d.slug}` : null;
 };
 const WIR = 'GELD VERSTEHEN';
-// Eine Liste, alphabetisch.
-const liste = [...alleApps].sort((a, b) => a.name.localeCompare(b.name, 'de'));
+// Eine Liste: unsere App zuerst, danach alphabetisch.
+const liste = [...alleApps].sort((a, b) => Number(!!b.wir) - Number(!!a.wir) || a.name.localeCompare(b.name, 'de'));
 const seite = new URL('/haushaltsbuch-apps-vergleich/', Astro.site).href;
 
 // Linien-Icons (24er-Raster, erben die Textfarbe).
@@ -56,7 +56,7 @@ const svg = (n: string) =>
       <p class="gv-eyebrow-plain" style="color:var(--gv-yellow); margin:0 0 16px; text-align:center;">{alleApps.length} APPS · STAND <time datetime={STAND_ISO}>{STAND.toUpperCase()}</time></p>
       <h1 class="vg-h1">Haushaltsbuch-Apps <span>im Vergleich</span></h1>
       <p class="vg-sub">Registrierung, Bankzugang und Preis nebeneinander. Ohne Noten, ohne Sterne.</p>
-      <p class="vg-transparenz"><strong>Transparenz:</strong> Dieser Vergleich stammt von GELD VERSTEHEN. Eine der Apps ist unsere eigene — sie ist in der Liste blau hinterlegt. Deshalb vergeben wir keine Noten und vergleichen nur, was du nachprüfen kannst.</p>
+      <p class="vg-transparenz"><strong>Transparenz:</strong> Dieser Vergleich stammt von GELD VERSTEHEN. Eine der Apps ist unsere eigene — sie steht in der Liste an erster Stelle und ist blau hinterlegt. Deshalb vergeben wir keine Noten und vergleichen nur, was du nachprüfen kannst.</p>
     </div>
   </div>
 
