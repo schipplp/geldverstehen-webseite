@@ -41,29 +41,6 @@ const icons: Record<string, string> = {
 };
 const svg = (n: string) =>
   `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]}</svg>`;
-// Die zwei Stärken, die Per im Vergleich zeigen will — Texte wörtlich von der App-Seite.
-const zeigen = [
-  {
-    bild: img.appHaushaltsbuecher,
-    alt: 'Mehrere Haushaltsbücher in der App: „Persönlich“, „Familie“ und „Haushalt“ nebeneinander',
-    titel: 'Mehrere Haushaltsbücher',
-    punkte: [
-      'Trenne „Persönlich“, „Familie“ und „Haushalt“ sauber voneinander.',
-      'Jedes Buch hat seine eigene Bilanz — nichts vermischt sich.',
-      'Mit einem Tipp wechselst du zwischen ihnen.',
-    ],
-  },
-  {
-    bild: img.appTeilen,
-    alt: 'Haushaltsbuch per QR-Code mit Partner oder Familie teilen',
-    titel: 'Gemeinsam führen',
-    punkte: [
-      'Teile ein Buch per QR-Code mit deinem Partner oder deiner Familie — in Sekunden, ohne Konto.',
-      'Ihr seht beide dieselben Zahlen, jederzeit aktuell.',
-      'Persönliche Bücher bleiben trotzdem privat.',
-    ],
-  },
-];
 const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
 ---
 <Base title={a.title} description={a.description} active="app" bild="/og/app.png" noindex={!a.live}>
@@ -193,7 +170,7 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
 
   <!-- TRÜMPFE: je drei, gleich groß -->
   <section id="truempfe" style="background:#fff;">
-    <div class="gv-wrap" style="padding-top:88px; padding-bottom:96px;">
+    <div class="gv-wrap" style="padding-top:88px; padding-bottom:88px;">
       <div class="gv-bar"></div>
       <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">DIE STÄRKEN</p>
       <h2 class="gv-h2 al-h2">Drei Trümpfe pro App</h2>
@@ -202,30 +179,16 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
           <div class:list={['al-trumpf-feld', r.wir && 'al-trumpf-feld-wir']}>
             <h3>{r.n}</h3>
             <ul>
-              {r.t.map((t, i) => (
+              {r.t.map((t) => (
                 <li>
                   <span class="al-trumpf-icon" set:html={svg(t.icon)} />
                   <span>
                     <b>{t.titel}</b>
                     <small>{t.text}{fussnoten(t).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</small>
                   </span>
-                  <i aria-hidden="true">{i + 1}</i>
                 </li>
               ))}
             </ul>
-          </div>
-        ))}
-      </div>
-
-      <div class="al-zeigen">
-        {zeigen.map((v, i) => (
-          <div class:list={['al-zeig', i === 1 && 'al-zeig-rechts']}>
-            <img src={v.bild} alt={v.alt} width="660" height="1293" loading="lazy" decoding="async" />
-            <div>
-              <p class="al-zeig-label">{WIR}</p>
-              <h3>{v.titel}</h3>
-              <ul class="al-haken">{v.punkte.map((p) => <li>{p}</li>)}</ul>
-            </div>
           </div>
         ))}
       </div>
@@ -316,7 +279,7 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
             </label>
           ))}
         </div>
-        <div class="al-ergebnis" aria-live="polite">
+        <div class="al-ergebnis" aria-live="polite" hidden>
           <div class="al-waage">
             <div class="al-waage-seite"><b id="zahl-andere">0</b><span>{a.name}</span></div>
             <div class="al-waage-seite al-waage-wir"><b id="zahl-wir">0</b><span>{WIR}</span></div>
@@ -378,12 +341,14 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
     </div>
   </section>
 
-  <!-- Entscheidungshilfe: zählt die Kreuze je App. Ohne JavaScript bleibt die Liste lesbar. -->
+  <!-- Entscheidungshilfe: zählt die Kreuze je App. Ohne JavaScript bleibt die Liste
+       ankreuzbar und zeigt je Kreuz die App; nur die Auswertung entfällt. -->
   <script is:inline>
     (function () {
       var boxen = document.querySelectorAll('.al-wunsch input');
       var text = document.getElementById('ergebnis-text');
       if (!boxen.length || !text) return;
+      document.querySelector('.al-ergebnis').hidden = false;
       function rechne() {
         var z = { wir: 0, andere: 0 };
         boxen.forEach(function (b) {
@@ -551,27 +516,17 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
 
   /* Trümpfe */
   .al-truempfe { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
-  .al-trumpf-feld { border: 1px solid var(--gv-border); border-radius: 16px; padding: 28px 28px 30px; }
+  .al-trumpf-feld { display: flex; flex-direction: column; border: 1px solid var(--gv-border); border-radius: 16px; padding: 28px 28px 30px; }
   .al-trumpf-feld-wir { border: 2px solid var(--gv-blue); }
   .al-trumpf-feld h3 { font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1; color: var(--gv-ink); margin: 0 0 20px; }
   .al-trumpf-feld-wir h3 { color: var(--gv-blue); }
-  .al-trumpf-feld ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  .al-trumpf-feld li { position: relative; display: flex; align-items: center; gap: 16px; background: var(--gv-surface); border-radius: 12px; padding: 16px 52px 16px 16px; }
+  .al-trumpf-feld ul { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; grid-auto-rows: 1fr; gap: 12px; }
+  .al-trumpf-feld li { position: relative; display: flex; align-items: center; gap: 16px; background: var(--gv-surface); border-radius: 12px; padding: 16px; }
   .al-trumpf-icon { flex: none; display: flex; width: 48px; height: 48px; border-radius: 12px; background: #fff; border: 1px solid var(--gv-border); color: var(--gv-ink); align-items: center; justify-content: center; }
   .al-trumpf-feld-wir .al-trumpf-icon { background: var(--gv-blue); border-color: var(--gv-blue); color: #fff; }
   .al-trumpf-feld li > span:nth-child(2) { display: grid; gap: 3px; min-width: 0; }
   .al-trumpf-feld b { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.05; color: var(--gv-ink); }
   .al-trumpf-feld small { font-size: 15px; line-height: 1.4; color: var(--gv-ink-soft); }
-  .al-trumpf-feld li > i { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-style: normal; font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--gv-border); }
-  .al-zeigen { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
-  .al-zeig { background: var(--gv-surface); border-radius: 16px; padding: 34px 30px 0; display: grid; grid-template-columns: 170px 1fr; gap: 28px; align-items: start; overflow: hidden; }
-  .al-zeig img { width: 170px; height: auto; display: block; margin-bottom: -40px; filter: drop-shadow(0 14px 24px rgba(16,32,56,.16)); }
-  .al-zeig-label { margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gv-blue); }
-  .al-zeig h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3.2vw, 36px); line-height: 1.02; color: var(--gv-ink); margin: 0 0 18px; }
-  .al-zeig .al-haken { padding-bottom: 32px; font-size: 15px; }
-  .al-haken { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; line-height: 1.45; color: var(--gv-ink); }
-  .al-haken li { padding-left: 30px; position: relative; }
-  .al-haken li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--gv-blue); color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
 
   /* Tabelle */
   .al-legende { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; font-size: 13px; color: var(--gv-ink-soft); }
@@ -681,11 +636,11 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
     .al-wert { grid-template-columns: 1fr 1fr; gap: 10px 12px; padding: 14px 0 16px; }
     .al-wert dt { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
     .al-wert dd { grid-row: 2; }
+    .al-wert dd::before { content: attr(data-label); display: block; margin-bottom: 2px; font-family: var(--font-body); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gv-ink-soft); }
+    .al-wert .al-wert-wir::before { color: var(--gv-blue); }
     .al-wert dd:nth-of-type(1) { grid-column: 1; }
     .al-wert .al-wert-wir { grid-column: 2; }
-    .al-truempfe, .al-zeigen { grid-template-columns: 1fr; }
-    .al-zeig { grid-template-columns: 110px 1fr; gap: 18px; padding: 26px 20px 0; }
-    .al-zeig img { width: 110px; }
+    .al-truempfe { grid-template-columns: 1fr; }
     .al-trumpf-feld { padding: 24px 18px; }
     .al-waage-seite b { font-size: 52px !important; }
     .al-blick { grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -694,7 +649,10 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
     .al-waage-seite b { font-size: 44px; }
     .al-balken { margin: 12px 0 10px; }
     .al-ergebnis p { font-size: 15px; }
-    .al-fuer { display: none; }
+    .al-wunsch { flex-wrap: wrap; }
+    .al-wunsch-text { flex: 1 1 calc(100% - 40px); }
+    .al-fuer { display: none; visibility: visible; margin-left: 38px; }
+    .al-wunsch input:checked ~ .al-fuer { display: inline-block; }
     .al-weg { grid-template-columns: 1fr; gap: 16px; padding: 22px 20px; }
     .al-weg ol { grid-template-columns: 1fr; gap: 34px; }
     .al-weg li + li::before { content: "↓"; left: 50%; top: -30px; transform: translateX(-50%); }
