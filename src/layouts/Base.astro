@@ -74,6 +74,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   <link rel="preload" as="font" type="font/woff2" href={bebas400} crossorigin />
   <link rel="preload" as="font" type="font/woff2" href={manrope400} crossorigin />
   <link rel="preload" as="font" type="font/woff2" href={manrope700} crossorigin />
+  <!-- Seiten können eigene head-Einträge ergänzen (z. B. Verweis auf die Markdown-Fassung) -->
+  <slot name="head" />
 </head>
 <body>
   <SiteNav active={active} nurLogo={ohneMenue} />

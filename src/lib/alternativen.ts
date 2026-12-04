@@ -11,6 +11,8 @@
 // - Angaben zur GELD VERSTEHEN App stammen von der App-Seite (src/pages/app.astro).
 // - `live: false` hält die Seite auf noindex, zeigt den Prototyp-Hinweis und
 //   lässt sie aus Übersicht, Sitemap und llms.txt heraus.
+// - Zu jeder veröffentlichten Seite gibt es eine Markdown-Fassung für
+//   KI-Systeme (/<slug>.md, src/pages/[alternative].md.ts).
 
 // Status je Feld: ja | nein | teils. Die Zeilen sind als Funktionen formuliert,
 // damit ein Haken nicht automatisch „besser“ heißt — jede App hat welche.
@@ -28,11 +30,15 @@ export type Alternative = {
   name: string; // Name der anderen App
   anbieter: string; // Markeninhaber, für den Markenhinweis
   stand: string;
+  standIso: string; // für <time> und dateModified in den strukturierten Daten
   live: boolean;
   title: string;
   description: string;
   h1: string;
   lead: string;
+  // Kurzantwort ganz oben: je ein Satz zu jeder App und einer zur Wahl. Für
+  // eilige Leser, Suchmaschinen und KI-Systeme.
+  kurz: string[];
   // Kopf: beide Apps nebeneinander, je ein Satz unter dem Schaubild
   duell: { wir: { satz: string }; andere: { satz: string; q?: number[] } };
   // Vier Kacheln mit den größten Unterschieden
@@ -65,6 +71,7 @@ export const alternativen: Alternative[] = [
     name: 'Finanzguru',
     anbieter: 'dwins GmbH',
     stand: 'Dezember 2026',
+    standIso: '2026-12-04',
     // Von Per am 04.12.2026 freigegeben. Verlinkt aus der Übersicht
     // /haushaltsbuch-apps-vergleich/, aus Sitemap und llms.txt — bewusst
     // nicht von der App-Seite.
@@ -72,11 +79,16 @@ export const alternativen: Alternative[] = [
     // Quellseiten waren bei der Recherche gesperrt). Bei Gelegenheit an den
     // Quellen nachsehen: Registrierung, Preis von Plus, Markeninhaber.
     live: true,
-    title: 'Finanzguru-Alternative: der Vergleich mit der GELD VERSTEHEN App',
+    title: 'Finanzguru-Alternative ohne Bankzugang im Vergleich',
     description:
-      'Finanzguru oder GELD VERSTEHEN App? Der direkte Vergleich: Bankzugang, Registrierung, Kosten und Funktionen nebeneinander — und für wen welche App passt.',
+      'Finanzguru-Alternative gesucht? Finanzguru und die GELD VERSTEHEN App im direkten Vergleich: Bankzugang, Registrierung, Kosten und Funktionen.',
     h1: 'Finanzguru oder GELD VERSTEHEN App?',
     lead: 'Zwei Apps für den Überblick über dein Geld — mit zwei verschiedenen Wegen dorthin. Der Vergleich Punkt für Punkt.',
+    kurz: [
+      'Finanzguru liest dein Bankkonto aus und sortiert die Umsätze automatisch. Dafür brauchst du ein Nutzerkonto und ein Girokonto mit Online-Banking.',
+      'Die GELD VERSTEHEN App ist ein Haushaltsbuch zum Selbst-Eintragen: ohne Bankzugang, ohne Registrierung, der Kern bleibt kostenlos.',
+      'Finanzguru passt, wenn du nichts von Hand eintragen willst. Die GELD VERSTEHEN App passt, wenn du dein Konto nicht verknüpfen und jede Ausgabe bewusst wahrnehmen willst.',
+    ],
     duell: {
       andere: { satz: 'Liest dein Bankkonto aus und sortiert die Umsätze.', q: [1, 2] },
       wir: { satz: 'Das Haushaltsbuch, in das du selbst einträgst.' },
@@ -225,6 +237,16 @@ export const alternativen: Alternative[] = [
           'Ja. Die GELD VERSTEHEN App ist ein Haushaltsbuch zum Selbst-Eintragen. Du verknüpfst kein Konto und gibst keine Bankdaten, keine PIN und keine TAN preis.',
       },
       {
+        frage: 'Was ist der Unterschied zwischen Finanzguru und der GELD VERSTEHEN App?',
+        antwort:
+          'Finanzguru liest die Umsätze automatisch von deinem Bankkonto ein und braucht dafür ein Nutzerkonto und den Zugang zu deinem Online-Banking. In die GELD VERSTEHEN App trägst du jede Ausgabe selbst ein — ohne Bankzugang und ohne Registrierung.',
+      },
+      {
+        frage: 'Für wen passt Finanzguru, für wen die GELD VERSTEHEN App?',
+        antwort:
+          'Finanzguru passt, wenn du nichts von Hand eintragen, alle Bankkonten in einer App sehen und laufende Verträge automatisch erkennen lassen willst. Die GELD VERSTEHEN App passt, wenn du dein Bankkonto nicht verknüpfen, ohne Anmeldung starten und ein Haushaltsbuch gemeinsam mit Partner oder Familie führen willst.',
+      },
+      {
         frage: 'Kann ich Finanzguru ohne Bankkonto nutzen?',
         antwort:
           'Nein. Laut Anbieter brauchst du ein Girokonto bei einer Bank in Deutschland oder Österreich mit Online-Banking-Zugang. Ohne ist die Nutzung nicht möglich (Stand: Dezember 2026).',
@@ -275,20 +297,23 @@ export const alternativen: Alternative[] = [
     name: 'Finanzblick',
     anbieter: 'Buhl Data Service GmbH',
     stand: 'Dezember 2026',
-    // TODO(Per): Vor dem Livegang
-    //   1. Texte freigeben (neu geschrieben, nicht aus dem Designpaket).
-    //   2. Die Finanzblick-Angaben stammen aus Suchauszügen (buhl.de war bei
-    //      der Recherche gesperrt). An den Quellen nachsehen, besonders:
-    //      buhl:Konto als Pflicht, Nutzung ohne Bankkonto über Offlinekonten,
-    //      „keine Bezahlversion“, Markeninhaber.
-    //   3. Dann `live: true` setzen — Übersicht und Sitemap ziehen von selbst
-    //      nach; llms-vorlage.md von Hand ergänzen.
-    live: false,
-    title: 'Finanzblick-Alternative: der Vergleich mit der GELD VERSTEHEN App',
+    standIso: '2026-12-04',
+    // Von Per am 04.12.2026 freigegeben.
+    // TODO(Per): Die Finanzblick-Angaben stammen aus Suchauszügen (buhl.de
+    // war bei der Recherche gesperrt). Bei Gelegenheit an den Quellen
+    // nachsehen: buhl:Konto als Pflicht, Nutzung ohne Bankkonto über
+    // Offlinekonten, „keine Bezahlversion“, Markeninhaber.
+    live: true,
+    title: 'Finanzblick-Alternative ohne Registrierung im Vergleich',
     description:
-      'Finanzblick oder GELD VERSTEHEN App? Der direkte Vergleich: Registrierung, Bankanbindung, Kosten und Funktionen nebeneinander — und für wen welche App passt.',
+      'Finanzblick-Alternative gesucht? Finanzblick und die GELD VERSTEHEN App im direkten Vergleich: Registrierung, Bankanbindung, Kosten und Funktionen.',
     h1: 'Finanzblick oder GELD VERSTEHEN App?',
     lead: 'Eine Banking-App mit Haushaltsbuch und ein reines Haushaltsbuch zum Selbst-Eintragen. Der Vergleich Punkt für Punkt.',
+    kurz: [
+      'Finanzblick ist eine kostenlose Banking-App mit Haushaltsbuch vom Anbieter Buhl. Du brauchst ein buhl:Konto; für den vollen Umfang verknüpfst du dein Bankkonto.',
+      'Die GELD VERSTEHEN App ist ein reines Haushaltsbuch zum Selbst-Eintragen: ohne Registrierung, ohne Bankzugang, der Kern bleibt kostenlos.',
+      'Finanzblick passt, wenn du Banking und Haushaltsbuch in einer App willst. Die GELD VERSTEHEN App passt, wenn du ohne Anmeldung starten und ein Haushaltsbuch gemeinsam führen willst.',
+    ],
     duell: {
       andere: { satz: 'Banking-App mit Haushaltsbuch: liest deine Konten aus.', q: [1, 2] },
       wir: { satz: 'Das Haushaltsbuch, in das du selbst einträgst.' },
@@ -429,6 +454,16 @@ export const alternativen: Alternative[] = [
         frage: 'Gibt es eine Alternative zu Finanzblick ohne Registrierung?',
         antwort:
           'Ja. Die GELD VERSTEHEN App ist ein Haushaltsbuch zum Selbst-Eintragen. Du kannst ohne Registrierung sofort starten und die App komplett anonym nutzen. Für Finanzblick brauchst du laut Anbieter ein kostenloses buhl:Konto.',
+      },
+      {
+        frage: 'Was ist der Unterschied zwischen Finanzblick und der GELD VERSTEHEN App?',
+        antwort:
+          'Finanzblick ist eine Banking-App mit Haushaltsbuch: Sie liest verknüpfte Bankkonten aus, führt Überweisungen aus und braucht ein buhl:Konto. Die GELD VERSTEHEN App ist ein reines Haushaltsbuch, in das du jede Ausgabe selbst einträgst — ohne Registrierung und ohne Bankzugang.',
+      },
+      {
+        frage: 'Für wen passt Finanzblick, für wen die GELD VERSTEHEN App?',
+        antwort:
+          'Finanzblick passt, wenn du alle Bankkonten in einer App sehen, aus der App heraus überweisen und für keine Funktion bezahlen willst. Die GELD VERSTEHEN App passt, wenn du ohne Anmeldung starten, Privates und Gemeinsames in getrennten Büchern führen und ein Haushaltsbuch per QR-Code teilen willst.',
       },
       {
         frage: 'Kann ich Finanzblick ohne Bankkonto nutzen?',

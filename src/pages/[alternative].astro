@@ -43,8 +43,12 @@ const icons: Record<string, string> = {
 const svg = (n: string) =>
   `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]}</svg>`;
 const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
+const HUB = '/haushaltsbuch-apps-vergleich';
+const weitere = alternativen.filter((x) => x.live && x.slug !== a.slug);
+const seite = new URL(`/${a.slug}/`, Astro.site).href;
 ---
-<Base title={a.title} description={a.description} active="app" bild="/og/app.png" noindex={!a.live}>
+<Base title={a.title} description={a.description} active="app" bild="/og/app.png" ogTyp="article" noindex={!a.live}>
+  {a.live && <link slot="head" rel="alternate" type="text/markdown" href={u(`/${a.slug}.md`)} title="Dieser Vergleich als Markdown" />}
   {!a.live && (
     <div class="al-proto">
       <div class="gv-wrap">
@@ -56,8 +60,9 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
   <!-- KOPF: beide Apps nebeneinander, bewusst ohne Werbung -->
   <div class="al-kopf-band">
     <div class="gv-wrap" style="padding-top:64px; padding-bottom:72px;">
-      <p class="gv-eyebrow-plain" style="color:var(--gv-yellow); margin:0 0 16px; text-align:center;">{a.name.toUpperCase()}-ALTERNATIVE IM VERGLEICH · STAND {a.stand.toUpperCase()}</p>
-      <h1 class="al-h1">{a.name} <span>oder</span> {WIR}?</h1>
+      <nav class="al-pfad" aria-label="Du bist hier"><a href={u(HUB)}>Haushaltsbuch-Apps im Vergleich</a><span aria-hidden="true">›</span><span>{a.name}-Alternative</span></nav>
+      <!-- Das Suchwort „<App>-Alternative“ gehört in die H1; optisch bleibt es die kleine Zeile darüber. -->
+      <h1 class="al-h1"><span class="gv-eyebrow-plain al-h1-vor">{a.name}-Alternative im Vergleich · Stand <time datetime={a.standIso}>{a.stand}</time></span>{a.name} <span>oder</span> {WIR}?</h1>
       <p class="al-sub">{a.lead}</p>
 
       <!-- Eine Tafel statt vieler Kacheln: oben die zwei Wege als Zeichnung, darunter vier Zeilen im Direktvergleich -->
@@ -102,8 +107,8 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
           {a.blick.map((k) => (
             <div class="al-wert">
               <dt><span set:html={svg(k.icon)} />{k.frage}</dt>
-              <dd data-label={a.name}>{k.andere}{fussnoten(k).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</dd>
-              <dd class="al-wert-wir" data-label={WIR}>{k.wir}</dd>
+              <dd data-label={a.name}><span class="al-sr">{a.name}: </span>{k.andere}{fussnoten(k).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</dd>
+              <dd class="al-wert-wir" data-label={WIR}><span class="al-sr">{WIR}: </span>{k.wir}</dd>
             </div>
           ))}
         </dl>
@@ -114,7 +119,12 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
 
   <!-- SCHAUBILD + ALLTAG -->
   <section id="ansatz" style="background:#fff;">
-    <div class="gv-wrap" style="padding-top:88px; padding-bottom:88px;">
+    <div class="gv-wrap" style="padding-top:72px; padding-bottom:88px;">
+      <!-- Kurzantwort: drei Sätze für eilige Leser, Suchmaschinen und KI-Systeme -->
+      <div class="al-kurz" id="kurz">
+        <h2>Kurz gesagt</h2>
+        <ul>{a.kurz.map((k) => <li>{k}</li>)}</ul>
+      </div>
       <div class="gv-bar"></div>
       <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">DER GRUNDUNTERSCHIED</p>
       <h2 class="gv-h2 al-h2">So kommen die Zahlen in die App</h2>
@@ -324,7 +334,7 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
           </details>
         ))}
       </div>
-      <p style="margin:32px 0 0; font-size:17px; line-height:1.6; color:var(--gv-ink-soft); max-width:680px;">Weitere Apps findest du im <a href={u('/haushaltsbuch-apps-vergleich')} style="color:var(--gv-blue); text-decoration:underline;">Vergleich der Haushaltsbuch-Apps</a>. Mehr zur App steht auf der <a href={u('/app')} style="color:var(--gv-blue); text-decoration:underline;">App-Seite</a>. Wie du ein Haushaltsbuch sinnvoll führst, erklärt Per im Ratgeber <a href={u('/haushaltsbuch-fuehren')} style="color:var(--gv-blue); text-decoration:underline;">Haushaltsbuch führen</a>.</p>
+      <p style="margin:32px 0 0; font-size:17px; line-height:1.6; color:var(--gv-ink-soft); max-width:680px;">Weitere Apps findest du im <a href={u(HUB)} style="color:var(--gv-blue); text-decoration:underline;">Vergleich der Haushaltsbuch-Apps</a>{weitere.map((w) => <>, den direkten Vergleich mit {w.name} unter <a href={u(`/${w.slug}`)} style="color:var(--gv-blue); text-decoration:underline;">{w.name}-Alternative</a></>)}. Mehr zur App steht auf der <a href={u('/app')} style="color:var(--gv-blue); text-decoration:underline;">App-Seite</a>. Wie du ein Haushaltsbuch sinnvoll führst, erklärt Per im Ratgeber <a href={u('/haushaltsbuch-fuehren')} style="color:var(--gv-blue); text-decoration:underline;">Haushaltsbuch führen</a>.</p>
     </div>
   </section>
 
@@ -400,6 +410,38 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
       '@context': 'https://schema.org',
       '@graph': [
         {
+          '@type': 'WebPage',
+          '@id': `${seite}#seite`,
+          url: seite,
+          name: a.title,
+          headline: a.h1,
+          description: a.description,
+          inLanguage: 'de',
+          dateModified: a.standIso,
+          publisher: { '@id': organisation['@id'] },
+          // Worum es geht: die beiden verglichenen Apps.
+          about: [
+            { '@type': 'MobileApplication', name: a.name, applicationCategory: 'FinanceApplication', publisher: { '@type': 'Organization', name: a.anbieter } },
+            {
+              '@type': 'MobileApplication',
+              name: 'Haushaltsbuch: Geld verstehen',
+              alternateName: WIR,
+              url: new URL('/app/', Astro.site).href,
+              applicationCategory: 'FinanceApplication',
+              operatingSystem: 'iOS, Android',
+              publisher: { '@id': organisation['@id'] },
+            },
+          ],
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'GELD VERSTEHEN', item: new URL('/', Astro.site).href },
+            { '@type': 'ListItem', position: 2, name: 'Haushaltsbuch-Apps im Vergleich', item: new URL(`${HUB}/`, Astro.site).href },
+            { '@type': 'ListItem', position: 3, name: `${a.name}-Alternative`, item: seite },
+          ],
+        },
+        {
           '@type': 'FAQPage',
           mainEntity: a.faq.map((f) => ({
             '@type': 'Question',
@@ -418,6 +460,13 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
   .al-kopf-band { background: var(--gv-blue); }
   .al-h1 { font-family: var(--font-display); font-weight: 400; line-height: 1; letter-spacing: .01em; color: #fff; margin: 0; font-size: clamp(40px, 5.6vw, 76px); text-align: center; text-wrap: balance; }
   .al-h1 span { color: var(--gv-yellow); }
+  .al-h1 .al-h1-vor { display: block; font-size: 17px; line-height: 1.3; margin: 0 0 16px; text-transform: uppercase; }
+  .al-pfad { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; margin: 0 0 22px; font-size: 13px; color: #fff; }
+  .al-pfad a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .al-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .al-kurz { border: 1px solid var(--gv-border); border-left: 4px solid var(--gv-blue); border-radius: 14px; padding: 24px 28px; margin-bottom: 72px; }
+  .al-kurz h2 { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1; color: var(--gv-ink); margin: 0 0 12px; }
+  .al-kurz ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 16px; line-height: 1.55; color: var(--gv-ink); }
   .al-sub { font-size: 19px; line-height: 1.6; color: #fff; max-width: 620px; margin: 20px auto 0; text-align: center; }
   .al-h2 { font-size: clamp(30px, 4.2vw, 48px); }
   .al-klein { font-size: 14px; line-height: 1.6; color: var(--gv-ink-soft); }
