@@ -60,10 +60,6 @@ const verlauf = [
   <div class="bt-kopf">
     <div class="gv-wrap bt-kopf-in">
       <div class="bt-kopf-text">
-        <div class="bt-marke">
-          <img src={img.bildLogo} alt="BILD" width="700" height="743" decoding="async" />
-          <p><b>Testsieger</b><time datetime="2023-04-24">24. April 2023</time></p>
-        </div>
         <h1 class="bt-h1">Zehn Apps im Test. <span>Unsere gewinnt.</span></h1>
         <p class="bt-sub">BILD hat zehn Haushaltsbuch-Apps ausprobiert. Testsieger wurde unsere App. Damals hieß sie OnePeek, heute heißt sie GELD VERSTEHEN.</p>
         <StoreButtons />
@@ -75,7 +71,7 @@ const verlauf = [
         <figure class="bt-schnipsel bt-s2">
           <img src={s('urteil')} alt="Ausschnitt aus BILD: Die schlichteste und nützlichste App, die wir im BILD-Test für iPhones gefunden haben, ist OnePeek." width="1080" height="605" decoding="async" />
         </figure>
-        <p class="bt-siegel"><span>BILD</span><b>Test&shy;sieger</b><small>04/2023</small></p>
+        <img class="bt-logo" src={img.bildLogo} alt="BILD" width="700" height="743" decoding="async" />
       </div>
     </div>
   </div>
@@ -272,11 +268,6 @@ const verlauf = [
   /* Kopf */
   .bt-kopf { background: var(--gv-blue); overflow: hidden; }
   .bt-kopf-in { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding-top: 72px; padding-bottom: 88px; }
-  .bt-marke { display: flex; align-items: center; gap: 16px; margin: 0 0 24px; }
-  .bt-marke img { width: 84px; height: auto; border-radius: 12px; transform: rotate(-5deg); box-shadow: 0 12px 28px rgba(8,30,56,.35); }
-  .bt-marke p { margin: 0; display: grid; }
-  .bt-marke b { font-family: var(--font-display); font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: .04em; color: var(--gv-yellow); text-transform: uppercase; }
-  .bt-marke time { font-size: 14px; font-weight: 700; color: #fff; letter-spacing: .04em; }
   .bt-h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, 8.4vw, 124px); line-height: .9; color: #fff; margin: 0; }
   .bt-h1 span { color: var(--gv-yellow); display: block; }
   .bt-sub { font-size: 19px; line-height: 1.6; color: #fff; max-width: 520px; margin: 24px 0 28px; }
@@ -286,7 +277,7 @@ const verlauf = [
   .bt-schnipsel::before { content: ''; position: absolute; top: -12px; left: 50%; width: 96px; height: 24px; margin-left: -48px; background: rgba(227,0,15,.86); transform: rotate(-2deg); }
   .bt-schnipsel img { display: block; width: 100%; height: auto; }
   .bt-stapel { position: relative; display: grid; gap: 28px; }
-  .bt-stapel:has(.bt-siegel) { margin-bottom: 96px; }
+  .bt-stapel:has(.bt-logo) { margin-bottom: 128px; }
   .bt-s1 { transform: rotate(2.5deg); z-index: 1; }
   .bt-s2 { transform: rotate(-2deg); margin: -8px 28px 0 -12px; }
   .bt-s3 { transform: rotate(-1.5deg); }
@@ -297,10 +288,7 @@ const verlauf = [
   .bt-s7 { transform: rotate(1.5deg); padding: 0; overflow: visible; }
   .bt-stapel-klein .bt-schnipsel { box-shadow: 0 16px 36px rgba(16,32,56,.18); }
   .bt-s5 { box-shadow: 0 16px 36px rgba(16,32,56,.18); }
-  .bt-siegel { position: absolute; right: -22px; bottom: -112px; z-index: 2; width: 150px; height: 150px; border-radius: 50%; background: var(--gv-yellow); color: var(--gv-ink); margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transform: rotate(12deg); box-shadow: 0 14px 30px rgba(8,30,56,.4); border: 4px solid #fff; }
-  .bt-siegel span { font-size: 13px; font-weight: 800; letter-spacing: .12em; }
-  .bt-siegel b { font-family: var(--font-display); font-weight: 400; font-size: 34px; line-height: .92; text-transform: uppercase; }
-  .bt-siegel small { font-size: 13px; font-weight: 800; margin-top: 2px; }
+  .bt-logo { position: absolute; right: -34px; bottom: -150px; z-index: 2; width: 168px; height: auto; transform: rotate(9deg); filter: drop-shadow(0 18px 26px rgba(8,30,56,.5)); }
 
   /* Laufband */
 
@@ -369,12 +357,9 @@ const verlauf = [
 
   @media (max-width: 900px) {
     .bt-kopf-in { grid-template-columns: 1fr; gap: 56px; padding-top: 44px; padding-bottom: 76px; }
-    .bt-marke img { width: 64px; }
-    .bt-marke b { font-size: 28px; }
-    .bt-stapel { padding: 0 6px; }
-    .bt-siegel { width: 112px; height: 112px; right: -4px; bottom: -84px; }
-    .bt-siegel b { font-size: 26px; }
-      .bt-kapitel { padding-top: 60px; padding-bottom: 68px; }
+        .bt-stapel { padding: 0 6px; }
+    .bt-logo { width: 104px; right: -6px; bottom: -96px; }
+        .bt-kapitel { padding-top: 60px; padding-bottom: 68px; }
     .bt-zwei, .bt-zwei-um, .bt-tag { grid-template-columns: 1fr; gap: 44px; }
     .bt-s2, .bt-s4 { margin-left: 0; margin-right: 0; }
     .bt-punkte { grid-template-columns: 1fr; }
