@@ -22,7 +22,7 @@ export type Zeile = { kriterium: string; wir: Zelle; andere: Zelle };
 export type Gruppe = { titel: string; zeilen: Zeile[] };
 export type Icon =
   | 'bank' | 'konto' | 'tippen' | 'euro' | 'karte' | 'bargeld' | 'liste'
-  | 'konten' | 'vertrag' | 'blitz' | 'buecher' | 'teilen' | 'schloss';
+  | 'konten' | 'vertrag' | 'blitz' | 'buecher' | 'teilen' | 'schloss' | 'sprache';
 export type Quelle = { titel: string; url: string };
 
 export type Alternative = {
@@ -41,7 +41,8 @@ export type Alternative = {
   // eilige Leser, Suchmaschinen und KI-Systeme.
   kurz: string[];
   // Kopf: beide Apps nebeneinander, je ein Satz unter dem Schaubild
-  duell: { wir: { satz: string }; andere: { satz: string; q?: number[] } };
+  // `icon` ersetzt im Schaubild das Bank-Symbol, wenn die andere App nicht vom Bankkonto ausgeht.
+  duell: { wir: { satz: string }; andere: { satz: string; q?: number[]; icon?: Icon } };
   // Vier Kacheln mit den größten Unterschieden
   blick: { icon: Icon; frage: string; wir: string; andere: string; q?: number[] }[];
   // Schaubild: So kommen die Zahlen in die App
@@ -77,9 +78,8 @@ export const alternativen: Alternative[] = [
     // Von Per am 04.12.2026 freigegeben. Verlinkt aus der Übersicht
     // /haushaltsbuch-apps-vergleich/, aus Sitemap und llms.txt — bewusst
     // nicht von der App-Seite.
-    // TODO(Per): Die Finanzguru-Angaben stammen aus Suchauszügen (die
-    // Quellseiten waren bei der Recherche gesperrt). Bei Gelegenheit an den
-    // Quellen nachsehen: Registrierung, Preis von Plus, Markeninhaber.
+    // Alle Angaben zu Finanzguru am 04.12.2026 an den Originalseiten des
+    // Anbieters gegengeprüft (Hilfecenter, Impressum, Erstinformation).
     live: true,
     title: 'Finanzguru-Alternative ohne Bankzugang im Vergleich',
     description:
@@ -87,7 +87,7 @@ export const alternativen: Alternative[] = [
     h1: 'Finanzguru oder GELD VERSTEHEN App?',
     lead: 'Zwei Apps für den Überblick über dein Geld — mit zwei verschiedenen Wegen dorthin. Der Vergleich Punkt für Punkt.',
     kurz: [
-      'Finanzguru liest dein Bankkonto aus und sortiert die Umsätze automatisch. Dafür brauchst du ein Nutzerkonto und ein Girokonto mit Online-Banking.',
+      'Finanzguru liest dein Bankkonto aus und sortiert die Umsätze automatisch. Dafür brauchst du ein Benutzerkonto und ein Girokonto mit Online-Banking.',
       'Die GELD VERSTEHEN App ist ein Haushaltsbuch zum Selbst-Eintragen: ohne Bankzugang, ohne Registrierung, der Kern bleibt kostenlos.',
       'Finanzguru passt, wenn du nichts von Hand eintragen willst. Die GELD VERSTEHEN App passt, wenn du dein Konto nicht verknüpfen und jede Ausgabe bewusst wahrnehmen willst.',
     ],
@@ -97,7 +97,7 @@ export const alternativen: Alternative[] = [
     },
     blick: [
       { icon: 'bank', frage: 'Bankzugang nötig?', andere: 'Ja, Pflicht', wir: 'Nein', q: [1] },
-      { icon: 'konto', frage: 'Registrierung nötig?', andere: 'Ja', wir: 'Nein', q: [1] },
+      { icon: 'konto', frage: 'Registrierung nötig?', andere: 'Ja', wir: 'Nein', q: [6] },
       { icon: 'tippen', frage: 'Wer trägt ein?', andere: 'Die App', wir: 'Du selbst', q: [1] },
       { icon: 'euro', frage: 'Grundversion', andere: 'Kostenlos', wir: 'Kostenlos', q: [2] },
     ],
@@ -123,13 +123,13 @@ export const alternativen: Alternative[] = [
     ],
     braucht: {
       andere: [
-        { icon: 'konto', text: 'Ein Nutzerkonto' },
+        { icon: 'konto', text: 'Ein Benutzerkonto mit bestätigter E-Mail-Adresse' },
         { icon: 'bank', text: 'Zugang zu deinem Online-Banking' },
         { icon: 'liste', text: 'Deine Kontoumsätze' },
       ],
       wir: [],
       wirHinweis: 'Nichts. Ohne Konto bleiben deine Einträge auf deinem Gerät.',
-      q: [1],
+      q: [1, 6],
     },
     truempfe: {
       andere: [
@@ -155,7 +155,7 @@ export const alternativen: Alternative[] = [
           {
             kriterium: 'Ohne Registrierung nutzbar',
             wir: { s: 'ja', text: 'Komplett anonym' },
-            andere: { s: 'nein', text: 'Nutzerkonto nötig', q: [1] },
+            andere: { s: 'nein', text: 'Bestätigte E-Mail-Adresse nötig', q: [6] },
           },
         ],
       },
@@ -210,8 +210,8 @@ export const alternativen: Alternative[] = [
         frei: ['Konten einbinden', 'Analysen', 'Vertragserkennung', 'Buchungen der letzten drei Monate'],
         name: 'Plus',
         bezahlt: ['Statistik', 'Prognose', 'Budgets', 'Sammlungen', 'Excel-Export', 'Gesamte Buchungshistorie'],
-        preis: 'Berichte nennen 0,99 € pro Woche oder 2,99 € im Monat. Der Preis hängt vom Store ab.',
-        q: [2, 6, 7],
+        preis: 'Regulär 0,99 € pro Woche laut Anbieter. Der angezeigte Preis kann abweichen.',
+        q: [2],
       },
       wir: {
         frei: ['Einnahmen und Ausgaben eintragen', 'Echte Monatsbilanz', 'Mehrere Haushaltsbücher', 'Teilen per QR-Code'],
@@ -241,7 +241,7 @@ export const alternativen: Alternative[] = [
       {
         frage: 'Was ist der Unterschied zwischen Finanzguru und der GELD VERSTEHEN App?',
         antwort:
-          'Finanzguru liest die Umsätze automatisch von deinem Bankkonto ein und braucht dafür ein Nutzerkonto und den Zugang zu deinem Online-Banking. In die GELD VERSTEHEN App trägst du jede Ausgabe selbst ein — ohne Bankzugang und ohne Registrierung.',
+          'Finanzguru liest die Umsätze automatisch von deinem Bankkonto ein und braucht dafür ein Benutzerkonto und den Zugang zu deinem Online-Banking. In die GELD VERSTEHEN App trägst du jede Ausgabe selbst ein — ohne Bankzugang und ohne Registrierung.',
       },
       {
         frage: 'Für wen passt Finanzguru, für wen die GELD VERSTEHEN App?',
@@ -261,7 +261,7 @@ export const alternativen: Alternative[] = [
       {
         frage: 'Was kostet die GELD VERSTEHEN App im Vergleich zu Finanzguru?',
         antwort:
-          'Beide Apps haben eine kostenlose Grundversion. In der GELD VERSTEHEN App sind und bleiben der Kern und die Hauptfunktionen kostenlos, Premium ist freiwillig. Bei Finanzguru gehören Statistik, Prognose und Budgets zum Plus-Abo; der Preis hängt vom Store ab.',
+          'Beide Apps haben eine kostenlose Grundversion. In der GELD VERSTEHEN App sind und bleiben der Kern und die Hauptfunktionen kostenlos, Premium ist freiwillig. Bei Finanzguru gehören Statistik, Prognose und Budgets zum Plus-Abo; es kostet laut Anbieter regulär 0,99 € pro Woche (Stand: Dezember 2026).',
       },
       {
         frage: 'Warum gibt es hier keine Noten?',
@@ -278,7 +278,7 @@ export const alternativen: Alternative[] = [
         titel: 'Finanzguru-Hilfe: Welche Vorteile hat Finanzguru Plus für mich?',
         url: 'https://hilfe.finanzguru.de/de/articles/1509506',
       },
-      { titel: 'Finanzguru-Hilfe: Konten verwalten (Bargeldkonto)', url: 'https://hilfe.finanzguru.de/de/categories/291010' },
+      { titel: 'Finanzguru-Hilfe: Wie erfasse ich meine Bargeldbuchungen?', url: 'https://hilfe.finanzguru.de/de/articles/1491714' },
       {
         titel: 'Finanzguru-Hilfe: Wie kann ich Gemeinschaftskonten in der App darstellen?',
         url: 'https://hilfe.finanzguru.de/de/articles/1333698',
@@ -287,10 +287,9 @@ export const alternativen: Alternative[] = [
         titel: 'Erstinformation der Finanzguru Versicherungsservice GmbH',
         url: 'https://finanzguru.de/static/insurance/Erstinformation_Finanzguru_Versicherungsservice_GmbH.pdf',
       },
-      { titel: 'reisetopia: Finanzguru — Erfahrungen, Kosten, Sicherheit und Kritik', url: 'https://reisetopia.de/guides/finanzen/finanzguru/' },
       {
-        titel: 't-online: Finanzguru im Test',
-        url: 'https://www.t-online.de/finanzen/ratgeber/verbraucher/id_100493796/finanzguru-haushaltsbuch-fuehren-leicht-gemacht.html',
+        titel: 'Finanzguru-Hilfe: Wieso muss ich meine E-Mail-Adresse bestätigen?',
+        url: 'https://hilfe.finanzguru.de/de/articles/1516866',
       },
     ],
   },
@@ -302,10 +301,8 @@ export const alternativen: Alternative[] = [
     stand: 'Dezember 2026',
     standIso: '2026-12-04',
     // Von Per am 04.12.2026 freigegeben.
-    // TODO(Per): Die Finanzblick-Angaben stammen aus Suchauszügen (buhl.de
-    // war bei der Recherche gesperrt). Bei Gelegenheit an den Quellen
-    // nachsehen: buhl:Konto als Pflicht, Nutzung ohne Bankkonto über
-    // Offlinekonten, „keine Bezahlversion“, Markeninhaber.
+    // Alle Angaben zu Finanzblick am 04.12.2026 an den Seiten des Anbieters
+    // gegengeprüft (buhl.de/finanzblick, Haushaltsbuch-Seite, Blog).
     live: true,
     title: 'Finanzblick-Alternative ohne Registrierung im Vergleich',
     description:
@@ -344,7 +341,7 @@ export const alternativen: Alternative[] = [
         fall: 'Du zahlst bar',
         andere: 'Du trägst sie von Hand in einem Offlinekonto ein.',
         wir: 'Du tippst den Betrag ein.',
-        q: [1, 3],
+        q: [1],
       },
     ],
     braucht: {
@@ -354,12 +351,12 @@ export const alternativen: Alternative[] = [
       ],
       wir: [],
       wirHinweis: 'Nichts. Ohne Konto bleiben deine Einträge auf deinem Gerät.',
-      q: [1, 5],
+      q: [1, 4],
     },
     truempfe: {
       andere: [
         { icon: 'euro', titel: 'Komplett kostenlos', text: 'Kein Abo, keine In-App-Käufe, keine Bezahlversion.', q: [1] },
-        { icon: 'konten', titel: 'Alle Konten an einem Ort', text: 'Konten von über 4.000 Banken in einer Übersicht.', q: [2, 4] },
+        { icon: 'konten', titel: 'Alle Konten an einem Ort', text: 'Konten von über 4.000 Banken in einer Übersicht.', q: [2, 3] },
         { icon: 'blitz', titel: 'Banking inklusive', text: 'Überweisungen und Daueraufträge direkt in der App.', q: [1] },
       ],
       wir: [
@@ -380,7 +377,7 @@ export const alternativen: Alternative[] = [
           {
             kriterium: 'Ohne Bankzugang nutzbar',
             wir: { s: 'ja', text: 'Keine PIN, keine TAN' },
-            andere: { s: 'teils', text: 'Über Offlinekonten; voller Umfang nur mit verknüpftem Konto', q: [1, 5] },
+            andere: { s: 'teils', text: 'Über Offlinekonten; voller Umfang nur mit verknüpftem Konto', q: [1, 4] },
           },
         ],
       },
@@ -395,7 +392,7 @@ export const alternativen: Alternative[] = [
           {
             kriterium: 'Mehrere Bankkonten in einer Übersicht',
             wir: { s: 'nein', text: 'Die App kennt deine Konten nicht' },
-            andere: { s: 'ja', text: 'Über 4.000 Banken laut Anbieter', q: [2, 4] },
+            andere: { s: 'ja', text: 'Über 4.000 Banken laut Anbieter', q: [2, 3] },
           },
           {
             kriterium: 'Überweisungen ausführen',
@@ -405,7 +402,7 @@ export const alternativen: Alternative[] = [
           {
             kriterium: 'Bargeld erfassen',
             wir: { s: 'ja', text: 'Wie jede andere Ausgabe' },
-            andere: { s: 'ja', text: 'Über ein Offlinekonto', q: [1, 3] },
+            andere: { s: 'ja', text: 'Über ein Offlinekonto', q: [1] },
           },
         ],
       },
@@ -492,9 +489,206 @@ export const alternativen: Alternative[] = [
     quellen: [
       { titel: 'Buhl: Haushaltsbuch-App kostenlos ohne Abo', url: 'https://www.buhl.de/finanzblick/haushaltsbuch/' },
       { titel: 'Buhl: finanzblick App', url: 'https://www.buhl.de/finanzblick/' },
-      { titel: 'Buhl-FAQ: Wie werden Offlinekonten angelegt?', url: 'https://www.buhl.de/shop/faqs?article=2476' },
       { titel: 'App Store: finanzblick Online-Banking', url: 'https://apps.apple.com/de/app/finanzblick-online-banking/id401912744' },
       { titel: 'Buhl: So richtest du dein Bankkonto in finanzblick ein', url: 'https://www.buhl.de/finanzblick/blog/konto-einrichten/' },
+    ],
+  },
+  {
+    slug: 'ynab-alternative',
+    name: 'YNAB',
+    icon: 'ynab',
+    anbieter: 'You Need A Budget LLC',
+    stand: 'Dezember 2026',
+    standIso: '2026-12-04',
+    // TODO(Per): Vor dem Livegang Texte freigeben (neu geschrieben, nicht aus
+    // dem Designpaket). Die YNAB-Angaben sind am 04.12.2026 an ynab.com und am
+    // deutschen App-Store-Eintrag geprüft. Nicht geprüft: welche deutschen
+    // Banken der Bankimport unterstützt — dazu macht die Seite keine Aussage.
+    // Danach `live: true` setzen; Übersicht, Sitemap und llms.txt ziehen nach.
+    live: false,
+    title: 'YNAB-Alternative auf Deutsch und kostenlos im Vergleich',
+    description:
+      'YNAB-Alternative gesucht? YNAB und die GELD VERSTEHEN App im direkten Vergleich: Sprache, Registrierung, Kosten und Funktionen nebeneinander.',
+    h1: 'YNAB oder GELD VERSTEHEN App?',
+    lead: 'Eine Budget-Methode im Abo und ein Haushaltsbuch zum Selbst-Eintragen. Der Vergleich Punkt für Punkt.',
+    kurz: [
+      'YNAB ist eine Budget-App mit eigener Methode: Du gibst deinem Geld vorab eine Aufgabe. Nach 34 Tagen Testphase brauchst du ein Abo; die App gibt es laut App Store nur auf Englisch.',
+      'Die GELD VERSTEHEN App ist ein Haushaltsbuch auf Deutsch zum Selbst-Eintragen: ohne Registrierung, ohne Bankzugang, der Kern bleibt kostenlos.',
+      'YNAB passt, wenn du eine feste Budget-Methode lernen willst und dich Englisch und ein Abo nicht stören. Die GELD VERSTEHEN App passt, wenn du kostenlos und ohne Anmeldung starten willst.',
+    ],
+    duell: {
+      andere: { satz: 'Budget-App mit eigener Methode, im Abo.', q: [3, 4], icon: 'euro' },
+      wir: { satz: 'Das Haushaltsbuch, in das du selbst einträgst.' },
+    },
+    blick: [
+      { icon: 'konto', frage: 'Registrierung nötig?', andere: 'Ja', wir: 'Nein', q: [1] },
+      { icon: 'sprache', frage: 'Sprache', andere: 'Englisch', wir: 'Deutsch', q: [2] },
+      { icon: 'liste', frage: 'Ansatz', andere: 'Budget-Methode', wir: 'Haushaltsbuch', q: [4] },
+      { icon: 'euro', frage: 'Kosten', andere: 'Abo nach 34 Tagen', wir: 'Kern kostenlos', q: [3] },
+    ],
+    weg: {
+      andere: ['Dein Geld', 'Du gibst ihm vorab eine Aufgabe', 'Dein Plan für deine Ausgaben'],
+      wir: ['Deine Ausgabe', 'Du trägst ein', 'Dein Überblick'],
+    },
+    alltag: [
+      {
+        icon: 'karte',
+        fall: 'Du zahlst mit Karte',
+        andere: 'Die Buchung kommt per Bankimport, oder du trägst sie selbst ein.',
+        wir: 'Du tippst den Betrag ein.',
+        q: [1],
+      },
+      {
+        icon: 'vertrag',
+        fall: 'Eine Jahresrechnung kommt',
+        andere: 'Du legst vorher jeden Monat einen Betrag dafür zurück.',
+        wir: 'Die App rechnet sie automatisch auf den Monat um.',
+        q: [4],
+      },
+    ],
+    braucht: {
+      andere: [
+        { icon: 'konto', text: 'Ein Benutzerkonto mit deiner E-Mail-Adresse' },
+        { icon: 'euro', text: 'Nach 34 Tagen: ein Abo' },
+      ],
+      wir: [],
+      wirHinweis: 'Nichts. Ohne Konto bleiben deine Einträge auf deinem Gerät.',
+      q: [1, 3],
+    },
+    truempfe: {
+      andere: [
+        { icon: 'liste', titel: 'Feste Methode', text: 'Dein Geld bekommt vorab eine Aufgabe.', q: [4] },
+        { icon: 'teilen', titel: 'Für bis zu sechs Personen', text: 'Ein Abo lässt sich mit bis zu sechs Personen teilen.', q: [3] },
+        { icon: 'konten', titel: 'App und Browser', text: 'In der App und im Browser nutzbar.', q: [1] },
+      ],
+      wir: [
+        { icon: 'euro', titel: 'Kern kostenlos', text: 'Der Kern und die Hauptfunktionen sind und bleiben kostenlos.' },
+        { icon: 'schloss', titel: 'Ohne Registrierung', text: 'Sofort starten, komplett anonym nutzbar.' },
+        { icon: 'teilen', titel: 'Gemeinsam führen', text: 'Ein Buch per QR-Code teilen — in Sekunden, ohne Konto.' },
+      ],
+    },
+    tabelle: [
+      {
+        titel: 'Einstieg',
+        zeilen: [
+          {
+            kriterium: 'Ohne Registrierung nutzbar',
+            wir: { s: 'ja', text: 'Komplett anonym' },
+            andere: { s: 'nein', text: 'Anmeldung mit E-Mail-Adresse', q: [1] },
+          },
+          {
+            kriterium: 'Ohne Bankzugang nutzbar',
+            wir: { s: 'ja', text: 'Keine PIN, keine TAN' },
+            andere: { s: 'ja', text: 'Buchungen lassen sich selbst eintragen', q: [1] },
+          },
+          {
+            kriterium: 'Auf Deutsch',
+            wir: { s: 'ja', text: 'Deutsch' },
+            andere: { s: 'nein', text: 'Laut App Store nur Englisch', q: [2] },
+          },
+        ],
+      },
+      {
+        titel: 'Im Alltag',
+        zeilen: [
+          {
+            kriterium: 'Umsätze automatisch einlesen',
+            wir: { s: 'nein', text: 'Du trägst selbst ein' },
+            andere: { s: 'ja', text: 'Bankimport laut Anbieter', q: [1, 5] },
+          },
+          {
+            kriterium: 'Feste Budget-Methode',
+            wir: { s: 'nein', text: 'Haushaltsbuch statt Methode' },
+            andere: { s: 'ja', text: 'Die YNAB-Methode', q: [4] },
+          },
+          {
+            kriterium: 'Mit anderen teilen',
+            wir: { s: 'ja', text: 'Buch per QR-Code teilen' },
+            andere: { s: 'ja', text: 'Abo für bis zu sechs Personen', q: [3] },
+          },
+        ],
+      },
+      {
+        titel: 'Kosten',
+        zeilen: [
+          {
+            kriterium: 'Dauerhaft kostenlos nutzbar',
+            wir: { s: 'ja', text: 'Kern bleibt kostenlos' },
+            andere: { s: 'nein', text: '34 Tage testen, dann Abo', q: [3] },
+          },
+          {
+            kriterium: 'Ohne Werbung',
+            wir: { s: 'teils', text: 'Werbefrei mit Premium' },
+            andere: { s: 'ja', text: 'Laut Anbieter immer werbefrei', q: [5] },
+          },
+        ],
+      },
+    ],
+    kosten: {
+      andere: {
+        frei: ['34 Tage testen', 'Ohne Kreditkarte'],
+        name: 'Abo',
+        bezahlt: ['Alle Funktionen', 'Bankimport', 'Teilen mit bis zu sechs Personen'],
+        preis: '15,49 € im Monat oder 119 € im Jahr (App Store Deutschland).',
+        q: [2, 3],
+      },
+      wir: {
+        frei: ['Einnahmen und Ausgaben eintragen', 'Echte Monatsbilanz', 'Mehrere Haushaltsbücher', 'Teilen per QR-Code'],
+        name: 'Premium',
+        bezahlt: ['Zukunft planen', 'PDF-Download', 'Werbefreie App', 'Belege hinterlegen', 'Notizen an Ausgaben', 'App-Sperre'],
+        preis: 'Jederzeit kündbar. Den Preis siehst du im Store.',
+      },
+    },
+    wuensche: [
+      { text: 'Ich will dauerhaft kostenlos ein Haushaltsbuch führen.', fuer: 'wir' },
+      { text: 'Ich will eine feste Budget-Methode lernen.', fuer: 'andere' },
+      { text: 'Ich will eine App auf Deutsch.', fuer: 'wir' },
+      { text: 'Ich will meinem Geld vorab eine Aufgabe geben.', fuer: 'andere' },
+      { text: 'Ich will ohne Anmeldung starten.', fuer: 'wir' },
+      { text: 'Ich will Bankumsätze importieren.', fuer: 'andere' },
+      { text: 'Ich will sehen, wo mein Geld hingeht, ohne eine Methode zu lernen.', fuer: 'wir' },
+      { text: 'Ich will auch im Browser arbeiten.', fuer: 'andere' },
+      { text: 'Ich will kein Abo abschließen.', fuer: 'wir' },
+      { text: 'Ich will eine App ganz ohne Werbung.', fuer: 'andere' },
+    ],
+    faq: [
+      {
+        frage: 'Gibt es eine YNAB-Alternative auf Deutsch?',
+        antwort:
+          'Ja. Die GELD VERSTEHEN App ist ein Haushaltsbuch auf Deutsch. YNAB gibt es laut App Store nur auf Englisch (Stand: Dezember 2026).',
+      },
+      {
+        frage: 'Gibt es eine kostenlose Alternative zu YNAB?',
+        antwort:
+          'Ja. In der GELD VERSTEHEN App sind und bleiben der Kern und die Hauptfunktionen kostenlos, Premium ist freiwillig. YNAB lässt sich 34 Tage kostenlos testen, danach brauchst du ein Abo.',
+      },
+      {
+        frage: 'Was ist der Unterschied zwischen YNAB und der GELD VERSTEHEN App?',
+        antwort:
+          'YNAB ist eine Budget-App mit eigener Methode: Du gibst deinem Geld vorab eine Aufgabe und planst deine Ausgaben im Voraus. Die GELD VERSTEHEN App ist ein Haushaltsbuch: Du trägst deine Ausgaben ein und siehst, wo dein Geld hingeht — ohne Registrierung und ohne Bankzugang.',
+      },
+      {
+        frage: 'Für wen passt YNAB, für wen die GELD VERSTEHEN App?',
+        antwort:
+          'YNAB passt, wenn du eine feste Budget-Methode lernen, Bankumsätze importieren und ein Abo mit bis zu sechs Personen teilen willst. Die GELD VERSTEHEN App passt, wenn du eine App auf Deutsch suchst, ohne Anmeldung starten und kein Abo abschließen willst.',
+      },
+      {
+        frage: 'Was kostet YNAB?',
+        antwort:
+          'Im deutschen App Store kostet das Abo 15,49 € im Monat oder 119 € im Jahr. Vorher kannst du YNAB 34 Tage kostenlos testen, laut Anbieter ohne Kreditkarte (Stand: Dezember 2026).',
+      },
+      {
+        frage: 'Warum gibt es hier keine Noten?',
+        antwort:
+          'Weil eine der beiden Apps unsere eigene ist. Ein Anbieter, der sich selbst benotet, wäre nicht glaubwürdig. Deshalb vergleichen wir nur, was du selbst nachprüfen kannst, und nennen die Quelle.',
+      },
+    ],
+    quellen: [
+      { titel: 'YNAB: Our Free 34-Day Trial', url: 'https://www.ynab.com/our-free-34-day-trial' },
+      { titel: 'App Store: YNAB (deutscher Eintrag)', url: 'https://apps.apple.com/de/app/ynab/id1010865877' },
+      { titel: 'YNAB: Pricing', url: 'https://www.ynab.com/pricing' },
+      { titel: 'YNAB: The YNAB Method', url: 'https://www.ynab.com/ynab-method' },
+      { titel: 'YNAB: Features', url: 'https://www.ynab.com/features' },
     ],
   },
 ];
