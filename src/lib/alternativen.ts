@@ -28,6 +28,7 @@ export type Quelle = { titel: string; url: string };
 export type Alternative = {
   slug: string;
   name: string; // Name der anderen App
+  icon: string; // App-Icon aus dem App Store: public/app-icons/<icon>.webp
   anbieter: string; // Markeninhaber, für den Markenhinweis
   stand: string;
   standIso: string; // für <time> und dateModified in den strukturierten Daten
@@ -69,6 +70,7 @@ export const alternativen: Alternative[] = [
   {
     slug: 'finanzguru-alternative',
     name: 'Finanzguru',
+    icon: 'finanzguru',
     anbieter: 'dwins GmbH',
     stand: 'Dezember 2026',
     standIso: '2026-12-04',
@@ -295,6 +297,7 @@ export const alternativen: Alternative[] = [
   {
     slug: 'finanzblick-alternative',
     name: 'Finanzblick',
+    icon: 'finanzblick',
     anbieter: 'Buhl Data Service GmbH',
     stand: 'Dezember 2026',
     standIso: '2026-12-04',
