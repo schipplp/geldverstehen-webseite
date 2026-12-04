@@ -1,0 +1,424 @@
+---
+// Direkter Vergleich „GELD VERSTEHEN App vs. <andere App>“, z. B.
+// /finanzguru-alternative/. Inhalte und Quellen stehen in
+// src/lib/alternativen.ts — diese Datei ist nur das Gerüst.
+//
+// Solange ein Eintrag `live: false` trägt, steht seine Seite auf `noindex`,
+// zeigt den Prototyp-Hinweis und ist nirgends verlinkt.
+import Base from '../layouts/Base.astro';
+import StoreButtons from '../components/StoreButtons.astro';
+import { img } from '../lib/images';
+import { u } from '../lib/url';
+import { alternativen, type Alternative, type Zelle } from '../lib/alternativen';
+import { organisation } from '../lib/strukturdaten';
+
+export function getStaticPaths() {
+  return alternativen.map((a) => ({ params: { alternative: a.slug }, props: { a } }));
+}
+
+const { a } = Astro.props as { a: Alternative };
+const WIR = 'GELD VERSTEHEN App';
+const BILD_ARTIKEL =
+  'https://www.bild.de/bild-plus/ratgeber/2023/ratgeber/digitales-haushaltsbuch-bild-testet-apps-im-vergleich-83484730.bild.html';
+
+// Wörtlich aus den App-Store-Rezensionen (wie auf der App-Seite).
+const stimmen = [
+  {
+    titel: 'Endlich mal simpel',
+    text: 'Endlich mal simpel ist und banal in der Funktion dass diese ohne viel Aufwand genau das tut was sie soll.',
+  },
+  {
+    titel: 'Minimalistisch und deshalb sehr effektiv',
+    text: 'Es ist super übersichtlich und sehr einfach gehalten und somit genau das was ich brauche. Minimalistisch und deshalb sehr effektiv und mittlerweile nicht mehr wegzudenken aus meinem Alltag. Ich habe meine Finanzen durch die App fest im Griff.',
+  },
+  {
+    titel: 'Beste App für die private Buchführung',
+    text: 'Ich find die App genial. Ohne Schnick Schnack. Intuitive Funktionsweise. Beste App für die private Buchführung.',
+  },
+];
+
+// Wörtlich von der App-Seite („So funktioniert's“).
+const schritte = [
+  {
+    titel: 'Einkommen und Fixkosten',
+    text: 'Einmal eintragen — Gehalt, Miete, Handy, Versicherung. Die App übernimmt sie jeden Monat.',
+  },
+  { titel: 'Deine Flexkosten', text: 'Kaffee, Einkauf, Tanken — in zwei Sekunden getippt.' },
+  { titel: 'Und du siehst, was übrig bleibt', text: 'Jeden Tag aktuell. Jährliche Kosten sind schon eingerechnet.' },
+];
+
+const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
+---
+<Base title={a.title} description={a.description} active="app" bild="/og/app.png" noindex={!a.live}>
+  {!a.live && (
+    <div class="al-proto">
+      <div class="gv-wrap">
+        <strong>PROTOTYP</strong> — nicht veröffentlicht. Die Angaben zu {a.name} werden vor dem Livegang an den Quellen gegengeprüft.
+      </div>
+    </div>
+  )}
+
+  <!-- HERO -->
+  <div style="background:var(--gv-blue);">
+    <div class="gv-wrap" style="padding-top:64px; padding-bottom:72px;">
+      <div class="gv-split" style="display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center;">
+        <div>
+          <div style="font-family:var(--font-display); font-size:17px; letter-spacing:.12em; color:var(--gv-yellow); margin-bottom:18px;">{a.name.toUpperCase()}-ALTERNATIVE · STAND {a.stand.toUpperCase()}</div>
+          <h1 style="font-family:var(--font-display); font-weight:400; line-height:1.0; letter-spacing:.01em; color:#fff; margin:0; font-size:clamp(40px,5.2vw,68px);">{a.h1}</h1>
+          <p style="font-size:19px; line-height:1.6; color:#FFFFFF; max-width:560px; margin:24px 0 32px;">{a.lead}</p>
+          <StoreButtons />
+          <nav class="al-inhalt" aria-label="Inhalt dieser Seite">
+            <a href="#ansatz">Der Grundunterschied</a>
+            <a href="#tabelle">Vergleichstabelle</a>
+            <a href="#details">Unterschiede im Detail</a>
+            <a href="#passt">Für wen passt was?</a>
+            <a href="#faq">Häufige Fragen</a>
+          </nav>
+        </div>
+        <img
+          src={img.appHeroPhones}
+          fetchpriority="high"
+          alt="Die GELD VERSTEHEN App auf zwei Smartphones"
+          width="640"
+          height="840"
+          style="width:100%; max-width:400px; height:auto; display:block; margin:0 auto;"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANSPARENZ + KURZ & KNAPP -->
+  <section style="background:#fff;">
+    <div class="gv-wrap" style="padding-top:56px; padding-bottom:24px;">
+      <p class="al-transparenz"><strong>Transparenz:</strong> Dieser Vergleich stammt von GELD VERSTEHEN. Eine der beiden Apps ist unsere eigene. Deshalb vergeben wir keine Noten und vergleichen nur, was du nachprüfen kannst — die Quellen stehen am Ende der Seite.</p>
+      <div class="al-kurz">
+        <h2>Das Wichtigste in Kürze</h2>
+        <ul>{a.kurz.map((k) => <li>{k}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRUNDUNTERSCHIED -->
+  <section id="ansatz" style="background:#fff;">
+    <div class="gv-wrap" style="padding-top:72px; padding-bottom:96px;">
+      <div class="gv-bar"></div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">DER GRUNDUNTERSCHIED</p>
+      <h2 class="gv-h2 al-h2" style="max-width:680px;">Zwei Apps, zwei Wege zum Überblick</h2>
+      <p class="al-lead">{a.name} und die {WIR} wollen dasselbe: dass du weißt, wo dein Geld hingeht. Sie gehen dafür zwei verschiedene Wege.</p>
+      <div class="al-wege">
+        <div class="al-weg">
+          <h3>{a.ansatz.andere.titel}</h3>
+          <p>{a.ansatz.andere.text}{fussnoten(a.ansatz.andere).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</p>
+        </div>
+        <div class="al-weg al-weg-wir">
+          <h3>{a.ansatz.wir.titel}</h3>
+          <p>{a.ansatz.wir.text}</p>
+        </div>
+      </div>
+      <figure class="al-per">
+        <blockquote>Allein das Beobachten verändert dein Verhalten. Wer weiß, dass er jede Ausgabe notiert, überlegt automatisch zweimal. Nicht aus Zwang – sondern weil das Bewusstsein schärfer wird.</blockquote>
+        <figcaption>Per Schippl im Ratgeber <a href={u('/haushaltsbuch-fuehren')}>Haushaltsbuch führen</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- TABELLE -->
+  <section id="tabelle" style="background:var(--gv-surface); border-top:1px solid var(--gv-border); border-bottom:1px solid var(--gv-border);">
+    <div class="gv-wrap" style="padding-top:96px; padding-bottom:96px;">
+      <div class="gv-bar"></div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">DER VERGLEICH</p>
+      <h2 class="gv-h2 al-h2" style="max-width:680px;">{WIR} und {a.name} im Überblick</h2>
+      <p class="al-lead">Punkt für Punkt nebeneinander. Die kleinen Zahlen führen zur Quelle.</p>
+      <div class="al-tabelle" role="table" aria-label={`${WIR} und ${a.name} im Vergleich`}>
+        <div class="al-kopf" role="row">
+          <div role="columnheader"></div>
+          <div role="columnheader" class="al-kopf-wir">{WIR}</div>
+          <div role="columnheader">{a.name}</div>
+        </div>
+        {a.tabelle.map((z) => (
+          <div class="al-zeile" role="row">
+            <div class="al-kriterium" role="rowheader">{z.kriterium}</div>
+            <div class="al-zelle al-zelle-wir" role="cell" data-label={WIR}>{z.wir.text}</div>
+            <div class="al-zelle" role="cell" data-label={a.name}>
+              {z.andere.text}{fussnoten(z.andere).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="al-klein" style="margin-top:24px;">Stand: {a.stand}. Preise und Funktionen können sich ändern.</p>
+    </div>
+  </section>
+
+  <!-- DETAILS -->
+  <section id="details" style="background:#fff;">
+    <div class="gv-wrap" style="padding-top:96px; padding-bottom:96px;">
+      <div class="gv-bar"></div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">UNTERSCHIEDE IM DETAIL</p>
+      <h2 class="gv-h2 al-h2" style="max-width:680px;">Was die {WIR} anders macht als {a.name}</h2>
+      <div class="al-details">
+        {a.abschnitte.map((s, i) => (
+          <article class="al-detail">
+            <div class="al-num">{i + 1}</div>
+            <div>
+              <h3>{s.titel}</h3>
+              <div class="al-paar">
+                <div>
+                  <h4>{a.name}</h4>
+                  <p>{s.andere}{(s.q ?? []).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</p>
+                </div>
+                <div class="al-paar-wir">
+                  <h4>{WIR}</h4>
+                  <p>{s.wir}</p>
+                </div>
+              </div>
+              <p class="al-fazit">{s.fazit}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FÜR WEN PASST WAS -->
+  <section id="passt" style="background:var(--gv-surface); border-top:1px solid var(--gv-border); border-bottom:1px solid var(--gv-border);">
+    <div class="gv-wrap" style="padding-top:96px; padding-bottom:96px;">
+      <div class="gv-bar"></div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">ENTSCHEIDUNGSHILFE</p>
+      <h2 class="gv-h2 al-h2" style="max-width:680px;">Für wen passt welche App?</h2>
+      <p class="al-lead">Die beste App ist die, die du nach drei Monaten noch führst. Welche das ist, hängt davon ab, was du willst.</p>
+      <div class="al-wege">
+        <div class="al-weg">
+          <h3>{a.name} passt, wenn …</h3>
+          <ul>{a.passtAndere.map((p) => <li>{p}</li>)}</ul>
+        </div>
+        <div class="al-weg al-weg-wir">
+          <h3>Die {WIR} passt, wenn …</h3>
+          <ul>{a.passtWir.map((p) => <li>{p}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SO STARTEST DU -->
+  <section style="background:#fff;">
+    <div class="gv-wrap" style="padding-top:96px; padding-bottom:96px;">
+      <div class="gv-bar"></div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">SO STARTEST DU</p>
+      <h2 class="gv-h2 al-h2" style="max-width:680px;">App auf — und los. Ohne Registrierung.</h2>
+      <p class="al-lead">Zwei Dinge eintragen. Den Rest macht die App.</p>
+      <div class="al-schritte">
+        {schritte.map((s, i) => (
+          <div class="al-schritt">
+            <div class="al-num">{i + 1}</div>
+            <h3>{s.titel}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="al-bild">
+        <img src={img.bildLogo} alt="BILD" width="700" height="743" loading="lazy" decoding="async" style="width:96px; height:auto; display:block; border-radius:12px; flex:none;" />
+        <div>
+          <h3 style="font-family:var(--font-display); font-weight:400; font-size:clamp(28px,3.6vw,40px); line-height:1; color:var(--gv-ink); margin:0 0 6px;">BILD-TESTSIEGER</h3>
+          <p style="font-family:var(--font-display); font-size:17px; letter-spacing:.06em; color:#E3000F; margin:0 0 14px;">BESTE HAUSHALTSBUCH-APP · <a href={BILD_ARTIKEL} target="_blank" rel="noopener" style="color:#E3000F; text-decoration:underline; text-underline-offset:3px;">05/2023</a></p>
+          <p style="font-size:17px; line-height:1.55; color:var(--gv-ink); margin:0;">„Sehr aufgeräumt und durchdacht.“</p>
+        </div>
+      </div>
+
+      <div class="al-stimmen">
+        {stimmen.map((b) => (
+          <figure>
+            <div class="al-sterne" aria-hidden="true">★★★★★</div>
+            <h3>{b.titel}</h3>
+            <blockquote>{b.text}</blockquote>
+          </figure>
+        ))}
+      </div>
+      <p class="al-klein" style="margin:20px 0 0;">Ein Auszug einiger App-Store-Bewertungen unserer Nutzer · 4,7 Sterne im App Store und bei Google Play</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:var(--gv-blue);">
+    <div class="gv-wrap" style="padding-top:88px; padding-bottom:88px; text-align:center;">
+      <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(34px,4.6vw,52px); line-height:1; color:#fff; margin:0 0 16px;">Probier es einfach aus</h2>
+      <p style="font-size:18px; line-height:1.6; color:#FFFFFF; margin:0 auto 32px; max-width:480px;">Lade die {WIR} und sieh, was am Monatsende wirklich übrig bleibt. Ohne Bankzugang, ohne Registrierung.</p>
+      <div style="display:flex; justify-content:center;">
+        <StoreButtons />
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:#fff;">
+    <div class="gv-wrap" style="padding-top:96px; padding-bottom:96px;">
+      <div class="gv-bar"></div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">HÄUFIGE FRAGEN</p>
+      <h2 class="gv-h2 al-h2" style="max-width:680px; margin-bottom:36px;">Fragen zur {a.name}-Alternative</h2>
+      <div class="al-faq">
+        {a.faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.frage}</summary>
+            <p>{f.antwort}</p>
+          </details>
+        ))}
+      </div>
+      <p style="margin:32px 0 0; font-size:17px; line-height:1.6; color:var(--gv-ink-soft); max-width:680px;">Mehr zur App steht auf der <a href={u('/app')} style="color:var(--gv-blue); text-decoration:underline;">App-Seite</a>. Wie du ein Haushaltsbuch sinnvoll führst, erklärt Per im Ratgeber <a href={u('/haushaltsbuch-fuehren')} style="color:var(--gv-blue); text-decoration:underline;">Haushaltsbuch führen</a>.</p>
+    </div>
+  </section>
+
+  <!-- QUELLEN -->
+  <section style="background:var(--gv-surface); border-top:1px solid var(--gv-border);">
+    <div class="gv-wrap" style="padding-top:72px; padding-bottom:88px;">
+      <h2 style="font-family:var(--font-display); font-weight:400; font-size:26px; color:var(--gv-ink); margin:0 0 14px;">Quellen und Hinweise</h2>
+      <p class="al-klein" style="max-width:760px; margin:0 0 14px;">Die Angaben zu {a.name} stammen aus den Hilfeseiten des Anbieters und aus Berichten (Stand: {a.stand}). Die Angaben zur {WIR} stammen von uns. Du hast einen Fehler gefunden? Schreib uns an <a href="mailto:mail@geldverstehen.de">mail@geldverstehen.de</a>.</p>
+      <ol class="al-quellen">
+        {a.quellen.map((q, i) => (
+          <li id={`quelle-${i + 1}`}><a href={q.url} target="_blank" rel="noopener nofollow">{q.titel}</a></li>
+        ))}
+      </ol>
+      <p class="al-klein" style="max-width:760px; margin:18px 0 0;">{a.name} ist eine Marke der {a.anbieter}. GELD VERSTEHEN steht in keiner Verbindung zu diesem Anbieter.</p>
+    </div>
+  </section>
+
+  <!-- Kanal-Kennung für die Store-Links, wie auf der App-Seite (siehe dort). -->
+  <script is:inline>
+    (function () {
+      var ERLAUBT = ['podcast', 'newsletter', 'social', 'buch', 'startseite', 'direkt'];
+      var roh = new URLSearchParams(window.location.search).get('k') || '';
+      var kanal = ERLAUBT.indexOf(roh.trim().toLowerCase()) !== -1 ? roh.trim().toLowerCase() : 'direkt';
+      var ziel = {
+        apple: 'https://apps.apple.com/de/app/id1571656912?pt=89869204&mt=8&ct=' + encodeURIComponent(kanal),
+        play:
+          'https://play.google.com/store/apps/details?id=app.onepeek&referrer=' +
+          encodeURIComponent('utm_source=' + kanal + '&utm_medium=link'),
+      };
+      document.querySelectorAll('[data-store]').forEach(function (el) {
+        var url = ziel[el.dataset.store];
+        if (url) el.href = url;
+      });
+    })();
+  </script>
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'FAQPage',
+          mainEntity: a.faq.map((f) => ({
+            '@type': 'Question',
+            name: f.frage,
+            acceptedAnswer: { '@type': 'Answer', text: f.antwort },
+          })),
+        },
+        organisation,
+      ],
+    })}
+  />
+</Base>
+
+<style>
+  .al-proto { background: var(--gv-yellow); color: #101820; font-size: 14px; line-height: 1.5; padding: 10px 0; }
+  .al-h2 { font-size: clamp(30px, 4.2vw, 48px); }
+  .al-lead { font-size: 17px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 680px; margin: 16px 0 0; }
+  .al-klein { font-size: 14px; line-height: 1.6; color: var(--gv-ink-soft); }
+  .al-klein a { color: var(--gv-blue); text-decoration: underline; }
+  section[id] { scroll-margin-top: 80px; }
+  sup { font-size: 11px; line-height: 0; margin-left: 2px; }
+  sup a { color: var(--gv-blue); text-decoration: none; font-weight: 700; padding: 0 1px; }
+
+  .al-inhalt { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 32px; }
+  .al-inhalt a { font-size: 15px; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+  .al-transparenz { margin: 0 0 32px; max-width: 760px; font-size: 14px; line-height: 1.6; color: var(--gv-ink-soft); border-left: 3px solid var(--gv-border); padding-left: 16px; }
+  .al-transparenz strong { color: var(--gv-ink); }
+  .al-kurz { border: 1px solid var(--gv-border); border-radius: 16px; padding: 32px 36px; }
+  .al-kurz h2 { font-family: var(--font-display); font-weight: 400; font-size: 28px; color: var(--gv-ink); margin: 0 0 16px; }
+  .al-kurz ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 17px; line-height: 1.55; color: var(--gv-ink); }
+
+  /* Zwei Wege / Für wen passt was */
+  .al-wege { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 44px; }
+  .al-weg { background: #fff; border: 1px solid var(--gv-border); border-radius: 16px; padding: 30px 30px 32px; }
+  .al-weg-wir { border: 2px solid var(--gv-blue); }
+  .al-weg h3 { font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1.05; color: var(--gv-ink); margin: 0 0 14px; }
+  .al-weg p { font-size: 16px; line-height: 1.65; color: var(--gv-ink); margin: 0; }
+  .al-weg ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 16px; line-height: 1.5; color: var(--gv-ink); }
+
+  .al-per { margin: 44px 0 0; max-width: 760px; border-left: 5px solid var(--gv-yellow); padding: 4px 0 4px 24px; }
+  .al-per blockquote { margin: 0; font-size: 20px; line-height: 1.55; color: var(--gv-ink); }
+  .al-per figcaption { margin-top: 12px; font-size: 14px; color: var(--gv-ink-soft); }
+  .al-per a { color: var(--gv-blue); text-decoration: underline; }
+
+  /* Tabelle */
+  .al-tabelle { background: #fff; border: 1px solid var(--gv-border); border-radius: 14px; overflow: hidden; margin-top: 40px; }
+  .al-kopf, .al-zeile { display: grid; grid-template-columns: .8fr 1fr 1fr; }
+  .al-kopf > div { padding: 16px 22px; font-family: var(--font-display); font-size: 22px; line-height: 1.05; color: var(--gv-ink); background: var(--gv-surface); }
+  .al-kopf .al-kopf-wir { background: var(--gv-blue); color: #fff; }
+  .al-zeile { border-top: 1px solid var(--gv-border); }
+  .al-kriterium { padding: 18px 22px; font-size: 15px; font-weight: 700; line-height: 1.4; color: var(--gv-ink); }
+  .al-zelle { padding: 18px 22px; font-size: 15px; line-height: 1.55; color: var(--gv-ink); }
+  .al-zelle-wir { background: #F4F8FC; }
+
+  /* Details */
+  .al-details { display: grid; gap: 56px; margin-top: 56px; }
+  .al-detail { display: grid; grid-template-columns: 72px 1fr; gap: 20px; }
+  .al-num { font-family: var(--font-display); font-size: 64px; line-height: .8; color: var(--gv-yellow); }
+  .al-detail h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.05; color: var(--gv-ink); margin: 0 0 20px; }
+  .al-paar { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .al-paar > div { border: 1px solid var(--gv-border); border-radius: 14px; padding: 22px 24px 24px; }
+  .al-paar .al-paar-wir { border: 2px solid var(--gv-blue); }
+  .al-paar h4 { font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gv-ink-soft); margin: 0 0 10px; }
+  .al-paar-wir h4 { color: var(--gv-blue); }
+  .al-paar p { font-size: 16px; line-height: 1.65; color: var(--gv-ink); margin: 0; }
+  .al-fazit { margin: 18px 0 0; font-size: 16px; line-height: 1.6; font-weight: 700; color: var(--gv-ink); }
+
+  /* Schritte */
+  .al-schritte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+  .al-schritt { border: 1px solid var(--gv-border); border-radius: 16px; padding: 28px 26px 30px; }
+  .al-schritt h3 { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.05; color: var(--gv-ink); margin: 20px 0 10px; }
+  .al-schritt p { font-size: 15px; line-height: 1.65; color: var(--gv-ink-soft); margin: 0; }
+
+  .al-bild { display: flex; gap: 32px; align-items: center; background: var(--gv-surface); border: 1px solid var(--gv-border); border-radius: 14px; padding: 36px; margin-top: 64px; }
+  .al-stimmen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; align-items: start; }
+  .al-stimmen figure { margin: 0; background: #fff; border: 1px solid var(--gv-border); border-radius: 18px; padding: 28px 26px 30px; }
+  .al-sterne { letter-spacing: .14em; font-size: 13px; color: #F5B301; }
+  .al-stimmen h3 { font-family: var(--font-display); font-weight: 400; font-size: 23px; line-height: 1.05; color: var(--gv-ink); margin: 12px 0 10px; }
+  .al-stimmen blockquote { font-size: 15px; line-height: 1.65; color: var(--gv-ink-soft); margin: 0; }
+
+  /* FAQ */
+  .al-faq details { border-bottom: 1px solid var(--gv-border); }
+  .al-faq summary {
+    cursor: pointer; font-family: var(--font-display); font-weight: 400; font-size: 19px;
+    color: var(--gv-ink); padding: 22px 0; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .al-faq summary::-webkit-details-marker { display: none; }
+  .al-faq summary::after { content: "+"; flex: none; font-size: 24px; color: var(--gv-blue); transition: transform .15s ease; }
+  .al-faq details[open] summary::after { transform: rotate(45deg); }
+  .al-faq p { margin: 0 0 26px; font-size: 15px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 760px; }
+
+  .al-quellen { font-size: 14px; line-height: 1.8; color: var(--gv-ink-soft); margin: 0; padding-left: 22px; }
+  .al-quellen a { color: var(--gv-blue); text-decoration: underline; overflow-wrap: anywhere; }
+  .al-quellen li:target { background: #FFF6CC; }
+
+  @media (max-width: 860px) {
+    .gv-split { grid-template-columns: 1fr !important; gap: 36px !important; }
+    .gv-split > * { min-width: 0; }
+    .al-wege, .al-paar, .al-schritte, .al-stimmen { grid-template-columns: 1fr; }
+    .al-kurz { padding: 26px 22px; }
+    .al-detail { grid-template-columns: 1fr; gap: 12px; }
+    .al-bild { flex-direction: column; align-items: flex-start; padding: 28px; gap: 24px; }
+
+    /* Tabelle wird zu Blöcken: Kriterium als Überschrift, beide Apps darunter */
+    .al-kopf { display: none; }
+    .al-zeile { grid-template-columns: 1fr; }
+    .al-kriterium { background: var(--gv-surface); padding: 12px 18px; }
+    .al-zelle { padding: 14px 18px; }
+    .al-zelle::before {
+      content: attr(data-label); display: block; margin-bottom: 4px;
+      font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gv-ink-soft);
+    }
+    .al-zelle-wir::before { color: var(--gv-blue); }
+  }
+</style>
