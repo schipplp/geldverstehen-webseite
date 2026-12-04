@@ -70,11 +70,11 @@ const charts = [
       </div>
       <div class="st-kopf-bilder">
         <figure class="st-foto st-f1">
-          <img src={f('dreh-oben')} alt="Drehtag im Büro: Fernsehteam mit Kamera, Tonangel und Scheinwerfern am Besprechungstisch, von oben fotografiert" width="1400" height="1050" decoding="async" fetchpriority="high" />
+          <img src={f('hero-kamera')} alt="Drehtag im Büro: Die Kamera filmt Per Schippl am Laptop, auf dem Tisch Bücher und Kassenzettel" width="1400" height="1050" decoding="async" fetchpriority="high" />
           <figcaption>Drehtag bei uns im Lambertihof.</figcaption>
         </figure>
         <figure class="st-foto st-f2">
-          <img src={f('dreh-interview')} alt="Per Schippl beim Interview für stern TV" width="1050" height="1400" decoding="async" />
+          <img src={f('hero-per')} alt="Per Schippl beim Interview für stern TV" width="1400" height="1050" decoding="async" />
         </figure>
       </div>
     </div>
@@ -112,20 +112,20 @@ const charts = [
       <h2 class="st-h2">Der Drehtag</h2>
       <div class="st-spalten">
         <p class="st-text">Das Team kam zu uns ins Büro im Lambertihof in Oldenburg: Kamera, Ton, Licht und eine Redakteurin. Aus unserem Besprechungsraum wurde für einen Tag ein kleines Studio.</p>
-        <p class="st-text">Auf dem Tisch lagen das Buch, ein Haufen Kassenzettel und alte Haushaltsbücher aus Papier. Gedreht wurde am Laptop, am Fenster, am Telefon. Und natürlich mit der App in der Hand.</p>
+        <p class="st-text">Auf dem Tisch lagen das Buch, ein Haufen Kassenzettel und alte Haushaltsbücher aus Papier. Gedreht wurde am Laptop, am Fenster, am Telefon. Dazu ein langes Interview.</p>
       </div>
       <div class="st-galerie">
-        <figure class="st-g-gross"><img src={f('dreh-licht')} alt="Die Kamera filmt Per Schippl am Laptop, davor Bücher und Kassenzettel, links ein großer Scheinwerfer" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
-        <figure><img src={f('dreh-telefon')} alt="Ein Kameramann filmt Per Schippl, der am Fenster telefoniert" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
+        <figure class="st-g-gross"><img src={f('g-interview')} alt="Interview am Besprechungstisch: Die Kamera ist auf Per Schippl gerichtet" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
+        <figure><img src={f('g-oben')} alt="Blick von oben: Per Schippl am Laptop, daneben das Buch GELD VERSTEHEN, im Kameramonitor die App" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
+        <figure><img src={f('g-lesen')} alt="Per Schippl liest am Fenster im Buch, der Kameramann filmt aus der Hocke" width="1050" height="1400" loading="lazy" decoding="async" /></figure>
+        <figure><img src={f('g-team')} alt="Kameramann und Redakteurin filmen, wie Per Schippl in alten Haushaltsbüchern blättert" width="1050" height="1400" loading="lazy" decoding="async" /></figure>
         <figure><img src={f('dreh-tisch')} alt="Der Tisch beim Dreh: das Buch GELD VERSTEHEN, Kassenzettel, alte Haushaltsbücher, Laptop und die Kamera" width="1050" height="1400" loading="lazy" decoding="async" /></figure>
-        <figure><img src={f('dreh-buch')} alt="Per Schippl blättert am Fenster im Buch, der Kameramann filmt aus der Hocke" width="1050" height="1400" loading="lazy" decoding="async" /></figure>
-        <figure><img src={f('dreh-gitter')} alt="Das Fernsehteam beim Dreh im Büro, durch eine Gitterwand fotografiert" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
-        <figure><img src={f('dreh-fenster')} alt="Das Fernsehteam filmt von hinten, wie Per Schippl am Fenster telefoniert" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
-        <figure><img src={f('dreh-weit')} alt="Blick von oben auf den Dreh am Besprechungstisch" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
+        <figure><img src={f('g-raum')} alt="Blick von oben auf den Dreh: Team mit Kamera und Tonangel rund um den Besprechungstisch" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
+        <figure><img src={f('g-weit')} alt="Der Besprechungsraum als Fernsehset: Scheinwerfer, Kamera, Tonangel, am Tisch Per Schippl" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
       </div>
       <h3 class="st-h3">Und dann raus auf den Markt</h3>
       <p class="st-text" style="max-width:680px;">Ein großer Teil ist draußen entstanden: unten im Lambertihof und auf dem Markt vor der Tür.</p>
-      {!LIVE && <p class="st-luecke">Hier fehlen noch die Fotos aus dem Lambertihof-Flur und vom Markt. Sie liegen im Drive-Ordner, an den wir noch nicht herankommen.</p>}
+      {!LIVE && <p class="st-luecke">Hier fehlen noch die Fotos aus dem Lambertihof-Flur und vom Markt. Im Drive-Ordner liegen nur Fotos aus dem Büro.</p>}
     </div>
   </section>
 
@@ -163,7 +163,7 @@ const charts = [
           <figcaption>Per im Beitrag.</figcaption>
         </figure>
       </div>
-      <p class="st-klein" style="margin-top:18px;">Alle vier Bilder haben wir am Sendeabend zu Hause vom Fernseher abfotografiert.</p>
+      <p class="st-klein" style="margin-top:18px;">Die Bilder haben uns Bekannte am Sendeabend geschickt, vom Fernseher abfotografiert.</p>
     </div>
   </section>
 
@@ -287,7 +287,7 @@ const charts = [
   .st-f1 figcaption { text-align: right; }
   .st-foto figcaption { font-size: 13px; line-height: 1.4; color: var(--gv-ink); padding: 9px 2px 11px; }
   .st-f1 { transform: rotate(2deg); z-index: 1; }
-  .st-f2 { transform: rotate(-4deg); width: 34%; justify-self: start; margin: -150px 0 0 -26px; z-index: 2; padding-bottom: 10px; }
+  .st-f2 { transform: rotate(-4deg); width: 46%; justify-self: start; margin: -70px 0 0 -30px; z-index: 2; padding-bottom: 10px; }
   .st-f4 { transform: rotate(-1.2deg); }
   .st-f5 { transform: rotate(1.5deg); }
   .st-f6 { transform: rotate(-1.5deg); }
