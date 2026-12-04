@@ -82,10 +82,11 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
       <h1 class="al-h1">{a.name} <span>oder</span> {WIR}?</h1>
       <p class="al-sub">{a.lead}</p>
 
-      <div class="al-duell">
-        <div class="al-karte">
+      <!-- Eine Tafel statt vieler Kacheln: oben die zwei Wege als Zeichnung, darunter vier Zeilen im Direktvergleich -->
+      <div class="al-tafel">
+        <div class="al-buehne" aria-hidden="true">
           <!-- Schema, kein Screenshot: Umsätze laufen von der Bank in die App -->
-          <div class="al-bild" aria-hidden="true">
+          <div class="al-bild">
             <span class="al-bild-quelle" set:html={svg('bank')} />
             <span class="al-bild-pfeil"><i></i><i></i><i></i></span>
             <span class="al-handy">
@@ -96,13 +97,9 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
               <span class="al-posten"><b style="width:38%"></b><em></em></span>
             </span>
           </div>
-          <h2>{a.name}</h2>
-          <p>{a.duell.andere.satz}{fussnoten(a.duell.andere).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</p>
-        </div>
-        <div class="al-vs" aria-hidden="true">VS</div>
-        <div class="al-karte al-karte-wir">
+          <div class="al-vs">VS</div>
           <!-- Schema: Du tippst den Betrag selbst ein -->
-          <div class="al-bild" aria-hidden="true">
+          <div class="al-bild">
             <span class="al-handy al-handy-wir">
               <span class="al-handy-kopf"></span>
               <span class="al-betrag"></span>
@@ -110,22 +107,28 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
               <span class="al-plus">+</span>
             </span>
           </div>
-          <h2>{WIR}<span class="al-tag">Unsere App</span></h2>
-          <p>{a.duell.wir.satz}</p>
         </div>
-      </div>
 
-      <div class="al-blick">
-        {a.blick.map((k) => (
-          <div class="al-kachel">
-            <span class="al-kachel-icon" set:html={svg(k.icon)} />
-            <h3>{k.frage}</h3>
-            <dl>
-              <div><dt>{a.name}</dt><dd>{k.andere}{fussnoten(k).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</dd></div>
-              <div class="al-kachel-wir"><dt>{WIR}</dt><dd>{k.wir}</dd></div>
-            </dl>
+        <div class="al-namen">
+          <div>
+            <h2>{a.name}</h2>
+            <p>{a.duell.andere.satz}{fussnoten(a.duell.andere).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</p>
           </div>
-        ))}
+          <div class="al-namen-wir">
+            <h2>{WIR}</h2>
+            <p>{a.duell.wir.satz}</p>
+          </div>
+        </div>
+
+        <dl class="al-werte">
+          {a.blick.map((k) => (
+            <div class="al-wert">
+              <dt><span set:html={svg(k.icon)} />{k.frage}</dt>
+              <dd data-label={a.name}>{k.andere}{fussnoten(k).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</dd>
+              <dd class="al-wert-wir" data-label={WIR}>{k.wir}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
       <p class="al-transparenz"><strong>Transparenz:</strong> Dieser Vergleich stammt von GELD VERSTEHEN, eine der beiden Apps ist unsere. Deshalb gibt es keine Noten — nur Punkte, die du nachprüfen kannst.</p>
     </div>
@@ -459,61 +462,58 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
   .al-lead { font-size: 17px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 640px; margin: 14px 0 0; }
   .al-h3 { font-family: var(--font-display); font-weight: 400; font-size: 28px; color: var(--gv-ink); margin: 56px 0 0; }
 
-  /* Kopf: zwei weiße Karten mit VS */
-  .al-duell { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 48px; position: relative; }
-  .al-vs { position: absolute; left: 50%; top: 78px; z-index: 2; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; background: var(--gv-yellow); color: var(--gv-ink); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 28px; line-height: 1; box-shadow: 0 0 0 6px var(--gv-blue); }
-  .al-karte { background: #fff; border-radius: 16px; padding: 0 30px 30px; height: 100%; overflow: hidden; }
-  .al-karte h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.02; color: var(--gv-ink); margin: 26px 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  .al-karte p { font-size: 17px; line-height: 1.5; color: var(--gv-ink); margin: 0; }
-  .al-tag { background: var(--gv-blue); color: #fff; font-family: var(--font-body); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; }
+  /* Kopf: eine Tafel — Bühne mit zwei Zeichnungen, Namen, vier Vergleichszeilen */
+  .al-tafel { background: #fff; border-radius: 20px; overflow: hidden; margin-top: 48px; box-shadow: 0 24px 60px rgba(8,30,56,.22); }
+  .al-buehne { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 280px; background: linear-gradient(102deg, var(--gv-surface) 0 50%, #DCEAF7 50% 100%); }
+  .al-vs { position: absolute; left: 50%; top: 50%; z-index: 2; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: var(--gv-yellow); color: var(--gv-ink); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 32px; line-height: 1; box-shadow: 0 0 0 8px #fff; }
+  .al-namen { display: grid; grid-template-columns: 1fr 1fr; }
+  .al-namen > div { padding: 28px 40px 30px; text-align: center; }
+  .al-namen h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; color: var(--gv-ink); margin: 0 0 8px; }
+  .al-namen p { font-size: 17px; line-height: 1.5; color: var(--gv-ink-soft); margin: 0; }
+  .al-namen-wir h2 { color: var(--gv-blue); }
+  .al-werte { margin: 0; padding: 0 40px 16px; }
+  .al-wert { display: grid; grid-template-columns: 1fr 250px 1fr; align-items: center; gap: 20px; padding: 16px 0; border-top: 1px solid var(--gv-border); }
+  .al-wert dt { grid-column: 2; grid-row: 1; display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--gv-surface); border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 700; color: var(--gv-ink); }
+  .al-wert dt span { display: flex; color: var(--gv-blue); }
+  .al-wert dt :global(svg) { width: 20px; height: 20px; }
+  .al-wert dd { grid-row: 1; margin: 0; font-family: var(--font-display); font-size: clamp(26px, 3vw, 36px); line-height: 1.05; color: var(--gv-ink); text-align: center; }
+  .al-wert dd:nth-of-type(1) { grid-column: 1; }
+  .al-wert .al-wert-wir { grid-column: 3; color: var(--gv-blue); }
   .al-transparenz { margin: 32px auto 0; max-width: 680px; text-align: center; font-size: 14px; line-height: 1.6; color: #fff; }
 
   /* Schemazeichnungen in den Kopfkarten (ruhig bewegt, außer bei „weniger Bewegung“) */
-  .al-bild { height: 220px; margin: 0 -30px; background: var(--gv-surface); display: flex; align-items: flex-end; justify-content: center; gap: 16px; padding-top: 30px; }
-  .al-karte-wir .al-bild { background: #E6F0F9; }
-  .al-handy { width: 144px; height: 190px; background: #fff; border: 3px solid var(--gv-ink-soft); border-bottom: 0; border-radius: 22px 22px 0 0; padding: 13px 13px 0; display: flex; flex-direction: column; gap: 10px; position: relative; }
+  .al-bild { display: flex; align-items: flex-end; justify-content: center; gap: 18px; padding-top: 44px; }
+  .al-handy { width: 170px; height: 236px; background: #fff; border: 3px solid var(--gv-ink-soft); border-bottom: 0; border-radius: 22px 22px 0 0; padding: 13px 13px 0; display: flex; flex-direction: column; gap: 10px; position: relative; }
   .al-handy-wir { border-color: var(--gv-blue); }
   .al-handy-kopf { width: 36px; height: 5px; border-radius: 3px; background: var(--gv-border); align-self: center; margin-bottom: 3px; }
-  .al-posten { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 24px; background: var(--gv-surface); border-radius: 7px; padding: 0 9px; animation: al-rein 5s ease-out infinite; }
+  .al-posten { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 30px; background: var(--gv-surface); border-radius: 7px; padding: 0 9px; animation: al-rein 5s ease-out infinite; }
   .al-posten:nth-child(3) { animation-delay: .35s; }
   .al-posten:nth-child(4) { animation-delay: .7s; }
   .al-posten:nth-child(5) { animation-delay: 1.05s; }
   @keyframes al-rein { 0% { opacity: 0; transform: translateX(-18px); } 10%, 100% { opacity: 1; transform: none; } }
   .al-posten b { display: block; width: 54%; height: 6px; border-radius: 3px; background: var(--gv-ink-soft); opacity: .7; }
   .al-posten em { display: block; width: 22px; height: 6px; border-radius: 3px; background: var(--gv-border); }
-  .al-bild-quelle { align-self: center; width: 60px; height: 60px; border-radius: 16px; background: #fff; border: 1px solid var(--gv-border); color: var(--gv-ink); display: flex; align-items: center; justify-content: center; }
+  .al-bild-quelle { align-self: center; width: 68px; height: 68px; border-radius: 16px; background: #fff; border: 1px solid var(--gv-border); color: var(--gv-ink); display: flex; align-items: center; justify-content: center; }
   .al-bild-pfeil { align-self: center; display: flex; gap: 6px; }
   .al-bild-pfeil i { width: 8px; height: 8px; border-radius: 50%; background: var(--gv-ink-soft); animation: al-punkt 1.6s ease-in-out infinite; }
   .al-bild-pfeil i:nth-child(2) { animation-delay: .25s; }
   .al-bild-pfeil i:nth-child(3) { animation-delay: .5s; }
   @keyframes al-punkt { 0%, 100% { opacity: .25; } 40% { opacity: 1; } }
-  .al-betrag { height: 30px; border-radius: 7px; background: #E6F0F9; position: relative; overflow: hidden; }
-  .al-betrag::after { content: ""; position: absolute; right: 10px; top: 11px; width: 52px; height: 8px; border-radius: 4px; background: var(--gv-blue); transform-origin: right; animation: al-betrag 4s steps(4) infinite; }
+  .al-betrag { height: 38px; border-radius: 7px; background: #E6F0F9; position: relative; overflow: hidden; }
+  .al-betrag::after { content: ""; position: absolute; right: 12px; top: 14px; width: 60px; height: 10px; border-radius: 4px; background: var(--gv-blue); transform-origin: right; animation: al-betrag 4s steps(4) infinite; }
   @keyframes al-betrag { 0% { transform: scaleX(.1); } 60%, 100% { transform: scaleX(1); } }
   .al-tasten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-  .al-tasten i { height: 24px; border-radius: 7px; background: var(--gv-surface); animation: al-taste 4s linear infinite; }
+  .al-tasten i { height: 32px; border-radius: 7px; background: var(--gv-surface); animation: al-taste 4s linear infinite; }
   .al-tasten i:nth-child(5) { animation-delay: 0s; }
   .al-tasten i:nth-child(1) { animation-delay: .6s; }
   .al-tasten i:nth-child(9) { animation-delay: 1.2s; }
   .al-tasten i:nth-child(3) { animation-delay: 1.8s; }
   .al-tasten i:nth-child(2), .al-tasten i:nth-child(4), .al-tasten i:nth-child(6), .al-tasten i:nth-child(7), .al-tasten i:nth-child(8) { animation: none; }
   @keyframes al-taste { 0%, 10%, 100% { background: var(--gv-surface); } 4% { background: #BCD6EE; } }
-  .al-plus { position: absolute; right: -20px; bottom: 28px; width: 46px; height: 46px; border-radius: 50%; background: var(--gv-yellow); color: var(--gv-ink); font-family: var(--font-body); font-weight: 700; font-size: 26px; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 18px rgba(16,32,56,.18); }
+  .al-plus { position: absolute; right: -26px; bottom: 34px; width: 56px; height: 56px; border-radius: 50%; background: var(--gv-yellow); color: var(--gv-ink); font-family: var(--font-body); font-weight: 700; font-size: 26px; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 18px rgba(16,32,56,.18); }
   @media (prefers-reduced-motion: reduce) {
     .al-posten, .al-bild-pfeil i, .al-betrag::after, .al-tasten i { animation: none; }
   }
-
-  /* Auf einen Blick */
-  .al-blick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 20px; }
-  .al-kachel { background: #fff; border-radius: 16px; padding: 22px 22px 20px; }
-  .al-kachel-icon { display: flex; width: 44px; height: 44px; border-radius: 12px; background: #E6F0F9; color: var(--gv-blue); align-items: center; justify-content: center; }
-  .al-kachel h3 { font-family: var(--font-body); font-size: 14px; font-weight: 700; color: var(--gv-ink-soft); margin: 14px 0 12px; }
-  .al-kachel dl { margin: 0; display: grid; }
-  .al-kachel dl > div { display: grid; gap: 1px; padding: 10px 0; border-top: 1px solid var(--gv-border); }
-  .al-kachel dl > div:last-child { padding-bottom: 0; }
-  .al-kachel dt { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gv-ink-soft); }
-  .al-kachel dd { margin: 0; font-family: var(--font-display); font-size: 26px; line-height: 1.1; color: var(--gv-ink); }
-  .al-kachel-wir dt, .al-kachel-wir dd { color: var(--gv-blue); }
 
   /* Schaubild: drei Stationen mit Pfeilen */
   .al-wege { display: grid; gap: 20px; margin-top: 40px; }
@@ -662,17 +662,33 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
   @media (max-width: 860px) {
     .gv-split { grid-template-columns: 1fr !important; gap: 36px !important; }
     .gv-split > * { min-width: 0; }
-    .al-duell { grid-template-columns: 1fr; gap: 44px; }
-    .al-vs { position: static; margin: 0 auto; grid-row: 2; margin-block: -34px; box-shadow: none; }
+    .al-buehne { height: 190px; }
+    .al-bild { padding-top: 28px; gap: 8px; }
+    .al-handy { width: 104px; height: 150px; padding: 9px 9px 0; gap: 7px; border-radius: 16px 16px 0 0; }
+    .al-posten { height: 20px; }
+    .al-tasten { gap: 5px; }
+    .al-tasten i { height: 20px; }
+    .al-betrag { height: 24px; }
+    .al-betrag::after { top: 8px; width: 36px; height: 8px; }
+    .al-plus { width: 38px; height: 38px; right: -14px; bottom: 16px; font-size: 22px; }
+    .al-bild-quelle { width: 38px; height: 38px; border-radius: 10px; }
+    .al-bild-pfeil { display: none; }
+    .al-vs { width: 52px; height: 52px; margin: -26px 0 0 -26px; font-size: 24px; box-shadow: 0 0 0 5px #fff; }
+    .al-namen > div { padding: 20px 12px 22px; }
+    .al-namen h2 { font-size: 27px; text-wrap: balance; }
+    .al-namen p { font-size: 14px; }
+    .al-werte { padding: 0 16px 8px; }
+    .al-wert { grid-template-columns: 1fr 1fr; gap: 10px 12px; padding: 14px 0 16px; }
+    .al-wert dt { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
+    .al-wert dd { grid-row: 2; }
+    .al-wert dd:nth-of-type(1) { grid-column: 1; }
+    .al-wert .al-wert-wir { grid-column: 2; }
     .al-truempfe, .al-zeigen { grid-template-columns: 1fr; }
     .al-zeig { grid-template-columns: 110px 1fr; gap: 18px; padding: 26px 20px 0; }
     .al-zeig img { width: 110px; }
     .al-trumpf-feld { padding: 24px 18px; }
     .al-waage-seite b { font-size: 52px !important; }
     .al-blick { grid-template-columns: 1fr 1fr; gap: 12px; }
-    .al-blick { gap: 12px; }
-    .al-kachel { padding: 18px 16px; }
-    .al-kachel dd { font-size: 22px; }
     .al-alltag, .al-braucht, .al-kosten, .al-wahl { grid-template-columns: 1fr; }
     .al-ergebnis { position: static; padding: 20px 20px 22px; }
     .al-waage-seite b { font-size: 44px; }
