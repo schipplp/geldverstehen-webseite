@@ -892,12 +892,10 @@ export const alternativen: Alternative[] = [
     anbieter: 'Priotecs IT GmbH',
     stand: 'Dezember 2026',
     standIso: '2026-12-04',
-    // TODO(Per): Vor dem Livegang Texte freigeben (neu geschrieben, nicht aus
-    // dem Designpaket). Die MoneyControl-Angaben sind am 04.12.2026 am
-    // deutschen App-Store-Eintrag und an primoco.me geprüft. Nicht belegt und
-    // deshalb nicht behauptet: ob die App ohne Registrierung startet.
-    // Danach `live: true` setzen.
-    live: false,
+    // Die MoneyControl-Angaben sind am 04.12.2026 am deutschen App-Store-Eintrag
+    // und an primoco.me geprüft. Nicht belegt und deshalb nicht behauptet: ob
+    // die App ohne Registrierung startet.
+    live: true,
     title: 'MoneyControl-Alternative kostenlos im Vergleich',
     description:
       'MoneyControl-Alternative gesucht? MoneyControl und GELD VERSTEHEN im direkten Vergleich: Kosten, Buchungsgrenze, Teilen und Funktionen nebeneinander.',
