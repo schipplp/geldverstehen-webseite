@@ -48,6 +48,8 @@ const HUB = '/haushaltsbuch-apps-vergleich';
 // App-Icons aus dem App Store (public/app-icons). Neben dem Namen rein dekorativ (alt="").
 const bild = (slug: string) => u(`/app-icons/${slug}.webp`);
 const ICON_WIR = bild('geld-verstehen');
+// Tragen beide Apps von Hand ein, entfällt das Schaubild.
+const gleicherWeg = a.weg.andere.join() === a.weg.wir.join();
 const ICON_ANDERE = bild(a.icon);
 const weitere = alternativen.filter((x) => x.live && x.slug !== a.slug);
 const seite = new URL(`/${a.slug}/`, Astro.site).href;
@@ -133,22 +135,31 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
         <ul>{a.kurz.map((k) => <li>{k}</li>)}</ul>
       </div>
       <div class="gv-bar"></div>
-      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">DER GRUNDUNTERSCHIED</p>
-      <h2 class="gv-h2 al-h2">So kommen die Zahlen in die App</h2>
-      <div class="al-wege">
-        {[{ n: a.name, w: a.weg.andere, wir: false }, { n: WIR, w: a.weg.wir, wir: true }].map((r) => (
-          <div class:list={['al-weg', r.wir && 'al-weg-wir']}>
-            <div class="al-weg-name"><img class="al-icon" src={r.wir ? ICON_WIR : ICON_ANDERE} alt="" width="36" height="36" loading="lazy" decoding="async" />{r.n}</div>
-            <ol>
-              {r.w.map((schritt, i) => (
-                <li class:list={[i === 1 && 'al-weg-mitte']}>{schritt}</li>
-              ))}
-            </ol>
+      {gleicherWeg ? (
+        <Fragment>
+          <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">DER UNTERSCHIED</p>
+          <h2 class="gv-h2 al-h2">Gleicher Ansatz, andere Regeln</h2>
+        </Fragment>
+      ) : (
+        <Fragment>
+          <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">DER GRUNDUNTERSCHIED</p>
+          <h2 class="gv-h2 al-h2">So kommen die Zahlen in die App</h2>
+          <div class="al-wege">
+            {[{ n: a.name, w: a.weg.andere, wir: false }, { n: WIR, w: a.weg.wir, wir: true }].map((r) => (
+              <div class:list={['al-weg', r.wir && 'al-weg-wir']}>
+                <div class="al-weg-name"><img class="al-icon" src={r.wir ? ICON_WIR : ICON_ANDERE} alt="" width="36" height="36" loading="lazy" decoding="async" />{r.n}</div>
+                <ol>
+                  {r.w.map((schritt, i) => (
+                    <li class:list={[i === 1 && 'al-weg-mitte']}>{schritt}</li>
+                  ))}
+                </ol>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </Fragment>
+      )}
 
-      <h3 class="al-h3">Und im Alltag?</h3>
+      <h3 class="al-h3" style={gleicherWeg ? "margin-top:28px;" : undefined}>{gleicherWeg ? "Zwei Fälle aus dem Alltag" : "Und im Alltag?"}</h3>
       <div class="al-alltag">
         {a.alltag.map((f) => (
           <div class="al-fall">
