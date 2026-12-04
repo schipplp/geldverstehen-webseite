@@ -29,6 +29,8 @@ const direktZu = (name: string) => {
   return d ? `/${d.slug}` : null;
 };
 const WIR = 'GELD VERSTEHEN App';
+// Eine Liste, alphabetisch.
+const liste = [...alleApps].sort((a, b) => a.name.localeCompare(b.name, 'de'));
 const seite = new URL('/haushaltsbuch-apps-vergleich/', Astro.site).href;
 
 // Linien-Icons (24er-Raster, erben die Textfarbe).
@@ -63,23 +65,15 @@ const svg = (n: string) =>
     <div class="gv-wrap" style="padding-top:56px; padding-bottom:88px;">
       <h2 class="gv-h2 vg-h2" style="margin-bottom:20px;">{alleApps.length} Apps in der Übersicht</h2>
 
-      <div class="vg-filter" role="group" aria-label="Nach Ansatz filtern">
-        <button type="button" data-filter="alle" aria-pressed="true">Alle ({alleApps.length})</button>
-        {gruppen.map((g) => (
-          <button type="button" data-filter={slug(g.name)} aria-pressed="false">{g.name} ({g.apps.length})</button>
-        ))}
-      </div>
-
-      <div class="vg-legende" aria-hidden="true">
+      <div class="vg-legende" aria-hidden="true" style="margin-bottom:24px;">
         <span><i class="vg-chip vg-ja">✓</i> Ja</span>
         <span><i class="vg-chip vg-teils">~</i> Teilweise</span>
         <span><i class="vg-chip vg-nein">✕</i> Nein</span>
         <span><i class="vg-chip vg-offen">–</i> Keine Angabe</span>
       </div>
 
-      {gruppen.map((g) => (
-        <div class="vg-gruppe" id={`gruppe-${slug(g.name)}`} data-gruppe={slug(g.name)}>
-          <h3 class="vg-gruppe-h"><span class="vg-gruppe-icon" set:html={svg(g.icon)} />{g.name} <small>{g.apps.length} Apps</small></h3>
+      <div>
+        <div>
           <div class="vg-tabelle">
             <div class="vg-kopf" aria-hidden="true">
               <div>App</div>
@@ -89,7 +83,7 @@ const svg = (n: string) =>
               <div>Vollversion</div>
               <div></div>
             </div>
-            {g.apps.map((a) => (
+            {liste.map((a) => (
               <details class:list={['vg-app-d', a.wir && 'vg-app-wir']}>
                 <summary class="vg-zeile">
                   <div class="vg-app">
@@ -97,7 +91,6 @@ const svg = (n: string) =>
                     <span class="vg-app-text">
                     <strong>{a.name}</strong>
                     {a.wir && <span class="vg-tag">Unsere App</span>}
-                    {direktZu(a.name) && <span class="vg-tag vg-tag-hell">Direkter Vergleich</span>}
                     </span>
                   </div>
                   {[
@@ -116,7 +109,7 @@ const svg = (n: string) =>
                   <span class="vg-auf" aria-hidden="true"></span>
                 </summary>
                 <div class="vg-mehr">
-                  <p><b>Passt, wenn</b> {a.passt}</p>
+                  <p><b>Ansatz:</b> {a.ansatz}. <b>Passt, wenn</b> {a.passt}</p>
                   <ul>{a.wissen.map((w) => <li>{w}</li>)}</ul>
                   <div class="vg-mehr-links">
                     {direktZu(a.name) && <a class="vg-mehr-direkt" href={u(direktZu(a.name)!)}>{a.name} und {WIR} im direkten Vergleich</a>}
@@ -131,7 +124,7 @@ const svg = (n: string) =>
             ))}
           </div>
         </div>
-      ))}
+      </div>
       <p class="vg-klein" style="margin:28px 0 0; max-width:760px;">Tipp auf eine App für mehr. Stand: {STAND}. Die Angaben stammen aus den Store-Einträgen, von den Anbietern und aus Fachberichten; Preise und Funktionen können sich ändern. „Teilweise“ heißt: Es gibt eine spürbare Einschränkung. „Keine Angabe“ heißt: Dazu haben wir keine belastbare Angabe gefunden.</p>
 
       <!-- Kurzantwort: drei Sätze für eilige Leser, Suchmaschinen und KI-Systeme -->
@@ -223,29 +216,6 @@ const svg = (n: string) =>
   </section>
 
   <!-- Filter der Tabelle. Ohne JavaScript sind alle Gruppen sichtbar. -->
-  <script is:inline>
-    (function () {
-      var knoepfe = document.querySelectorAll('.vg-filter button');
-      var gruppen = document.querySelectorAll('.vg-gruppe');
-      function filtern(f) {
-        knoepfe.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.filter === f ? 'true' : 'false'); });
-        gruppen.forEach(function (g) { g.hidden = f !== 'alle' && g.dataset.gruppe !== f; });
-      }
-      knoepfe.forEach(function (k) {
-        k.addEventListener('click', function () { filtern(k.dataset.filter); });
-      });
-      // Links aus der Kopf-Tafel: Gruppe einblenden, dann zur Tabelle springen.
-      document.querySelectorAll('[data-filter-link]').forEach(function (l) {
-        l.addEventListener('click', function (e) {
-          e.preventDefault();
-          filtern(l.dataset.filterLink);
-          document.getElementById('tabelle').scrollIntoView();
-        });
-      });
-    })();
-  </script>
-
-  <!-- Kanal-Kennung für die Store-Links, wie auf der App-Seite (siehe dort). -->
   <script is:inline>
     (function () {
       var ERLAUBT = ['podcast', 'newsletter', 'social', 'buch', 'startseite', 'direkt'];
