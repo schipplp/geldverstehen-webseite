@@ -365,7 +365,7 @@ export const quellen = [
 // Kurzantwort ganz oben auf der Seite — für eilige Leser, Suchmaschinen und
 // KI-Systeme, die eine Antwort in zwei, drei Sätzen suchen.
 export const kurz = [
-  'Es gibt drei Arten von Haushaltsbuch-Apps: selbst eintragen, mit Bankanbindung und mit fester Budget-Methode.',
+  'Haushaltsbuch-Apps unterscheiden sich vor allem darin, wie die Zahlen hineinkommen: selbst eintragen, per Bankanbindung oder mit fester Budget-Methode.',
   'Die beste App ist die, die du nach drei Monaten noch führst — nicht die mit den meisten Funktionen.',
   'Preise reichen von kostenlos über Einmalkäufe für wenige Euro bis zu Abos mit rund 119 € im Jahr.',
 ];

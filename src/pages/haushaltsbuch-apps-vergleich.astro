@@ -50,67 +50,18 @@ const svg = (n: string) =>
   <link slot="head" rel="alternate" type="text/markdown" href={u('/haushaltsbuch-apps-vergleich.md')} title="Dieser Vergleich als Markdown" />
   <!-- KOPF: die drei Ansätze auf einer Tafel, bewusst ohne App-Werbung -->
   <div class="vg-kopf-band">
-    <div class="gv-wrap" style="padding-top:64px; padding-bottom:72px;">
+    <div class="gv-wrap" style="padding-top:56px; padding-bottom:48px;">
       <p class="gv-eyebrow-plain" style="color:var(--gv-yellow); margin:0 0 16px; text-align:center;">{alleApps.length} APPS · STAND <time datetime={STAND_ISO}>{STAND.toUpperCase()}</time></p>
       <h1 class="vg-h1">Haushaltsbuch-Apps <span>im Vergleich</span></h1>
-      <p class="vg-sub">Erst der Ansatz, dann die App: Es gibt drei Arten von Haushaltsbuch-Apps. Such dir deine aus.</p>
-
-      <div class="vg-tafel">
-        {gruppen.map((g) => (
-          <a class="vg-tafel-art" href={`#gruppe-${slug(g.name)}`} data-filter-link={slug(g.name)}>
-            <span class="vg-tafel-icon" set:html={svg(g.icon)} />
-            <span class="vg-tafel-name">{g.name}</span>
-            <span class="vg-tafel-kurz">{g.kurz}</span>
-            <span class="vg-tafel-zahl"><b>{g.apps.length}</b> Apps ansehen</span>
-          </a>
-        ))}
-      </div>
+      <p class="vg-sub">Registrierung, Bankzugang und Preis nebeneinander. Ohne Noten, ohne Sterne.</p>
       <p class="vg-transparenz"><strong>Transparenz:</strong> Dieser Vergleich stammt von GELD VERSTEHEN. Eine der Apps ist unsere eigene — sie ist als „unsere App“ gekennzeichnet. Deshalb vergeben wir keine Noten und vergleichen nur, was du nachprüfen kannst.</p>
     </div>
   </div>
 
-  <!-- DREI ANSÄTZE als Schaubild -->
-  <section id="ansaetze" style="background:#fff;">
-    <div class="gv-wrap" style="padding-top:72px; padding-bottom:88px;">
-      <!-- Kurzantwort: drei Sätze für eilige Leser, Suchmaschinen und KI-Systeme -->
-      <div class="vg-kurz" id="kurz">
-        <h2>Kurz gesagt</h2>
-        <ul>{kurz.map((k) => <li>{k}</li>)}</ul>
-      </div>
-      <div class="gv-bar"></div>
-      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">DER GRUNDUNTERSCHIED</p>
-      <h2 class="gv-h2 vg-h2">Die drei Arten von Haushaltsbuch-Apps</h2>
-      <div class="vg-wege">
-        {gruppen.map((g) => (
-          <div class="vg-weg">
-            <div class="vg-weg-kopf">
-              <h3>{g.name}</h3>
-              <p>{g.kurz}</p>
-            </div>
-            <div>
-              <ol>
-                {g.weg.map((schritt, i) => (
-                  <li class:list={[i === 1 && 'vg-weg-mitte']}>{schritt}</li>
-                ))}
-              </ol>
-              <ul class="vg-pm">
-                {g.plus.map((p) => <li class="vg-p">{p}</li>)}
-                {g.minus.map((p) => <li class="vg-m">{p}</li>)}
-              </ul>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- TABELLE: jede Zeile lässt sich aufklappen (Kurzporträt + Quelle) -->
-  <section id="tabelle" style="background:var(--gv-surface); border-top:1px solid var(--gv-border);">
-    <div class="gv-wrap" style="padding-top:88px; padding-bottom:88px;">
-      <div class="gv-bar"></div>
-      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">DER VERGLEICH</p>
-      <h2 class="gv-h2 vg-h2">{alleApps.length} Apps in der Übersicht</h2>
-      <p class="vg-lead">Sortiert nach Ansatz, innerhalb der Gruppen alphabetisch. Keine Noten, keine Sterne. Tipp auf eine App für mehr.</p>
+  <section id="tabelle" style="background:var(--gv-surface); ">
+    <div class="gv-wrap" style="padding-top:56px; padding-bottom:88px;">
+      <h2 class="gv-h2 vg-h2" style="margin-bottom:20px;">{alleApps.length} Apps in der Übersicht</h2>
 
       <div class="vg-filter" role="group" aria-label="Nach Ansatz filtern">
         <button type="button" data-filter="alle" aria-pressed="true">Alle ({alleApps.length})</button>
@@ -181,7 +132,13 @@ const svg = (n: string) =>
           </div>
         </div>
       ))}
-      <p class="vg-klein" style="margin:28px 0 0; max-width:760px;">Stand: {STAND}. Die Angaben stammen aus den Store-Einträgen, von den Anbietern und aus Fachberichten; Preise und Funktionen können sich ändern. „Teilweise“ heißt: Es gibt eine spürbare Einschränkung. „Keine Angabe“ heißt: Dazu haben wir keine belastbare Angabe gefunden.</p>
+      <p class="vg-klein" style="margin:28px 0 0; max-width:760px;">Tipp auf eine App für mehr. Stand: {STAND}. Die Angaben stammen aus den Store-Einträgen, von den Anbietern und aus Fachberichten; Preise und Funktionen können sich ändern. „Teilweise“ heißt: Es gibt eine spürbare Einschränkung. „Keine Angabe“ heißt: Dazu haben wir keine belastbare Angabe gefunden.</p>
+
+      <!-- Kurzantwort: drei Sätze für eilige Leser, Suchmaschinen und KI-Systeme -->
+      <div class="vg-kurz" id="kurz" style="margin:40px 0 0;">
+        <h2>Kurz gesagt</h2>
+        <ul>{kurz.map((k) => <li>{k}</li>)}</ul>
+      </div>
     </div>
   </section>
 
