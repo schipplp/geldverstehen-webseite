@@ -32,9 +32,6 @@ import { organisation } from '../lib/strukturdaten';
 const LIVE = false;
 const f = (n: string) => u(`/stern-tv/${n}.webp`);
 const seite = new URL('/stern-tv/', Astro.site).href;
-// Kritik zur Sendung, steht auch auf der Über-Seite. Bestätigt Datum, Moderator und Studiogast.
-const GMX =
-  'https://www.gmx.net/magazine/unterhaltung/tv-shows/stern-tv-spezial-teuer-deutschland-experte-rechnet-benzinpreis-hoffnung-36414250';
 
 // App-Store-Charts, Kategorie Finanzen (aus Pers Screenshot).
 
@@ -152,16 +149,9 @@ const GMX =
     <div class="gv-wrap st-kapitel">
       <p class="st-nr">03</p>
       <h2 class="st-h2">Die Sendung</h2>
-      <div class="st-zwei st-oben">
-        <div>
-          <p class="st-text">Dienstagabend, RTL, live. Steffen Hallaschka moderiert das stern TV Spezial „So teuer ist Deutschland!“. Es geht um steigende Preise: Tanken, Strom, Lebensmittel. Im Studio sitzt der Finanzexperte Hermann-Josef Tenhagen.</p>
-          <p class="st-text">Und es geht darum, was man selbst tun kann. Da kommen wir ins Spiel. Per erzählt, dass er seit 20 Jahren ein Haushaltsbuch führt, und zeigt, wie das mit der App geht.</p>
-          <p class="st-text"><b>Hinter dem Moderator steht unser Logo, so groß wie die ganze Studiowand.</b></p>
-        </div>
-        <blockquote class="st-zitat">
-          <p>Spartipps gibt's hingegen sehr wohl. Etwa von Per Schippl.</p>
-          <footer><a href={GMX} target="_blank" rel="noopener">GMX über die Sendung, 8. Dezember 2021</a></footer>
-        </blockquote>
+      <div class="st-spalten">
+        <p class="st-text">Dienstagabend, RTL, live. Steffen Hallaschka moderiert das stern TV Spezial „So teuer ist Deutschland!“. Es geht um steigende Preise: Tanken, Strom, Lebensmittel. Im Studio sitzt der Finanzexperte Hermann-Josef Tenhagen.</p>
+        <p class="st-text">Und es geht darum, was man selbst tun kann. Da kommen wir ins Spiel. Per erzählt, dass er seit 20 Jahren ein Haushaltsbuch führt, und zeigt, wie das mit der App geht. <b>Hinter dem Moderator steht unser Logo, so groß wie die ganze Studiowand.</b></p>
       </div>
       <div class="st-film">
         <figure class="st-film-gross"><img src={f('b-studio')} alt="Standbild aus stern TV: Moderator Steffen Hallaschka und Finanzexperte Hermann-Josef Tenhagen im Studio, hinter ihnen groß das Logo von OnePeek und der Titel So teuer ist Deutschland, Haushaltsbuch" width="1280" height="720" loading="lazy" decoding="async" /><figcaption>Unser Logo im Studio von stern TV.</figcaption></figure>
@@ -186,41 +176,59 @@ const GMX =
   </section>
 
   <!-- 4 · DIE NACHT DANACH -->
-  <section class="st-grau">
+  <section class="st-decke">
     <div class="gv-wrap st-kapitel">
-      <p class="st-nr">04</p>
-      <h2 class="st-h2">Die Nacht danach</h2>
-      <p class="st-text" style="max-width:680px;">Am Sendeabend steht der Laptop mit unseren Echtzeit-Zahlen vor dem Fernseher. Um 20:19 Uhr, kurz bevor es losgeht, zeigt er genau einen Nutzer.</p>
-      <div class="st-vn">
-        <figure class="st-vn-karte">
-          <p class="st-vn-zeit">20:19 Uhr, vor dem Beitrag</p>
-          <img src={f('vorher-laptop')} alt="Laptop mit den Echtzeit-Zahlen vor dem Fernseher: ein Nutzer in den letzten 30 Minuten" width="1024" height="768" loading="lazy" decoding="async" />
-          <p class="st-vn-zahl"><b>1</b><span>Nutzer in den letzten 30 Minuten</span></p>
+      <div class="st-decke-in">
+        <div>
+          <p class="st-nr">04</p>
+          <h2 class="st-h2">Die Nacht danach: durch die Decke</h2>
+          <p class="st-text">Der Beitrag läuft, und kurz darauf geht es los. Über Nacht laden tausende Menschen die App. So etwas hatten wir noch nie gesehen.</p>
+          <p class="st-platz2"><b>Platz 2</b><span>im App Store, Kategorie Finanzen. Vor uns nur PayPal.</span></p>
+          <p class="st-text">Für kurze Zeit stehen wir damit vor den Apps der Sparkassen und Volksbanken. Eine App, die am Tag davor kaum jemand kannte.</p>
+        </div>
+        <figure class="st-handy">
+          <img src={f('charts')} alt="Screenshot aus dem App Store um 07:42 Uhr, Charts der Kategorie Finanzen: Platz 1 PayPal, Platz 2 OnePeek, Platz 3 S-pushTAN, Platz 4 Sparkasse, Platz 5 VR SecureGo plus, Platz 6 VR Banking" width="474" height="680" loading="lazy" decoding="async" />
+          <figcaption>Unser Screenshot von damals. OnePeek ist der alte Name der App.</figcaption>
         </figure>
-        <p class="st-vn-pfeil" aria-hidden="true">→</p>
-        <div class="st-vn-karte">
-          <p class="st-vn-zeit">07:42 Uhr, im App Store</p>
-          <img class="st-charts-bild" src={f('charts')} alt="Screenshot aus dem App Store um 07:42 Uhr, Charts der Kategorie Finanzen: Platz 1 PayPal, Platz 2 OnePeek, Platz 3 S-pushTAN, Platz 4 Sparkasse, Platz 5 VR SecureGo plus, Platz 6 VR Banking" width="474" height="680" loading="lazy" decoding="async" />
-          <p class="st-vn-zahl"><b>2</b><span>Platz 2 in Finanzen, direkt hinter PayPal</span></p>
+      </div>
+      <div class="st-wellen">
+        <div>
+          <h3>Hunderte E-Mails</h3>
+          <p>Dann kam die Post. Menschen, die die App gerade zum ersten Mal ausprobiert hatten, haben uns geschrieben, was ihnen gefällt und was fehlt.</p>
+        </div>
+        <div>
+          <h3>Bewertung um Bewertung</h3>
+          <p>In den Stores kam Bewertung um Bewertung dazu. Die Leute haben die App gefeiert.</p>
+        </div>
+        <div>
+          <h3>Und RTL meldet sich</h3>
+          <p>Später kam die Rückmeldung vom Sender: Nach keinem Thema der Sendung wurde auf Social Media so viel gefragt wie nach unserer App.</p>
         </div>
       </div>
-      <div class="st-spalten" style="margin-top:56px;">
-        <p class="st-text">Über Nacht haben tausende Menschen die App geladen. So etwas hatten wir noch nie gesehen. Am Morgen stand sie in den Charts zwischen PayPal und den Apps der Sparkassen.</p>
-        <p class="st-text">Und dann kam die Post. Hunderte E-Mails von Menschen, die die App gerade zum ersten Mal ausprobiert hatten. Dazu Bewertung um Bewertung in den Stores.</p>
-      </div>
-      <p class="st-frage" style="max-width:820px;">Später hat sich auch RTL gemeldet: Nach keinem Thema der Sendung wurde auf Social Media so viel gefragt wie nach unserer App.</p>
     </div>
   </section>
 
-  <!-- 5 · WAS DARAUS WURDE -->
+  <!-- 5 · WAS WIR GELERNT HABEN -->
   <section style="background:#fff;">
-    <div class="gv-wrap st-kapitel st-schmal">
+    <div class="gv-wrap st-kapitel">
       <p class="st-nr">05</p>
-      <h2 class="st-h2">Was daraus wurde</h2>
-      <p class="st-text">Das Wertvollste an diesem Abend waren nicht die Downloads. Es waren die E-Mails.</p>
-      <p class="st-text">Die Leute haben uns ziemlich genau geschrieben, was ihnen fehlt und was die App besser machen würde. Zum ersten Mal hatten wir echtes Feedback von vielen Menschen, nicht nur von ein paar Bekannten aus dem Coaching.</p>
-      <p class="st-text">Also haben wir gelesen, sortiert und gebaut. Wunsch für Wunsch, Version für Version. Erst dadurch haben wir richtig verstanden, wohin die Reise gehen muss.</p>
-      <p class="st-frage">Der Fernsehabend hat uns keine fertige App beschert. Er hat uns die Nutzer gebracht, die sie dazu gemacht haben.</p>
+      <h2 class="st-h2">Was wir daraus gelernt haben</h2>
+      <p class="st-text" style="max-width:680px;">Das Wertvollste an diesem Abend waren nicht die Downloads. Es war das, was danach kam.</p>
+      <ol class="st-lern">
+        <li>
+          <h3>Die Idee trägt</h3>
+          <p>Vorher waren wir nicht sicher, ob viele Menschen ein Haushaltsbuch wollen, in das sie alles selbst eintragen. Danach wussten wir es.</p>
+        </li>
+        <li>
+          <h3>Die Nutzer wissen, was fehlt</h3>
+          <p>In den E-Mails stand ziemlich genau, was die App besser machen würde. Zum ersten Mal hatten wir echtes Feedback von vielen, nicht nur von ein paar Bekannten aus dem Coaching.</p>
+        </li>
+        <li>
+          <h3>Zuhören, dann bauen</h3>
+          <p>Also haben wir gelesen, sortiert und gebaut. Wunsch für Wunsch, Version für Version. Erst dadurch haben wir verstanden, wohin die Reise gehen muss.</p>
+        </li>
+      </ol>
+      <p class="st-frage" style="max-width:820px;">Der Fernsehabend hat uns keine fertige App beschert. Er hat uns die Nutzer gebracht, die sie dazu gemacht haben.</p>
       <p class="st-text">Knapp anderthalb Jahre später hat BILD zehn Haushaltsbuch-Apps getestet. <a href={u('/bild-testsieger/')} style="color:var(--gv-blue); text-decoration:underline; text-underline-offset:3px;">Testsieger wurde unsere.</a></p>
     </div>
   </section>
@@ -239,7 +247,7 @@ const GMX =
   <!-- HINWEIS -->
   <section style="background:#fff;">
     <div class="gv-wrap st-schmal" style="padding-top:48px; padding-bottom:64px;">
-      <p class="st-klein">Alle Fotos sind von uns. Die Fernsehbilder haben wir am Sendeabend vom Bildschirm abfotografiert. stern TV und RTL sind Marken ihrer jeweiligen Inhaber. GELD VERSTEHEN steht in keiner geschäftlichen Verbindung zu ihnen.</p>
+      <p class="st-klein">Die Fotos vom Drehtag sind von uns. Die Standbilder stammen aus dem Beitrag von stern TV (RTL). stern TV und RTL sind Marken ihrer jeweiligen Inhaber. GELD VERSTEHEN steht in keiner geschäftlichen Verbindung zu ihnen.</p>
     </div>
   </section>
 
@@ -312,12 +320,6 @@ const GMX =
   .st-markt-fotos { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; align-items: center; }
   .st-markt .st-foto { box-shadow: 0 16px 36px rgba(16,32,56,.18); }
   .st-luecke { border: 2px dashed var(--gv-border); border-radius: 12px; padding: 22px 24px; font-size: 15px; color: var(--gv-ink); margin: 20px 0 0; max-width: 680px; }
-  .st-zitat { margin: 0; background: var(--gv-surface); border: 1px solid var(--gv-border); border-radius: 16px; padding: 32px; }
-  .st-zitat p { font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 42px); line-height: 1.05; color: var(--gv-ink); margin: 0 0 16px; }
-  .st-zitat p::before { content: '„'; color: var(--gv-blue); }
-  .st-zitat p::after { content: '“'; color: var(--gv-blue); }
-  .st-zitat footer { font-size: 14px; }
-  .st-zitat a { color: var(--gv-ink); text-decoration: underline; text-underline-offset: 3px; }
 
   /* Galerie Drehtag */
   .st-galerie { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; }
@@ -338,16 +340,28 @@ const GMX =
   .st-video-in { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 30px 70px rgba(0,0,0,.45); }
   .st-nacht { background: var(--gv-ink); }
 
-  /* Vorher / nachher */
-  .st-vn { display: grid; grid-template-columns: 1fr auto 1fr; gap: 28px; align-items: stretch; margin-top: 40px; }
-  .st-vn-karte { margin: 0; background: #fff; border: 1px solid var(--gv-border); border-radius: 18px; padding: 24px; box-shadow: 0 16px 36px rgba(16,32,56,.1); display: flex; flex-direction: column; }
-  .st-vn-karte > img { display: block; width: 100%; height: auto; border-radius: 10px; }
-  .st-vn-zeit { font-family: var(--font-display); font-size: 22px; letter-spacing: .08em; text-transform: uppercase; color: var(--gv-blue); margin: 0 0 16px; }
-  .st-vn-zahl { display: flex; align-items: center; gap: 18px; margin: auto 0 0; padding-top: 20px; }
-  .st-vn-zahl b { font-family: var(--font-display); font-weight: 400; font-size: clamp(90px, 10vw, 140px); line-height: .8; color: var(--gv-blue); }
-  .st-vn-zahl span { font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--gv-ink); }
-  .st-vn-pfeil { align-self: center; font-family: var(--font-display); font-size: 72px; color: var(--gv-blue); margin: 0; }
-  .st-vn-karte > img.st-charts-bild { width: 62%; margin: 0 auto; border: 1px solid var(--gv-border); border-radius: 22px; }
+  /* Die Nacht danach */
+  .st-decke { background: var(--gv-blue); color: #fff; }
+  .st-decke .st-nr { color: rgba(255,255,255,.35); }
+  .st-decke .st-h2, .st-decke .st-text { color: #fff; }
+  .st-decke-in { display: grid; grid-template-columns: 1.25fr .75fr; gap: 64px; align-items: center; }
+  .st-platz2 { margin: 28px 0; display: flex; flex-direction: column; gap: 6px; }
+  .st-platz2 b { font-family: var(--font-display); font-weight: 400; font-size: clamp(96px, 13vw, 190px); line-height: .82; color: var(--gv-yellow); }
+  .st-platz2 span { font-size: 20px; font-weight: 700; line-height: 1.4; color: #fff; }
+  .st-handy { margin: 0; justify-self: center; max-width: 320px; transform: rotate(3deg); }
+  .st-handy img { display: block; width: 100%; height: auto; border-radius: 28px; border: 8px solid #0b1f38; box-shadow: 0 30px 70px rgba(8,30,56,.45); }
+  .st-handy figcaption { font-size: 13px; line-height: 1.4; color: #fff; margin-top: 14px; text-align: center; }
+  .st-wellen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 72px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,.3); }
+  .st-wellen h3 { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1; color: var(--gv-yellow); margin: 0 0 10px; }
+  .st-wellen p { font-size: 17px; line-height: 1.6; color: #fff; margin: 0; }
+
+  /* Gelernt */
+  .st-lern { list-style: none; counter-reset: lern; margin: 36px 0 40px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .st-lern li { counter-increment: lern; background: var(--gv-surface); border: 1px solid var(--gv-border); border-radius: 16px; padding: 28px; }
+  .st-lern li::before { content: counter(lern); font-family: var(--font-display); font-size: 56px; line-height: 1; color: var(--gv-blue); }
+  .st-lern h3 { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.05; color: var(--gv-ink); margin: 10px 0 10px; }
+  .st-lern p { font-size: 16px; line-height: 1.6; color: var(--gv-ink); margin: 0; }
+
 
   @media (max-width: 900px) {
     .st-kopf-in { grid-template-columns: 1fr; gap: 44px; padding-top: 40px; padding-bottom: 72px; }
@@ -356,10 +370,11 @@ const GMX =
     .st-kopf-bilder { padding: 0 6px; }
     .st-galerie { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .st-spalten { grid-template-columns: 1fr; }
+    .st-decke-in { grid-template-columns: 1fr; gap: 40px; }
+    .st-wellen, .st-lern { grid-template-columns: 1fr; gap: 24px; }
+    .st-handy { max-width: 260px; }
     .st-markt { grid-template-columns: 1fr; gap: 28px; }
     .st-film, .st-film-3 { grid-template-columns: 1fr 1fr; gap: 12px; }
-    .st-vn { grid-template-columns: 1fr; gap: 12px; }
-    .st-vn-pfeil { transform: rotate(90deg); justify-self: center; font-size: 56px; }
     .st-f2 { margin-top: -90px; }
     .st-sub, .st-text { font-size: 17px; }
   }
