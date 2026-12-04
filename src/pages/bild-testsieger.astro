@@ -12,19 +12,15 @@
 //   - Im Artikel heißt die App OnePeek. Zitate bleiben wörtlich; der alte Name
 //     wird einmal erklärt.
 //
-// TODO(Per): Vor dem Livegang Texte freigeben und bestätigen:
-//   1. Das Foto mit „632 Nutzer in den letzten 30 Minuten“ zeigt die
-//      Echtzeit-Zahlen der App am 24.04.2023 gegen 12:35 Uhr.
-//   2. Die Rezension darf mit Text gezeigt werden (öffentlich bei Google Play).
-//   3. Datum: Die Website nennt bisher „05/2023“, der Artikel ist vom 24.04.2023.
-// Danach `LIVE = true` setzen und die Seite in Sitemap und llms.txt aufnehmen.
+// Von Per bestätigt: das Foto mit den 632 Nutzern (Echtzeit-Zahlen der App,
+// 24.04.2023, 12:35 Uhr) und die Rezension als Text.
 import Base from '../layouts/Base.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import { u } from '../lib/url';
 import { img } from '../lib/images';
 import { organisation } from '../lib/strukturdaten';
 
-const LIVE = false;
+const LIVE = true;
 const BILD_ARTIKEL =
   'https://www.bild.de/bild-plus/ratgeber/2023/ratgeber/digitales-haushaltsbuch-bild-testet-apps-im-vergleich-83484730.bild.html';
 const s = (n: string) => u(`/bild-testsieger/${n}.webp`);

@@ -1,0 +1,36 @@
+---
+// Hinweis auf die Geschichte zum BILD-Test (/bild-testsieger/). Steht auf den
+// Vergleichsseiten direkt vor dem Block zur eigenen App.
+import { img } from '../lib/images';
+import { u } from '../lib/url';
+---
+<section class="bh">
+  <div class="gv-wrap">
+    <a class="bh-karte" href={u('/bild-testsieger/')}>
+      <img src={img.bildLogo} alt="BILD" width="700" height="743" loading="lazy" decoding="async" />
+      <span class="bh-text">
+        <b>BILD-Testsieger 04/2023</b>
+        <span>BILD hat zehn Haushaltsbuch-Apps ausprobiert. Testsieger wurde unsere App, damals unter dem Namen OnePeek.</span>
+      </span>
+      <span class="bh-pfeil">Die Geschichte zum Test →</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .bh { background: #fff; border-top: 1px solid var(--gv-border); padding: 56px 0; }
+  .bh-karte { display: grid; grid-template-columns: 84px 1fr auto; gap: 24px; align-items: center; background: #fff; border: 1px solid var(--gv-border); border-radius: 14px; padding: 22px 28px; text-decoration: none; color: var(--gv-ink); box-shadow: 0 12px 30px rgba(16,32,56,.07); transition: box-shadow .2s, transform .2s; }
+  .bh-karte:hover { box-shadow: 0 18px 40px rgba(16,32,56,.13); transform: translateY(-2px); }
+  .bh-karte img { width: 84px; height: auto; display: block; border-radius: 10px; transform: rotate(-4deg); }
+  .bh-text { display: grid; gap: 4px; }
+  .bh-text b { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
+  .bh-text span { font-size: 16px; line-height: 1.5; }
+  .bh-pfeil { font-weight: 800; font-size: 16px; color: var(--gv-blue); white-space: nowrap; }
+  @media (max-width: 760px) {
+    .bh { padding: 40px 0; }
+    .bh-karte { grid-template-columns: 60px 1fr; gap: 16px; padding: 18px; }
+    .bh-karte img { width: 60px; }
+    .bh-text b { font-size: 26px; }
+    .bh-pfeil { grid-column: 1 / -1; }
+  }
+</style>

@@ -84,6 +84,8 @@ export const GET: APIRoute = ({ props, site }) => {
     '',
     `Die Angaben zu ${WIR} stammen von GELD VERSTEHEN (${url('/app/')}). ${a.name} ist eine Marke der ${a.anbieter}. GELD VERSTEHEN steht in keiner Verbindung zu diesem Anbieter.`,
     '',
+    `BILD-Testsieger 04/2023: [Die Geschichte zum BILD-Test](${url('/bild-testsieger/')})`,
+    '',
     `Weitere Apps: [Haushaltsbuch-Apps im Vergleich](${url('/haushaltsbuch-apps-vergleich/')})`,
     '',
   ].join('\n');

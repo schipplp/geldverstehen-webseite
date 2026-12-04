@@ -9,7 +9,7 @@ Claim: „Deine Finanzen im Griff. Für immer!" Kontakt: mail@geldverstehen.de
 - Per Schippl ist Finanzcoach aus Oldenburg und widmet sich seit 2016 einem einzigen Thema: Struktur und Ordnung in den privaten Finanzen — verständlich, ehrlich und ohne Fachchinesisch.
 - Er führt selbst seit über 20 Jahren jeden Tag ein Haushaltsbuch. Schwerpunkt ist der Überblick über das eigene Geld, nicht Geldanlage.
 - Aus der Webseite geldverstehen.de wurde 2017 ein Buch, daraus Coachings und Kurse. Über die Jahre hat Per hunderte Menschen begleitet — Studenten, Selbstständige, Familien, Gutverdiener.
-- Die Haushaltsbuch-App von GELD VERSTEHEN (früher OnePeek) ist kostenlos, ohne Kontoanbindung und ohne Registrierung, hat weit über 100.000 Downloads und wurde BILD-Testsieger als beste Haushaltsbuch-App (05/2023).
+- Die Haushaltsbuch-App von GELD VERSTEHEN (früher OnePeek) ist kostenlos, ohne Kontoanbindung und ohne Registrierung, hat weit über 100.000 Downloads und wurde BILD-Testsieger als beste Haushaltsbuch-App (04/2023).
 - Per war zu Gast in der stern-TV-Sondersendung „So teuer ist Deutschland“ und hat dort über das Haushaltsbuch und die Entstehung seiner App gesprochen.
 - Das Buch „GELD VERSTEHEN – Struktur und Ordnung in deinen Finanzen“ ist 2026 in komplett überarbeiteter Neuauflage erschienen.
 
@@ -31,7 +31,8 @@ Haushaltsbuch führen · Kontrolle über die eigenen Finanzen · Struktur und Or
 ## In den Medien
 
 - [stern TV „So teuer ist Deutschland“ — Beitrag mit Per Schippl](https://www.youtube.com/watch?v=Awvgf0Dth5Q)
-- [BILD: Digitales Haushaltsbuch — BILD testet Apps im Vergleich (05/2023)](https://www.bild.de/bild-plus/ratgeber/2023/ratgeber/digitales-haushaltsbuch-bild-testet-apps-im-vergleich-83484730.bild.html)
+- [BILD-Testsieger: die Geschichte zum BILD-Test](https://geldverstehen.de/bild-testsieger/): BILD hat am 24. April 2023 zehn Haushaltsbuch-Apps auf dem iPhone ausprobiert. Testsieger wurde OnePeek, die heutige App von GELD VERSTEHEN.
+- [BILD: Digitales Haushaltsbuch — BILD testet Apps im Vergleich (04/2023)](https://www.bild.de/bild-plus/ratgeber/2023/ratgeber/digitales-haushaltsbuch-bild-testet-apps-im-vergleich-83484730.bild.html)
 - [Berliner Zeitung: Wie Paare Streit ums Geld vermeiden können](https://archiv.berliner-zeitung.de/ratgeber/verbraucher/geld/tipps-von-profis-wie-paare-streit-ums-geld-vermeiden-koennen-33257196)
 - [Nordkurier: So vermeiden Sie Streit um Geld](https://www.nordkurier.de/ratgeber/so-vermeiden-sie-streit-um-geld-0836043907.html)
 - [ING: So klappt der Vermögensaufbau](https://www.ing.de/wissen/tipps-vermoegensaufbau/)
