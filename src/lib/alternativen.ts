@@ -17,7 +17,9 @@ export type Status = 'ja' | 'nein' | 'teils';
 export type Zelle = { s?: Status; text: string; q?: number[] };
 export type Zeile = { kriterium: string; wir: Zelle; andere: Zelle };
 export type Gruppe = { titel: string; zeilen: Zeile[] };
-export type Icon = 'bank' | 'konto' | 'tippen' | 'euro' | 'karte' | 'bargeld' | 'liste';
+export type Icon =
+  | 'bank' | 'konto' | 'tippen' | 'euro' | 'karte' | 'bargeld' | 'liste'
+  | 'konten' | 'vertrag' | 'blitz' | 'buecher' | 'teilen' | 'schloss';
 export type Quelle = { titel: string; url: string };
 
 export type Alternative = {
@@ -40,6 +42,11 @@ export type Alternative = {
   alltag: { icon: Icon; fall: string; wir: string; andere: string; q?: number[] }[];
   // Was du der App geben musst, bevor es losgeht
   braucht: { wir: string[]; wirHinweis: string; andere: { icon: Icon; text: string }[]; q?: number[] };
+  // Die drei Stärken jeder App, gleich groß nebeneinander
+  truempfe: {
+    wir: { icon: Icon; titel: string; text: string }[];
+    andere: { icon: Icon; titel: string; text: string; q?: number[] }[];
+  };
   tabelle: Gruppe[];
   // Was steckt in der kostenlosen, was in der bezahlten Version?
   kosten: {
@@ -113,6 +120,18 @@ export const alternativen: Alternative[] = [
       wirHinweis: 'Nichts. Ohne Konto bleiben deine Einträge auf deinem Gerät.',
       q: [1],
     },
+    truempfe: {
+      andere: [
+        { icon: 'konten', titel: 'Alle Konten an einem Ort', text: 'Mehrere Bankkonten in einer Übersicht.', q: [1, 2] },
+        { icon: 'blitz', titel: 'Nichts tippen', text: 'Die Umsätze kommen von selbst vom Konto.', q: [1] },
+        { icon: 'vertrag', titel: 'Verträge erkannt', text: 'Laufende Verträge findet die App automatisch.', q: [2] },
+      ],
+      wir: [
+        { icon: 'buecher', titel: 'Mehrere Haushaltsbücher', text: '„Persönlich“, „Familie“ und „Haushalt“ sauber getrennt.' },
+        { icon: 'teilen', titel: 'Gemeinsam führen', text: 'Ein Buch per QR-Code teilen — in Sekunden, ohne Konto.' },
+        { icon: 'schloss', titel: 'Ohne Bankzugang', text: 'Keine PIN, keine TAN, komplett anonym nutzbar.' },
+      ],
+    },
     tabelle: [
       {
         titel: 'Einstieg',
@@ -153,8 +172,8 @@ export const alternativen: Alternative[] = [
             andere: { s: 'ja', text: 'Über ein eigenes Bargeldkonto', q: [3] },
           },
           {
-            kriterium: 'Mit Partner oder Familie',
-            wir: { s: 'ja', text: 'Buch per QR-Code teilen' },
+            kriterium: 'Gemeinsames Haushaltsbuch führen',
+            wir: { s: 'ja', text: 'Buch per QR-Code teilen, eigene Bücher bleiben privat' },
             andere: { s: 'teils', text: 'Gemeinschaftskonto lässt sich einbinden', q: [4] },
           },
         ],
@@ -200,6 +219,8 @@ export const alternativen: Alternative[] = [
       { text: 'Die App soll meine laufenden Verträge erkennen.', fuer: 'andere' },
       { text: 'Wir wollen ein gemeinsames Haushaltsbuch neben unseren eigenen führen.', fuer: 'wir' },
       { text: 'Ich will Versicherungen direkt über die App abschließen können.', fuer: 'andere' },
+      { text: 'Ich will Privates und Gemeinsames in getrennten Büchern führen.', fuer: 'wir' },
+      { text: 'Ich will alle meine Kontoumsätze automatisch sortiert sehen.', fuer: 'andere' },
     ],
     faq: [
       {
