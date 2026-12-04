@@ -500,12 +500,10 @@ export const alternativen: Alternative[] = [
     anbieter: 'You Need A Budget LLC',
     stand: 'Dezember 2026',
     standIso: '2026-12-04',
-    // TODO(Per): Vor dem Livegang Texte freigeben (neu geschrieben, nicht aus
-    // dem Designpaket). Die YNAB-Angaben sind am 04.12.2026 an ynab.com und am
-    // deutschen App-Store-Eintrag geprüft. Nicht geprüft: welche deutschen
-    // Banken der Bankimport unterstützt — dazu macht die Seite keine Aussage.
-    // Danach `live: true` setzen; Übersicht, Sitemap und llms.txt ziehen nach.
-    live: false,
+    // Die YNAB-Angaben sind am 04.12.2026 an ynab.com und am deutschen
+    // App-Store-Eintrag geprüft. Nicht geprüft: welche deutschen Banken der
+    // Bankimport unterstützt — dazu macht die Seite keine Aussage.
+    live: true,
     title: 'YNAB-Alternative auf Deutsch und kostenlos im Vergleich',
     description:
       'YNAB-Alternative gesucht? YNAB und GELD VERSTEHEN im direkten Vergleich: Sprache, Registrierung, Kosten und Funktionen nebeneinander.',
