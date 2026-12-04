@@ -689,4 +689,202 @@ export const alternativen: Alternative[] = [
       { titel: 'YNAB: Features', url: 'https://www.ynab.com/features' },
     ],
   },
+  {
+    slug: 'outbank-alternative',
+    name: 'Outbank',
+    icon: 'outbank',
+    anbieter: 'Outbank GmbH',
+    stand: 'Dezember 2026',
+    standIso: '2026-12-04',
+    // TODO(Per): Vor dem Livegang Texte freigeben (neu geschrieben, nicht aus
+    // dem Designpaket). Die Outbank-Angaben sind am 04.12.2026 an
+    // outbankapp.com, am Outbank-Helpdesk und am deutschen App-Store-Eintrag
+    // geprüft. Danach `live: true` setzen.
+    live: false,
+    title: 'Outbank-Alternative kostenlos und ohne Abo im Vergleich',
+    description:
+      'Outbank-Alternative gesucht? Outbank und GELD VERSTEHEN im direkten Vergleich: Kosten, Bankzugang, Registrierung und Funktionen nebeneinander.',
+    h1: 'Outbank oder GELD VERSTEHEN?',
+    lead: 'Eine Banking-App im Abo und ein Haushaltsbuch zum Selbst-Eintragen. Der Vergleich Punkt für Punkt.',
+    kurz: [
+      'Outbank ist eine Banking-App für mehrere Konten: Sie ruft deine Umsätze bei der Bank ab und führt Überweisungen aus. Nach 14 Tagen Testphase brauchst du ein Abo.',
+      'GELD VERSTEHEN ist ein Haushaltsbuch zum Selbst-Eintragen: ohne Bankzugang, ohne Registrierung, der Kern bleibt kostenlos.',
+      'Outbank passt, wenn du alle Konten in einer App sehen und daraus überweisen willst. GELD VERSTEHEN passt, wenn du kein Abo abschließen und jede Ausgabe bewusst eintragen willst.',
+    ],
+    duell: {
+      andere: { satz: 'Die Banking-App für alle deine Konten, im Abo.', q: [2, 4] },
+      wir: { satz: 'Das Haushaltsbuch, in das du selbst einträgst.' },
+    },
+    blick: [
+      { icon: 'konto', frage: 'Registrierung nötig?', andere: 'Nein', wir: 'Nein', q: [1] },
+      { icon: 'liste', frage: 'Ansatz', andere: 'Banking-App', wir: 'Haushaltsbuch', q: [4] },
+      { icon: 'bank', frage: 'Wer trägt ein?', andere: 'Deine Bank', wir: 'Du', q: [4] },
+      { icon: 'euro', frage: 'Kosten', andere: 'Abo nach 14 Tagen', wir: 'Kern kostenlos', q: [3] },
+    ],
+    weg: {
+      andere: ['Dein Bankkonto', 'Outbank ruft die Umsätze ab', 'Deine Übersicht'],
+      wir: ['Deine Ausgabe', 'Du trägst ein', 'Dein Überblick'],
+    },
+    alltag: [
+      {
+        icon: 'karte',
+        fall: 'Du zahlst mit Karte',
+        andere: 'Die Buchung kommt beim nächsten Abruf von deiner Bank.',
+        wir: 'Du tippst den Betrag ein.',
+        q: [4],
+      },
+      {
+        icon: 'euro',
+        fall: 'Du zahlst bar',
+        andere: 'Du trägst die Ausgabe in ein Offline-Konto ein.',
+        wir: 'Du tippst den Betrag ein.',
+        q: [6],
+      },
+    ],
+    braucht: {
+      andere: [
+        { icon: 'bank', text: 'Zugang zu deinem Online-Banking, wenn du Konten verknüpfst' },
+        { icon: 'euro', text: 'Nach 14 Tagen: ein Abo' },
+      ],
+      wir: [],
+      wirHinweis: 'Nichts. Ohne Konto bleiben deine Einträge auf deinem Gerät.',
+      q: [3, 4],
+    },
+    truempfe: {
+      andere: [
+        { icon: 'konten', titel: 'Alle Konten in einer App', text: 'Über 4.500 Banken und Bezahldienste laut Anbieter.', q: [4] },
+        { icon: 'blitz', titel: 'Überweisen aus der App', text: 'Überweisungen, Daueraufträge und Lastschriften.', q: [4] },
+        { icon: 'schloss', titel: 'Daten auf deinem Gerät', text: 'Finanzdaten liegen laut Anbieter verschlüsselt auf deinem Gerät.', q: [5] },
+      ],
+      wir: [
+        { icon: 'euro', titel: 'Kern kostenlos', text: 'Der Kern und die Hauptfunktionen sind und bleiben kostenlos.' },
+        { icon: 'schloss', titel: 'Ohne Bankzugang', text: 'Keine Bankdaten, keine PIN, keine TAN.' },
+        { icon: 'teilen', titel: 'Gemeinsam führen', text: 'Ein Buch per QR-Code teilen — in Sekunden, ohne Konto.' },
+      ],
+    },
+    tabelle: [
+      {
+        titel: 'Einstieg',
+        zeilen: [
+          {
+            kriterium: 'Ohne Registrierung nutzbar',
+            wir: { s: 'ja', text: 'Komplett anonym' },
+            andere: { s: 'ja', text: 'Laut Anbieter anonym nutzbar', q: [1] },
+          },
+          {
+            kriterium: 'Ohne Bankzugang nutzbar',
+            wir: { s: 'ja', text: 'Keine PIN, keine TAN' },
+            andere: { s: 'ja', text: 'Offline-Konten für Barausgaben', q: [6] },
+          },
+        ],
+      },
+      {
+        titel: 'Im Alltag',
+        zeilen: [
+          {
+            kriterium: 'Umsätze automatisch einlesen',
+            wir: { s: 'nein', text: 'Du trägst selbst ein' },
+            andere: { s: 'ja', text: 'Abruf bei deiner Bank', q: [4] },
+          },
+          {
+            kriterium: 'Überweisungen ausführen',
+            wir: { s: 'nein', text: 'Kein Banking' },
+            andere: { s: 'ja', text: 'Auch Daueraufträge und Lastschriften', q: [4] },
+          },
+          {
+            kriterium: 'Verträge im Blick',
+            wir: { s: 'nein', text: 'Fixkosten trägst du selbst ein' },
+            andere: { s: 'ja', text: 'Verträge und Fixkosten', q: [4] },
+          },
+          {
+            kriterium: 'Mit anderen teilen',
+            wir: { s: 'ja', text: 'Buch per QR-Code teilen' },
+            andere: { s: 'teils', text: 'Familienfreigabe auf Apple-Geräten', q: [2] },
+          },
+        ],
+      },
+      {
+        titel: 'Kosten',
+        zeilen: [
+          {
+            kriterium: 'Dauerhaft kostenlos nutzbar',
+            wir: { s: 'ja', text: 'Kern bleibt kostenlos' },
+            andere: { s: 'nein', text: '14 Tage testen, dann Abo', q: [3] },
+          },
+          {
+            kriterium: 'Ohne Werbung',
+            wir: { s: 'teils', text: 'Werbefrei mit Premium' },
+            andere: { s: 'ja', text: 'Laut App Store ohne Werbung', q: [6] },
+          },
+        ],
+      },
+    ],
+    kosten: {
+      andere: {
+        frei: ['14 Tage testen'],
+        name: 'Abo',
+        bezahlt: ['Multibanking', 'Überweisungen', 'Verträge und Fixkosten', 'Auswertung und Budgets'],
+        preis: 'Individual: 3,99 € im Monat oder 39,99 € im Jahr (laut Anbieter).',
+        q: [2, 3],
+      },
+      wir: {
+        frei: ['Einnahmen und Ausgaben eintragen', 'Echte Monatsbilanz', 'Mehrere Haushaltsbücher', 'Teilen per QR-Code'],
+        name: 'Premium',
+        bezahlt: ['Zukunft planen', 'PDF-Download', 'Werbefreie App', 'Belege hinterlegen', 'Notizen an Ausgaben', 'App-Sperre'],
+        preis: 'Jederzeit kündbar. Den Preis siehst du im Store.',
+      },
+    },
+    wuensche: [
+      { text: 'Ich will dauerhaft kostenlos ein Haushaltsbuch führen.', fuer: 'wir' },
+      { text: 'Ich will alle meine Bankkonten in einer App sehen.', fuer: 'andere' },
+      { text: 'Ich will kein Abo abschließen.', fuer: 'wir' },
+      { text: 'Ich will aus der App heraus überweisen.', fuer: 'andere' },
+      { text: 'Ich will meine Bankdaten nirgends eingeben.', fuer: 'wir' },
+      { text: 'Ich will nichts von Hand eintragen.', fuer: 'andere' },
+      { text: 'Ich will jede Ausgabe bewusst wahrnehmen.', fuer: 'wir' },
+      { text: 'Ich will meine Verträge im Blick behalten.', fuer: 'andere' },
+      { text: 'Ich will ein Haushaltsbuch gemeinsam führen.', fuer: 'wir' },
+      { text: 'Ich will die App auch am Mac nutzen.', fuer: 'andere' },
+    ],
+    faq: [
+      {
+        frage: 'Gibt es eine kostenlose Alternative zu Outbank?',
+        antwort:
+          'Für das Haushaltsbuch ja: Bei GELD VERSTEHEN sind und bleiben der Kern und die Hauptfunktionen kostenlos, Premium ist freiwillig. Outbank lässt sich 14 Tage kostenlos testen, danach brauchst du ein Abo. Banking wie Überweisungen bietet GELD VERSTEHEN nicht.',
+      },
+      {
+        frage: 'Was ist der Unterschied zwischen Outbank und GELD VERSTEHEN?',
+        antwort:
+          'Outbank ist eine Banking-App: Sie ruft die Umsätze deiner Konten bei der Bank ab und führt Überweisungen aus. GELD VERSTEHEN ist ein Haushaltsbuch: Du trägst jede Ausgabe selbst ein, ohne Bankzugang und ohne Registrierung.',
+      },
+      {
+        frage: 'Für wen passt Outbank, für wen GELD VERSTEHEN?',
+        antwort:
+          'Outbank passt, wenn du alle Bankkonten in einer App sehen, daraus überweisen und nichts von Hand eintragen willst. GELD VERSTEHEN passt, wenn du kein Abo abschließen, deine Bankdaten nirgends eingeben und jede Ausgabe bewusst wahrnehmen willst.',
+      },
+      {
+        frage: 'Was kostet Outbank?',
+        antwort:
+          'Laut Anbieter kostet das Individual-Abo 3,99 € im Monat oder 39,99 € im Jahr, das Business-Abo 9,99 € im Monat oder 99,99 € im Jahr. Vorher kannst du Outbank 14 Tage kostenlos testen (Stand: Dezember 2026).',
+      },
+      {
+        frage: 'Muss ich mich bei Outbank registrieren?',
+        antwort:
+          'Nein. Laut Anbieter lässt sich Outbank anonym und ohne Registrierung nutzen. Eine Outbank ID mit E-Mail-Adresse brauchst du erst, wenn du zum Beispiel ein Abo auf mehreren Geräten nutzen oder Daten zwischen Geräten abgleichen willst. Auch GELD VERSTEHEN kommt ohne Registrierung aus.',
+      },
+      {
+        frage: 'Warum gibt es hier keine Noten?',
+        antwort:
+          'Weil eine der beiden Apps unsere eigene ist. Ein Anbieter, der sich selbst benotet, wäre nicht glaubwürdig. Deshalb vergleichen wir nur, was du selbst nachprüfen kannst, und nennen die Quelle.',
+      },
+    ],
+    quellen: [
+      { titel: 'Outbank Helpdesk: Outbank ID', url: 'https://help.outbankapp.com/de/kb/articles/outbank-id' },
+      { titel: 'Outbank: Preise', url: 'https://outbankapp.com/preise/' },
+      { titel: 'Outbank Helpdesk: Gibt es eine kostenlose Testversion?', url: 'https://help.outbankapp.com/de/kb/articles/gibt-es-eine-kostenlose-testversion' },
+      { titel: 'Outbank: Features', url: 'https://outbankapp.com/features/' },
+      { titel: 'Outbank: Sicherheit', url: 'https://outbankapp.com/sicherheit/' },
+      { titel: 'App Store: Outbank (deutscher Eintrag)', url: 'https://apps.apple.com/de/app/outbank-banking-und-finanzen/id1094255754' },
+    ],
+  },
 ];
