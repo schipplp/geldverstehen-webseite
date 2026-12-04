@@ -8,9 +8,9 @@
 //   - Status „offen“ = keine belastbare Angabe gefunden; erscheint als
 //     „Keine Angabe“. TODO(Per): diese Felder in der jeweiligen App prüfen
 //     und Preise in den Stores gegenprüfen.
-export const STAND = 'November 2026';
+export const STAND = 'Dezember 2026';
 // Für <time> und dateModified in den strukturierten Daten.
-export const STAND_ISO = '2026-11-30';
+export const STAND_ISO = '2026-12-04';
 
 // Status je Feld: ja | nein | teils | offen (= noch nicht belegt, vor Livegang prüfen)
 export type Status = 'ja' | 'nein' | 'teils' | 'offen';
@@ -18,6 +18,7 @@ export type Feld = { s: Status; t?: string };
 export type Ansatz = 'Selbst eintragen' | 'Bankanbindung' | 'Budget-Methode';
 export type App = {
   name: string;
+  icon: string; // App-Icon aus dem App Store: public/app-icons/<icon>.webp
   wir?: boolean;
   ansatz: Ansatz;
   registrierung: Feld; // ohne Registrierung nutzbar?
@@ -33,6 +34,7 @@ export const alleApps: App[] = [
   // ── Selbst eintragen ──────────────────────────────────────────────
   {
     name: 'Bluecoins',
+    icon: 'bluecoins',
     ansatz: 'Selbst eintragen',
     registrierung: { s: 'offen' },
     bank: { s: 'ja', t: 'Kein Bankzugang' },
@@ -47,6 +49,7 @@ export const alleApps: App[] = [
   },
   {
     name: 'Buddy',
+    icon: 'buddy',
     ansatz: 'Selbst eintragen',
     registrierung: { s: 'offen' },
     bank: { s: 'offen' },
@@ -58,6 +61,7 @@ export const alleApps: App[] = [
   },
   {
     name: 'GELD VERSTEHEN App',
+    icon: 'geld-verstehen',
     wir: true,
     ansatz: 'Selbst eintragen',
     registrierung: { s: 'ja', t: 'App auf und los' },
@@ -74,6 +78,7 @@ export const alleApps: App[] = [
   },
   {
     name: 'Mein Haushaltsbuch',
+    icon: 'mein-haushaltsbuch',
     ansatz: 'Selbst eintragen',
     registrierung: { s: 'offen' },
     bank: { s: 'ja', t: 'Keine Bankanbindung' },
@@ -88,6 +93,7 @@ export const alleApps: App[] = [
   },
   {
     name: 'Monee',
+    icon: 'monee',
     ansatz: 'Selbst eintragen',
     registrierung: { s: 'ja', t: 'Laut Store-Eintrag' },
     bank: { s: 'ja', t: 'Keine Bankanbindung' },
@@ -103,6 +109,7 @@ export const alleApps: App[] = [
   },
   {
     name: 'Monefy',
+    icon: 'monefy',
     ansatz: 'Selbst eintragen',
     registrierung: { s: 'offen' },
     bank: { s: 'ja', t: 'Keine Bankanbindung' },
@@ -114,6 +121,7 @@ export const alleApps: App[] = [
   },
   {
     name: 'Money Coach',
+    icon: 'money-coach',
     ansatz: 'Selbst eintragen',
     registrierung: { s: 'offen' },
     bank: { s: 'ja', t: 'Bankverknüpfung nur in höherer Stufe' },
@@ -125,6 +133,7 @@ export const alleApps: App[] = [
   },
   {
     name: 'Money Manager',
+    icon: 'money-manager',
     ansatz: 'Selbst eintragen',
     registrierung: { s: 'offen' },
     bank: { s: 'ja', t: 'Keine Bankanbindung' },
@@ -136,6 +145,7 @@ export const alleApps: App[] = [
   },
   {
     name: 'MoneyControl',
+    icon: 'moneycontrol',
     ansatz: 'Selbst eintragen',
     registrierung: { s: 'offen', t: 'Für die Web-App ist ein Konto nötig' },
     bank: { s: 'ja', t: 'Bewusst ohne Bankanbindung' },
@@ -147,6 +157,7 @@ export const alleApps: App[] = [
   },
   {
     name: 'MoneyStats',
+    icon: 'moneystats',
     ansatz: 'Selbst eintragen',
     registrierung: { s: 'offen' },
     bank: { s: 'ja', t: 'Bankanbindung optional als Abo' },
@@ -158,6 +169,7 @@ export const alleApps: App[] = [
   },
   {
     name: 'Spendee',
+    icon: 'spendee',
     ansatz: 'Selbst eintragen',
     registrierung: { s: 'offen' },
     bank: { s: 'ja', t: 'Bankanbindung nur in Bezahlstufen' },
@@ -169,6 +181,7 @@ export const alleApps: App[] = [
   },
   {
     name: 'Toshl Finance',
+    icon: 'toshl-finance',
     ansatz: 'Selbst eintragen',
     registrierung: { s: 'nein', t: 'Registrierung per E-Mail' },
     bank: { s: 'ja', t: 'Bankverbindung nur in der höchsten Stufe' },
@@ -180,6 +193,7 @@ export const alleApps: App[] = [
   },
   {
     name: 'Wallet (BudgetBakers)',
+    icon: 'wallet',
     ansatz: 'Selbst eintragen',
     registrierung: { s: 'nein', t: 'Anmeldung per E-Mail oder Facebook' },
     bank: { s: 'ja', t: 'Bank-Sync nur in Premium' },
@@ -193,6 +207,7 @@ export const alleApps: App[] = [
   // ── Bankanbindung ─────────────────────────────────────────────────
   {
     name: 'Finanzblick',
+    icon: 'finanzblick',
     ansatz: 'Bankanbindung',
     registrierung: { s: 'nein', t: 'Buhl-Konto nötig' },
     bank: { s: 'teils', t: 'Voller Umfang nur mit verknüpftem Konto' },
@@ -207,6 +222,7 @@ export const alleApps: App[] = [
   },
   {
     name: 'Finanzguru',
+    icon: 'finanzguru',
     ansatz: 'Bankanbindung',
     registrierung: { s: 'nein', t: 'Nutzerkonto nötig' },
     bank: { s: 'nein', t: 'Girokonto mit Online-Banking ist Pflicht' },
@@ -218,6 +234,7 @@ export const alleApps: App[] = [
   },
   {
     name: 'Outbank',
+    icon: 'outbank',
     ansatz: 'Bankanbindung',
     registrierung: { s: 'offen' },
     bank: { s: 'offen' },
@@ -229,6 +246,7 @@ export const alleApps: App[] = [
   },
   {
     name: 'Woolsocks',
+    icon: 'woolsocks',
     ansatz: 'Bankanbindung',
     registrierung: { s: 'offen' },
     bank: { s: 'offen', t: 'Laut Store-Eintrag optional' },
@@ -242,6 +260,7 @@ export const alleApps: App[] = [
   // ── Budget-Methode ────────────────────────────────────────────────
   {
     name: 'Goodbudget',
+    icon: 'goodbudget',
     ansatz: 'Budget-Methode',
     registrierung: { s: 'offen' },
     bank: { s: 'ja', t: 'Bankabgleich nur in Premium' },
@@ -253,6 +272,7 @@ export const alleApps: App[] = [
   },
   {
     name: 'YNAB',
+    icon: 'ynab',
     ansatz: 'Budget-Methode',
     registrierung: { s: 'offen' },
     bank: { s: 'ja', t: 'Laut Testbericht keine EU-Bankanbindung' },

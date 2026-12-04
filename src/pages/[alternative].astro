@@ -44,6 +44,10 @@ const svg = (n: string) =>
   `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]}</svg>`;
 const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
 const HUB = '/haushaltsbuch-apps-vergleich';
+// App-Icons aus dem App Store (public/app-icons). Neben dem Namen rein dekorativ (alt="").
+const bild = (slug: string) => u(`/app-icons/${slug}.webp`);
+const ICON_WIR = bild('geld-verstehen');
+const ICON_ANDERE = bild(a.icon);
 const weitere = alternativen.filter((x) => x.live && x.slug !== a.slug);
 const seite = new URL(`/${a.slug}/`, Astro.site).href;
 ---
@@ -94,10 +98,12 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
 
         <div class="al-namen">
           <div>
+            <img class="al-icon al-icon-gross" src={ICON_ANDERE} alt={`App-Icon von ${a.name}`} width="72" height="72" decoding="async" />
             <h2>{a.name}</h2>
             <p>{a.duell.andere.satz}{fussnoten(a.duell.andere).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</p>
           </div>
           <div class="al-namen-wir">
+            <img class="al-icon al-icon-gross" src={ICON_WIR} alt={`App-Icon der ${WIR}`} width="72" height="72" decoding="async" />
             <h2>{WIR}</h2>
             <p>{a.duell.wir.satz}</p>
           </div>
@@ -131,7 +137,7 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
       <div class="al-wege">
         {[{ n: a.name, w: a.weg.andere, wir: false }, { n: WIR, w: a.weg.wir, wir: true }].map((r) => (
           <div class:list={['al-weg', r.wir && 'al-weg-wir']}>
-            <div class="al-weg-name">{r.n}</div>
+            <div class="al-weg-name"><img class="al-icon" src={r.wir ? ICON_WIR : ICON_ANDERE} alt="" width="36" height="36" loading="lazy" decoding="async" />{r.n}</div>
             <ol>
               {r.w.map((schritt, i) => (
                 <li class:list={[i === 1 && 'al-weg-mitte']}>{schritt}</li>
@@ -164,7 +170,7 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
       <h2 class="gv-h2 al-h2">Was die App von dir braucht</h2>
       <div class="al-braucht">
         <div>
-          <h3>{a.name}{fussnoten(a.braucht).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</h3>
+          <h3><img class="al-icon" src={ICON_ANDERE} alt="" width="36" height="36" loading="lazy" decoding="async" />{a.name}{fussnoten(a.braucht).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</h3>
           <ul>
             {a.braucht.andere.map((b) => (
               <li><span set:html={svg(b.icon)} />{b.text}</li>
@@ -172,7 +178,7 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
           </ul>
         </div>
         <div class="al-braucht-wir">
-          <h3>{WIR}</h3>
+          <h3><img class="al-icon" src={ICON_WIR} alt="" width="36" height="36" loading="lazy" decoding="async" />{WIR}</h3>
           <p class="al-nichts">{a.braucht.wirHinweis}</p>
         </div>
       </div>
@@ -188,7 +194,7 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
       <div class="al-truempfe">
         {[{ n: a.name, t: a.truempfe.andere, wir: false }, { n: WIR, t: a.truempfe.wir, wir: true }].map((r) => (
           <div class:list={['al-trumpf-feld', r.wir && 'al-trumpf-feld-wir']}>
-            <h3>{r.n}</h3>
+            <h3><img class="al-icon" src={r.wir ? ICON_WIR : ICON_ANDERE} alt="" width="36" height="36" loading="lazy" decoding="async" />{r.n}</h3>
             <ul>
               {r.t.map((t) => (
                 <li>
@@ -220,8 +226,8 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
       <div class="al-tabelle" role="table" aria-label={`${a.name} und ${WIR} im Vergleich`}>
         <div class="al-kopf" role="row">
           <div role="columnheader"></div>
-          <div role="columnheader">{a.name}</div>
-          <div role="columnheader" class="al-kopf-wir">{WIR}</div>
+          <div role="columnheader"><img class="al-icon" src={ICON_ANDERE} alt="" width="36" height="36" loading="lazy" decoding="async" />{a.name}</div>
+          <div role="columnheader" class="al-kopf-wir"><img class="al-icon" src={ICON_WIR} alt="" width="36" height="36" loading="lazy" decoding="async" />{WIR}</div>
         </div>
         {a.tabelle.map((g) => (
           <>
@@ -256,7 +262,7 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
       <div class="al-kosten">
         {[{ n: a.name, k: a.kosten.andere, wir: false, q: a.kosten.andere.q }, { n: WIR, k: a.kosten.wir, wir: true, q: undefined }].map((r) => (
           <div class:list={['al-stapel', r.wir && 'al-stapel-wir']}>
-            <h3>{r.n}{(r.q ?? []).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</h3>
+            <h3><img class="al-icon" src={r.wir ? ICON_WIR : ICON_ANDERE} alt="" width="36" height="36" loading="lazy" decoding="async" />{r.n}{(r.q ?? []).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</h3>
             <div class="al-stufe al-stufe-frei">
               <div class="al-stufe-kopf"><span>Kostenlos</span><b>0 €</b></div>
               <ul>{r.k.frei.map((x) => <li>{x}</li>)}</ul>
@@ -348,7 +354,7 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
           <li id={`quelle-${i + 1}`}><a href={q.url} target="_blank" rel="noopener nofollow">{q.titel}</a></li>
         ))}
       </ol>
-      <p class="al-klein" style="max-width:760px; margin:18px 0 0;">{a.name} ist eine Marke der {a.anbieter}. GELD VERSTEHEN steht in keiner Verbindung zu diesem Anbieter.</p>
+      <p class="al-klein" style="max-width:760px; margin:18px 0 0;">{a.name} ist eine Marke der {a.anbieter}; das App-Icon stammt aus dem App Store und gehört dem Anbieter. GELD VERSTEHEN steht in keiner Verbindung zu diesem Anbieter.</p>
     </div>
   </section>
 
@@ -481,6 +487,8 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
   .al-tafel { background: #fff; border-radius: 20px; overflow: hidden; margin-top: 48px; box-shadow: 0 24px 60px rgba(8,30,56,.22); }
   .al-buehne { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 280px; background: linear-gradient(102deg, var(--gv-surface) 0 50%, #DCEAF7 50% 100%); }
   .al-vs { position: absolute; left: 50%; top: 50%; z-index: 2; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: var(--gv-yellow); color: var(--gv-ink); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 32px; line-height: 1; box-shadow: 0 0 0 8px #fff; }
+  .al-icon { width: 36px; height: 36px; border-radius: 22.5%; box-shadow: 0 0 0 1px rgba(16,24,32,.1); vertical-align: middle; margin-right: 12px; flex: none; background: #fff; }
+  .al-icon-gross { display: block; width: 72px; height: 72px; margin: 0 auto 16px; box-shadow: 0 0 0 1px rgba(16,24,32,.1), 0 8px 20px rgba(8,30,56,.14); }
   .al-namen { display: grid; grid-template-columns: 1fr 1fr; }
   .al-namen > div { padding: 28px 40px 30px; text-align: center; }
   .al-namen h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; color: var(--gv-ink); margin: 0 0 8px; }
@@ -681,6 +689,8 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
     .al-vs { width: 52px; height: 52px; margin: -26px 0 0 -26px; font-size: 24px; box-shadow: 0 0 0 5px #fff; }
     .al-namen > div { padding: 20px 12px 22px; }
     .al-namen h2 { font-size: 27px; text-wrap: balance; }
+    .al-icon-gross { width: 56px; height: 56px; margin-bottom: 12px; }
+    .al-icon { width: 30px; height: 30px; margin-right: 10px; }
     .al-namen p { font-size: 14px; }
     .al-werte { padding: 0 16px 8px; }
     .al-wert { grid-template-columns: 1fr 1fr; gap: 10px 12px; padding: 14px 0 16px; }

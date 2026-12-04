@@ -142,9 +142,12 @@ const svg = (n: string) =>
               <details class:list={['vg-app-d', a.wir && 'vg-app-wir']}>
                 <summary class="vg-zeile">
                   <div class="vg-app">
+                    <img class="vg-icon" src={u(`/app-icons/${a.icon}.webp`)} alt="" width="44" height="44" loading="lazy" decoding="async" />
+                    <span class="vg-app-text">
                     <strong>{a.name}</strong>
                     {a.wir && <span class="vg-tag">Unsere App</span>}
                     {direktZu(a.name) && <span class="vg-tag vg-tag-hell">Direkter Vergleich</span>}
+                    </span>
                   </div>
                   {[
                     { l: 'Ohne Registrierung', f: a.registrierung },
@@ -193,11 +196,13 @@ const svg = (n: string) =>
           {direkte.map((d) => (
             <a class="vg-duell" href={u(`/${d.slug}`)}>
               <span class="vg-duell-seite">
+                <img class="vg-icon" src={u(`/app-icons/${d.icon}.webp`)} alt="" width="44" height="44" loading="lazy" decoding="async" />
                 <b>{d.name}</b>
                 <small>{d.duell.andere.satz}</small>
               </span>
               <span class="vg-duell-vs" aria-hidden="true">VS</span>
               <span class="vg-duell-seite vg-duell-wir">
+                <img class="vg-icon" src={u('/app-icons/geld-verstehen.webp')} alt="" width="44" height="44" loading="lazy" decoding="async" />
                 <b>{WIR}</b>
                 <small>{d.duell.wir.satz}</small>
               </span>
@@ -256,6 +261,7 @@ const svg = (n: string) =>
           <li><a href={q.url} target="_blank" rel="noopener nofollow">{q.titel}</a></li>
         ))}
       </ul>
+      <p class="vg-klein" style="max-width:760px; margin:18px 0 0;">Die App-Icons stammen aus dem App Store. Namen und Icons sind Marken der jeweiligen Anbieter. GELD VERSTEHEN steht in keiner Verbindung zu diesen Anbietern.</p>
     </div>
   </section>
 
@@ -414,7 +420,9 @@ const svg = (n: string) =>
   .vg-zeile::-webkit-details-marker { display: none; }
   .vg-zeile:hover { background: rgba(30,115,190,.04); }
   .vg-zeile:focus-visible { outline: 3px solid var(--gv-blue); outline-offset: -3px; }
-  .vg-app { display: grid; gap: 6px; justify-items: start; }
+  .vg-icon { width: 44px; height: 44px; border-radius: 22.5%; box-shadow: 0 0 0 1px rgba(16,24,32,.1); background: #fff; }
+  .vg-app { display: flex; align-items: center; gap: 14px; }
+  .vg-app-text { display: grid; gap: 6px; justify-items: start; min-width: 0; }
   .vg-app strong { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.05; color: var(--gv-ink); }
   .vg-tag { display: inline-block; background: var(--gv-blue); color: #fff; font-family: var(--font-body); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
   .vg-tag-hell { background: #fff; color: var(--gv-blue); border: 1px solid var(--gv-blue); }
@@ -441,7 +449,9 @@ const svg = (n: string) =>
   .vg-duelle { display: grid; gap: 20px; margin-top: 36px; }
   .vg-duell { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 28px; align-items: center; background: #fff; border: 1px solid var(--gv-border); border-radius: 20px; padding: 30px 34px; text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease; }
   .vg-duell:hover { border-color: var(--gv-blue); box-shadow: 0 12px 32px rgba(8,30,56,.08); }
-  .vg-duell-seite { display: grid; gap: 6px; }
+  .vg-duell-seite { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; row-gap: 6px; align-items: center; }
+  .vg-duell-seite .vg-icon { grid-row: 1 / span 2; align-self: start; }
+  .vg-duell-seite > :not(.vg-icon) { grid-column: 2; }
   .vg-duell-seite b { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3.2vw, 38px); line-height: 1; color: var(--gv-ink); }
   .vg-duell-wir b { color: var(--gv-blue); }
   .vg-duell-seite small { font-size: 15px; line-height: 1.45; color: var(--gv-ink-soft); }
