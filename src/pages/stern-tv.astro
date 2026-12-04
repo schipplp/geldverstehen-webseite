@@ -1,0 +1,315 @@
+---
+// Die Geschichte zum stern-TV-Beitrag („So teuer ist Deutschland!“, RTL).
+//
+// Quellen: Pers eigene Fotos vom Drehtag und vom Sendeabend, sein Screenshot
+// der App-Store-Charts (Finanzen) und seine Schilderung vom 04.12.2026.
+// Regeln:
+//   - Nur eigene Fotos. Fernsehbilder nur als Foto vom Wohnzimmer (mit
+//     Fernseher und Raum), nicht als zugeschnittenes Standbild.
+//   - Kein stern-TV-Logo. Der Name steht als Text.
+//   - Zur Zeit der Sendung hieß die App OnePeek. Das wird einmal erklärt.
+//
+// TODO(Per): Vor dem Livegang bestätigen:
+//   1. Sendedatum: Dienstag, 7. Dezember 2021 (abgelesen vom Laptop-Foto:
+//      „Di. 7. Dez“, 20:19 Uhr).
+//   2. Charts-Screenshot: von wann genau? (Uhrzeit im Bild: 07:42.) Den
+//      Screenshot bitte noch einmal als Datei schicken, dann zeigen wir ihn
+//      zusätzlich im Original.
+//   3. Fotos mit dem Fernsehteam: Dürfen die Personen so gezeigt werden?
+//      (dreh-licht, dreh-buch, dreh-telefon; sonst nur Rückansichten.)
+//   4. Foto „tv-studio“ zeigt Moderator und Studiogast aus der Sendung.
+//   5. Rückmeldung von RTL (größte Nachfrage nach der Sendung): bewusst
+//      nicht im Text. Nur mit Wortlaut oder Okay aufnehmen.
+//   6. Zahlen: „tausende Downloads“ und „hunderte E-Mails“ stehen so, wie
+//      Per sie erzählt hat. Genaue Zahlen gern nachliefern.
+import Base from '../layouts/Base.astro';
+import StoreButtons from '../components/StoreButtons.astro';
+import YouTubeEmbed from '../components/YouTubeEmbed.astro';
+import { u } from '../lib/url';
+import { img } from '../lib/images';
+import { organisation } from '../lib/strukturdaten';
+
+const LIVE = false;
+const f = (n: string) => u(`/stern-tv/${n}.webp`);
+const seite = new URL('/stern-tv/', Astro.site).href;
+
+// App-Store-Charts, Kategorie Finanzen (aus Pers Screenshot).
+const charts = [
+  { platz: 1, name: 'PayPal' },
+  { platz: 2, name: 'OnePeek', wir: true },
+  { platz: 3, name: 'S-pushTAN' },
+  { platz: 4, name: 'Sparkasse' },
+  { platz: 5, name: 'VR SecureGo plus' },
+];
+
+const danach = [
+  { zahl: 'Tausende', text: 'Downloads über Nacht' },
+  { zahl: 'Hunderte', text: 'E-Mails von Nutzern' },
+  { zahl: 'Platz 2', text: 'im App Store, Finanzen' },
+];
+---
+<Base
+  title="stern TV: der Abend, der alles verändert hat"
+  description="2021 war unsere Haushaltsbuch-App bei stern TV auf RTL zu sehen. Über Nacht kamen tausende Downloads und Platz 2 im App Store. Die Geschichte dazu."
+  active="app"
+  ogTyp="article"
+  noindex={!LIVE}
+>
+  {!LIVE && (
+    <div style="background:var(--gv-yellow); color:var(--gv-ink); font-size:14px; padding:10px 0;">
+      <div class="gv-wrap"><b>PROTOTYP</b> — nicht veröffentlicht. Texte, Fotos und Angaben warten auf Freigabe.</div>
+    </div>
+  )}
+
+  <!-- KOPF -->
+  <div class="st-kopf">
+    <div class="gv-wrap st-kopf-in">
+      <div>
+        <p class="st-vor">stern TV · RTL · 7. Dezember 2021</p>
+        <h1 class="st-h1">Ein Abend im Fernsehen. <span>Tausende Downloads über Nacht.</span></h1>
+        <p class="st-sub">Ein Fernsehteam, ein Drehtag bei uns im Büro und ein paar Minuten Sendezeit. Danach war bei unserer App nichts mehr wie vorher.</p>
+        <StoreButtons />
+      </div>
+      <div class="st-kopf-bilder">
+        <figure class="st-foto st-f1">
+          <img src={f('tv-per')} alt="Per Schippl im Fernsehen: der Beitrag von stern TV läuft auf RTL, fotografiert im Wohnzimmer" width="1400" height="1050" decoding="async" fetchpriority="high" />
+          <figcaption>Der Sendeabend.</figcaption>
+        </figure>
+        <figure class="st-foto st-f2">
+          <img src={f('dreh-telefon')} alt="Drehtag: Ein Kameramann filmt Per Schippl, der am Fenster telefoniert" width="1400" height="1050" decoding="async" />
+          <figcaption>Drehtag bei uns im Büro.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- KURZ GESAGT -->
+  <section style="background:#fff;">
+    <div class="gv-wrap st-schmal" style="padding-top:64px; padding-bottom:8px;">
+      <div class="st-kurz">
+        <h2>Kurz gesagt</h2>
+        <ul>
+          <li>Am 7. Dezember 2021 lief bei stern TV auf RTL die Sondersendung „So teuer ist Deutschland!“. Ein Thema: das Haushaltsbuch.</li>
+          <li>Per zeigte dort unsere App. Sie hieß damals OnePeek, heute heißt sie GELD VERSTEHEN.</li>
+          <li>Über Nacht kamen tausende Downloads. Im App Store stand die App in der Kategorie Finanzen auf Platz 2, direkt hinter PayPal.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 · VORHER -->
+  <section style="background:#fff;">
+    <div class="gv-wrap st-kapitel st-zwei">
+      <div>
+        <p class="st-nr">01</p>
+        <h2 class="st-h2">Vorher: eine App, die kaum jemand kennt</h2>
+        <p class="st-text">Die App war damals noch ziemlich einfach. Ein paar Nutzer aus dem Coaching fanden sie gut. Reichweite hatten wir keine.</p>
+        <p class="st-text">Ob das auch bei vielen ankommt? Das wussten wir nicht.</p>
+        <p class="st-eins"><b>1</b><span>Nutzer in den letzten 30 Minuten. Das zeigen unsere Echtzeit-Zahlen um 20:19 Uhr, kurz bevor es losgeht.</span></p>
+      </div>
+      <figure class="st-foto st-f3">
+        <img src={f('vorher-laptop')} alt="Laptop mit den Echtzeit-Zahlen: ein Nutzer in den letzten 30 Minuten. Im Hintergrund läuft stern TV im Fernseher" width="1024" height="768" loading="lazy" decoding="async" />
+        <figcaption>7. Dezember 2021, 20:19 Uhr. Im Fernseher läuft die Sendung an.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2 · DREHTAG -->
+  <section class="st-grau">
+    <div class="gv-wrap st-kapitel">
+      <p class="st-nr">02</p>
+      <h2 class="st-h2">Der Drehtag</h2>
+      <p class="st-text" style="max-width:680px;">Kamera, Ton und Licht bei uns im Büro. Auf dem Tisch: das Buch, ein Haufen Kassenzettel, der Laptop. Gedreht wird am Tisch, am Fenster und am Telefon.</p>
+      <div class="st-galerie">
+        <figure class="st-g-gross"><img src={f('dreh-oben')} alt="Blick von oben auf den Dreh: Fernsehteam mit Kamera, Tonangel und Scheinwerfern am Besprechungstisch" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
+        <figure><img src={f('dreh-licht')} alt="Die Kamera filmt Per Schippl am Laptop, davor Bücher und Kassenzettel" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
+        <figure><img src={f('dreh-tisch')} alt="Der Tisch beim Dreh: das Buch GELD VERSTEHEN, Kassenzettel, Laptop und die Kamera" width="1050" height="1400" loading="lazy" decoding="async" /></figure>
+        <figure><img src={f('dreh-buch')} alt="Per Schippl blättert am Fenster im Buch, der Kameramann filmt aus der Hocke" width="1050" height="1400" loading="lazy" decoding="async" /></figure>
+        <figure><img src={f('dreh-interview')} alt="Per Schippl beim Interview" width="1050" height="1400" loading="lazy" decoding="async" /></figure>
+        <figure><img src={f('dreh-fenster')} alt="Das Fernsehteam filmt von hinten, wie Per Schippl am Fenster telefoniert" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
+        <figure><img src={f('dreh-gitter')} alt="Das Fernsehteam beim Dreh im Büro, durch eine Gitterwand fotografiert" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · SENDUNG -->
+  <section style="background:#fff;">
+    <div class="gv-wrap st-kapitel">
+      <p class="st-nr">03</p>
+      <h2 class="st-h2">Die Sendung</h2>
+      <p class="st-text" style="max-width:680px;">stern TV Spezial, „So teuer ist Deutschland!“. Per erzählt vom Haushaltsbuch und davon, wie die App entstanden ist. Und er darf sie in die Kamera halten.</p>
+      <div class="st-sendung">
+        <figure class="st-foto st-f4">
+          <img src={f('tv-studio')} alt="Fernseher im Wohnzimmer: Im Studio von stern TV ist das Logo von OnePeek zu sehen, daneben der Titel So teuer ist Deutschland, Haushaltsbuch" width="1400" height="1050" loading="lazy" decoding="async" />
+          <figcaption>Unsere App groß im Studio.</figcaption>
+        </figure>
+        <figure class="st-foto st-f5">
+          <img src={f('tv-app')} alt="Fernseher im Wohnzimmer: Im Beitrag wird in der App ein Betrag eingetippt" width="1400" height="1050" loading="lazy" decoding="async" />
+          <figcaption>Die App in der Hand, zur besten Sendezeit.</figcaption>
+        </figure>
+      </div>
+      <div class="st-video">
+        <div class="st-video-in"><YouTubeEmbed id="Awvgf0Dth5Q" title="stern TV Beitrag mit Per Schippl" poster={img.sternTvCover} /></div>
+        <p class="st-klein" style="margin-top:12px;">Der Beitrag zum Nachsehen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · DIE NACHT DANACH -->
+  <section class="st-nacht">
+    <div class="gv-wrap st-kapitel st-zwei">
+      <div>
+        <p class="st-nr st-nr-hell">04</p>
+        <h2 class="st-h2" style="color:#fff;">Die Nacht danach</h2>
+        <p class="st-text" style="color:#fff;">Was dann kam, hatten wir so nicht erwartet.</p>
+        <ul class="st-zahlen">
+          {danach.map((d) => <li><b>{d.zahl}</b><span>{d.text}</span></li>)}
+        </ul>
+      </div>
+      <div class="st-charts" role="img" aria-label="App-Store-Charts, Kategorie Finanzen: Platz 1 PayPal, Platz 2 OnePeek, Platz 3 S-pushTAN, Platz 4 Sparkasse, Platz 5 VR SecureGo plus">
+        <p class="st-charts-h">Charts <span>Finanzen</span></p>
+        <ol>
+          {charts.map((c) => (
+            <li class:list={[{ 'st-wir': c.wir }]}>
+              <span class="st-platz">{c.platz}</span>
+              {c.wir && <img src={u('/app-icons/geld-verstehen.webp')} alt="" width="120" height="120" loading="lazy" decoding="async" />}
+              <span class="st-name">{c.name}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="st-charts-q">App Store, nachgebaut nach unserem Screenshot.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · WAS DARAUS WURDE -->
+  <section style="background:#fff;">
+    <div class="gv-wrap st-kapitel st-schmal">
+      <p class="st-nr">05</p>
+      <h2 class="st-h2">Was daraus wurde</h2>
+      <p class="st-text">Hunderte Menschen haben uns geschrieben. Und sie haben uns ziemlich genau gesagt, was die App besser machen würde.</p>
+      <p class="st-text">Genau das haben wir gebaut. Stück für Stück, Bewertung für Bewertung. Erst durch dieses Feedback haben wir richtig verstanden, wohin die Reise gehen muss.</p>
+      <p class="st-text"><b>Der Fernsehabend hat uns keine fertige App beschert. Er hat uns die Nutzer gebracht, die sie dazu gemacht haben.</b></p>
+      <p class="st-text">Knapp anderthalb Jahre später hat BILD zehn Haushaltsbuch-Apps getestet. <a href={u('/bild-testsieger/')} style="color:var(--gv-blue); text-decoration:underline; text-underline-offset:3px;">Testsieger wurde unsere.</a></p>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section style="background:var(--gv-blue);">
+    <div class="gv-wrap st-schmal" style="padding-top:88px; padding-bottom:88px; text-align:center;">
+      <p class="gv-eyebrow-plain" style="color:var(--gv-yellow); margin:0 0 12px;">HEUTE</p>
+      <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(38px,5.4vw,68px); line-height:1; color:#fff; margin:0 0 14px;">Aus OnePeek wurde GELD VERSTEHEN</h2>
+      <p style="font-size:18px; line-height:1.6; color:#FFFFFF; margin:0 auto 28px; max-width:560px;">Neuer Name, dieselbe App. Ohne Bankzugang, ohne Registrierung. Der Kern bleibt kostenlos.</p>
+      <div style="display:flex; justify-content:center;"><StoreButtons /></div>
+      <p style="font-size:15px; color:#FFFFFF; margin:24px 0 0;"><a href={u('/app/')} style="color:#fff; text-decoration:underline; text-underline-offset:3px;">Mehr über die App</a> · <a href={u('/bild-testsieger/')} style="color:#fff; text-decoration:underline; text-underline-offset:3px;">BILD-Testsieger</a></p>
+    </div>
+  </section>
+
+  <!-- HINWEIS -->
+  <section style="background:#fff;">
+    <div class="gv-wrap st-schmal" style="padding-top:48px; padding-bottom:64px;">
+      <p class="st-klein">Alle Fotos sind von uns. Die Fernsehbilder haben wir am Sendeabend vom Bildschirm abfotografiert. stern TV und RTL sind Marken ihrer jeweiligen Inhaber. GELD VERSTEHEN steht in keiner geschäftlichen Verbindung zu ihnen.</p>
+    </div>
+  </section>
+
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Article',
+          '@id': `${seite}#artikel`,
+          headline: 'stern TV: der Abend, der alles verändert hat',
+          url: seite,
+          inLanguage: 'de',
+          mainEntityOfPage: seite,
+          author: { '@id': organisation['@id'] },
+          publisher: { '@id': organisation['@id'] },
+        },
+        organisation,
+      ],
+    })}
+  />
+</Base>
+
+<style>
+  .st-schmal { max-width: 820px; }
+  .st-grau { background: var(--gv-surface); border-top: 1px solid var(--gv-border); border-bottom: 1px solid var(--gv-border); }
+
+  /* Kopf */
+  .st-kopf { background: var(--gv-blue); overflow: hidden; }
+  .st-kopf-in { display: grid; grid-template-columns: 1fr .92fr; gap: 56px; align-items: center; padding-top: 72px; padding-bottom: 96px; }
+  .st-vor { font-family: var(--font-display); font-size: 22px; letter-spacing: .1em; text-transform: uppercase; color: var(--gv-yellow); margin: 0 0 14px; }
+  .st-h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(46px, 6.4vw, 92px); line-height: .96; letter-spacing: .01em; color: #fff; margin: 0 0 24px; }
+  .st-h1 span { color: var(--gv-yellow); display: block; }
+  .st-sub { font-size: 19px; line-height: 1.6; color: #fff; margin: 0 0 28px; max-width: 520px; }
+  .st-kopf-bilder { position: relative; display: grid; }
+
+  /* Fotos als Abzüge */
+  .st-foto { margin: 0; background: #fff; padding: 10px 10px 0; border-radius: 4px; box-shadow: 0 22px 50px rgba(8,30,56,.32); }
+  .st-foto img { display: block; width: 100%; height: auto; }
+  .st-foto figcaption { font-size: 13px; line-height: 1.4; color: var(--gv-ink); padding: 9px 2px 11px; }
+  .st-f1 { transform: rotate(2.5deg); z-index: 1; }
+  .st-f2 { transform: rotate(-3deg); width: 58%; justify-self: end; margin: -40px -14px 0 0; z-index: 2; }
+  .st-f3 { transform: rotate(1.5deg); box-shadow: 0 16px 36px rgba(16,32,56,.18); }
+  .st-f4 { transform: rotate(-1.5deg); box-shadow: 0 16px 36px rgba(16,32,56,.18); }
+  .st-f5 { transform: rotate(2deg); box-shadow: 0 16px 36px rgba(16,32,56,.18); }
+
+  .st-kurz { border: 1px solid var(--gv-border); border-radius: 14px; padding: 24px 28px; }
+  .st-kurz h2 { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1; color: var(--gv-ink); margin: 0 0 12px; }
+  .st-kurz ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 16px; line-height: 1.55; color: var(--gv-ink); }
+
+  /* Kapitel */
+  .st-kapitel { padding-top: 88px; padding-bottom: 88px; }
+  .st-zwei { display: grid; grid-template-columns: 1fr .9fr; gap: 64px; align-items: center; }
+  .st-nr { font-family: var(--font-display); font-size: clamp(72px, 9vw, 120px); line-height: .8; color: var(--gv-border); margin: 0 0 4px; }
+  .st-nr-hell { color: rgba(255,255,255,.28); }
+  .st-h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 5.4vw, 68px); line-height: .98; color: var(--gv-ink); margin: 0 0 24px; }
+  .st-text { font-size: 18px; line-height: 1.65; color: var(--gv-ink); margin: 0 0 16px; }
+  .st-klein { font-size: 14px; line-height: 1.6; color: var(--gv-ink); margin: 0; }
+
+  .st-eins { display: flex; align-items: center; gap: 22px; margin: 32px 0 0; }
+  .st-eins b { font-family: var(--font-display); font-weight: 400; font-size: clamp(120px, 14vw, 190px); line-height: .8; color: var(--gv-blue); }
+  .st-eins span { font-size: 16px; line-height: 1.5; color: var(--gv-ink); max-width: 300px; }
+
+  /* Galerie Drehtag */
+  .st-galerie { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; }
+  .st-galerie figure { margin: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 1; background: var(--gv-border); }
+  .st-galerie img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .st-g-gross { grid-column: span 2; grid-row: span 2; }
+  .st-galerie figure:nth-last-child(-n+2) { grid-column: span 2; aspect-ratio: 2 / 1; }
+
+  /* Sendung */
+  .st-sendung { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin: 44px 0 56px; }
+  .st-video { max-width: 820px; margin: 0 auto; }
+  .st-video-in { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--gv-ink); }
+
+  /* Nacht danach */
+  .st-nacht { background: var(--gv-ink); }
+  .st-zahlen { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 22px; }
+  .st-zahlen li { display: grid; }
+  .st-zahlen b { font-family: var(--font-display); font-weight: 400; font-size: clamp(54px, 6.4vw, 84px); line-height: .92; color: var(--gv-yellow); text-transform: uppercase; }
+  .st-zahlen span { font-size: 17px; color: #fff; }
+  .st-charts { background: #fff; border-radius: 26px; padding: 30px 30px 22px; transform: rotate(2deg); box-shadow: 0 30px 70px rgba(0,0,0,.45); max-width: 420px; justify-self: center; width: 100%; }
+  .st-charts-h { display: flex; justify-content: space-between; align-items: baseline; font-size: 30px; font-weight: 800; color: var(--gv-ink); margin: 0 0 14px; }
+  .st-charts-h span { font-size: 15px; font-weight: 700; color: var(--gv-blue); }
+  .st-charts ol { list-style: none; margin: 0; padding: 0; }
+  .st-charts li { display: flex; align-items: center; gap: 14px; padding: 13px 10px; border-top: 1px solid var(--gv-border); font-size: 17px; color: var(--gv-ink); }
+  .st-platz { font-weight: 800; width: 16px; }
+  .st-charts li.st-wir { background: var(--gv-yellow); border-radius: 14px; border-top-color: transparent; padding: 14px 12px; margin: 2px -6px; font-size: 22px; font-weight: 800; }
+  .st-charts li.st-wir + li { border-top-color: transparent; }
+  .st-charts li img { width: 46px; height: 46px; border-radius: 22.5%; display: block; }
+  .st-charts-q { font-size: 12px; color: var(--gv-ink); margin: 12px 0 0; }
+
+  @media (max-width: 900px) {
+    .st-kopf-in { grid-template-columns: 1fr; gap: 44px; padding-top: 40px; padding-bottom: 72px; }
+    .st-zwei { grid-template-columns: 1fr; gap: 40px; }
+    .st-kapitel { padding-top: 60px; padding-bottom: 60px; }
+    .st-kopf-bilder { padding: 0 6px; }
+    .st-galerie { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .st-sendung { grid-template-columns: 1fr; gap: 28px; }
+    .st-sub, .st-text { font-size: 17px; }
+    .st-eins { gap: 16px; }
+  }
+</style>
