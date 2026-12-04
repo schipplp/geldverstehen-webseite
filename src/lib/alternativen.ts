@@ -17,6 +17,7 @@ export type Status = 'ja' | 'nein' | 'teils';
 export type Zelle = { s?: Status; text: string; q?: number[] };
 export type Zeile = { kriterium: string; wir: Zelle; andere: Zelle };
 export type Gruppe = { titel: string; zeilen: Zeile[] };
+export type Icon = 'bank' | 'konto' | 'tippen' | 'euro' | 'karte' | 'bargeld' | 'liste';
 export type Quelle = { titel: string; url: string };
 
 export type Alternative = {
@@ -29,13 +30,24 @@ export type Alternative = {
   description: string;
   h1: string;
   lead: string;
-  // Kopf: beide Apps nebeneinander, je ein Satz und drei Stichworte
-  duell: { wir: { satz: string; punkte: string[] }; andere: { satz: string; punkte: string[]; q?: number[] } };
+  // Kopf: beide Apps nebeneinander, je ein Satz unter dem Schaubild
+  duell: { wir: { satz: string }; andere: { satz: string; q?: number[] } };
+  // Vier Kacheln mit den größten Unterschieden
+  blick: { icon: Icon; frage: string; wir: string; andere: string; q?: number[] }[];
   // Schaubild: So kommen die Zahlen in die App
   weg: { wir: string[]; andere: string[] };
+  // Zwei Alltagsfälle: Was passiert in welcher App?
+  alltag: { icon: Icon; fall: string; wir: string; andere: string; q?: number[] }[];
+  // Was du der App geben musst, bevor es losgeht
+  braucht: { wir: string[]; wirHinweis: string; andere: { icon: Icon; text: string }[]; q?: number[] };
   tabelle: Gruppe[];
-  passtAndere: string[];
-  passtWir: string[];
+  // Was steckt in der kostenlosen, was in der bezahlten Version?
+  kosten: {
+    wir: { frei: string[]; name: string; bezahlt: string[]; preis: string };
+    andere: { frei: string[]; name: string; bezahlt: string[]; preis: string; q?: number[] };
+  };
+  // Entscheidungshilfe zum Ankreuzen: Jeder Wunsch spricht für eine der Apps.
+  wuensche: { text: string; fuer: 'wir' | 'andere' }[];
   faq: { frage: string; antwort: string }[];
   quellen: Quelle[];
 };
@@ -47,12 +59,12 @@ export const alternativen: Alternative[] = [
     stand: 'Dezember 2026',
     // TODO(Per): Vor dem Livegang
     //   1. Texte freigeben (neu geschrieben, nicht aus dem Designpaket).
-    //   2. Alle Angaben zu Finanzguru an den Quellen gegenprüfen — bei der
-    //      Recherche waren die Quellseiten nur über Suchergebnisse einsehbar,
-    //      nicht im Volltext. Besonders: Registrierung, Preis von Plus,
-    //      Testsieg bei Stiftung Warentest.
-    //   3. Bestätigen: Die kostenlose GELD VERSTEHEN App zeigt Werbung
-    //      (abgeleitet aus dem Premium-Punkt „Werbefreie App“).
+    //   2. Alle Angaben zu Finanzguru an den Quellen gegenprüfen — die
+    //      Quellseiten waren bei der Recherche gesperrt, gelesen wurden nur
+    //      Auszüge aus Suchergebnissen. Besonders: Registrierung, Preis von
+    //      Plus, Markeninhaber (dwins GmbH).
+    //   3. Bestätigen: Was gehört in der GELD VERSTEHEN App zur kostenlosen
+    //      Version (siehe `kosten.wir.frei`)?
     //   4. Dann `live: true` setzen und die Seite in sitemap.xml.ts,
     //      llms-vorlage.md und auf der App-Seite verlinken.
     live: false,
@@ -62,19 +74,44 @@ export const alternativen: Alternative[] = [
     h1: 'Finanzguru oder GELD VERSTEHEN App?',
     lead: 'Zwei Apps für den Überblick über dein Geld — mit zwei verschiedenen Wegen dorthin. Der Vergleich Punkt für Punkt.',
     duell: {
-      andere: {
-        satz: 'Liest dein Bankkonto aus und sortiert die Umsätze.',
-        punkte: ['Mit Bankzugang', 'Mit Nutzerkonto', 'Automatisch'],
-        q: [1, 2],
-      },
-      wir: {
-        satz: 'Das Haushaltsbuch, in das du selbst einträgst.',
-        punkte: ['Ohne Bankzugang', 'Ohne Registrierung', 'Selbst eintragen'],
-      },
+      andere: { satz: 'Liest dein Bankkonto aus und sortiert die Umsätze.', q: [1, 2] },
+      wir: { satz: 'Das Haushaltsbuch, in das du selbst einträgst.' },
     },
+    blick: [
+      { icon: 'bank', frage: 'Bankzugang nötig?', andere: 'Ja, Pflicht', wir: 'Nein', q: [1] },
+      { icon: 'konto', frage: 'Registrierung nötig?', andere: 'Ja', wir: 'Nein', q: [1] },
+      { icon: 'tippen', frage: 'Wer trägt ein?', andere: 'Die App', wir: 'Du selbst', q: [1] },
+      { icon: 'euro', frage: 'Grundversion', andere: 'Kostenlos', wir: 'Kostenlos', q: [2] },
+    ],
     weg: {
       andere: ['Dein Bankkonto', 'Finanzguru liest aus', 'Dein Überblick'],
       wir: ['Deine Ausgabe', 'Du trägst ein', 'Dein Überblick'],
+    },
+    alltag: [
+      {
+        icon: 'karte',
+        fall: 'Du zahlst mit Karte',
+        andere: 'Die Buchung kommt von selbst vom Konto.',
+        wir: 'Du tippst den Betrag ein.',
+        q: [1],
+      },
+      {
+        icon: 'bargeld',
+        fall: 'Du zahlst bar',
+        andere: 'Du trägst sie von Hand im Bargeldkonto ein.',
+        wir: 'Du tippst den Betrag ein.',
+        q: [3],
+      },
+    ],
+    braucht: {
+      andere: [
+        { icon: 'konto', text: 'Ein Nutzerkonto' },
+        { icon: 'bank', text: 'Zugang zu deinem Online-Banking' },
+        { icon: 'liste', text: 'Deine Kontoumsätze' },
+      ],
+      wir: [],
+      wirHinweis: 'Nichts. Ohne Konto bleiben deine Einträge auf deinem Gerät.',
+      q: [1],
     },
     tabelle: [
       {
@@ -131,14 +168,6 @@ export const alternativen: Alternative[] = [
             andere: { s: 'ja', text: 'Zeigt die letzten drei Monate', q: [2] },
           },
           {
-            kriterium: 'Bezahlversion',
-            wir: { text: 'Premium: Zukunft planen, PDF, werbefrei, Belege, Notizen, App-Sperre' },
-            andere: {
-              text: 'Plus: Statistik, Prognose, Budgets, Excel-Export. Berichte nennen 0,99 € pro Woche oder 2,99 € im Monat',
-              q: [2, 6, 7],
-            },
-          },
-          {
             kriterium: 'Vermittelt Versicherungen',
             wir: { s: 'nein', text: 'Keine Vermittlung' },
             andere: { s: 'ja', text: 'Als Makler, Provision steckt in der Prämie', q: [5] },
@@ -146,18 +175,31 @@ export const alternativen: Alternative[] = [
         ],
       },
     ],
-    passtAndere: [
-      'du alle Bankkonten in einer App sehen willst.',
-      'du nichts von Hand eintragen möchtest.',
-      'du laufende Verträge automatisch erkennen lassen willst.',
-      'du dein Konto mit einer App verknüpfen magst.',
-    ],
-    passtWir: [
-      'du keinen Bankzugang hergeben willst.',
-      'du ohne Registrierung und anonym starten willst.',
-      'du jede Ausgabe bewusst wahrnehmen willst.',
-      'du viel bar zahlst.',
-      'ihr ein gemeinsames Buch neben den eigenen führen wollt.',
+    kosten: {
+      andere: {
+        frei: ['Konten einbinden', 'Analysen', 'Vertragserkennung', 'Buchungen der letzten drei Monate'],
+        name: 'Plus',
+        bezahlt: ['Statistik', 'Prognose', 'Budgets', 'Sammlungen', 'Excel-Export', 'Gesamte Buchungshistorie'],
+        preis: 'Berichte nennen 0,99 € pro Woche oder 2,99 € im Monat. Der Preis hängt vom Store ab.',
+        q: [2, 6, 7],
+      },
+      wir: {
+        // TODO(Per): bestätigen, dass diese vier Punkte zur kostenlosen Version gehören.
+        frei: ['Einnahmen und Ausgaben eintragen', 'Echte Monatsbilanz', 'Mehrere Haushaltsbücher', 'Teilen per QR-Code'],
+        name: 'Premium',
+        bezahlt: ['Zukunft planen', 'PDF-Download', 'Werbefreie App', 'Belege hinterlegen', 'Notizen an Ausgaben', 'App-Sperre'],
+        preis: 'Jederzeit kündbar. Den Preis siehst du im Store.',
+      },
+    },
+    wuensche: [
+      { text: 'Ich will mein Bankkonto nicht mit einer App verknüpfen.', fuer: 'wir' },
+      { text: 'Ich will nichts von Hand eintragen.', fuer: 'andere' },
+      { text: 'Ich will ohne Anmeldung starten.', fuer: 'wir' },
+      { text: 'Ich will alle meine Bankkonten in einer App sehen.', fuer: 'andere' },
+      { text: 'Ich will jede Ausgabe bewusst wahrnehmen.', fuer: 'wir' },
+      { text: 'Die App soll meine laufenden Verträge erkennen.', fuer: 'andere' },
+      { text: 'Wir wollen ein gemeinsames Haushaltsbuch neben unseren eigenen führen.', fuer: 'wir' },
+      { text: 'Ich will Versicherungen direkt über die App abschließen können.', fuer: 'andere' },
     ],
     faq: [
       {

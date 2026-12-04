@@ -23,6 +23,18 @@ const BILD_ARTIKEL =
 
 const zeichen = { ja: '✓', nein: '✕', teils: '~' };
 const wort = { ja: 'Ja', nein: 'Nein', teils: 'Teilweise' };
+// Linien-Icons (24er-Raster, erben die Textfarbe).
+const icons: Record<string, string> = {
+  bank: '<path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+  konto: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+  tippen: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 8h4M12 6v4M9.5 14h.01M12 14h.01M14.5 14h.01M9.5 17h.01M12 17h.01M14.5 17h.01"/>',
+  euro: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4.5 4.5 0 1 0 0 7M7 11h6M7 13.5h5"/>',
+  karte: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>',
+  bargeld: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/>',
+  liste: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+};
+const svg = (n: string) =>
+  `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]}</svg>`;
 const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
 ---
 <Base title={a.title} description={a.description} active="app" bild="/og/app.png" noindex={!a.live}>
@@ -36,29 +48,61 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
 
   <!-- KOPF: beide Apps nebeneinander, bewusst ohne Werbung -->
   <div style="background:var(--gv-surface); border-bottom:1px solid var(--gv-border);">
-    <div class="gv-wrap" style="padding-top:64px; padding-bottom:72px;">
+    <div class="gv-wrap" style="padding-top:64px; padding-bottom:64px;">
       <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:0 0 16px; text-align:center;">{a.name.toUpperCase()}-ALTERNATIVE IM VERGLEICH · STAND {a.stand.toUpperCase()}</p>
       <h1 class="al-h1">{a.h1}</h1>
       <p class="al-sub">{a.lead}</p>
 
       <div class="al-duell">
         <div class="al-karte">
+          <!-- Schema, kein Screenshot: Umsätze laufen von der Bank in die App -->
+          <div class="al-bild" aria-hidden="true">
+            <span class="al-bild-quelle" set:html={svg('bank')} />
+            <span class="al-bild-pfeil"><i></i><i></i><i></i></span>
+            <span class="al-handy">
+              <span class="al-handy-kopf"></span>
+              <span class="al-posten"><b></b><em></em></span>
+              <span class="al-posten"><b style="width:46%"></b><em></em></span>
+              <span class="al-posten"><b style="width:62%"></b><em></em></span>
+              <span class="al-posten"><b style="width:38%"></b><em></em></span>
+            </span>
+          </div>
           <h2>{a.name}</h2>
           <p>{a.duell.andere.satz}{fussnoten(a.duell.andere).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</p>
-          <ul>{a.duell.andere.punkte.map((p) => <li>{p}</li>)}</ul>
         </div>
         <div class="al-vs" aria-hidden="true">VS</div>
         <div class="al-karte al-karte-wir">
+          <!-- Schema: Du tippst den Betrag selbst ein -->
+          <div class="al-bild" aria-hidden="true">
+            <span class="al-handy al-handy-wir">
+              <span class="al-handy-kopf"></span>
+              <span class="al-betrag"></span>
+              <span class="al-tasten">{Array.from({ length: 9 }).map(() => <i></i>)}</span>
+              <span class="al-plus">+</span>
+            </span>
+          </div>
           <h2>{WIR}<span class="al-tag">Unsere App</span></h2>
           <p>{a.duell.wir.satz}</p>
-          <ul>{a.duell.wir.punkte.map((p) => <li>{p}</li>)}</ul>
         </div>
+      </div>
+
+      <div class="al-blick">
+        {a.blick.map((k) => (
+          <div class="al-kachel">
+            <span class="al-kachel-icon" set:html={svg(k.icon)} />
+            <h3>{k.frage}</h3>
+            <dl>
+              <div><dt>{a.name}</dt><dd>{k.andere}{fussnoten(k).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</dd></div>
+              <div class="al-kachel-wir"><dt>{WIR}</dt><dd>{k.wir}</dd></div>
+            </dl>
+          </div>
+        ))}
       </div>
       <p class="al-transparenz"><strong>Transparenz:</strong> Dieser Vergleich stammt von GELD VERSTEHEN, eine der beiden Apps ist unsere. Deshalb gibt es keine Noten — nur Punkte, die du nachprüfen kannst.</p>
     </div>
   </div>
 
-  <!-- SCHAUBILD -->
+  <!-- SCHAUBILD + ALLTAG -->
   <section id="ansatz" style="background:#fff;">
     <div class="gv-wrap" style="padding-top:88px; padding-bottom:88px;">
       <div class="gv-bar"></div>
@@ -76,11 +120,47 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
           </div>
         ))}
       </div>
+
+      <h3 class="al-h3">Und im Alltag?</h3>
+      <div class="al-alltag">
+        {a.alltag.map((f) => (
+          <div class="al-fall">
+            <div class="al-fall-kopf"><span set:html={svg(f.icon)} />{f.fall}</div>
+            <div class="al-fall-paar">
+              <div><small>{a.name}</small>{f.andere}{fussnoten(f).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</div>
+              <div class="al-fall-wir"><small>{WIR}</small>{f.wir}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WAS DIE APP VON DIR BRAUCHT -->
+  <section id="daten" style="background:#101820;">
+    <div class="gv-wrap" style="padding-top:88px; padding-bottom:88px;">
+      <div class="gv-bar"></div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-yellow); margin:18px 0 8px;">BEVOR ES LOSGEHT</p>
+      <h2 class="gv-h2 al-h2" style="color:#fff;">Was die App von dir braucht</h2>
+      <div class="al-braucht">
+        <div>
+          <h3>{a.name}{fussnoten(a.braucht).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</h3>
+          <ul>
+            {a.braucht.andere.map((b) => (
+              <li><span set:html={svg(b.icon)} />{b.text}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="al-braucht-wir">
+          <h3>{WIR}</h3>
+          <p class="al-nichts">{a.braucht.wirHinweis}</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- TABELLE -->
-  <section id="tabelle" style="background:var(--gv-surface); border-top:1px solid var(--gv-border); border-bottom:1px solid var(--gv-border);">
+  <section id="tabelle" style="background:var(--gv-surface); border-bottom:1px solid var(--gv-border);">
     <div class="gv-wrap" style="padding-top:88px; padding-bottom:88px;">
       <div class="gv-bar"></div>
       <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">DER VERGLEICH</p>
@@ -120,20 +200,56 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
     </div>
   </section>
 
-  <!-- FÜR WEN PASST WAS -->
-  <section id="passt" style="background:#fff;">
+  <!-- KOSTEN -->
+  <section id="kosten" style="background:#fff;">
+    <div class="gv-wrap" style="padding-top:88px; padding-bottom:88px;">
+      <div class="gv-bar"></div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">KOSTEN</p>
+      <h2 class="gv-h2 al-h2">Was ist kostenlos, was kostet extra?</h2>
+      <div class="al-kosten">
+        {[{ n: a.name, k: a.kosten.andere, wir: false, q: a.kosten.andere.q }, { n: WIR, k: a.kosten.wir, wir: true, q: undefined }].map((r) => (
+          <div class:list={['al-stapel', r.wir && 'al-stapel-wir']}>
+            <h3>{r.n}{(r.q ?? []).map((n) => <sup><a href={`#quelle-${n}`}>{n}</a></sup>)}</h3>
+            <div class="al-stufe al-stufe-frei">
+              <div class="al-stufe-kopf"><span>Kostenlos</span><b>0 €</b></div>
+              <ul>{r.k.frei.map((x) => <li>{x}</li>)}</ul>
+            </div>
+            <div class="al-stufe al-stufe-bezahlt">
+              <div class="al-stufe-kopf"><span>{r.k.name}</span><b>Abo</b></div>
+              <ul>{r.k.bezahlt.map((x) => <li>{x}</li>)}</ul>
+              <p>{r.k.preis}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTSCHEIDUNGSHILFE ZUM ANKREUZEN -->
+  <section id="passt" style="background:var(--gv-surface); border-top:1px solid var(--gv-border);">
     <div class="gv-wrap" style="padding-top:88px; padding-bottom:88px;">
       <div class="gv-bar"></div>
       <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">ENTSCHEIDUNGSHILFE</p>
-      <h2 class="gv-h2 al-h2">Für wen passt welche App?</h2>
-      <div class="al-passt">
-        <div class="al-karte">
-          <h3>{a.name} passt, wenn …</h3>
-          <ul class="al-haken">{a.passtAndere.map((p) => <li>{p}</li>)}</ul>
+      <h2 class="gv-h2 al-h2">Was ist dir wichtig?</h2>
+      <p class="al-lead">Kreuz an, was auf dich zutrifft. Du siehst sofort, wohin es dich zieht.</p>
+      <div class="al-wahl">
+        <div class="al-wuensche">
+          {a.wuensche.map((w, i) => (
+            <label class="al-wunsch">
+              <input type="checkbox" id={`wunsch-${i}`} data-fuer={w.fuer} />
+              <span class="al-box" aria-hidden="true"></span>
+              <span class="al-wunsch-text">{w.text}</span>
+              <span class:list={['al-fuer', w.fuer === 'wir' && 'al-fuer-wir']}>{w.fuer === 'wir' ? WIR : a.name}</span>
+            </label>
+          ))}
         </div>
-        <div class="al-karte al-karte-wir">
-          <h3>Die {WIR} passt, wenn …</h3>
-          <ul class="al-haken">{a.passtWir.map((p) => <li>{p}</li>)}</ul>
+        <div class="al-ergebnis" aria-live="polite">
+          <div class="al-waage">
+            <div class="al-waage-seite"><b id="zahl-andere">0</b><span>{a.name}</span></div>
+            <div class="al-waage-seite al-waage-wir"><b id="zahl-wir">0</b><span>{WIR}</span></div>
+          </div>
+          <div class="al-balken"><i id="balken-andere"></i><i id="balken-wir"></i></div>
+          <p id="ergebnis-text" data-andere={a.name} data-wir={WIR}>Noch nichts angekreuzt.</p>
         </div>
       </div>
     </div>
@@ -142,8 +258,11 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
   <!-- UNSERE APP: kurz -->
   <section style="background:var(--gv-blue);">
     <div class="gv-wrap" style="padding-top:72px; padding-bottom:72px;">
-      <div class="gv-split" style="display:grid; grid-template-columns:.5fr 1fr; gap:56px; align-items:center;">
-        <img src={img.appHeroPhones} alt="Die GELD VERSTEHEN App auf zwei Smartphones" width="640" height="840" loading="lazy" decoding="async" style="width:100%; max-width:280px; height:auto; display:block; margin:0 auto;" />
+      <div class="gv-split" style="display:grid; grid-template-columns:.9fr 1.1fr; gap:56px; align-items:center;">
+        <div class="al-shots">
+          <img src={img.appFlexkosten} alt="Flexkosten eintragen: Betrag eingeben" width="660" height="1293" loading="lazy" decoding="async" />
+          <img src={img.appDashboard} alt="Dashboard der App mit dem Überblick über den laufenden Monat" width="660" height="1293" loading="lazy" decoding="async" />
+        </div>
         <div>
           <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(32px,4.4vw,50px); line-height:1; color:#fff; margin:0 0 14px;">Die {WIR} ausprobieren</h2>
           <p style="font-size:18px; line-height:1.6; color:#FFFFFF; margin:0 0 10px; max-width:520px;">Ohne Bankzugang, ohne Registrierung. Der Kern bleibt kostenlos.</p>
@@ -185,6 +304,38 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
       <p class="al-klein" style="max-width:760px; margin:18px 0 0;">{a.name} ist eine Marke der {a.anbieter}. GELD VERSTEHEN steht in keiner Verbindung zu diesem Anbieter.</p>
     </div>
   </section>
+
+  <!-- Entscheidungshilfe: zählt die Kreuze je App. Ohne JavaScript bleibt die Liste lesbar. -->
+  <script is:inline>
+    (function () {
+      var boxen = document.querySelectorAll('.al-wunsch input');
+      var text = document.getElementById('ergebnis-text');
+      if (!boxen.length || !text) return;
+      function rechne() {
+        var z = { wir: 0, andere: 0 };
+        boxen.forEach(function (b) {
+          if (b.checked) z[b.dataset.fuer]++;
+          b.closest('.al-wunsch').classList.toggle('al-an', b.checked);
+        });
+        var summe = z.wir + z.andere;
+        document.getElementById('zahl-wir').textContent = z.wir;
+        document.getElementById('zahl-andere').textContent = z.andere;
+        document.getElementById('balken-wir').style.flexGrow = summe ? z.wir : 1;
+        document.getElementById('balken-andere').style.flexGrow = summe ? z.andere : 1;
+        document.querySelector('.al-ergebnis').classList.toggle('al-leer', !summe);
+        var n = { wir: text.dataset.wir, andere: text.dataset.andere };
+        text.textContent = !summe
+          ? 'Noch nichts angekreuzt.'
+          : z.wir === z.andere
+            ? 'Unentschieden. Beide Apps sind in der Grundversion kostenlos — probier beide aus.'
+            : z.wir > z.andere
+              ? 'Deine Kreuze sprechen eher für die ' + n.wir + '.'
+              : 'Deine Kreuze sprechen eher für ' + n.andere + '.';
+      }
+      boxen.forEach(function (b) { b.addEventListener('change', rechne); });
+      rechne();
+    })();
+  </script>
 
   <!-- Kanal-Kennung für die Store-Links, wie auf der App-Seite (siehe dort). -->
   <script is:inline>
@@ -234,19 +385,50 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
   sup { font-size: 11px; line-height: 0; margin-left: 2px; }
   sup a { color: var(--gv-blue); text-decoration: none; font-weight: 700; padding: 0 1px; }
 
+  .al-lead { font-size: 17px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 640px; margin: 14px 0 0; }
+  .al-h3 { font-family: var(--font-display); font-weight: 400; font-size: 28px; color: var(--gv-ink); margin: 56px 0 0; }
+
   /* Kopf: zwei Karten mit VS */
   .al-duell { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: center; margin-top: 48px; }
   .al-vs { width: 56px; height: 56px; border-radius: 50%; background: var(--gv-yellow); color: #101820; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 24px; }
-  .al-karte { background: #fff; border: 1px solid var(--gv-border); border-radius: 16px; padding: 30px 30px 32px; height: 100%; }
+  .al-karte { background: #fff; border: 1px solid var(--gv-border); border-radius: 16px; padding: 0 30px 30px; height: 100%; overflow: hidden; }
   .al-karte-wir { border: 2px solid var(--gv-blue); }
-  .al-karte h2, .al-karte h3 { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.05; color: var(--gv-ink); margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .al-karte p { font-size: 16px; line-height: 1.55; color: var(--gv-ink); margin: 0 0 18px; }
-  .al-duell ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .al-duell li { font-size: 14px; font-weight: 700; color: var(--gv-ink); background: var(--gv-surface); border: 1px solid var(--gv-border); border-radius: 999px; padding: 6px 14px; }
-  .al-karte-wir li { background: #F4F8FC; border-color: #C9DDF0; }
+  .al-karte h2 { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1.05; color: var(--gv-ink); margin: 26px 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .al-karte p { font-size: 17px; line-height: 1.5; color: var(--gv-ink); margin: 0; }
   .al-tag { background: var(--gv-blue); color: #fff; font-family: var(--font-body); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
   .al-transparenz { margin: 32px auto 0; max-width: 680px; text-align: center; font-size: 14px; line-height: 1.6; color: var(--gv-ink-soft); }
   .al-transparenz strong { color: var(--gv-ink); }
+
+  /* Schemazeichnungen in den Kopfkarten */
+  .al-bild { height: 210px; margin: 0 -30px; background: #E9EEF4; display: flex; align-items: flex-end; justify-content: center; gap: 14px; padding-top: 26px; }
+  .al-karte-wir .al-bild { background: #DCEAF7; }
+  .al-handy { width: 132px; height: 184px; background: #fff; border: 3px solid #101820; border-bottom: 0; border-radius: 20px 20px 0 0; padding: 12px 12px 0; display: flex; flex-direction: column; gap: 9px; position: relative; }
+  .al-handy-wir { border-color: var(--gv-blue); }
+  .al-handy-kopf { width: 34px; height: 5px; border-radius: 3px; background: #101820; opacity: .25; align-self: center; margin-bottom: 3px; }
+  .al-posten { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 22px; background: #F2F5F9; border-radius: 6px; padding: 0 8px; }
+  .al-posten b { display: block; width: 54%; height: 5px; border-radius: 3px; background: #101820; opacity: .55; }
+  .al-posten em { display: block; width: 20px; height: 5px; border-radius: 3px; background: #101820; opacity: .25; }
+  .al-bild-quelle { align-self: center; width: 56px; height: 56px; border-radius: 14px; background: #101820; color: #fff; display: flex; align-items: center; justify-content: center; }
+  .al-bild-pfeil { align-self: center; display: flex; gap: 5px; }
+  .al-bild-pfeil i { width: 7px; height: 7px; border-radius: 50%; background: #101820; opacity: .3; }
+  .al-bild-pfeil i:nth-child(2) { opacity: .55; }
+  .al-bild-pfeil i:nth-child(3) { opacity: .9; }
+  .al-betrag { height: 26px; border-radius: 6px; background: #EAF2FA; position: relative; }
+  .al-betrag::after { content: ""; position: absolute; right: 9px; top: 9px; width: 42px; height: 8px; border-radius: 4px; background: var(--gv-blue); }
+  .al-tasten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .al-tasten i { height: 22px; border-radius: 6px; background: #F2F5F9; }
+  .al-plus { position: absolute; right: -18px; bottom: 26px; width: 44px; height: 44px; border-radius: 50%; background: var(--gv-yellow); color: #101820; font-family: var(--font-body); font-weight: 700; font-size: 26px; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 18px rgba(16,24,32,.18); }
+
+  /* Auf einen Blick */
+  .al-blick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+  .al-kachel { background: #fff; border: 1px solid var(--gv-border); border-radius: 16px; padding: 22px 20px; }
+  .al-kachel-icon { display: flex; width: 44px; height: 44px; border-radius: 12px; background: var(--gv-surface); color: var(--gv-ink); align-items: center; justify-content: center; }
+  .al-kachel h3 { font-family: var(--font-body); font-size: 14px; font-weight: 700; color: var(--gv-ink-soft); margin: 14px 0 12px; }
+  .al-kachel dl { margin: 0; display: grid; gap: 10px; }
+  .al-kachel dl > div { display: grid; gap: 1px; }
+  .al-kachel dt { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gv-ink-soft); }
+  .al-kachel dd { margin: 0; font-family: var(--font-display); font-size: 26px; line-height: 1.1; color: var(--gv-ink); }
+  .al-kachel-wir dt, .al-kachel-wir dd { color: var(--gv-blue); }
 
   /* Schaubild: drei Stationen mit Pfeilen */
   .al-wege { display: grid; gap: 20px; margin-top: 40px; }
@@ -258,6 +440,28 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
   .al-weg li + li::before { content: "→"; position: absolute; left: -33px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--gv-ink-soft); }
   .al-weg .al-weg-mitte { background: #101820; color: #fff; }
   .al-weg-wir .al-weg-mitte { background: var(--gv-blue); }
+
+  /* Alltagsfälle */
+  .al-alltag { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+  .al-fall { border: 1px solid var(--gv-border); border-radius: 16px; overflow: hidden; }
+  .al-fall-kopf { display: flex; align-items: center; gap: 12px; padding: 18px 22px; background: var(--gv-surface); font-family: var(--font-display); font-size: 24px; color: var(--gv-ink); }
+  .al-fall-kopf span { display: flex; }
+  .al-fall-paar { display: grid; grid-template-columns: 1fr 1fr; }
+  .al-fall-paar > div { padding: 18px 22px; font-size: 16px; line-height: 1.45; color: var(--gv-ink); }
+  .al-fall-paar small { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gv-ink-soft); }
+  .al-fall-wir { background: #F4F8FC; }
+  .al-fall-wir small { color: var(--gv-blue); }
+
+  /* Was die App von dir braucht (dunkle Fläche) */
+  .al-braucht { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+  .al-braucht > div { border: 1px solid rgba(255,255,255,.22); border-radius: 16px; padding: 28px 28px 30px; }
+  .al-braucht h3 { font-family: var(--font-display); font-weight: 400; font-size: 26px; color: #fff; margin: 0 0 20px; }
+  .al-braucht sup a { color: var(--gv-yellow); }
+  .al-braucht ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .al-braucht li { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,.08); border-radius: 12px; padding: 14px 16px; font-size: 17px; font-weight: 700; color: #fff; }
+  .al-braucht li span { display: flex; color: var(--gv-yellow); }
+  .al-braucht-wir { border-color: var(--gv-yellow) !important; display: flex; flex-direction: column; }
+  .al-nichts { margin: auto 0; font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 42px); line-height: 1.08; color: var(--gv-yellow); }
 
   /* Tabelle */
   .al-legende { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; font-size: 13px; color: var(--gv-ink-soft); }
@@ -280,12 +484,53 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
   .al-nein { background: #fff; color: var(--gv-ink-soft); border: 2px solid var(--gv-border); }
   .al-teils { background: #fff; color: #101820; border: 2px solid #101820; }
 
-  /* Für wen passt was */
-  .al-passt { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
-  .al-haken { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 16px; line-height: 1.45; color: var(--gv-ink); }
-  .al-haken li { padding-left: 30px; position: relative; }
-  .al-haken li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: #101820; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-  .al-karte-wir .al-haken li::before { background: var(--gv-blue); }
+  /* Kosten: zwei Stapel aus kostenloser und bezahlter Stufe */
+  .al-kosten { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; align-items: start; }
+  .al-stapel h3 { font-family: var(--font-display); font-weight: 400; font-size: 28px; color: var(--gv-ink); margin: 0 0 14px; }
+  .al-stufe { border: 1px solid var(--gv-border); padding: 22px 24px 24px; }
+  .al-stufe-frei { border-radius: 16px 16px 0 0; background: #fff; }
+  .al-stufe-bezahlt { border-radius: 0 0 16px 16px; border-top: 0; background: var(--gv-surface); }
+  .al-stapel-wir .al-stufe { border-color: var(--gv-blue); }
+  .al-stufe-kopf { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .al-stufe-kopf span { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gv-ink-soft); }
+  .al-stufe-kopf b { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1; color: var(--gv-ink); }
+  .al-stapel-wir .al-stufe-frei b { color: var(--gv-blue); }
+  .al-stufe ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .al-stufe li { font-size: 14px; font-weight: 700; color: var(--gv-ink); background: var(--gv-surface); border: 1px solid var(--gv-border); border-radius: 999px; padding: 6px 13px; }
+  .al-stufe-bezahlt li { background: #fff; }
+  .al-stufe p { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--gv-ink-soft); }
+
+  /* Entscheidungshilfe */
+  .al-wahl { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; margin-top: 36px; align-items: start; }
+  .al-wuensche { display: grid; gap: 10px; }
+  .al-wunsch { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--gv-border); border-radius: 12px; padding: 14px 16px; cursor: pointer; }
+  .al-wunsch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .al-box { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--gv-ink-soft); display: flex; align-items: center; justify-content: center; }
+  .al-wunsch input:checked + .al-box { background: #101820; border-color: #101820; }
+  .al-wunsch input:checked + .al-box::after { content: "✓"; color: #fff; font-size: 14px; font-weight: 700; }
+  .al-wunsch input:focus-visible + .al-box { outline: 3px solid var(--gv-blue); outline-offset: 2px; }
+  .al-wunsch-text { flex: 1; min-width: 0; font-size: 16px; line-height: 1.4; color: var(--gv-ink); }
+  .al-fuer { flex: none; visibility: hidden; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: #101820; border-radius: 999px; padding: 4px 10px; }
+  .al-fuer-wir { background: var(--gv-blue); }
+  .al-wunsch input:checked ~ .al-fuer { visibility: visible; }
+  .al-wunsch:has(input:checked) { border-color: #101820; }
+  .al-ergebnis { position: sticky; top: 96px; background: #fff; border: 1px solid var(--gv-border); border-radius: 16px; padding: 26px 26px 28px; }
+  .al-waage { display: flex; justify-content: space-between; gap: 16px; }
+  .al-waage-seite { display: grid; gap: 2px; }
+  .al-waage-seite b { font-family: var(--font-display); font-weight: 400; font-size: 64px; line-height: .9; color: #101820; }
+  .al-waage-seite span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gv-ink-soft); }
+  .al-waage-wir { text-align: right; }
+  .al-waage-wir b, .al-waage-wir span { color: var(--gv-blue); }
+  .al-balken { display: flex; gap: 4px; height: 14px; margin: 18px 0 16px; }
+  .al-balken i { flex: 1 1 0; min-width: 6px; border-radius: 7px; background: #101820; transition: flex-grow .25s ease; }
+  .al-balken i + i { background: var(--gv-blue); }
+  .al-leer .al-balken i { background: var(--gv-border); }
+  .al-ergebnis p { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--gv-ink); }
+  @media (prefers-reduced-motion: reduce) { .al-balken i { transition: none; } }
+
+  /* Unsere App */
+  .al-shots { display: flex; justify-content: center; gap: 18px; }
+  .al-shots img { flex: 1 1 0; min-width: 0; max-width: 200px; height: auto; display: block; }
 
   /* FAQ */
   .al-faq details { border-bottom: 1px solid var(--gv-border); }
@@ -308,7 +553,15 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
     .gv-split > * { min-width: 0; }
     .al-duell { grid-template-columns: 1fr; }
     .al-vs { margin: -8px auto; }
-    .al-passt { grid-template-columns: 1fr; }
+    .al-blick { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .al-kachel { padding: 18px 16px; }
+    .al-kachel dd { font-size: 22px; }
+    .al-alltag, .al-braucht, .al-kosten, .al-wahl { grid-template-columns: 1fr; }
+    .al-ergebnis { position: static; padding: 20px 20px 22px; }
+    .al-waage-seite b { font-size: 44px; }
+    .al-balken { margin: 12px 0 10px; }
+    .al-ergebnis p { font-size: 15px; }
+    .al-fuer { display: none; }
     .al-weg { grid-template-columns: 1fr; gap: 16px; padding: 22px 20px; }
     .al-weg ol { grid-template-columns: 1fr; gap: 34px; }
     .al-weg li + li::before { content: "↓"; left: 50%; top: -29px; transform: translateX(-50%); }
