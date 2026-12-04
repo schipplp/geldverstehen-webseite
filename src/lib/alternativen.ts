@@ -9,7 +9,8 @@
 // - Kein Urteil über die andere App, keine Noten. Vergleichende Werbung muss
 //   sachlich und nachprüfbar sein (§ 6 UWG).
 // - Angaben zur GELD VERSTEHEN App stammen von der App-Seite (src/pages/app.astro).
-// - `live: false` hält die Seite auf noindex und zeigt den Prototyp-Hinweis.
+// - `live: false` hält die Seite auf noindex, zeigt den Prototyp-Hinweis und
+//   lässt sie aus Übersicht, Sitemap und llms.txt heraus.
 
 // Status je Feld: ja | nein | teils. Die Zeilen sind als Funktionen formuliert,
 // damit ein Haken nicht automatisch „besser“ heißt — jede App hat welche.
@@ -64,17 +65,13 @@ export const alternativen: Alternative[] = [
     name: 'Finanzguru',
     anbieter: 'dwins GmbH',
     stand: 'Dezember 2026',
-    // TODO(Per): Vor dem Livegang
-    //   1. Texte freigeben (neu geschrieben, nicht aus dem Designpaket).
-    //   2. Alle Angaben zu Finanzguru an den Quellen gegenprüfen — die
-    //      Quellseiten waren bei der Recherche gesperrt, gelesen wurden nur
-    //      Auszüge aus Suchergebnissen. Besonders: Registrierung, Preis von
-    //      Plus, Markeninhaber (dwins GmbH).
-    //   3. Bestätigen: Was gehört in der GELD VERSTEHEN App zur kostenlosen
-    //      Version (siehe `kosten.wir.frei`)?
-    //   4. Dann `live: true` setzen und die Seite in sitemap.xml.ts,
-    //      llms-vorlage.md und auf der App-Seite verlinken.
-    live: false,
+    // Von Per am 04.12.2026 freigegeben. Verlinkt aus der Übersicht
+    // /haushaltsbuch-apps-vergleich/, aus Sitemap und llms.txt — bewusst
+    // nicht von der App-Seite.
+    // TODO(Per): Die Finanzguru-Angaben stammen aus Suchauszügen (die
+    // Quellseiten waren bei der Recherche gesperrt). Bei Gelegenheit an den
+    // Quellen nachsehen: Registrierung, Preis von Plus, Markeninhaber.
+    live: true,
     title: 'Finanzguru-Alternative: der Vergleich mit der GELD VERSTEHEN App',
     description:
       'Finanzguru oder GELD VERSTEHEN App? Der direkte Vergleich: Bankzugang, Registrierung, Kosten und Funktionen nebeneinander — und für wen welche App passt.',
@@ -203,7 +200,6 @@ export const alternativen: Alternative[] = [
         q: [2, 6, 7],
       },
       wir: {
-        // TODO(Per): bestätigen, dass diese vier Punkte zur kostenlosen Version gehören.
         frei: ['Einnahmen und Ausgaben eintragen', 'Echte Monatsbilanz', 'Mehrere Haushaltsbücher', 'Teilen per QR-Code'],
         name: 'Premium',
         bezahlt: ['Zukunft planen', 'PDF-Download', 'Werbefreie App', 'Belege hinterlegen', 'Notizen an Ausgaben', 'App-Sperre'],

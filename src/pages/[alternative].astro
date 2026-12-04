@@ -4,7 +4,8 @@
 // src/lib/alternativen.ts — diese Datei ist nur das Gerüst.
 //
 // Solange ein Eintrag `live: false` trägt, steht seine Seite auf `noindex`,
-// zeigt den Prototyp-Hinweis und ist nirgends verlinkt.
+// zeigt den Prototyp-Hinweis und fehlt in Übersicht, Sitemap und llms.txt.
+// Verlinkt werden die Seiten von /haushaltsbuch-apps-vergleich/ aus, nicht von der App-Seite.
 import Base from '../layouts/Base.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import { img } from '../lib/images';
@@ -323,7 +324,7 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
           </details>
         ))}
       </div>
-      <p style="margin:32px 0 0; font-size:17px; line-height:1.6; color:var(--gv-ink-soft); max-width:680px;">Mehr zur App steht auf der <a href={u('/app')} style="color:var(--gv-blue); text-decoration:underline;">App-Seite</a>. Wie du ein Haushaltsbuch sinnvoll führst, erklärt Per im Ratgeber <a href={u('/haushaltsbuch-fuehren')} style="color:var(--gv-blue); text-decoration:underline;">Haushaltsbuch führen</a>.</p>
+      <p style="margin:32px 0 0; font-size:17px; line-height:1.6; color:var(--gv-ink-soft); max-width:680px;">Weitere Apps findest du im <a href={u('/haushaltsbuch-apps-vergleich')} style="color:var(--gv-blue); text-decoration:underline;">Vergleich der Haushaltsbuch-Apps</a>. Mehr zur App steht auf der <a href={u('/app')} style="color:var(--gv-blue); text-decoration:underline;">App-Seite</a>. Wie du ein Haushaltsbuch sinnvoll führst, erklärt Per im Ratgeber <a href={u('/haushaltsbuch-fuehren')} style="color:var(--gv-blue); text-decoration:underline;">Haushaltsbuch führen</a>.</p>
     </div>
   </section>
 

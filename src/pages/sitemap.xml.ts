@@ -10,11 +10,13 @@
 import type { APIRoute } from 'astro';
 import { execFileSync } from 'node:child_process';
 import { alleFolgen } from '../lib/podcast';
+import { alternativen } from '../lib/alternativen';
 
 const seiten = [
   '/',
   '/haushaltsbuch-fuehren/',
   '/app/',
+  '/haushaltsbuch-apps-vergleich/',
   '/crashkurs/',
   '/buch/',
   '/podcast/',
@@ -51,6 +53,8 @@ export const GET: APIRoute = async ({ site }) => {
   };
   const urls = [
     ...seiten.map((p) => eintrag(p, [gitDatum(p), p.startsWith('/podcast/') ? neueste : null])),
+    // Direkte App-Vergleiche (nur veröffentlichte); Inhalte stehen in der Datendatei
+    ...alternativen.filter((a) => a.live).map((a) => eintrag(`/${a.slug}/`, [gitDatum('src/lib/alternativen.ts'), gitDatum('src/pages/[alternative].astro')])),
     // Folgen-Seiten: Erscheinungsdatum bzw. letzte Änderung am Transkript
     ...folgen.map((f) =>
       eintrag(`/podcast/${f.slug}/`, [
