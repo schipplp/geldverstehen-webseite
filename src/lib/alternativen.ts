@@ -885,4 +885,190 @@ export const alternativen: Alternative[] = [
       { titel: 'App Store: Outbank (deutscher Eintrag)', url: 'https://apps.apple.com/de/app/outbank-banking-und-finanzen/id1094255754' },
     ],
   },
+  {
+    slug: 'moneycontrol-alternative',
+    name: 'MoneyControl',
+    icon: 'moneycontrol',
+    anbieter: 'Priotecs IT GmbH',
+    stand: 'Dezember 2026',
+    standIso: '2026-12-04',
+    // TODO(Per): Vor dem Livegang Texte freigeben (neu geschrieben, nicht aus
+    // dem Designpaket). Die MoneyControl-Angaben sind am 04.12.2026 am
+    // deutschen App-Store-Eintrag und an primoco.me geprüft. Nicht belegt und
+    // deshalb nicht behauptet: ob die App ohne Registrierung startet.
+    // Danach `live: true` setzen.
+    live: false,
+    title: 'MoneyControl-Alternative kostenlos im Vergleich',
+    description:
+      'MoneyControl-Alternative gesucht? MoneyControl und GELD VERSTEHEN im direkten Vergleich: Kosten, Buchungsgrenze, Teilen und Funktionen nebeneinander.',
+    h1: 'MoneyControl oder GELD VERSTEHEN?',
+    lead: 'Zwei Haushaltsbücher zum Selbst-Eintragen. Der Unterschied liegt bei den Kosten und beim Teilen.',
+    kurz: [
+      'MoneyControl ist ein Haushaltsbuch zum Selbst-Eintragen. Die Gratisversion erlaubt bis zu 20 Buchungen im Monat; ein einmaliger Kauf hebt die Grenze auf.',
+      'GELD VERSTEHEN ist ebenfalls ein Haushaltsbuch zum Selbst-Eintragen: ohne Registrierung, ohne Bankzugang, der Kern bleibt kostenlos.',
+      'MoneyControl passt, wenn du einmal zahlen und auch am Rechner im Browser arbeiten willst. GELD VERSTEHEN passt, wenn du kostenlos starten und ein Haushaltsbuch ohne Konto teilen willst.',
+    ],
+    duell: {
+      andere: { satz: 'Das Haushaltsbuch mit App und Web-App.', q: [2], icon: 'liste' },
+      wir: { satz: 'Das Haushaltsbuch, in das du selbst einträgst.' },
+    },
+    blick: [
+      { icon: 'liste', frage: 'Wer trägt ein?', andere: 'Du', wir: 'Du', q: [1] },
+      { icon: 'euro', frage: 'Kostenlos', andere: 'Bis 20 Buchungen im Monat', wir: 'Kern kostenlos', q: [1] },
+      { icon: 'vertrag', frage: 'Vollversion', andere: 'Einmalkauf', wir: 'Premium freiwillig', q: [1] },
+      { icon: 'teilen', frage: 'Teilen', andere: 'Über Web-App-Konto', wir: 'Per QR-Code', q: [3] },
+    ],
+    weg: {
+      andere: ['Deine Ausgabe', 'Du trägst ein', 'Dein Überblick'],
+      wir: ['Deine Ausgabe', 'Du trägst ein', 'Dein Überblick'],
+    },
+    alltag: [
+      {
+        icon: 'liste',
+        fall: 'Deine 21. Buchung im Monat',
+        andere: 'Die Gratisversion endet bei 20 Buchungen. Für mehr brauchst du den einmaligen Kauf.',
+        wir: 'Du trägst einfach weiter ein.',
+        q: [1],
+      },
+      {
+        icon: 'teilen',
+        fall: 'Ihr führt ein Buch zu zweit',
+        andere: 'Die Apps gleichen sich über ein Web-App-Konto ab.',
+        wir: 'Du teilst das Buch per QR-Code.',
+        q: [3],
+      },
+    ],
+    braucht: {
+      andere: [
+        { icon: 'euro', text: 'Für mehr als 20 Buchungen im Monat: den einmaligen Kauf' },
+        { icon: 'konto', text: 'Für Abgleich und Web-App: ein Web-App-Konto' },
+      ],
+      wir: [],
+      wirHinweis: 'Nichts. Ohne Konto bleiben deine Einträge auf deinem Gerät.',
+      q: [1, 3],
+    },
+    truempfe: {
+      andere: [
+        { icon: 'euro', titel: 'Einmal zahlen', text: 'Ein einmaliger Kauf hebt die Buchungsgrenze dauerhaft auf.', q: [1] },
+        { icon: 'konten', titel: 'Auch im Browser', text: 'Die Web-App läuft am großen Bildschirm.', q: [2] },
+        { icon: 'buecher', titel: 'Export für Excel', text: 'CSV-Export deiner Buchungen.', q: [1] },
+      ],
+      wir: [
+        { icon: 'euro', titel: 'Kern kostenlos', text: 'Der Kern und die Hauptfunktionen sind und bleiben kostenlos.' },
+        { icon: 'schloss', titel: 'Ohne Registrierung', text: 'Sofort starten, komplett anonym nutzbar.' },
+        { icon: 'teilen', titel: 'Gemeinsam führen', text: 'Ein Buch per QR-Code teilen — in Sekunden, ohne Konto.' },
+      ],
+    },
+    tabelle: [
+      {
+        titel: 'Einstieg',
+        zeilen: [
+          {
+            kriterium: 'Ohne Bankzugang nutzbar',
+            wir: { s: 'ja', text: 'Keine PIN, keine TAN' },
+            andere: { s: 'ja', text: 'Du trägst selbst ein', q: [1] },
+          },
+        ],
+      },
+      {
+        titel: 'Im Alltag',
+        zeilen: [
+          {
+            kriterium: 'Mit anderen teilen',
+            wir: { s: 'ja', text: 'Buch per QR-Code teilen' },
+            andere: { s: 'teils', text: 'Abgleich über Web-App-Konto, kostenpflichtig', q: [1, 3] },
+          },
+          {
+            kriterium: 'Im Browser nutzbar',
+            wir: { s: 'nein', text: 'App für das Handy' },
+            andere: { s: 'teils', text: 'Web-App, kostenpflichtig', q: [1, 2] },
+          },
+          {
+            kriterium: 'Belege hinterlegen',
+            wir: { s: 'teils', text: 'Mit Premium' },
+            andere: { s: 'teils', text: 'Als Erweiterung für 2,99 €', q: [1] },
+          },
+        ],
+      },
+      {
+        titel: 'Kosten',
+        zeilen: [
+          {
+            kriterium: 'Dauerhaft kostenlos nutzbar',
+            wir: { s: 'ja', text: 'Kern bleibt kostenlos' },
+            andere: { s: 'teils', text: 'Bis 20 Buchungen im Monat', q: [1] },
+          },
+          {
+            kriterium: 'Ohne Abo',
+            wir: { s: 'ja', text: 'Premium ist freiwillig' },
+            andere: { s: 'ja', text: 'Einmalkauf; Web-App auf Zeit', q: [1] },
+          },
+        ],
+      },
+    ],
+    kosten: {
+      andere: {
+        frei: ['Bis zu 20 Buchungen im Monat'],
+        name: 'Einmalkauf',
+        bezahlt: ['Beliebig viele Buchungen', 'Erweiterungen: Belege, PDF-Berichte', 'Web-App auf Zeit'],
+        preis: 'Premium Update 11,99 €, Erweiterungen je 2,99 €, Web-App 35,99 € für 12 Monate (App Store Deutschland).',
+        q: [1],
+      },
+      wir: {
+        frei: ['Einnahmen und Ausgaben eintragen', 'Echte Monatsbilanz', 'Mehrere Haushaltsbücher', 'Teilen per QR-Code'],
+        name: 'Premium',
+        bezahlt: ['Zukunft planen', 'PDF-Download', 'Werbefreie App', 'Belege hinterlegen', 'Notizen an Ausgaben', 'App-Sperre'],
+        preis: 'Jederzeit kündbar. Den Preis siehst du im Store.',
+      },
+    },
+    wuensche: [
+      { text: 'Ich will dauerhaft kostenlos ein Haushaltsbuch führen.', fuer: 'wir' },
+      { text: 'Ich will einmal zahlen und dann Ruhe haben.', fuer: 'andere' },
+      { text: 'Ich will mehr als 20 Buchungen im Monat eintragen, ohne zu zahlen.', fuer: 'wir' },
+      { text: 'Ich will auch am Rechner im Browser arbeiten.', fuer: 'andere' },
+      { text: 'Ich will ein Haushaltsbuch ohne Konto teilen.', fuer: 'wir' },
+      { text: 'Ich will meine Buchungen als CSV für Excel exportieren.', fuer: 'andere' },
+      { text: 'Ich will ohne Anmeldung starten.', fuer: 'wir' },
+      { text: 'Ich will meine Daten automatisch zwischen Geräten abgleichen.', fuer: 'andere' },
+      { text: 'Ich will mehrere Haushaltsbücher führen.', fuer: 'wir' },
+      { text: 'Ich will die App auch auf der Apple Watch.', fuer: 'andere' },
+    ],
+    faq: [
+      {
+        frage: 'Gibt es eine kostenlose Alternative zu MoneyControl?',
+        antwort:
+          'Ja. Bei GELD VERSTEHEN sind und bleiben der Kern und die Hauptfunktionen kostenlos, Premium ist freiwillig. Die Gratisversion von MoneyControl erlaubt laut App Store bis zu 20 Buchungen im Monat (Stand: Dezember 2026).',
+      },
+      {
+        frage: 'Was ist der Unterschied zwischen MoneyControl und GELD VERSTEHEN?',
+        antwort:
+          'Beide sind Haushaltsbücher zum Selbst-Eintragen, ohne Bankzugang. MoneyControl begrenzt die Gratisversion auf 20 Buchungen im Monat und bietet zusätzlich eine kostenpflichtige Web-App für den Browser. Bei GELD VERSTEHEN bleibt der Kern kostenlos, und du teilst ein Buch per QR-Code ohne Konto.',
+      },
+      {
+        frage: 'Für wen passt MoneyControl, für wen GELD VERSTEHEN?',
+        antwort:
+          'MoneyControl passt, wenn du einmal zahlen, auch im Browser arbeiten und deine Buchungen als CSV exportieren willst. GELD VERSTEHEN passt, wenn du kostenlos starten, ohne Anmeldung auskommen und ein Haushaltsbuch ohne Konto gemeinsam führen willst.',
+      },
+      {
+        frage: 'Was kostet MoneyControl?',
+        antwort:
+          'Im deutschen App Store kostet das Premium Update für beliebig viele Buchungen einmalig 11,99 €. Erweiterungen wie Belegerfassung oder PDF-Berichte kosten je 2,99 €, die Web-App 14,99 € für 3 Monate oder 35,99 € für 12 Monate (Stand: Dezember 2026).',
+      },
+      {
+        frage: 'Braucht MoneyControl einen Bankzugang?',
+        antwort:
+          'Nein. In MoneyControl trägst du Einnahmen und Ausgaben selbst ein, genau wie bei GELD VERSTEHEN.',
+      },
+      {
+        frage: 'Warum gibt es hier keine Noten?',
+        antwort:
+          'Weil eine der beiden Apps unsere eigene ist. Ein Anbieter, der sich selbst benotet, wäre nicht glaubwürdig. Deshalb vergleichen wir nur, was du selbst nachprüfen kannst, und nennen die Quelle.',
+      },
+    ],
+    quellen: [
+      { titel: 'App Store: Haushaltsbuch MoneyControl (deutscher Eintrag)', url: 'https://apps.apple.com/de/app/haushaltsbuch-moneycontrol/id465909912' },
+      { titel: 'Primoco: MoneyControl', url: 'https://primoco.me/de/' },
+      { titel: 'Primoco: Apps', url: 'https://primoco.me/de/apps' },
+    ],
+  },
 ];
