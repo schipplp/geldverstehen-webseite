@@ -32,6 +32,14 @@ import { organisation } from '../lib/strukturdaten';
 const LIVE = false;
 const f = (n: string) => u(`/stern-tv/${n}.webp`);
 const seite = new URL('/stern-tv/', Astro.site).href;
+// Sprungmarken in den Beitrag (Sekunden), aus dem Video abgelesen.
+const spruenge = [
+  { sek: 51, zeit: '0:51', text: 'Im Studio: Lohnt sich ein Haushaltsbuch?' },
+  { sek: 116, zeit: '1:56', text: 'Per im Beitrag' },
+  { sek: 132, zeit: '2:12', text: 'Die Haushaltsbücher der Mutter' },
+  { sek: 258, zeit: '4:18', text: 'So funktioniert die App' },
+  { sek: 362, zeit: '6:02', text: 'Auf dem Markt, beim Bäcker, im Café' },
+];
 // Kritik zur Sendung, steht auch auf der Über-Seite. Bestätigt Datum, Moderator und Studiogast.
 const GMX =
   'https://www.gmx.net/magazine/unterhaltung/tv-shows/stern-tv-spezial-teuer-deutschland-experte-rechnet-benzinpreis-hoffnung-36414250';
@@ -105,7 +113,7 @@ const GMX =
       <h2 class="st-h2">Der Drehtag</h2>
       <div class="st-spalten">
         <p class="st-text">Das Team kam zu uns ins Büro im Lambertihof in Oldenburg: Kamera, Ton, Licht und eine Redakteurin. Aus unserem Besprechungsraum wurde für einen Tag ein kleines Studio.</p>
-        <p class="st-text">Auf dem Tisch lagen das Buch, ein Haufen Kassenzettel und alte Haushaltsbücher aus Papier. Gedreht wurde am Laptop, am Fenster, am Telefon. Dazu ein langes Interview.</p>
+        <p class="st-text">Auf dem Tisch lagen das Buch, ein Haufen Kassenzettel und die alten Haushaltsbücher von Pers Mutter. Gedreht wurde am Laptop, am Fenster, am Telefon. Dazu ein langes Interview.</p>
       </div>
       <div class="st-galerie">
         <figure class="st-g-gross"><img src={f('g-monitor')} alt="Blick über die Schulter: Per Schippl am Laptop, davor die Kamera, auf ihrem Monitor das Bild für die Sendung" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
@@ -118,14 +126,21 @@ const GMX =
       </div>
       <div class="st-markt">
         <div>
-          <h3 class="st-h3">Und dann raus auf den Markt</h3>
-          <p class="st-text">Ein großer Teil ist draußen entstanden: unten im Lambertihof und auf dem Markt vor der Tür. Im Regen, zwischen den Ständen.</p>
-          {!LIVE && <p class="st-luecke">Hier kommen noch mehr Fotos dazu: Lambertihof-Flur, Markt, Café. Per sucht sie heraus.</p>}
+          <h3 class="st-h3">Und dann raus</h3>
+          <p class="st-text">Ein großer Teil ist draußen entstanden. Erst unten im Lambertihof, dann auf dem Markt vor der Tür, beim Bäcker und im Café.</p>
+          <p class="st-text">Überall dasselbe Spiel: Käse kaufen, Tomaten kaufen, Kaffee bestellen. Und jeden Betrag sofort in die App tippen. Im Regen, zwischen den Ständen, mit Kamera und Tonangel im Rücken.</p>
+          <p class="st-text" style="margin:0;"><a href="#video" class="st-sprung st-sprung-hell" data-start="362">Die Szenen vom Markt ansehen <span>ab 6:02</span></a></p>
         </div>
-        <figure class="st-foto st-f4">
-          <img src={f('markt-dreh')} alt="Dreh auf dem Markt im Regen: Die Kamerafrau filmt von hinten ein Gespräch an einem Marktstand, darüber die Tonangel" width="685" height="1270" loading="lazy" decoding="async" />
-          <figcaption>Dreh auf dem Markt.</figcaption>
-        </figure>
+        <div class="st-markt-fotos">
+          <figure class="st-foto st-f5">
+            <img src={f('lambertihof')} alt="Dreh im Lambertihof: Per Schippl steht in der Passage unter dem Glasdach, vor ihm der Kameramann" width="1213" height="1400" loading="lazy" decoding="async" />
+            <figcaption>Unten im Lambertihof.</figcaption>
+          </figure>
+          <figure class="st-foto st-f4">
+            <img src={f('markt-dreh')} alt="Dreh auf dem Markt im Regen: Die Kamerafrau filmt von hinten ein Gespräch an einem Marktstand, darüber die Tonangel" width="685" height="1270" loading="lazy" decoding="async" />
+            <figcaption>Auf dem Markt.</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
@@ -176,6 +191,12 @@ const GMX =
       <div class="st-video">
         <div class="st-video-in"><YouTubeEmbed id="Awvgf0Dth5Q" title="stern TV Beitrag mit Per Schippl" poster={img.sternTvCover} /></div>
       </div>
+      <ul class="st-kapitelliste">
+        {spruenge.map((s) => (
+          <li><a href="#video" class="st-sprung" data-start={s.sek}><span>{s.zeit}</span>{s.text}</a></li>
+        ))}
+      </ul>
+      <p class="st-klein" style="color:rgba(255,255,255,.75); margin-top:14px;">Auch die Sprungmarken laden das Video von YouTube (Google).</p>
     </div>
   </section>
 
@@ -302,9 +323,16 @@ const GMX =
   .st-frage { font-family: var(--font-display); font-size: clamp(30px, 3.8vw, 46px); line-height: 1.04; color: var(--gv-blue); margin: 28px 0; padding-left: 22px; border-left: 6px solid var(--gv-yellow); }
   .st-spalten { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; max-width: 1000px; }
   .st-oben { align-items: start; }
-  .st-markt { display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center; margin-top: 56px; }
+  .st-markt { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 64px; }
   .st-markt .st-h3 { margin-top: 0; }
-  .st-markt .st-foto { max-width: 340px; justify-self: center; box-shadow: 0 16px 36px rgba(16,32,56,.18); }
+  .st-markt-fotos { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; align-items: center; }
+  .st-markt .st-foto { box-shadow: 0 16px 36px rgba(16,32,56,.18); }
+  .st-kapitelliste { list-style: none; margin: 28px auto 0; padding: 0; max-width: 900px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .st-sprung { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; }
+  .st-sprung span { font-family: var(--font-display); font-size: 18px; letter-spacing: .04em; color: var(--gv-yellow); }
+  .st-sprung:hover { border-color: var(--gv-yellow); }
+  .st-sprung-hell { border-color: var(--gv-blue); color: var(--gv-blue); margin-top: 8px; }
+  .st-sprung-hell span { color: var(--gv-ink); }
   .st-luecke { border: 2px dashed var(--gv-border); border-radius: 12px; padding: 22px 24px; font-size: 15px; color: var(--gv-ink); margin: 20px 0 0; max-width: 680px; }
   .st-zitat { margin: 0; background: var(--gv-surface); border: 1px solid var(--gv-border); border-radius: 16px; padding: 32px; }
   .st-zitat p { font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 42px); line-height: 1.05; color: var(--gv-ink); margin: 0 0 16px; }
@@ -356,3 +384,20 @@ const GMX =
     .st-sub, .st-text { font-size: 17px; }
   }
 </style>
+
+<script>
+  // Sprungmarken: laden das Video (wie der Play-Knopf) und starten an der Stelle.
+  document.querySelectorAll<HTMLAnchorElement>('.st-sprung').forEach((a) => {
+    a.addEventListener('click', () => {
+      const el = document.querySelector<HTMLElement>('#video .gv-yt');
+      if (!el?.dataset.id) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1&rel=0&start=${a.dataset.start}`;
+      iframe.title = el.dataset.title || 'YouTube-Video';
+      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;';
+      el.replaceChildren(iframe);
+    });
+  });
+</script>
