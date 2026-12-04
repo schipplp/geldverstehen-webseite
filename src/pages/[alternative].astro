@@ -252,8 +252,8 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
               <ul>{r.k.frei.map((x) => <li>{x}</li>)}</ul>
             </div>
             <div class="al-stufe al-stufe-bezahlt">
-              <div class="al-stufe-kopf"><span>{r.k.name}</span><b>Abo</b></div>
-              <ul>{r.k.bezahlt.map((x) => <li>{x}</li>)}</ul>
+              <div class="al-stufe-kopf"><span>{r.k.name}</span><b>{r.k.bezahlt.length ? 'Abo' : '–'}</b></div>
+              {r.k.bezahlt.length > 0 && <ul>{r.k.bezahlt.map((x) => <li>{x}</li>)}</ul>}
               <p>{r.k.preis}</p>
             </div>
           </div>
@@ -332,7 +332,7 @@ const fussnoten = (z: Zelle | { q?: number[] }) => z.q ?? [];
   <section style="background:var(--gv-surface); border-top:1px solid var(--gv-border);">
     <div class="gv-wrap" style="padding-top:72px; padding-bottom:88px;">
       <h2 style="font-family:var(--font-display); font-weight:400; font-size:26px; color:var(--gv-ink); margin:0 0 14px;">Quellen und Hinweise</h2>
-      <p class="al-klein" style="max-width:760px; margin:0 0 14px;">Die Angaben zu {a.name} stammen aus den Hilfeseiten des Anbieters und aus Berichten (Stand: {a.stand}). Die Angaben zur {WIR} stammen von uns. Du hast einen Fehler gefunden? Schreib uns an <a href="mailto:mail@geldverstehen.de">mail@geldverstehen.de</a>.</p>
+      <p class="al-klein" style="max-width:760px; margin:0 0 14px;">Die Angaben zu {a.name} stammen von den Seiten des Anbieters und aus Berichten (Stand: {a.stand}). Die Angaben zur {WIR} stammen von uns. Du hast einen Fehler gefunden? Schreib uns an <a href="mailto:mail@geldverstehen.de">mail@geldverstehen.de</a>.</p>
       <ol class="al-quellen">
         {a.quellen.map((q, i) => (
           <li id={`quelle-${i + 1}`}><a href={q.url} target="_blank" rel="noopener nofollow">{q.titel}</a></li>

@@ -36,7 +36,6 @@ type App = {
   passt: string; // „Passt, wenn …“
   wissen: string[]; // „Gut zu wissen“
   quelle?: { titel: string; url: string };
-  direkt?: string; // eigene Seite mit dem direkten Vergleich (src/lib/alternativen.ts)
 };
 
 const alleApps: App[] = [
@@ -225,7 +224,6 @@ const alleApps: App[] = [
     passt: 'du deine Konten anbinden und Umsätze sowie Verträge automatisch erkennen lassen willst.',
     wissen: ['Bündelt mehrere Bankkonten in einer App.', 'Erkennt laufende Verträge automatisch.'],
     quelle: { titel: 'Finanzguru-Hilfe', url: 'https://hilfe.finanzguru.de/de/articles/1332610' },
-    direkt: '/finanzguru-alternative',
   },
   {
     name: 'Outbank',
@@ -354,6 +352,11 @@ const quellen = [
 
 // Direkte Vergleiche: nur veröffentlichte Einträge.
 const direkte = alternativen.filter((a) => a.live);
+// Pfad zum direkten Vergleich einer App, falls es einen veröffentlichten gibt.
+const direktZu = (name: string) => {
+  const d = direkte.find((x) => x.name === name);
+  return d ? `/${d.slug}` : null;
+};
 const WIR = 'GELD VERSTEHEN App';
 
 // Linien-Icons (24er-Raster, erben die Textfarbe).
@@ -463,7 +466,7 @@ const svg = (n: string) =>
                   <div class="vg-app">
                     <strong>{a.name}</strong>
                     {a.wir && <span class="vg-tag">Unsere App</span>}
-                    {a.direkt && <span class="vg-tag vg-tag-hell">Direkter Vergleich</span>}
+                    {direktZu(a.name) && <span class="vg-tag vg-tag-hell">Direkter Vergleich</span>}
                   </div>
                   {[
                     { l: 'Ohne Registrierung', f: a.registrierung },
@@ -484,7 +487,7 @@ const svg = (n: string) =>
                   <p><b>Passt, wenn</b> {a.passt}</p>
                   <ul>{a.wissen.map((w) => <li>{w}</li>)}</ul>
                   <div class="vg-mehr-links">
-                    {a.direkt && <a class="vg-mehr-direkt" href={u(a.direkt)}>{a.name} und {WIR} im direkten Vergleich</a>}
+                    {direktZu(a.name) && <a class="vg-mehr-direkt" href={u(direktZu(a.name)!)}>{a.name} und {WIR} im direkten Vergleich</a>}
                     {a.quelle && (
                       a.wir
                         ? <a class="vg-mehr-direkt" href={u(a.quelle.url)}>Mehr auf der {a.quelle.titel}</a>
