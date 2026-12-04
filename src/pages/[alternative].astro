@@ -53,7 +53,7 @@ const ICON_ANDERE = bild(a.icon);
 const weitere = alternativen.filter((x) => x.live && x.slug !== a.slug);
 const seite = new URL(`/${a.slug}/`, Astro.site).href;
 ---
-<Base title={a.title} description={a.description} active="app" bild="/og/app.png" ogTyp="article" noindex={!a.live}>
+<Base title={a.title} description={a.description} active="app" bild={`/og/${a.slug}.png`} bildAlt={a.h1} ogTyp="article" noindex={!a.live}>
   {a.live && <link slot="head" rel="alternate" type="text/markdown" href={u(`/${a.slug}.md`)} title="Dieser Vergleich als Markdown" />}
   {!a.live && (
     <div class="al-proto">
@@ -431,6 +431,7 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
       '@graph': [
         {
           '@type': 'WebPage',
+          image: new URL(`/og/${a.slug}.png`, Astro.site).href,
           '@id': `${seite}#seite`,
           url: seite,
           name: a.title,
