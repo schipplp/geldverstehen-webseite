@@ -310,24 +310,6 @@ const ansaetze: { name: Ansatz; icon: string; weg: string[]; kurz: string; text:
 ];
 const gruppen = ansaetze.map((a) => ({ ...a, apps: alleApps.filter((x) => x.ansatz === a.name) }));
 
-const fragen = [
-  {
-    frage: 'Willst du einer App Zugriff auf dein Bankkonto geben?',
-    ja: 'Dann schau dir die Apps mit Bankanbindung an.',
-    nein: 'Dann weiter mit Frage 2.',
-  },
-  {
-    frage: 'Willst du eine feste Budget-Methode lernen?',
-    ja: 'Dann passen die Apps mit Budget-Methode.',
-    nein: 'Dann bist du bei „Selbst eintragen“ richtig — weiter mit Frage 3.',
-  },
-  {
-    frage: 'Willst du ohne Konto und ohne Kosten starten?',
-    ja: 'Dann achte in der Tabelle auf „Ohne Registrierung“ und „Kostenlos nutzbar“.',
-    nein: 'Dann entscheidet der Funktionsumfang — sieh dir die Kurzporträts an.',
-  },
-];
-
 const allesJa = alleApps.filter((a) => [a.registrierung, a.bank, a.kostenlos].every((f) => f.s === 'ja')).map((a) => a.name);
 
 const faq = [
@@ -441,46 +423,8 @@ const svg = (n: string) =>
     </div>
   </section>
 
-  <!-- WEICHE: zwei Fragen zum Ansatz. Erscheint nur mit JavaScript. -->
-  <section id="fragen" class="vg-weiche-sektion" hidden>
-    <div class="gv-wrap" style="padding-top:88px; padding-bottom:88px;">
-      <div class="gv-bar"></div>
-      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">ENTSCHEIDUNGSHILFE</p>
-      <h2 class="gv-h2 vg-h2">In zwei Fragen zum passenden Ansatz</h2>
-      <div class="vg-weiche" aria-live="polite">
-        <div class="vg-schritt" data-schritt="1">
-          <span class="vg-schritt-nr">Frage 1 von 2</span>
-          <p class="vg-schritt-frage">{fragen[0].frage}</p>
-          <div class="vg-jn">
-            <button type="button" data-ziel="bankanbindung">Ja</button>
-            <button type="button" data-weiter="2">Nein</button>
-          </div>
-        </div>
-        <div class="vg-schritt" data-schritt="2" hidden>
-          <span class="vg-schritt-nr">Frage 2 von 2</span>
-          <p class="vg-schritt-frage">{fragen[1].frage}</p>
-          <div class="vg-jn">
-            <button type="button" data-ziel="budget-methode">Ja</button>
-            <button type="button" data-ziel="selbst-eintragen">Nein</button>
-          </div>
-        </div>
-        {gruppen.map((g) => (
-          <div class="vg-schritt vg-treffer" data-treffer={slug(g.name)} hidden>
-            <span class="vg-schritt-nr">Dein Ansatz</span>
-            <p class="vg-schritt-frage">{g.name}</p>
-            <p class="vg-treffer-text">{g.kurz}</p>
-            <div class="vg-jn">
-              <a class="vg-treffer-los" href={`#gruppe-${slug(g.name)}`} data-filter-link={slug(g.name)}>{g.apps.length} Apps ansehen</a>
-              <button type="button" class="vg-neu" data-neu>Nochmal</button>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- TABELLE: jede Zeile lässt sich aufklappen (Kurzporträt + Quelle) -->
-  <section id="tabelle" style="background:#fff; border-top:1px solid var(--gv-border);">
+  <section id="tabelle" style="background:var(--gv-surface); border-top:1px solid var(--gv-border);">
     <div class="gv-wrap" style="padding-top:88px; padding-bottom:88px;">
       <div class="gv-bar"></div>
       <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">DER VERGLEICH</p>
@@ -559,7 +503,7 @@ const svg = (n: string) =>
 
   <!-- DIREKTE VERGLEICHE -->
   {direkte.length > 0 && (
-    <section id="direkt" style="background:var(--gv-surface); border-top:1px solid var(--gv-border);">
+    <section id="direkt" style="background:#fff; border-top:1px solid var(--gv-border);">
       <div class="gv-wrap" style="padding-top:88px; padding-bottom:88px;">
         <div class="gv-bar"></div>
         <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">ZWEI APPS, PUNKT FÜR PUNKT</p>
@@ -634,8 +578,7 @@ const svg = (n: string) =>
     </div>
   </section>
 
-  <!-- Filter der Tabelle + Weiche. Ohne JavaScript sind alle Gruppen sichtbar,
-       die Weiche bleibt ausgeblendet. -->
+  <!-- Filter der Tabelle. Ohne JavaScript sind alle Gruppen sichtbar. -->
   <script is:inline>
     (function () {
       var knoepfe = document.querySelectorAll('.vg-filter button');
@@ -647,27 +590,13 @@ const svg = (n: string) =>
       knoepfe.forEach(function (k) {
         k.addEventListener('click', function () { filtern(k.dataset.filter); });
       });
-      // Links aus Kopf-Tafel und Weiche: Gruppe einblenden, dann zur Tabelle springen.
+      // Links aus der Kopf-Tafel: Gruppe einblenden, dann zur Tabelle springen.
       document.querySelectorAll('[data-filter-link]').forEach(function (l) {
         l.addEventListener('click', function (e) {
           e.preventDefault();
           filtern(l.dataset.filterLink);
           document.getElementById('tabelle').scrollIntoView();
         });
-      });
-
-      var sektion = document.querySelector('.vg-weiche-sektion');
-      sektion.hidden = false;
-      var schritte = sektion.querySelectorAll('.vg-schritt');
-      function zeige(pruefe) {
-        schritte.forEach(function (s) { s.hidden = !pruefe(s); });
-      }
-      sektion.addEventListener('click', function (e) {
-        var b = e.target.closest('button');
-        if (!b) return;
-        if (b.dataset.weiter) zeige(function (s) { return s.dataset.schritt === b.dataset.weiter; });
-        else if (b.dataset.ziel) zeige(function (s) { return s.dataset.treffer === b.dataset.ziel; });
-        else if ('neu' in b.dataset) zeige(function (s) { return s.dataset.schritt === '1'; });
       });
     })();
   </script>
@@ -749,21 +678,6 @@ const svg = (n: string) =>
   .vg-m { color: var(--gv-ink-soft) !important; }
   .vg-m::before { content: "–"; }
 
-  /* Weiche */
-  .vg-weiche-sektion { background: var(--gv-surface); border-top: 1px solid var(--gv-border); }
-  .vg-weiche { margin-top: 36px; background: #fff; border: 1px solid var(--gv-border); border-radius: 20px; padding: 40px; max-width: 760px; min-height: 236px; display: flex; }
-  .vg-schritt { display: flex; flex-direction: column; align-items: flex-start; width: 100%; }
-  .vg-schritt[hidden] { display: none; }
-  .vg-schritt-nr { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gv-blue); }
-  .vg-schritt-frage { font-family: var(--font-display); font-size: clamp(28px, 3.6vw, 38px); line-height: 1.05; color: var(--gv-ink); margin: 10px 0 0; text-wrap: balance; }
-  .vg-treffer .vg-schritt-frage { color: var(--gv-blue); }
-  .vg-treffer-text { font-size: 17px; line-height: 1.5; color: var(--gv-ink-soft); margin: 8px 0 0; }
-  .vg-jn { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 28px; }
-  .vg-jn button, .vg-treffer-los { font-family: var(--font-body); font-size: 16px; font-weight: 700; cursor: pointer; min-width: 120px; text-align: center; text-decoration: none; background: #fff; color: var(--gv-ink); border: 2px solid var(--gv-blue); border-radius: 999px; padding: 12px 26px; transition: background .15s ease, color .15s ease; }
-  .vg-jn button:hover, .vg-treffer-los { background: var(--gv-blue); color: #fff; }
-  .vg-jn .vg-neu { border-color: var(--gv-border); color: var(--gv-ink-soft); }
-  .vg-jn .vg-neu:hover { background: var(--gv-surface); color: var(--gv-ink); }
-
   /* Filter + Legende */
   .vg-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
   .vg-filter button { font-family: var(--font-body); font-size: 14px; font-weight: 700; cursor: pointer; background: #fff; color: var(--gv-ink); border: 1px solid var(--gv-border); border-radius: 999px; padding: 9px 16px; }
@@ -833,7 +747,7 @@ const svg = (n: string) =>
   .vg-faq p { margin: 0 0 26px; font-size: 15px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 760px; }
 
   @media (prefers-reduced-motion: reduce) {
-    .vg-auf, .vg-tafel-art, .vg-duell, .vg-jn button { transition: none; }
+    .vg-auf, .vg-tafel-art, .vg-duell { transition: none; }
   }
 
   @media (max-width: 860px) {
@@ -851,8 +765,6 @@ const svg = (n: string) =>
     .vg-weg { grid-template-columns: 1fr; gap: 18px; padding: 22px 20px; }
     .vg-weg ol { grid-template-columns: 1fr; gap: 34px; }
     .vg-weg ol li + li::before { content: "↓"; left: 50%; top: -30px; transform: translateX(-50%); }
-    .vg-weiche { padding: 26px 22px; min-height: 250px; }
-    .vg-jn button, .vg-treffer-los { flex: 1; }
 
     /* Tabelle wird zu Karten: jede App ein Block, Kriterien untereinander */
     .vg-kopf { display: none; }
