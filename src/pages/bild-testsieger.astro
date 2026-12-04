@@ -19,37 +19,23 @@ import StoreButtons from '../components/StoreButtons.astro';
 import { u } from '../lib/url';
 import { img } from '../lib/images';
 import { organisation } from '../lib/strukturdaten';
+import { BILD_ARTIKEL, titel, beschreibung, andere, funktionen, verlauf, faq } from '../lib/bild-testsieger';
 
 const LIVE = true;
-const BILD_ARTIKEL =
-  'https://www.bild.de/bild-plus/ratgeber/2023/ratgeber/digitales-haushaltsbuch-bild-testet-apps-im-vergleich-83484730.bild.html';
 const s = (n: string) => u(`/bild-testsieger/${n}.webp`);
 const seite = new URL('/bild-testsieger/', Astro.site).href;
 
-// Im Artikel namentlich genannte Apps (neben OnePeek).
-const andere = ['MoneyControl', 'MoneyStats', 'Money Manager', 'Ausgaben Manager', 'Moneyfy', 'Moneyboard', 'Finanzguru', 'Hamini'];
-
-const funktionen = [
-  { titel: 'Fixkosten auf den Monat', text: 'Die App muss viertel-, halb- oder ganzjährige Fixkosten auf den Monat herunterbrechen.' },
-  { titel: 'Das Budget sehen', text: 'Einkünfte minus Fixkosten ergeben das Budget. Das muss in der App deutlich zu sehen sein.' },
-  { titel: 'Jeder Monat von vorn', text: 'Jeder neue Monat fängt wieder von vorn an. Überträge aus dem Vormonat verwirren eher.' },
-];
-
-const verlauf = [
-  { zeit: '24. April 2023, 11:48 Uhr', titel: 'Der Test erscheint', text: 'BILD veröffentlicht den Test „BILD-Reporter testet digitale Haushaltsbücher“.' },
-  { zeit: 'Kurz nach zwölf', titel: 'Auf der Startseite', text: 'Der Test steht auf der Startseite von BILD.de.' },
-  { zeit: '12:35 Uhr', titel: '632 in 30 Minuten', text: 'Unsere Echtzeit-Zahlen zeigen 632 Nutzer in den letzten 30 Minuten.' },
-  { zeit: '25. April, am Morgen', titel: 'Die erste Rezension', text: 'Bei Google Play kommt eine 5-Sterne-Rezension an: von jemandem, der über einen Bericht auf die App gekommen ist.' },
-];
 ---
 <Base
-  title="BILD-Testsieger: die beste Haushaltsbuch-App im BILD-Test"
-  description="BILD hat zehn Haushaltsbuch-Apps ausprobiert. Testsieger wurde unsere App, damals noch unter dem Namen OnePeek. Was BILD getestet hat und was danach passiert ist."
+  title={titel}
+  description={beschreibung}
   active="app"
-  bild="/og/app.png"
+  bild="/og/bild-testsieger.png"
+  bildAlt="BILD-Testsieger: Zehn Apps im Test. Unsere gewinnt."
   ogTyp="article"
   noindex={!LIVE}
 >
+  <link slot="head" rel="alternate" type="text/markdown" href={u('/bild-testsieger.md')} title="Diese Seite als Markdown" />
   {!LIVE && (
     <div style="background:var(--gv-yellow); color:var(--gv-ink); font-size:14px; padding:10px 0;">
       <div class="gv-wrap"><strong>PROTOTYP</strong> — nicht veröffentlicht. Texte und Angaben warten auf Freigabe.</div>
@@ -224,6 +210,22 @@ const verlauf = [
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section id="faq" style="background:#fff;">
+    <div class="gv-wrap bt-schmal" style="padding-top:88px; padding-bottom:24px;">
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:0 0 8px;">HÄUFIGE FRAGEN</p>
+      <h2 class="bt-h2" style="margin-bottom:28px;">Fragen zum BILD-Test</h2>
+      <div class="bt-faq">
+        {faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.frage}</summary>
+            <p>{f.antwort}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- HINWEIS -->
   <section style="background:#fff;">
     <div class="gv-wrap bt-schmal" style="padding-top:48px; padding-bottom:64px;">
@@ -240,12 +242,25 @@ const verlauf = [
           '@type': 'Article',
           '@id': `${seite}#artikel`,
           headline: 'BILD-Testsieger: die beste Haushaltsbuch-App im BILD-Test',
-          description: 'BILD hat zehn Haushaltsbuch-Apps ausprobiert. Testsieger wurde die App von GELD VERSTEHEN, damals unter dem Namen OnePeek.',
+          description: beschreibung,
           url: seite,
           inLanguage: 'de',
           mainEntityOfPage: seite,
+          image: new URL('/og/bild-testsieger.png', Astro.site).href,
+          datePublished: '2026-12-04',
+          dateModified: '2026-12-04',
           author: { '@id': organisation['@id'] },
           publisher: { '@id': organisation['@id'] },
+          about: {
+            '@type': 'MobileApplication',
+            name: 'Haushaltsbuch: Geld verstehen',
+            alternateName: ['GELD VERSTEHEN', 'OnePeek'],
+            url: new URL('/app/', Astro.site).href,
+            applicationCategory: 'FinanceApplication',
+            operatingSystem: 'iOS, Android',
+            award: 'BILD-Testsieger: beste Haushaltsbuch-App (04/2023)',
+            publisher: { '@id': organisation['@id'] },
+          },
           citation: {
             '@type': 'NewsArticle',
             headline: 'BILD-Reporter testet digitale Haushaltsbücher: Diese Apps sparen mir im Monat 300 Euro',
@@ -254,6 +269,22 @@ const verlauf = [
             publisher: { '@type': 'Organization', name: 'BILD' },
             url: BILD_ARTIKEL,
           },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'GELD VERSTEHEN', item: new URL('/', Astro.site).href },
+            { '@type': 'ListItem', position: 2, name: 'Die App', item: new URL('/app/', Astro.site).href },
+            { '@type': 'ListItem', position: 3, name: 'BILD-Testsieger', item: seite },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faq.map((f) => ({
+            '@type': 'Question',
+            name: f.frage,
+            acceptedAnswer: { '@type': 'Answer', text: f.antwort },
+          })),
         },
         organisation,
       ],
@@ -292,6 +323,12 @@ const verlauf = [
 
   /* Laufband */
 
+  .bt-faq details { border-bottom: 1px solid var(--gv-border); }
+  .bt-faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 20px 0; font-size: 18px; font-weight: 700; color: var(--gv-ink); }
+  .bt-faq summary::-webkit-details-marker { display: none; }
+  .bt-faq summary::after { content: '+'; flex: none; font-size: 24px; color: var(--gv-blue); transition: transform .15s ease; }
+  .bt-faq details[open] summary::after { transform: rotate(45deg); }
+  .bt-faq p { margin: 0 0 24px; font-size: 16px; line-height: 1.6; color: var(--gv-ink); }
   .bt-kurz { border: 1px solid var(--gv-border); border-radius: 14px; padding: 24px 28px; }
   .bt-kurz h2 { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1; color: var(--gv-ink); margin: 0 0 12px; }
   .bt-kurz ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 16px; line-height: 1.55; color: var(--gv-ink); }

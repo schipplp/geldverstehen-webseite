@@ -81,10 +81,10 @@ export const alternativen: Alternative[] = [
     // Alle Angaben zu Finanzguru am 04.12.2026 an den Originalseiten des
     // Anbieters gegengeprüft (Hilfecenter, Impressum, Erstinformation).
     live: true,
-    title: 'Finanzguru-Alternative ohne Bankzugang im Vergleich',
+    title: 'Finanzguru-Alternative ohne Bankzugang',
     description:
       'Finanzguru-Alternative gesucht? Finanzguru und GELD VERSTEHEN im direkten Vergleich: Bankzugang, Registrierung, Kosten und Funktionen.',
-    h1: 'Finanzguru oGELD VERSTEHEN?',
+    h1: 'Finanzguru oder GELD VERSTEHEN?',
     lead: 'Zwei Apps für den Überblick über dein Geld — mit zwei verschiedenen Wegen dorthin. Der Vergleich Punkt für Punkt.',
     kurz: [
       'Finanzguru liest dein Bankkonto aus und sortiert die Umsätze automatisch. Dafür brauchst du ein Benutzerkonto und ein Girokonto mit Online-Banking.',
@@ -304,10 +304,10 @@ export const alternativen: Alternative[] = [
     // Alle Angaben zu Finanzblick am 04.12.2026 an den Seiten des Anbieters
     // gegengeprüft (buhl.de/finanzblick, Haushaltsbuch-Seite, Blog).
     live: true,
-    title: 'Finanzblick-Alternative ohne Registrierung im Vergleich',
+    title: 'Finanzblick-Alternative ohne Registrierung',
     description:
       'Finanzblick-Alternative gesucht? Finanzblick und GELD VERSTEHEN im direkten Vergleich: Registrierung, Bankanbindung, Kosten und Funktionen.',
-    h1: 'Finanzblick oGELD VERSTEHEN?',
+    h1: 'Finanzblick oder GELD VERSTEHEN?',
     lead: 'Eine Banking-App mit Haushaltsbuch und ein reines Haushaltsbuch zum Selbst-Eintragen. Der Vergleich Punkt für Punkt.',
     kurz: [
       'Finanzblick ist eine kostenlose Banking-App mit Haushaltsbuch vom Anbieter Buhl. Du brauchst ein buhl:Konto; für den vollen Umfang verknüpfst du dein Bankkonto.',
@@ -504,10 +504,10 @@ export const alternativen: Alternative[] = [
     // App-Store-Eintrag geprüft. Nicht geprüft: welche deutschen Banken der
     // Bankimport unterstützt — dazu macht die Seite keine Aussage.
     live: true,
-    title: 'YNAB-Alternative auf Deutsch und kostenlos im Vergleich',
+    title: 'YNAB-Alternative: Deutsch und kostenlos',
     description:
       'YNAB-Alternative gesucht? YNAB und GELD VERSTEHEN im direkten Vergleich: Sprache, Registrierung, Kosten und Funktionen nebeneinander.',
-    h1: 'YNAB oGELD VERSTEHEN?',
+    h1: 'YNAB oder GELD VERSTEHEN?',
     lead: 'Eine Budget-Methode im Abo und ein Haushaltsbuch zum Selbst-Eintragen. Der Vergleich Punkt für Punkt.',
     kurz: [
       'YNAB ist eine Budget-App mit eigener Methode: Du gibst deinem Geld vorab eine Aufgabe. Nach 34 Tagen Testphase brauchst du ein Abo; die App gibt es laut App Store nur auf Englisch.',
@@ -699,7 +699,7 @@ export const alternativen: Alternative[] = [
     // Die Outbank-Angaben sind am 04.12.2026 an outbankapp.com, am
     // Outbank-Helpdesk und am deutschen App-Store-Eintrag geprüft.
     live: true,
-    title: 'Outbank-Alternative kostenlos und ohne Abo im Vergleich',
+    title: 'Outbank-Alternative: kostenlos, ohne Abo',
     description:
       'Outbank-Alternative gesucht? Outbank und GELD VERSTEHEN im direkten Vergleich: Kosten, Bankzugang, Registrierung und Funktionen nebeneinander.',
     h1: 'Outbank oder GELD VERSTEHEN?',
@@ -896,7 +896,7 @@ export const alternativen: Alternative[] = [
     // und an primoco.me geprüft. Nicht belegt und deshalb nicht behauptet: ob
     // die App ohne Registrierung startet.
     live: true,
-    title: 'MoneyControl-Alternative kostenlos im Vergleich',
+    title: 'MoneyControl-Alternative: kostenlos',
     description:
       'MoneyControl-Alternative gesucht? MoneyControl und GELD VERSTEHEN im direkten Vergleich: Kosten, Buchungsgrenze, Teilen und Funktionen nebeneinander.',
     h1: 'MoneyControl oder GELD VERSTEHEN?',

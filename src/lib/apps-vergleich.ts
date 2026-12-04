@@ -328,6 +328,11 @@ export const faq = [
       'Die, die du nach drei Monaten noch führst. Wenn du deine Umsätze automatisch einlesen willst, passt eine App mit Bankanbindung. Wenn du ohne Bankzugang starten willst, passt eine App zum Selbst-Eintragen. Wenn du eine feste Methode suchst, eine App mit Budget-Methode.',
   },
   {
+    frage: 'Welche Haushaltsbuch-App ist BILD-Testsieger?',
+    antwort:
+      'Im BILD-Test vom 24. April 2023 wurde OnePeek Testsieger. BILD hatte zehn Haushalts-Apps auf dem iPhone ausprobiert. OnePeek heißt heute GELD VERSTEHEN und ist unsere App.',
+  },
+  {
     frage: 'Gibt es Haushaltsbuch-Apps ohne Registrierung und ohne Bankzugang, die kostenlos sind?',
     antwort: `Ja. In diesem Vergleich erfüllen ${allesJa.join(' und ')} alle drei Punkte (Stand: ${STAND}). Bei mehreren anderen Apps haben wir zur Registrierung keine belastbare Angabe gefunden.`,
   },

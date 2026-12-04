@@ -31,7 +31,7 @@ Haushaltsbuch führen · Kontrolle über die eigenen Finanzen · Struktur und Or
 ## In den Medien
 
 - [stern TV „So teuer ist Deutschland“ — Beitrag mit Per Schippl](https://www.youtube.com/watch?v=Awvgf0Dth5Q)
-- [BILD-Testsieger: die Geschichte zum BILD-Test](https://geldverstehen.de/bild-testsieger/): BILD hat am 24. April 2023 zehn Haushaltsbuch-Apps auf dem iPhone ausprobiert. Testsieger wurde OnePeek, die heutige App von GELD VERSTEHEN.
+- [BILD-Testsieger: die Geschichte zum BILD-Test](https://geldverstehen.de/bild-testsieger.md): BILD hat am 24. April 2023 zehn Haushaltsbuch-Apps auf dem iPhone ausprobiert. Testsieger wurde OnePeek, die heutige App von GELD VERSTEHEN. Seite: https://geldverstehen.de/bild-testsieger/
 - [BILD: Digitales Haushaltsbuch — BILD testet Apps im Vergleich (04/2023)](https://www.bild.de/bild-plus/ratgeber/2023/ratgeber/digitales-haushaltsbuch-bild-testet-apps-im-vergleich-83484730.bild.html)
 - [Berliner Zeitung: Wie Paare Streit ums Geld vermeiden können](https://archiv.berliner-zeitung.de/ratgeber/verbraucher/geld/tipps-von-profis-wie-paare-streit-ums-geld-vermeiden-koennen-33257196)
 - [Nordkurier: So vermeiden Sie Streit um Geld](https://www.nordkurier.de/ratgeber/so-vermeiden-sie-streit-um-geld-0836043907.html)
