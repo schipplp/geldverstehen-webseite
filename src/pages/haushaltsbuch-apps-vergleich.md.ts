@@ -48,6 +48,8 @@ export const GET: APIRoute = ({ site }) => {
     ...(direkte.length
       ? ['## Direkte Vergleiche', '', ...direkte.map((d) => `- [${d.h1}](${url(`/${d.slug}/`)}) ([Markdown](${url(`/${d.slug}.md`)}))`), '']
       : []),
+    `Unsere App wurde BILD-Testsieger (04/2023): [Die Geschichte zum BILD-Test](${url('/bild-testsieger/')})`,
+    '',
     '## Häufige Fragen',
     '',
     ...faq.flatMap((f) => [`### ${f.frage}`, '', f.antwort, '']),

@@ -8,6 +8,7 @@
 // Verlinkt werden die Seiten von /haushaltsbuch-apps-vergleich/ aus, nicht von der App-Seite.
 import Base from '../layouts/Base.astro';
 import StoreButtons from '../components/StoreButtons.astro';
+import BildHinweis from '../components/BildHinweis.astro';
 import { img } from '../lib/images';
 import { u } from '../lib/url';
 import { alternativen, type Alternative, type Zelle } from '../lib/alternativen';
@@ -19,8 +20,6 @@ export function getStaticPaths() {
 
 const { a } = Astro.props as { a: Alternative };
 const WIR = 'GELD VERSTEHEN';
-const BILD_ARTIKEL =
-  'https://www.bild.de/bild-plus/ratgeber/2023/ratgeber/digitales-haushaltsbuch-bild-testet-apps-im-vergleich-83484730.bild.html';
 
 const zeichen = { ja: '✓', nein: '✕', teils: '~' };
 const wort = { ja: 'Ja', nein: 'Nein', teils: 'Teilweise' };
@@ -320,6 +319,9 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
     </div>
   </section>
 
+  <!-- BILD-TEST: Hinweis auf die Geschichte -->
+  <BildHinweis />
+
   <!-- UNSERE APP: kurz -->
   <section style="background:var(--gv-blue);">
     <div class="gv-wrap" style="padding-top:72px; padding-bottom:72px;">
@@ -331,7 +333,7 @@ const seite = new URL(`/${a.slug}/`, Astro.site).href;
         <div>
           <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(32px,4.4vw,50px); line-height:1; color:#fff; margin:0 0 14px;">{WIR} ausprobieren</h2>
           <p style="font-size:18px; line-height:1.6; color:#FFFFFF; margin:0 0 10px; max-width:520px;">Ohne Bankzugang, ohne Registrierung. Der Kern bleibt kostenlos.</p>
-          <p style="font-size:15px; line-height:1.6; color:#FFFFFF; margin:0 0 28px;">BILD-Testsieger <a href={BILD_ARTIKEL} target="_blank" rel="noopener" style="color:#fff; text-decoration:underline;">05/2023</a> · 4,7 Sterne im App Store und bei Google Play</p>
+          <p style="font-size:15px; line-height:1.6; color:#FFFFFF; margin:0 0 28px;">BILD-Testsieger <a href={u('/bild-testsieger/')} style="color:#fff; text-decoration:underline;">04/2023</a> · 4,7 Sterne im App Store und bei Google Play</p>
           <StoreButtons />
         </div>
       </div>

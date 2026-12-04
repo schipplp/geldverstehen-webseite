@@ -12,14 +12,13 @@
 //     und Preise in den Stores gegenprüfen.
 import Base from '../layouts/Base.astro';
 import StoreButtons from '../components/StoreButtons.astro';
+import BildHinweis from '../components/BildHinweis.astro';
 import { img } from '../lib/images';
 import { u } from '../lib/url';
 import { alternativen } from '../lib/alternativen';
 import { STAND, STAND_ISO, alleApps, gruppen, slug, zeichen, wort, faq, quellen, kurz } from '../lib/apps-vergleich';
 import { organisation } from '../lib/strukturdaten';
 
-const BILD_ARTIKEL =
-  'https://www.bild.de/bild-plus/ratgeber/2023/ratgeber/digitales-haushaltsbuch-bild-testet-apps-im-vergleich-83484730.bild.html';
 
 // Direkte Vergleiche: nur veröffentlichte Einträge.
 const direkte = alternativen.filter((a) => a.live);
@@ -163,6 +162,9 @@ const svg = (n: string) =>
     </section>
   )}
 
+  <!-- BILD-TEST: Hinweis auf die Geschichte -->
+  <BildHinweis />
+
   <!-- UNSERE APP: kurz -->
   <section style="background:var(--gv-blue);">
     <div class="gv-wrap" style="padding-top:72px; padding-bottom:72px;">
@@ -175,7 +177,7 @@ const svg = (n: string) =>
           <p class="gv-eyebrow-plain" style="color:var(--gv-yellow); margin:0 0 12px;">IN EIGENER SACHE</p>
           <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(32px,4.4vw,50px); line-height:1; color:#fff; margin:0 0 14px;">{WIR} ausprobieren</h2>
           <p style="font-size:18px; line-height:1.6; color:#FFFFFF; margin:0 0 10px; max-width:520px;">Ohne Bankzugang, ohne Registrierung. Der Kern bleibt kostenlos.</p>
-          <p style="font-size:15px; line-height:1.6; color:#FFFFFF; margin:0 0 28px;">BILD-Testsieger <a href={BILD_ARTIKEL} target="_blank" rel="noopener" style="color:#fff; text-decoration:underline;">05/2023</a> · 4,7 Sterne im App Store und bei Google Play</p>
+          <p style="font-size:15px; line-height:1.6; color:#FFFFFF; margin:0 0 28px;">BILD-Testsieger <a href={u('/bild-testsieger/')} style="color:#fff; text-decoration:underline;">04/2023</a> · 4,7 Sterne im App Store und bei Google Play</p>
           <StoreButtons />
         </div>
       </div>
