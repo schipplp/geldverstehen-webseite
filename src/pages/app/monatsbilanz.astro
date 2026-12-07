@@ -1,8 +1,8 @@
 ---
-// Funktionsseite „Monats- und Jahresbilanz“ unter /app/monatsbilanz.
-// PROTOTYP zur Abnahme: noindex, nicht verlinkt, nicht in Sitemap und
-// llms.txt. Beim Freischalten: noindex raus, Eintrag in src/lib/funktionen.ts,
-// Sitemap, llms-Vorlage, Markdown-Fassung und Vorschaubild ergänzen.
+// Funktionsseite „Monats- und Jahresbilanz“ unter /app/monatsbilanz, von
+// Per freigegeben am 07.12.2026. Verlinkt über src/lib/funktionen.ts (/app,
+// /app.md, llms.txt), dazu Sitemap und Markdown-Fassung
+// (/app/monatsbilanz.md).
 //
 // Quellen der Texte: siehe src/lib/monatsbilanz.ts. Die Telefone stehen in
 // src/lib/bilanzblatt.ts (Beispielmonat November 2026).
@@ -18,7 +18,14 @@ import { MONATSBILANZ } from '../../lib/ratgeber';
 
 const seite = new URL('/app/monatsbilanz/', Astro.site).href;
 ---
-<Base title={titel} description={beschreibung} active="app" noindex>
+<Base
+  title={titel}
+  description={beschreibung}
+  active="app"
+  bild="/og/monatsbilanz.png"
+  bildAlt="Die Monats- und Jahresbilanz der GELD VERSTEHEN App: Auswertung, Monatsbilanz und Jahresbilanz eines Beispielmonats auf dem Handy"
+>
+  <link slot="head" rel="alternate" type="text/markdown" href={u('/app/monatsbilanz.md')} title="Diese Seite als Markdown" />
   <!-- KOPF -->
   <section class="mb-hero">
     <div class="gv-wrap mb-hero-in">
@@ -155,6 +162,7 @@ const seite = new URL('/app/monatsbilanz/', Astro.site).href;
           name: titel,
           description: beschreibung,
           inLanguage: 'de',
+          image: new URL('/og/monatsbilanz.png', Astro.site).href,
           isPartOf: { '@id': new URL('/app/#seite', Astro.site).href },
           about: { '@id': app['@id'] },
           publisher: { '@id': organisation['@id'] },

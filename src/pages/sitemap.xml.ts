@@ -19,6 +19,7 @@ const seiten = [
   ...unterseiten.map((s) => s.pfad),
   '/app/',
   '/app/monatsrueckblick/',
+  '/app/monatsbilanz/',
   '/haushaltsbuch-apps-vergleich/',
   '/bild-testsieger/',
   '/stern-tv/',

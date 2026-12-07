@@ -1,5 +1,6 @@
 // Fakten und Fragen zur Funktionsseite /app/monatsbilanz/ (Monats- und
-// Jahresbilanz). Genutzt von der Seite und den Strukturdaten (FAQPage).
+// Jahresbilanz). Genutzt von der Seite, den Strukturdaten (FAQPage) und der
+// Markdown-Fassung (/app/monatsbilanz.md), damit alle drei dasselbe sagen.
 //
 // Quellen (swoo-digital/onepeek):
 // - Store-Texte: fastlane/release-notes/issue-844.json (Bilanz),
@@ -11,9 +12,17 @@
 //   Reihenfolge), src/utils/cash-flows.ts (Monatsanteil von Fixkosten),
 //   src/utils/date-ranges.ts (Zeitraum der Jahresbilanz)
 
-export const titel = 'Monatsbilanz und Jahresbilanz in der Haushaltsbuch-App';
+export const titel = 'Monats- und Jahresbilanz in der Haushaltsbuch-App';
 export const beschreibung =
   'Monats- und Jahresbilanz der GELD VERSTEHEN App: alle Einnahmen und Ausgaben auf einem Blatt, zusammengefasst nach Bezeichnung – und unten, was übrig bleibt.';
+
+export const kurz = [
+  'Monats- und Jahresbilanz sind Auswertungen in der GELD VERSTEHEN App, der Haushaltsbuch-App für iPhone und Android.',
+  'Sie zeigen alle Einnahmen und Ausgaben eines Monats oder Jahres auf einem Blatt. Einträge mit derselben Bezeichnung stehen zusammen in einer Zeile, mit ihrer Summe. Unten steht, was übrig bleibt.',
+  'Man öffnet sie mit einem Tipp auf die Summe des Monats auf der Startseite der App, dann in der Auswertung unter „Monat“ oder „Jahr“.',
+  'Kostenlos, ohne Premium. Mit Premium kommen die Suche in der Bilanz und der Export als PDF, Excel oder CSV dazu.',
+  'Keine Kontoanbindung nötig: Die Bilanz rechnet nur mit den eigenen Einträgen im Haushaltsbuch. Jährliche Kosten zählen mit ihrem Monatsanteil.',
+];
 
 export const lesen = [
   { titel: 'Erst die Einnahmen, dann die Ausgaben', text: 'Oben steht, was reinkommt. Darunter alle Ausgaben, die größte zuerst.' },
