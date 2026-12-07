@@ -71,6 +71,16 @@ export const HAPPY_BALANCE: RatgeberSeite = {
   teaser: 'Vier Gruppen, eine goldene Regel: nur die Geldfresser angehen.',
 };
 
+export const VORLAGE: RatgeberSeite = {
+  pfad: '/haushaltsbuch-vorlage/',
+  name: 'Haushaltsbuch-Vorlage',
+  h1: 'Haushaltsbuch-Vorlage: kostenlos für Excel und Google Tabellen',
+  titel: 'Haushaltsbuch-Vorlage kostenlos für Excel und Google Tabellen',
+  beschreibung:
+    'Kostenlose Haushaltsbuch-Vorlage zum Herunterladen: Einkommen, Fixkosten, Flexkosten und Rücklagen auf den Monat umgerechnet – mit Monatsbilanz.',
+  teaser: 'Die Tabelle zur Methode: zum Herunterladen, für Excel und Google Tabellen.',
+};
+
 export const APPS_VERGLEICH: RatgeberSeite = {
   pfad: '/haushaltsbuch-apps-vergleich/',
   name: 'Haushaltsbuch-Apps im Vergleich',
@@ -87,8 +97,9 @@ export const ratgeber: RatgeberSeite[] = [
   FLEXKOSTEN,
   MONATSBILANZ,
   HAPPY_BALANCE,
+  VORLAGE,
   APPS_VERGLEICH,
 ];
 
 /** Nur die Unterseiten (für Sitemap und llms.txt) */
-export const unterseiten = [FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE];
+export const unterseiten = [FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE, VORLAGE];

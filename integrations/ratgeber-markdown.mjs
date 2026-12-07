@@ -17,6 +17,7 @@ const RATGEBER = [
   'haushaltsbuch-fuehren/flexkosten',
   'haushaltsbuch-fuehren/monatsbilanz',
   'haushaltsbuch-fuehren/happy-balance-analyse',
+  'haushaltsbuch-vorlage',
 ];
 
 // Elemente, die im Markdown nichts zu suchen haben
@@ -153,6 +154,18 @@ function bloecke(n, aus, pfad) {
       case 'ol':
         aus.push(liste(k));
         break;
+      case 'a':
+        aus.push(zeile({ type: ELEMENT_NODE, name: 'span', attributes: {}, children: [k] }));
+        break;
+      case 'dl': {
+        const punkte = [];
+        for (const c of alle(k, (e) => e.name === 'dt')) {
+          const dd = k.children && alle(k, (e) => e.name === 'dd')[alle(k, (e) => e.name === 'dt').indexOf(c)];
+          punkte.push(`- **${zeile(c)}:** ${dd ? zeile(dd) : ''}`);
+        }
+        aus.push(punkte.join('\n'));
+        break;
+      }
       case 'blockquote':
         aus.push(`> ${zeile(k)}`);
         break;
@@ -192,7 +205,7 @@ function bloecke(n, aus, pfad) {
             const t = finde(e, (c) => hat(c, 'ru-teaser'));
             const href = name?.attributes?.href ?? `/${pfad}/`;
             const titel = name ? kompakt(inline({ ...name, name: 'span' })).replace(/\s*Du bist hier$/, '') : '';
-            const md = href.startsWith('/haushaltsbuch-fuehren') ? ` (Markdown: ${SITE}${href.replace(/\/$/, '')}.md)` : '';
+            const md = (href.startsWith('/haushaltsbuch-fuehren') || href.startsWith('/haushaltsbuch-vorlage')) ? ` (Markdown: ${SITE}${href.replace(/\/$/, '')}.md)` : '';
             return `- [${titel}](${absolut(href)})${t ? `: ${zeile(t)}` : ''}${md}`;
           });
           aus.push(eintraege.join('\n'));

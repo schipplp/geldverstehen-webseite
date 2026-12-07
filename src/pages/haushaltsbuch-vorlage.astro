@@ -1,0 +1,175 @@
+---
+// Unterseite des Ratgebers: die Haushaltsbuch-Vorlage zum Herunterladen.
+// Die Excel-Dateien in public/downloads/ beruhen auf Pers Google-Tabellen
+// (Haushaltsbuch Tabellen, Planbare Ausgaben, Version mit Happy-Balance-
+// Gruppen) und sind auf den Stand des Ratgebers gebracht: Monatsbilanz mit
+// Rücklagen, Gruppennamen wie in der App. Die Texte stammen aus dem Ratgeber.
+import RatgeberArtikel from '../layouts/RatgeberArtikel.astro';
+import ArtikelInhalt from '../components/ArtikelInhalt.astro';
+import MehrDazu from '../components/MehrDazu.astro';
+import VorlageGrafik from '../components/VorlageGrafik.astro';
+import WerkzeugGrafik from '../components/WerkzeugGrafik.astro';
+import { VORLAGE, FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../lib/ratgeber';
+import { u } from '../lib/url';
+
+const LEER = '/downloads/haushaltsbuch-vorlage.xlsx';
+const BEISPIEL = '/downloads/haushaltsbuch-vorlage-beispiel.xlsx';
+
+const kapitel = [
+  { id: 'download', titel: 'Vorlage herunterladen' },
+  { id: 'was-drin-ist', titel: 'Was in der Vorlage steckt' },
+  { id: 'so-gehts', titel: 'So nutzt du die Vorlage' },
+  { id: 'google-tabellen', titel: 'In Google Tabellen öffnen' },
+  { id: 'tabelle-oder-app', titel: 'Tabelle oder App?' },
+  { id: 'faq', titel: 'Häufige Fragen' },
+];
+
+const blaetter = [
+  { name: 'Einkommen', text: 'Alles, womit du sicher rechnen kannst. Betrag und Zahlungen im Jahr eintragen – die Tabelle rechnet auf den Monat um.' },
+  { name: 'Fixkosten', text: 'Miete, Strom, Versicherungen, Abos – auch die, die nur quartalsweise oder jährlich kommen. Alles auf den Monat umgerechnet.' },
+  { name: 'Flexkosten', text: 'Deine Alltagsausgaben, Monat für Monat. Monat wählen, Betrag eintragen.' },
+  { name: 'Rücklagen', text: 'Planbare unregelmäßige Ausgaben wie Urlaub oder Autoreparatur: Betrag im Jahr eintragen, die Tabelle teilt durch 12.' },
+  { name: 'Monatsbilanz', text: 'Einkommen – Fixkosten – Flexkosten – Rücklagen = Monatsergebnis. Für jeden Monat des Jahres, mit Durchschnitt.' },
+  { name: 'Happy-Balance', text: 'Jede Ausgabe in eine von vier Gruppen: Stammspieler, Happymacher, Wackelkandidat, Geldfresser. Die Tabelle zeigt, wie viel pro Monat in jeder Gruppe steckt.' },
+];
+
+const faq = [
+  {
+    frage: 'Ist die Haushaltsbuch-Vorlage kostenlos?',
+    antwort: 'Ja. Du lädst die Excel-Datei direkt herunter, ohne Anmeldung und ohne E-Mail-Adresse.',
+  },
+  {
+    frage: 'Funktioniert die Vorlage auch mit Google Tabellen?',
+    antwort: 'Ja. Lade die Datei in dein Google Drive hoch und öffne sie mit Google Tabellen. Die Formeln rechnen dort genauso.',
+  },
+  {
+    frage: 'Wofür ist die Spalte „Zahlungen im Jahr“?',
+    antwort: 'Damit rechnet die Tabelle jeden Betrag auf den Monat um. 12 heißt monatlich, 4 quartalsweise, 2 halbjährlich, 1 jährlich. Eine KFZ-Steuer von 120 Euro mit einer Zahlung im Jahr sind 10 Euro im Monat.',
+  },
+  {
+    frage: 'Wie lange sollte ich eintragen, bevor ich auswerte?',
+    antwort: 'Mindestens einen vollen Monat, bevor du erste Schlüsse ziehst – besser mehrere. Erst nach einem vollen Monat entsteht ein aussagekräftiges Bild deiner Geldflüsse.',
+  },
+  {
+    frage: 'Muss ich jede Ausgabe centgenau eintragen?',
+    antwort: 'Nein. Tendenzen sind wichtiger als Centgenauigkeit. Grobe Kategorien und gerundete Beträge reichen völlig und sorgen dafür, dass du dranbleibst.',
+  },
+];
+
+const seitenUrl = new URL(VORLAGE.pfad, Astro.site).href;
+const vorlageKnoten = {
+  '@type': 'DigitalDocument',
+  '@id': `${seitenUrl}#vorlage`,
+  name: 'Haushaltsbuch-Vorlage von GELD VERSTEHEN',
+  description: 'Tabellenvorlage für das Haushaltsbuch: Einkommen, Fixkosten, Flexkosten und Rücklagen auf den Monat umgerechnet, mit Monatsbilanz und Happy-Balance-Analyse.',
+  inLanguage: 'de',
+  encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  url: new URL(LEER, Astro.site).href,
+  isAccessibleForFree: true,
+  author: { '@id': new URL('/ueber/#person', Astro.site).href },
+  publisher: { '@id': new URL('/#organisation', Astro.site).href },
+  mainEntityOfPage: seitenUrl,
+};
+---
+<RatgeberArtikel
+  seite={VORLAGE}
+  themen={['haushaltsbuch', 'fixkosten', 'flexkosten', 'monatsbilanz', 'happy-balance-analyse']}
+  stichworte={['Haushaltsbuch Vorlage', 'Haushaltsbuch Excel', 'Haushaltsbuch Google Tabellen', 'Haushaltsbuch Tabelle kostenlos', 'Monatsbilanz Vorlage', 'Fixkosten Tabelle']}
+  kapitel={kapitel}
+  faq={faq}
+  bild="/og/ratgeber/haushaltsbuch-vorlage.png"
+  bildAlt="Haushaltsbuch-Vorlage: die Monatsbilanz für Januar – Einkommen minus Fixkosten, Flexkosten und Rücklagen ergibt 119 € Monatsergebnis"
+  datePublished="2026-12-07"
+  dateModified="2026-12-07"
+  schemaExtra={[vorlageKnoten]}
+>
+  <p>Du willst dein Haushaltsbuch lieber in einer Tabelle führen? Dann ist diese Vorlage für dich. Sie folgt genau der Methode aus diesem Ratgeber: alle Geldflüsse in drei Kategorien – Einkommen, Fixkosten, Flexkosten –, alles auf den Monat umgerechnet. Und am Ende steht die Monatsbilanz, die dir zeigt, was dir jeden Monat wirklich übrig bleibt.</p>
+
+  <aside class="gv-kurz" aria-label="Kurz gesagt">
+    <p class="gv-kurz-kopf">Kurz gesagt</p>
+    <ul>
+      <li>Kostenlose <strong>Excel-Vorlage</strong>, die auch in <strong>Google Tabellen</strong> funktioniert – ohne Anmeldung.</li>
+      <li>Rechnet <strong>alles auf den Monat um</strong>, auch Quartals- und Jahresbeträge.</li>
+      <li>Mit <strong>Monatsbilanz</strong>: Einkommen – Fixkosten – Flexkosten – Rücklagen = Monatsergebnis.</li>
+      <li>Mit <strong>Happy-Balance-Analyse</strong>: jede Ausgabe in eine von vier Gruppen.</li>
+    </ul>
+  </aside>
+
+  <ArtikelInhalt kapitel={kapitel} />
+
+  <h2 id="download">Vorlage herunterladen</h2>
+  <p>Es gibt die Vorlage in zwei Fassungen: leer zum Loslegen und mit Beispielen, damit du siehst, wie alles zusammenspielt.</p>
+  <div class="hv-download">
+    <a class="gv-btn" href={u(LEER)} download="GELD-VERSTEHEN-Haushaltsbuch-Vorlage.xlsx" data-download="vorlage-leer">Vorlage herunterladen (leer)</a>
+    <a class="gv-btn-ghost-b" href={u(BEISPIEL)} download="GELD-VERSTEHEN-Haushaltsbuch-Vorlage-Beispiel.xlsx" data-download="vorlage-beispiel">Mit Beispielen</a>
+    <p class="hv-format">Excel-Datei (.xlsx) · kostenlos · ohne Anmeldung</p>
+  </div>
+
+  <h2 id="was-drin-ist">Was in der Vorlage steckt</h2>
+  <p>Die Vorlage hat ein Blatt für jeden Schritt. Gelbe Felder füllst du aus, weiße Felder rechnen von selbst.</p>
+  <VorlageGrafik />
+  <dl class="hv-blaetter">
+    {blaetter.map((b) => (
+      <div>
+        <dt>{b.name}</dt>
+        <dd>{b.text}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <h2 id="so-gehts">So nutzt du die Vorlage</h2>
+  <p>Damit aus deinem Haushaltsbuch sinnvolle Erkenntnisse werden, brauchst du zwei Dinge: verlässliche Daten – und <strong>vergleichbare</strong> Daten. Genau dafür ist die Vorlage gebaut.</p>
+  <h3>1. Einkommen und Fixkosten eintragen</h3>
+  <p>Fang mit dem Planbaren an. Beim Einkommen gilt: nur Einnahmen, mit denen du sicher rechnen kannst. Bei den Fixkosten findest du die Beträge in deinen Verträgen oder auf den Kontoauszügen der letzten Monate. Achte auf die, die nicht monatlich kommen – genau diese Posten werden leicht übersehen.</p>
+  <MehrDazu seite={FIXKOSTEN} />
+  <h3>2. Einen Monat lang Flexkosten erfassen</h3>
+  <p>Trag deine Alltagsausgaben ein – mit groben Kategorien, gerundeten Beträgen und ohne Perfektionsanspruch. Wer versucht, centgenau zu sein, gibt meist nach zwei Wochen auf. Wer mit groben Kategorien arbeitet, bleibt dran.</p>
+  <MehrDazu seite={FLEXKOSTEN} />
+  <h3>3. Rücklagen einplanen</h3>
+  <p>Für jede planbare unregelmäßige Ausgabe schätzt du den Betrag im Jahr. Die Tabelle teilt durch 12 und nimmt die Summe in deine Monatsbilanz auf – genauso wie Miete oder Lebensmittel.</p>
+  <h3>4. Die Monatsbilanz lesen</h3>
+  <p>Nach einem vollen Monat zeigt dir das Blatt Monatsbilanz dein Monatsergebnis. Das ist dein <strong>wahrer monatlicher Spielraum</strong>: nicht die Zahl, die in einem guten Monat übrig bleibt, sondern die Zahl, die wirklich, verlässlich, dauerhaft übrig bleibt.</p>
+  <MehrDazu seite={MONATSBILANZ} />
+  <h3>5. Mit der Happy-Balance-Analyse auswerten</h3>
+  <p>Ordne jeder Ausgabe eine Gruppe zu. Das Blatt Happy-Balance zeigt dir, wie viel pro Monat in jeder Gruppe steckt. Und dann gilt die goldene Regel: <strong>Geh immer nur die Geldfresser an. Alles andere lässt du in Ruhe.</strong></p>
+  <MehrDazu seite={HAPPY_BALANCE} />
+
+  <h2 id="google-tabellen">In Google Tabellen öffnen</h2>
+  <ol>
+    <li>Lade die Vorlage herunter.</li>
+    <li>Öffne Google Drive und lade die Datei dort hoch.</li>
+    <li>Klick die Datei an und wähle „Mit Google Tabellen öffnen“.</li>
+  </ol>
+  <p>Am besten speicherst du sie danach über „Datei → Als Google Tabellen speichern“.</p>
+
+  <h2 id="tabelle-oder-app">Tabelle oder App?</h2>
+  <p>Die ehrliche Antwort: Das Werkzeug ist zweitrangig. Entscheidend ist, dass du es einfach hältst und dranbleibst.</p>
+  <WerkzeugGrafik />
+  <p>Wenn du deine Ausgaben lieber direkt unterwegs erfasst: Die <a href={u('/app')}>GELD VERSTEHEN App</a> folgt denselben Prinzipien – von den drei Geldfluss-Kategorien bis zur Monatsbilanz –, und die Umrechnung auf den Monat passiert automatisch.</p>
+
+  <h2 id="faq">Häufige Fragen zur Haushaltsbuch-Vorlage</h2>
+  <div class="gv-faq">
+    {faq.map((f) => (
+      <details class="gv-faq-item">
+        <summary>{f.frage}</summary>
+        <div class="gv-faq-body"><p>{f.antwort}</p></div>
+      </details>
+    ))}
+  </div>
+</RatgeberArtikel>
+
+<style>
+  .hv-download { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: 22px 0 8px; padding: 24px; background: var(--gv-surface); border: 1px solid var(--gv-border); border-radius: 16px; }
+  .hv-download a { text-decoration: none !important; }
+  .hv-download .gv-btn { color: var(--gv-ink) !important; }
+  .hv-download .gv-btn-ghost-b { color: var(--gv-blue) !important; background: #fff; }
+  .hv-download .gv-btn-ghost-b:hover { color: #fff !important; background: var(--gv-blue); }
+  .hv-format { flex-basis: 100%; margin: 4px 0 0 !important; font-size: 15px !important; color: var(--gv-muted) !important; }
+  .hv-blaetter { display: grid; gap: 0; margin: 22px 0 0; border-top: 1px solid var(--gv-border); }
+  .hv-blaetter > div { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 14px 4px; border-bottom: 1px solid var(--gv-border); }
+  .hv-blaetter dt { font-weight: 700; color: var(--gv-ink); }
+  .hv-blaetter dd { margin: 0; color: var(--gv-ink-soft); }
+  @media (max-width: 620px) {
+    .hv-blaetter > div { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>

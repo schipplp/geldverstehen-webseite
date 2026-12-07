@@ -2,7 +2,7 @@
 import RatgeberArtikel from '../layouts/RatgeberArtikel.astro';
 import ArtikelInhalt from '../components/ArtikelInhalt.astro';
 import MehrDazu from '../components/MehrDazu.astro';
-import { HAUPTARTIKEL, FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../lib/ratgeber';
+import { HAUPTARTIKEL, FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE, VORLAGE } from '../lib/ratgeber';
 import { u } from '../lib/url';
 import NennerGrafik from '../components/NennerGrafik.astro';
 import HappyBalanceGrafik from '../components/HappyBalanceGrafik.astro';
@@ -177,6 +177,7 @@ const howTo = {
   <p>Die ehrliche Antwort: Das Werkzeug ist zweitrangig. Entscheidend ist, dass du es einfach hältst und dranbleibst.</p>
   <WerkzeugGrafik />
   <p>Ich selbst durfte an der Entwicklung der <a href={`${u('/app')}?k=startseite`}>GELD VERSTEHEN App</a> mitwirken, in die genau die Prinzipien aus diesem Artikel eingeflossen sind – von den drei Geldfluss-Kategorien bis zur Monatsbilanz. Aber unabhängig vom Werkzeug gilt: Je einfacher dein System, desto höher deine Erfolgsrate. Wie sich die Apps unterscheiden, zeigt unser <a href={u('/haushaltsbuch-apps-vergleich')}>Vergleich der Haushaltsbuch-Apps</a>.</p>
+  <MehrDazu seite={VORLAGE} />
 
   <h2 id="faq">Häufige Fragen zum Haushaltsbuch führen</h2>
   <div class="gv-faq">
