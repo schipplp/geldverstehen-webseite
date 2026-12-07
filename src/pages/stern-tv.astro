@@ -19,6 +19,7 @@
 //   3. Zahlen: „tausende Downloads“ und „hunderte E-Mails“ stehen so, wie
 //      Per sie erzählt hat. Genaue Zahlen gern nachliefern.
 //   4. Beispiele, welche Funktionen aus den E-Mails entstanden sind.
+//   (Seite ist seit 07.12.2026 auf Pers Wunsch live, die Punkte bleiben offen.)
 //   5. Die Zitate aus dem Beitrag sind nach dem Transkript leicht geglättet.
 //      Bitte gegen das Video prüfen.
 import Base from '../layouts/Base.astro';
@@ -27,7 +28,7 @@ import YouTubeEmbed from '../components/YouTubeEmbed.astro';
 import { u } from '../lib/url';
 import { organisation } from '../lib/strukturdaten';
 
-const LIVE = false;
+const LIVE = true;
 const f = (n: string) => u(`/stern-tv/${n}.webp`);
 const seite = new URL('/stern-tv/', Astro.site).href;
 
@@ -56,8 +57,11 @@ const streifenBeitrag = [
   description="2021 war unsere Haushaltsbuch-App bei stern TV auf RTL zu sehen. Über Nacht kamen tausende Downloads und Platz 2 im App Store. Die Geschichte dazu."
   active="app"
   ogTyp="article"
+  bild="/og/stern-tv.png"
+  bildAlt="stern TV: Ein Abend im Fernsehen. Tausende Downloads über Nacht."
   noindex={!LIVE}
 >
+  <link slot="head" rel="alternate" type="text/markdown" href={u('/stern-tv.md')} title="Diese Seite als Markdown" />
   {!LIVE && (
     <div style="background:var(--gv-yellow); color:var(--gv-ink); font-size:14px; padding:10px 0;">
       <div class="gv-wrap"><b>PROTOTYP</b> — nicht veröffentlicht. Texte, Fotos und Angaben warten auf Freigabe.</div>

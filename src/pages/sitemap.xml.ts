@@ -18,6 +18,7 @@ const seiten = [
   '/app/',
   '/haushaltsbuch-apps-vergleich/',
   '/bild-testsieger/',
+  '/stern-tv/',
   '/crashkurs/',
   '/buch/',
   '/podcast/',
