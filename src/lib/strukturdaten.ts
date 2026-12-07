@@ -38,6 +38,7 @@ export const organisation = {
   founder: { '@id': `${SITE}/ueber/#person` },
   knowsAbout: themen,
   sameAs: [
+    'https://www.wikidata.org/wiki/Q142403104',
     'https://www.instagram.com/geldverstehen.de',
     'https://www.tiktok.com/@geldverstehen.de',
     'https://www.youtube.com/@geld.verstehen',
@@ -55,7 +56,10 @@ export const person = {
   worksFor: { '@id': `${SITE}/#organisation` },
   knowsAbout: themen,
   award: PODCAST_AWARD,
-  sameAs: ['https://www.amazon.de/stores/Per-Schippl/author/B0HB7CD56L'],
+  sameAs: [
+    'https://www.wikidata.org/wiki/Q142402988',
+    'https://www.amazon.de/stores/Per-Schippl/author/B0HB7CD56L',
+  ],
 };
 
 // Die App als schema.org-Objekt. Steht auf /app/ und auf jeder Funktionsseite
