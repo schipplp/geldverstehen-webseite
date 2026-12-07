@@ -18,7 +18,8 @@
 // 1.480 € (Miete 1.180, Versicherungen 160, Strom 95, Handy 45), Flexkosten
 // 680,30 € (Rewe 382,40 in 4 Einträgen, Tanken 168, Kleidung 129,90), übrig
 // 1.515,70 €. Der 1. November 2026 ist ein Sonntag.
-// Beispieljahr 2026 (elf Monate): übrig 12.366,40 €.
+// Beispieljahr 2026 (zwölf Monate, wie die App sie im Dezember zählt):
+// übrig 14.562,40 €.
 import { P, T, telefon, kachel, pdf, rueckIcon, abschnitt, liste } from './rueckblick';
 
 const INK = '#363F41';
@@ -117,15 +118,15 @@ const monatZeilen = (offen: boolean): Zeile[] => [
 // Beispieljahr 2026
 const reweJahr: Zeile = { label: 'Rewe', betrag: nb('- 4.108,70 €'), anzahl: 46 };
 const jahrZeilen: Zeile[] = [
-  { label: 'Gehalt', betrag: nb('+ 40.436,00 €'), anzahl: 11 },
-  { label: 'Miete', betrag: nb('- 12.980,00 €'), fix: true, anzahl: 11 },
+  { label: 'Gehalt', betrag: nb('+ 44.112,00 €'), anzahl: 12 },
+  { label: 'Miete', betrag: nb('- 14.160,00 €'), fix: true, anzahl: 12 },
   { label: 'Urlaub', betrag: nb('- 4.494,00 €'), anzahl: 3 },
   reweJahr,
+  { label: 'Versicherungen', betrag: nb('- 1.920,00 €'), fix: true, anzahl: 12 },
   { label: 'Tanken', betrag: nb('- 1.874,50 €'), anzahl: 23 },
-  { label: 'Versicherungen', betrag: nb('- 1.760,00 €'), fix: true, anzahl: 11 },
   { label: 'Kleidung', betrag: nb('- 1.312,40 €'), anzahl: 9 },
-  { label: 'Strom', betrag: nb('- 1.045,00 €'), fix: true, anzahl: 11 },
-  { label: 'Handy', betrag: nb('- 495,00 €'), fix: true, anzahl: 11 },
+  { label: 'Strom', betrag: nb('- 1.140,00 €'), fix: true, anzahl: 12 },
+  { label: 'Handy', betrag: nb('- 540,00 €'), fix: true, anzahl: 12 },
 ];
 
 const zeilen = (liste: Zeile[]) => liste.map(zeile).join(trenner);
@@ -144,8 +145,8 @@ export const bilanz = {
     blatt(
       'Jahresbilanz',
       '2026',
-      suche() + zeilen(jahrZeilen) + summe(nb('12.366,40 €')),
-      'Jahresbilanz 2026: Gehalt, Miete, Urlaub, Rewe und weitere Ausgaben, zusammengefasst nach Bezeichnung. Übrig: 12.366,40 Euro.',
+      suche() + zeilen(jahrZeilen) + summe(nb('14.562,40 €')),
+      'Jahresbilanz 2026: Gehalt, Miete, Urlaub, Rewe und weitere Ausgaben, zusammengefasst nach Bezeichnung. Übrig: 14.562,40 Euro.',
     ),
   suche: () =>
     blatt(
@@ -164,6 +165,6 @@ export const auswertungNovember = telefon(
 ${abschnitt('MONAT', 155)}
 ${liste(181, kachel(monIcon, 'Monatsbilanz', nb('+ 1.515,70 €')) + kachel(rueckIcon, 'Rückblick', 'Dein November in ein paar Seiten') + kachel(pdf, 'Export', 'Als PDF, Excel oder CSV', true))}
 ${abschnitt('JAHR', 445)}
-${liste(471, kachel(`<span style="font-size:${P(13)}">2026</span>`, 'Jahresbilanz 2026', nb('+ 12.366,40 €')) + kachel(pdf, 'Export', 'Als PDF, Excel oder CSV', true))}`,
+${liste(471, kachel(`<span style="font-size:${P(13)}">2026</span>`, 'Jahresbilanz 2026', nb('+ 14.562,40 €')) + kachel(pdf, 'Export', 'Als PDF, Excel oder CSV', true))}`,
   'Auswertung November 2026 mit den Kacheln Monatsbilanz und Jahresbilanz 2026',
 );
