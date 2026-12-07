@@ -1,0 +1,166 @@
+---
+// Funktionsseite „Monatsrückblick“ — erste Seite einer Reihe von
+// Funktionsseiten unter /app/<funktion>. Erzählt den Rückblick so, wie die
+// App ihn zeigt: Seite für Seite.
+//
+// Quellen der Texte:
+// - Store-Text zur Einführung (swoo-digital/onepeek, fastlane/release-notes/issue-848.json)
+//   und zum Öffnen aus Mitteilungen (issue-909.json)
+// - Texte der Karten und der Kachel aus der App (src/Localization/de.json)
+// - Verhalten aus der Spezifikation im Issue swoo-digital/onepeek#848
+// Die Karten selbst stehen in src/lib/rueckblick.ts (Beispielmonat, von Per
+// freigegeben am 07.12.2026). Später gern durch echte Screens ersetzen.
+import '@fontsource/manrope/600.css';
+import '@fontsource/manrope/800.css';
+import Base from '../../layouts/Base.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import { u } from '../../lib/url';
+import { karten, storyboard, auswertung } from '../../lib/rueckblick';
+
+const schritte = [
+  { titel: 'Trag deinen Monat ein', text: 'Einkommen, Fixkosten, Flexkosten — wie immer. Mehr braucht der Rückblick nicht.' },
+  { titel: 'Öffne die Auswertung', text: 'Unter „Monat“ wartet die Kachel „Rückblick“. Läuft der Monat noch, steht dort, ab wann er kommt.' },
+  { titel: 'Tipp dich durch', text: 'Wie eine Story: rechts weiter, links zurück.' },
+];
+---
+<Base
+  title="Monatsrückblick — dein Monat in ein paar Seiten"
+  description="Der Monatsrückblick der GELD VERSTEHEN App: Nach jedem Monat zeigt dir die Auswertung in ein paar Karten, was übrig blieb, was neu war und was sich verändert hat. Kostenlos."
+  active="app"
+>
+  <!-- KOPF -->
+  <section class="rb-hero">
+    <div class="gv-wrap rb-hero-in">
+      <div class="rb-hero-text">
+        <nav aria-label="Brotkrumen" class="rb-crumbs">
+          <a href={u('/app')}>App</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Monatsrückblick</span>
+        </nav>
+        <p class="rb-kicker">MONATSRÜCKBLICK</p>
+        <h1 class="rb-h1">Dein Monat in <span>ein paar Seiten.</span></h1>
+        <p class="rb-lead">Nach jedem Monat zeigt dir die GELD VERSTEHEN App in ein paar Karten, was übrig blieb, was neu war und was sich verändert hat.</p>
+        <StoreButtons />
+      </div>
+      <div class="rb-fan">
+        <div class="rb-fan-l" set:html={karten.bilanz()} />
+        <div class="rb-fan-r" set:html={karten.voll()} />
+        <div class="rb-fan-m" set:html={karten.cover()} />
+      </div>
+    </div>
+  </section>
+
+  <!-- STORYBOARD -->
+  <section class="rb-story">
+    <div class="gv-wrap rb-pad">
+      <div class="gv-bar"></div>
+      <p class="rb-kicker rb-kicker-b">SO LIEST SICH EIN MONAT</p>
+      <h2 class="rb-h2">Erst der Überblick. Dann das, was dein Monat erzählt.</h2>
+      <p class="rb-intro">Der Rückblick zeigt nur die Karten, die zu deinem Monat passen. Was gut lief, was sich verändert hat, was auffällt — Seite für Seite.</p>
+      <div class="rb-grid">
+        {storyboard.map((s, i) => (
+          <figure>
+            <Fragment set:html={s.html} />
+            <figcaption>
+              <p class="rb-step">{String(i + 1).padStart(2, '0')} · {s.titel.toUpperCase()}</p>
+              <p class="rb-step-text">{s.text}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="rb-note">Ein Beispielmonat. Welche Karten kommen, hängt von deinem Monat ab.</p>
+    </div>
+  </section>
+
+  <!-- SO KOMMST DU HIN -->
+  <section style="background:#fff;">
+    <div class="gv-wrap rb-pad rb-start">
+      <div class="rb-start-phone" set:html={auswertung} />
+      <div class="rb-start-text">
+        <div class="gv-bar"></div>
+        <p class="rb-kicker rb-kicker-b">SO KOMMST DU HIN</p>
+        <h2 class="rb-h2">Am 1. ist er da.</h2>
+        <ol class="rb-steps">
+          {schritte.map((s, i) => (
+            <li>
+              <span class="rb-num">{i + 1}</span>
+              <span><b>{s.titel}</b><span>{s.text}</span></span>
+            </li>
+          ))}
+        </ol>
+        <p class="rb-facts">Kostenlos, ohne Premium · Hast du wenig eingetragen, wird er kürzer · Mitteilungen von uns bringen dich direkt hin</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:var(--gv-blue);">
+    <div class="gv-wrap" style="padding-top:96px; padding-bottom:96px; text-align:center;">
+      <h2 class="rb-h2" style="color:#fff; margin:0 auto 18px; max-width:none;">Dein nächster Rückblick kommt am 1.</h2>
+      <p style="font-size:19px; line-height:1.6; color:#FFFFFF; margin:0 auto 34px; max-width:480px;">Lade die GELD VERSTEHEN App und trag deinen Monat ein. Den Rest erzählt dir der Rückblick.</p>
+      <div style="display:flex; justify-content:center;">
+        <StoreButtons />
+      </div>
+      <p style="margin:28px 0 0;"><a href={u('/app')} style="color:#fff; text-decoration:underline; text-underline-offset:3px;">Alles über die GELD VERSTEHEN App</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rb-hero { background: var(--gv-blue); overflow: hidden; }
+  .rb-hero-in { display: flex; flex-wrap: wrap; gap: 56px 48px; align-items: center; padding-top: 72px; padding-bottom: 88px; }
+  .rb-hero-text { flex: 1 1 380px; min-width: 0; }
+  .rb-crumbs { font-size: 14px; color: #fff; margin-bottom: 26px; display: flex; gap: 8px; }
+  .rb-crumbs a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .rb-kicker { font-family: var(--font-display); font-size: 18px; letter-spacing: .14em; color: var(--gv-yellow); margin: 0 0 14px; }
+  .rb-kicker-b { color: var(--gv-blue); margin-top: 18px; }
+  .rb-h1 { font-family: var(--font-display); font-weight: 400; line-height: .96; letter-spacing: .01em; color: #fff; margin: 0; font-size: clamp(56px, 7.4vw, 100px); }
+  .rb-h1 span { color: var(--gv-yellow); white-space: nowrap; }
+  .rb-lead { font-size: 20px; line-height: 1.6; color: #fff; max-width: 460px; margin: 26px 0 34px; }
+  .rb-h2 { font-family: var(--font-display); font-weight: 400; line-height: 1; color: var(--gv-ink); margin: 0; font-size: clamp(40px, 5.2vw, 64px); max-width: 720px; }
+  .rb-pad { padding-top: 104px; padding-bottom: 112px; }
+
+  /* Telefon: Rahmen plus Bildschirm im Seitenverhältnis 390 × 844 */
+  .rb-fan :global(.rb-phone), .rb-grid :global(.rb-phone), .rb-start-phone :global(.rb-phone) {
+    width: 100%; box-sizing: border-box; padding: 3.4%; border-radius: 15% / 7%; background: #0B1626;
+    box-shadow: 0 24px 50px rgba(16,39,65,.22);
+  }
+  :global(.rb-screen) { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 390 / 844; border-radius: 12% / 5.6%; overflow: hidden; font-family: var(--font-body); }
+  :global(.rb-screen p) { color: inherit; }
+  :global(.rb-bars) { position: absolute; display: flex; }
+  :global(.rb-bars span) { flex: 1; }
+  :global(.rb-card) { position: absolute; inset: 0; display: flex; flex-direction: column; }
+
+  .rb-fan { flex: 1 1 360px; min-width: 0; position: relative; width: 100%; max-width: 500px; aspect-ratio: 500 / 580; margin: 0 auto; }
+  .rb-fan > div { position: absolute; }
+  .rb-fan-l { left: 0; top: 9%; width: 41%; transform: rotate(-7deg); transform-origin: bottom right; }
+  .rb-fan-r { right: 0; top: 9%; width: 41%; transform: rotate(7deg); transform-origin: bottom left; }
+  .rb-fan-m { left: 50%; top: 0; width: 46%; transform: translateX(-50%); z-index: 2; }
+  .rb-fan :global(.rb-phone) { box-shadow: 0 24px 50px rgba(8,24,48,.35); }
+  .rb-fan-m :global(.rb-phone) { box-shadow: 0 30px 70px rgba(8,24,48,.45); }
+
+  .rb-story { background: var(--gv-surface); border-bottom: 1px solid var(--gv-border); }
+  .rb-intro { font-size: 19px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 620px; margin: 22px 0 0; }
+  .rb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 40%), 1fr)); gap: 48px 24px; margin-top: 56px; }
+  .rb-grid figure { margin: 0; display: flex; flex-direction: column; gap: 18px; }
+  .rb-grid figcaption { padding-left: 4px; }
+  .rb-step { margin: 0; font-family: var(--font-display); font-size: 15px; letter-spacing: .14em; color: var(--gv-blue); }
+  .rb-step-text { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: var(--gv-ink-soft); }
+  .rb-note { margin: 40px 0 0; font-size: 14px; color: #5F6878; }
+
+  .rb-start { display: flex; flex-wrap: wrap-reverse; gap: 56px 80px; align-items: center; }
+  .rb-start-phone { flex: 0 1 320px; min-width: 220px; margin: 0 auto; }
+  .rb-start-phone :global(.rb-phone) { box-shadow: 0 30px 60px rgba(16,39,65,.25); }
+  .rb-start-text { flex: 1 1 420px; min-width: 0; }
+  .rb-steps { list-style: none; padding: 0; margin: 36px 0 0; display: flex; flex-direction: column; gap: 28px; max-width: 480px; }
+  .rb-steps li { display: flex; gap: 20px; align-items: flex-start; }
+  .rb-num { flex: none; width: 34px; font-family: var(--font-display); font-size: 56px; line-height: .8; color: var(--gv-yellow); }
+  .rb-steps b { display: block; font-size: 19px; color: var(--gv-ink); }
+  .rb-steps b + span { display: block; margin-top: 4px; font-size: 17px; line-height: 1.55; color: var(--gv-ink-soft); }
+  .rb-facts { margin: 36px 0 0; padding-top: 24px; border-top: 1px solid var(--gv-border); font-size: 15px; line-height: 1.7; color: var(--gv-ink-soft); max-width: 480px; }
+
+  @media (max-width: 600px) {
+    .rb-hero-in { padding-top: 40px; padding-bottom: 64px; }
+    .rb-pad { padding-top: 72px; padding-bottom: 80px; }
+  }
+</style>
