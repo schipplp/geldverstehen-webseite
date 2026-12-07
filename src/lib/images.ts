@@ -19,13 +19,11 @@ import perStory from '../../design/uploads/DSC00058-web.webp?url';
 import perCrashkurs from '../../design/uploads/DSC00163-web.webp?url';
 
 // App-Seite: Produkt-Screenshots, Presse und stern-TV-Standbild
-import appHeroPhones from '../../design/uploads/md2xde.webp?url';
 import bildLogo from '../../design/uploads/bild.webp?url';
 import appEinkommen from '../../design/uploads/1-einkommen-eintragen.webp?url';
 import appFixkosten from '../../design/uploads/2-fixkosten-eintragen.webp?url';
 import appFlexkosten from '../../design/uploads/3-flexkosten-betrag.webp?url';
 import appDashboard from '../../design/uploads/8-dashboard.webp?url';
-import appBilanz from '../../design/uploads/10-balance-sheet.webp?url';
 import appHaushaltsbuecher from '../../design/uploads/5-haushaltsbuecher.webp?url';
 import appTeilen from '../../design/uploads/6-haushaltsbuch-teilen.webp?url';
 import sternTvCover from '../../design/uploads/stern-tv-cover.webp?url';
@@ -40,13 +38,11 @@ export const img = {
   perUeberHero,
   perStory,
   perCrashkurs,
-  appHeroPhones,
   bildLogo,
   appEinkommen,
   appFixkosten,
   appFlexkosten,
   appDashboard,
-  appBilanz,
   appHaushaltsbuecher,
   appTeilen,
   sternTvCover,
