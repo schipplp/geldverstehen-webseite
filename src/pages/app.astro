@@ -9,6 +9,9 @@ import { u } from '../lib/url';
 import { organisation, person, app } from '../lib/strukturdaten';
 import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE, VORLAGE } from '../lib/ratgeber';
 import { APP_STORE, BILD_ARTIKEL, titel, beschreibung, premium, faq } from '../lib/app';
+import { karten } from '../lib/rueckblick';
+import { bilanz } from '../lib/bilanzblatt';
+import { startseite } from '../lib/startseite';
 
 const vorteile = [
   {
@@ -33,70 +36,109 @@ const vorteile = [
   },
 ];
 
-// Bewertungen wörtlich aus den App-Store-Rezensionen (siehe Designpaket).
-// ton: 'hell' | 'blau' | 'gelb' — setzt den Farbrhythmus im Masonry-Raster.
-const bewertungen = [
+// Stimmen wörtlich aus Rezensionen im App Store und bei Google Play
+// (Tabelle rezensionen im Supabase-Projekt GELD VERSTEHEN), an den Stellen
+// mit „…“ gekürzt. Keine Namen, nur Store und Jahr. `kern` ist der Satzteil,
+// der hervorgehoben wird; vor + kern + nach ergibt das Zitat.
+interface Stimme {
+  vor?: string;
+  kern: string;
+  nach?: string;
+  store: 'App Store' | 'Google Play';
+  jahr: number;
+  blau?: boolean;
+}
+
+const spar: Stimme = {
+  vor: 'Die App tut nicht mehr oder weniger als sie müsste. Aber genau DAS was sie soll. Die App hat mir geholfen meine Finanzen bis auf den Cent genau zu kontrollieren, so dass ich ',
+  kern: 'bei einem Netto Gehalt von 2150€ jeden Monat 800€ sparen kann!',
+  store: 'Google Play',
+  jahr: 2023,
+};
+
+const stimmen: Stimme[] = [
   {
-    ton: 'hell',
-    titel: 'Endlich mal simpel',
-    text: 'Endlich mal simpel ist und banal in der Funktion dass diese ohne viel Aufwand genau das tut was sie soll.',
+    vor: 'Hab viele Haushaltsbuch-Apps heruntergeladen und getestet. … ',
+    kern: 'Jetzt weiß ich auch endlich wohin all mein Geld verschwindet',
+    nach: ' und dadurch habe ich es sogar geschafft mehr auf mein Konsumverhalten zu achten.',
+    store: 'Google Play',
+    jahr: 2025,
   },
   {
-    ton: 'blau',
-    titel: 'Danke für diese coole App!',
-    text: 'Einfach, selbsterklärend und selbst für Buchhaltungsmuffel zu leisten. Danke für diese coole App!',
+    vor: 'Ich habe unzählige Budget-Apps ausprobiert und nach spätestens zwei Wochen aufgegeben … ',
+    kern: 'Das Dashboard zeigt sofort, was am Monatsende übrig bleibt.',
+    store: 'App Store',
+    jahr: 2026,
+    blau: true,
   },
   {
-    ton: 'hell',
-    titel: 'Einfach eine super App',
-    text: 'Habe die App seit diesem Monat und bin sehr zufrieden. Die App ist super verständlich und man kommt gut zurecht. Jetzt kann ich endlich mal nachvollziehen wo das ganze Geld hingeht, super, danke. Einfach eine super App. Danke',
+    vor: 'So unfassbar niederschwellig, dass ',
+    kern: 'sogar ich faules Stück sie konsequent seit Jahren benutze.',
+    store: 'Google Play',
+    jahr: 2024,
   },
   {
-    ton: 'gelb',
-    titel: 'Genau das habe ich gebraucht!',
-    text: 'Wow - genau das habe ich gebraucht! SternTV sei Dank … supergeniale, grundsolide und einfach gehaltene App, welche genau das tut, was Sie soll!',
+    vor: 'Richtig gut, da übersichtlich und gut organisiert!!! ',
+    kern: 'ICH BIN SO DANKBAR, dass ich endlich einen Überblick in meinen Ein- und Ausgaben habe',
+    store: 'App Store',
+    jahr: 2025,
   },
   {
-    ton: 'hell',
-    titel: 'Beste App für die Finanzübersicht.',
-    text: 'Beste App für die Finanzübersicht. Ohne komplizierte Elemente. Ganz klar und simpel für eine perfekte Übersicht. Simple App, die alles schnell eingeben lässt und man sofort den Rest noch einsehen kann.',
+    vor: 'Ich habe mehrere Jahre Excel als Haushaltsbuch verwendet. … ',
+    kern: 'Die App ist sehr einfach zu bedienen und sehr schick.',
+    store: 'App Store',
+    jahr: 2023,
   },
   {
-    ton: 'hell',
-    titel: 'Einfach nur weiter zu empfehlen!',
-    text: 'Diese App sollte jeder haben der eine Übersicht über seine Finanzen benötigt. Einfach nur weiter zu empfehlen!',
-  },
-  {
-    ton: 'blau',
-    titel: 'Sehr einfache Handhabung',
-    text: 'Dank Stern-TV auf diese App aufmerksam geworden. Die sehr einfache Handhabung und die überschaubaren Funktionen machen sie im Gegensatz zu vielen anderen Apps zu einem angenehmen täglichen Begleiter.',
-  },
-  {
-    ton: 'hell',
-    titel: 'Mehr braucht man nicht',
-    text: 'Ich hatte die App auch bei Stern Tv gesehen und habe sie gleich ausprobiert. Ich bin begeistert wie einfach und übersichtlich die App aufgebaut ist! Mehr braucht man nicht.',
-  },
-  {
-    ton: 'hell',
-    titel: 'Von mir ganz klar 5 Sterne',
-    text: 'Total übersichtlich und im Schlaf zu bedienen. Noch nie hatte ich meine Finanzen schneller im Blick als mit dieser App. Kann ich jedem wärmsten empfehlen, der sein Geld gerne im Blick behält und/oder in Zukunft behalten möchte.',
-  },
-  {
-    ton: 'gelb',
-    titel: 'Minimalistisch und deshalb sehr effektiv',
-    text: 'Es ist super übersichtlich und sehr einfach gehalten und somit genau das was ich brauche. Minimalistisch und deshalb sehr effektiv und mittlerweile nicht mehr wegzudenken aus meinem Alltag. Ich habe meine Finanzen durch die App fest im Griff.',
-  },
-  {
-    ton: 'hell',
-    titel: 'Handhabung erklärt sich von allein',
-    text: 'Tolle App für den Überblick aller Finanzen. Die Handhabung erklärt sich von allein.',
-  },
-  {
-    ton: 'hell',
-    titel: 'Beste App für die private Buchführung',
-    text: 'Ich find die App genial. Ohne Schnick Schnack. Intuitive Funktionsweise. Beste App für die private Buchführung.',
+    vor: 'Ich habe seit 2016 fast jede App in der App Store … ausprobiert … ',
+    kern: 'Ich hoffe, die App überlebt bis zu meiner Rente.',
+    store: 'App Store',
+    jahr: 2025,
+    blau: true,
   },
 ];
+
+const kurz: Stimme[] = [
+  { kern: 'Diese App hier ist und bleibt 100% der Sieger von allen Apps.', store: 'Google Play', jahr: 2025 },
+  { kern: 'Genial. Genau das habe ich gesucht. … Alle Sterne der Welt bekommt ihr dafür.', store: 'Google Play', jahr: 2025 },
+  { kern: 'Beste App- schlank, zielgerichtet, kostenlos', store: 'App Store', jahr: 2024 },
+];
+
+const paare: Stimme[] = [
+  {
+    vor: 'Die „Teilen“-Funktion ist das i-Tüpfelchen, so können ',
+    kern: 'mein Mann und ich die Haushaltsbücher bearbeiten',
+    nach: ' und der andere ist immer auf dem aktuellen Stand.',
+    store: 'App Store',
+    jahr: 2024,
+  },
+  {
+    vor: 'Das Haushaltsbuch für Lebensmittel teile ich mit meiner Frau (wir gehen beide Einkaufen und so haben wir nen super Überblick über unser monatliches Budget). ',
+    kern: 'Die eingegebenen Ausgaben erscheinen dann in Echtzeit auf beiden Handys.',
+    store: 'Google Play',
+    jahr: 2024,
+    blau: true,
+  },
+  {
+    kern: 'Endlich eine Haushaltsapp die man problemlos und unkompliziert als Paar benutzen kann',
+    nach: ' um die Finanzen und laufende Ausgaben zu organisieren.',
+    store: 'Google Play',
+    jahr: 2024,
+  },
+  {
+    vor: 'Denn nur wenn der Rest der Familie auch in die App schaut, ',
+    kern: 'hilft sie uns tatsächlich, das Geld gut zu verwalten.',
+    store: 'App Store',
+    jahr: 2024,
+    blau: true,
+  },
+];
+
+const premiumStimme: Stimme = {
+  kern: 'Nach 2 Monaten kostenloser Version habe mich für ein Jahresabo entschieden, weil ich dann die monatliche Ausgabenliste ausdrucken und Notizen machen kann. Außerdem habe ich dann keine Werbung!',
+  store: 'Google Play',
+  jahr: 2026,
+};
 
 ---
 <Base
@@ -117,14 +159,11 @@ const bewertungen = [
           <p style="font-size:19px; line-height:1.6; color:#FFFFFF; max-width:480px; margin:24px 0 32px;">Trag ein, was reinkommt und rausgeht — den Rest übernimmt die App. Kein Excel, keine Buchhaltung, kein Kopfzerbrechen. Einfach ein gutes Gefühl bei Geld.</p>
           <StoreButtons />
         </div>
-        <img
-          src={img.appHeroPhones}
-          fetchpriority="high"
-          alt="Die GELD VERSTEHEN App auf zwei Smartphones"
-          width="640"
-          height="840"
-          style="width:100%; max-width:480px; height:auto; display:block; margin:0 auto;"
-        />
+        <div class="rb-fan ap-hero-fan">
+          <div class="rb-fan-l" set:html={karten.bilanz()} />
+          <div class="rb-fan-r" set:html={bilanz.monat(false)} />
+          <div class="rb-fan-m" set:html={startseite} />
+        </div>
       </div>
     </div>
   </div>
@@ -206,8 +245,8 @@ const bewertungen = [
           <p class="ap-step-p">Jeden Tag aktuell. Jährliche Kosten sind schon eingerechnet.</p>
         </div>
         <div class="ap-shots ap-shots-tall">
-          <img src={img.appDashboard} alt="Dashboard der App mit dem Überblick über den laufenden Monat" width="660" height="1293" loading="lazy" decoding="async" />
-          <img src={img.appBilanz} alt="Monatsübersicht als Bilanz" width="660" height="1293" loading="lazy" decoding="async" />
+          <div class="ap-phone" set:html={startseite} />
+          <div class="ap-phone" set:html={bilanz.monat(false)} />
         </div>
       </div>
     </div>
@@ -255,6 +294,15 @@ const bewertungen = [
               </div>
             </div>
           </div>
+        ))}
+      </div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:72px 0 20px;">SO KLINGT DAS BEI PAAREN UND FAMILIEN</p>
+      <div class="ap-bubbles">
+        {paare.map((st) => (
+          <figure class:list={['ap-bubble', { 'ap-bubble-blau': st.blau }]}>
+            <blockquote class="ap-q">„{st.vor}<strong>{st.kern}</strong>{st.nach}“</blockquote>
+            <figcaption class="ap-src"><span class="st" aria-hidden="true">★★★★★</span>{st.store} · {st.jahr}</figcaption>
+          </figure>
         ))}
       </div>
       <p style="margin:48px 0 0; font-size:17px; line-height:1.6; color:var(--gv-ink-soft); max-width:640px;">Wie ihr als Paar eure gemeinsamen Finanzen regelt, hörst du im Podcast: <a href={u('/podcast/gemeinsame-finanzen-6-tipps-fuer-paare-und-familien')} style="color:var(--gv-blue); text-decoration:underline;">Gemeinsame Finanzen: 6 Tipps für Paare und Familien</a> und <a href={u('/podcast/gemeinsames-konto-oder-getrennte-kassen-eine-klare-antwort')} style="color:var(--gv-blue); text-decoration:underline;">Gemeinsames Konto oder getrennte Kassen?</a></p>
@@ -307,6 +355,13 @@ const bewertungen = [
           </div>
         ))}
       </div>
+      <figure class="ap-premium-q">
+        <span class="ap-premium-q-mark" aria-hidden="true">“</span>
+        <div>
+          <blockquote>{premiumStimme.kern}</blockquote>
+          <figcaption class="ap-src"><span class="st" aria-hidden="true">★★★★★</span>{premiumStimme.store} · {premiumStimme.jahr}</figcaption>
+        </div>
+      </figure>
       <div style="display:flex; align-items:center; gap:22px; flex-wrap:wrap; margin-top:56px;">
         <a class="ap-premium-cta" data-store="apple" href={APP_STORE} target="_blank" rel="noopener">Hol dir Premium <span aria-hidden="true" style="font-size:19px;">→</span></a>
         <span style="font-size:15px; color:#9FB3C8;">Jederzeit kündbar. Der kostenlose Kern bleibt dir erhalten.</span>
@@ -321,13 +376,13 @@ const bewertungen = [
         <div>
           <div class="gv-bar"></div>
           <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">DAS SAGEN NUTZER</p>
-          <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(36px,5.4vw,66px); line-height:.98; color:var(--gv-ink); margin:0; max-width:560px;">Tausende führen damit schon ihr Haushaltsbuch</h2>
+          <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(36px,5.4vw,66px); line-height:.98; color:var(--gv-ink); margin:0; max-width:560px;">Jetzt wissen sie, wohin ihr Geld geht.</h2>
         </div>
         <div style="display:flex; gap:18px;">
           <div class="ap-rating">
             <div class="ap-rating-num">4,7</div>
             <div class="ap-stars" aria-hidden="true">★★★★★</div>
-            <div class="ap-rating-store">APP STORE</div>
+            <div class="ap-rating-store">2.097 BEWERTUNGEN · APP STORE</div>
           </div>
           <div class="ap-rating">
             <div class="ap-rating-num">4,7</div>
@@ -336,16 +391,30 @@ const bewertungen = [
           </div>
         </div>
       </div>
-      <p style="font-size:15px; color:var(--gv-ink-soft); margin:40px 0 0;">Ein Auszug einiger App-Store-Bewertungen unserer Nutzer</p>
-      <div class="ap-voices">
-        {bewertungen.map((b) => (
-          <figure class:list={['ap-voice', `ap-voice-${b.ton}`]}>
-            <div class="ap-voice-stars" aria-hidden="true">★★★★★</div>
-            <h3 class="ap-voice-h">{b.titel}</h3>
-            <blockquote class="ap-voice-q">{b.text}</blockquote>
+      <figure class="ap-spar">
+        <p class="ap-spar-num">800 €<span>JEDEN MONAT GESPART · BEI 2.150 € NETTO</span></p>
+        <div>
+          <blockquote>„{spar.vor}{spar.kern}“</blockquote>
+          <figcaption class="ap-src"><span class="st" aria-hidden="true">★★★★★</span>{spar.store} · {spar.jahr}</figcaption>
+        </div>
+      </figure>
+      <div class="ap-stimmen">
+        {stimmen.map((st) => (
+          <figure class:list={['ap-stimme', { 'ap-stimme-blau': st.blau }]}>
+            <blockquote class="ap-q">„{st.vor}<strong>{st.kern}</strong>{st.nach}“</blockquote>
+            <figcaption class="ap-src"><span class="st" aria-hidden="true">★★★★★</span>{st.store} · {st.jahr}</figcaption>
           </figure>
         ))}
       </div>
+      <div class="ap-kurz">
+        {kurz.map((st) => (
+          <figure class="ap-stimme">
+            <blockquote class="ap-kurz-q">„{st.kern}“</blockquote>
+            <figcaption class="ap-src"><span class="st" aria-hidden="true">★★★★★</span>{st.store} · {st.jahr}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p style="font-size:14px; line-height:1.6; color:var(--gv-ink-soft); margin:28px 0 0;">Wörtlich aus Rezensionen im App Store und bei Google Play, an den Stellen mit „…“ gekürzt.</p>
     </div>
   </section>
 
@@ -496,6 +565,8 @@ const bewertungen = [
   .ap-shots img { flex: none; height: auto; display: block; }
   .ap-shots-tall { align-items: flex-end; }
   .ap-shots-tall img { height: 486px; width: auto; }
+  .ap-phone { flex: 0 1 225px; min-width: 0; }
+  .ap-hero-fan { max-width: 520px; width: 90%; }
 
   /* „FLEXKOSTEN“-Sticker */
   .ap-sticker {
@@ -533,23 +604,44 @@ const bewertungen = [
   .ap-stars { letter-spacing: .14em; font-size: 14px; color: #F5B301; margin: 14px 0 8px; }
   .ap-rating-store { font-family: var(--font-body); font-size: 13px; letter-spacing: .1em; font-weight: 700; color: var(--gv-ink-soft); }
 
-  .ap-voices { columns: 300px 3; column-gap: 20px; margin-top: 24px; }
-  .ap-voice {
-    break-inside: avoid; -webkit-column-break-inside: avoid;
-    margin: 0 0 20px; background: #fff; border: 1px solid var(--gv-border);
-    border-radius: 18px; padding: 28px 26px 30px;
+  .ap-src { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--gv-ink-soft); }
+  .ap-src .st { color: #F5B301; letter-spacing: .12em; }
+  .ap-q { margin: 0; font-size: 17px; line-height: 1.6; font-weight: 600; color: var(--gv-ink); }
+  .ap-q strong { font-weight: 800; color: var(--gv-blue); }
+
+  .ap-spar { margin: 48px 0 0; display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; background: var(--gv-blue); border-radius: 18px; padding: 56px; }
+  .ap-spar-num { margin: 0; font-family: var(--font-display); font-size: clamp(96px, 13vw, 190px); line-height: .85; color: #fff; }
+  .ap-spar-num span { display: block; font-size: clamp(17px, 1.9vw, 24px); letter-spacing: .06em; line-height: 1.2; margin-top: 14px; }
+  .ap-spar blockquote { margin: 0; font-size: clamp(19px, 2vw, 24px); line-height: 1.5; font-weight: 600; color: #fff; }
+  .ap-spar .ap-src, .ap-spar .ap-src .st { color: #fff; }
+
+  .ap-stimmen, .ap-kurz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+  .ap-stimme { margin: 0; background: #fff; border: 1px solid var(--gv-border); border-radius: 14px; padding: 30px 28px; display: flex; flex-direction: column; justify-content: space-between; }
+  .ap-stimme .ap-q { font-size: 19px; line-height: 1.55; }
+  .ap-stimme-blau { background: var(--gv-blue); border-color: var(--gv-blue); }
+  .ap-stimme-blau .ap-q, .ap-stimme-blau .ap-src, .ap-stimme-blau .ap-src .st { color: #fff; }
+  .ap-stimme-blau .ap-q strong { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .ap-kurz-q { margin: 0; font-family: var(--font-display); font-size: clamp(28px, 3vw, 40px); line-height: 1; color: var(--gv-blue); }
+
+  /* Stimmen von Paaren */
+  .ap-bubbles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+  .ap-bubble { margin: 0; background: #fff; border: 1px solid var(--gv-border); border-radius: 18px 18px 18px 4px; padding: 22px 24px; box-shadow: 0 10px 28px rgba(16,32,56,.07); }
+  .ap-bubble-blau { background: var(--gv-blue); border-color: var(--gv-blue); border-radius: 18px 18px 4px 18px; }
+  .ap-bubble-blau .ap-q, .ap-bubble-blau .ap-src, .ap-bubble-blau .ap-src .st { color: #fff; }
+  .ap-bubble-blau .ap-q strong { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+  /* Premium: Stimme */
+  .ap-premium-q { margin: 56px 0 0; border: 1px solid rgba(232,199,122,.35); border-radius: 14px; padding: 36px 40px; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; }
+  .ap-premium-q-mark { font-family: var(--font-display); font-size: 96px; line-height: .7; color: #F2DFA8; }
+  .ap-premium-q blockquote { margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.5; font-weight: 600; color: #fff; }
+  .ap-premium-q .ap-src { color: #C9D6E4; }
+  .ap-premium-q .ap-src .st { color: #F2DFA8; }
+
+  @media (max-width: 900px) {
+    .ap-stimmen, .ap-kurz, .ap-bubbles { grid-template-columns: 1fr; }
+    .ap-spar { grid-template-columns: 1fr; gap: 28px; padding: 32px 24px; }
+    .ap-premium-q { grid-template-columns: 1fr; gap: 8px; padding: 28px 24px; }
   }
-  .ap-voice-stars { letter-spacing: .14em; font-size: 13px; color: #F5B301; }
-  .ap-voice-h { font-family: var(--font-display); font-weight: 400; font-size: 23px; line-height: 1.05; color: var(--gv-ink); margin: 12px 0 10px; }
-  .ap-voice-q { font-size: 15px; line-height: 1.65; color: var(--gv-ink-soft); margin: 0; }
-  .ap-voice-blau { background: var(--gv-blue); border-color: var(--gv-blue); }
-  .ap-voice-blau .ap-voice-stars { color: var(--gv-yellow); }
-  .ap-voice-blau .ap-voice-h { color: #fff; }
-  .ap-voice-blau .ap-voice-q { color: #FFFFFF; }
-  .ap-voice-gelb { background: var(--gv-yellow); border-color: var(--gv-yellow); }
-  .ap-voice-gelb .ap-voice-stars { color: #101820; }
-  .ap-voice-gelb .ap-voice-h { color: #101820; }
-  .ap-voice-gelb .ap-voice-q { color: #3A3320; }
 
   /* FAQ */
   .ap-faq details { border-bottom: 1px solid var(--gv-border); }
