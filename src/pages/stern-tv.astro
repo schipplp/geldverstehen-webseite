@@ -27,6 +27,7 @@ import StoreButtons from '../components/StoreButtons.astro';
 import YouTubeEmbed from '../components/YouTubeEmbed.astro';
 import { u } from '../lib/url';
 import { organisation } from '../lib/strukturdaten';
+import { VIDEO_ID, VIDEO_URL, titel, beschreibung, kurz, faq } from '../lib/stern-tv';
 
 const LIVE = true;
 const f = (n: string) => u(`/stern-tv/${n}.webp`);
@@ -53,8 +54,8 @@ const streifenBeitrag = [
 ];
 ---
 <Base
-  title="stern TV und die Nacht danach"
-  description="2021 war unsere Haushaltsbuch-App bei stern TV auf RTL zu sehen. Über Nacht kamen tausende Downloads und Platz 2 im App Store. Die Geschichte dazu."
+  title={titel}
+  description={beschreibung}
   active="app"
   ogTyp="article"
   bild="/og/stern-tv.png"
@@ -72,9 +73,9 @@ const streifenBeitrag = [
   <div class="st-kopf">
     <div class="gv-wrap st-kopf-in">
       <div>
-        <p class="st-vor">stern TV · RTL · 7. Dezember 2021</p>
+        <p class="st-vor">Die Haushaltsbuch-App aus stern TV</p>
         <h1 class="st-h1">Ein Abend im Fernsehen. <span>Tausende Downloads über Nacht.</span></h1>
-        <p class="st-sub">Im Dezember 2021 war stern TV bei uns in Oldenburg. Was ein Drehtag und ein paar Minuten RTL bei uns ausgelöst haben.</p>
+        <p class="st-sub">Am 7. Dezember 2021 lief unsere Haushaltsbuch-App bei stern TV auf RTL. Damals hieß sie OnePeek, heute GELD VERSTEHEN. Was ein Drehtag und ein paar Minuten Sendezeit bei uns ausgelöst haben.</p>
         <p class="st-sub" style="margin:0;"><a href="#video" class="st-zumvideo">Zum Beitrag ↓</a></p>
       </div>
       <div class="st-kopf-bilder">
@@ -173,7 +174,7 @@ const streifenBeitrag = [
       </figure>
       <p class="st-s">Hier kannst du dir den Beitrag ansehen:</p>
       <div id="video" class="st-video">
-        <div class="st-video-in"><YouTubeEmbed id="Awvgf0Dth5Q" title="stern TV Beitrag mit Per Schippl" poster={f('b-per-name')} /></div>
+        <div class="st-video-in"><YouTubeEmbed id={VIDEO_ID} title="stern TV Beitrag mit Per Schippl" poster={f('b-per-name')} /></div>
       </div>
 
       <h2 class="st-s st-marke">Die Nacht danach</h2>
@@ -199,14 +200,28 @@ const streifenBeitrag = [
       <aside class="st-s st-kurz">
         <h2>Die Geschichte in Kürze</h2>
         <ul>
-          <li>Am 7. Dezember 2021 lief auf RTL das stern TV Spezial „So teuer ist Deutschland!“. Ein Thema: das Haushaltsbuch.</li>
-          <li>Per zeigte dort unsere App. Sie hieß damals OnePeek, heute heißt sie GELD VERSTEHEN.</li>
-          <li>Über Nacht kamen tausende Downloads. Im App Store stand die App in der Kategorie Finanzen auf Platz 2, direkt hinter PayPal.</li>
+          {kurz.map((k) => <li>{k}</li>)}
         </ul>
       </aside>
 
     </div>
   </article>
+
+  <!-- FRAGEN -->
+  <section id="faq" style="background:var(--gv-surface);">
+    <div class="gv-wrap st-schmal" style="padding-top:80px; padding-bottom:88px;">
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:0 0 8px;">HÄUFIGE FRAGEN</p>
+      <h2 class="st-marke st-marke-ohne" style="margin-top:0; margin-bottom:28px;">Fragen zur App aus stern TV</h2>
+      <div class="st-faq">
+        {faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.frage}</summary>
+            <p>{f.antwort}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <!-- APP -->
   <section style="background:var(--gv-blue);">
@@ -234,12 +249,58 @@ const streifenBeitrag = [
         {
           '@type': 'Article',
           '@id': `${seite}#artikel`,
-          headline: 'stern TV und die Nacht danach',
+          headline: 'Die Haushaltsbuch-App aus stern TV: Drehtag, Sendung und die Nacht danach',
+          description: beschreibung,
           url: seite,
           inLanguage: 'de',
           mainEntityOfPage: seite,
+          image: new URL('/og/stern-tv.png', Astro.site).href,
+          datePublished: '2026-12-07',
+          dateModified: '2026-12-07',
           author: { '@id': organisation['@id'] },
           publisher: { '@id': organisation['@id'] },
+          about: {
+            '@type': 'MobileApplication',
+            name: 'Haushaltsbuch: Geld verstehen',
+            alternateName: ['GELD VERSTEHEN', 'OnePeek'],
+            url: new URL('/app/', Astro.site).href,
+            applicationCategory: 'FinanceApplication',
+            operatingSystem: 'iOS, Android',
+            publisher: { '@id': organisation['@id'] },
+          },
+          mentions: [
+            { '@type': 'Person', '@id': new URL('/ueber/#person', Astro.site).href, name: 'Per Schippl' },
+            { '@type': 'TVEpisode', name: 'stern TV Spezial: So teuer ist Deutschland!', datePublished: '2021-12-07', partOfSeries: { '@type': 'TVSeries', name: 'stern TV' }, publisher: { '@type': 'Organization', name: 'RTL' } },
+          ],
+          video: { '@id': `${seite}#video` },
+        },
+        {
+          '@type': 'VideoObject',
+          '@id': `${seite}#video`,
+          name: 'Per Schippl von GELD VERSTEHEN bei stern TV',
+          description: 'Der Beitrag aus dem stern TV Spezial „So teuer ist Deutschland!“ (RTL, 7. Dezember 2021): Per Schippl zeigt, wie er Haushaltsbuch führt, und stellt die Haushaltsbuch-App OnePeek vor, die heute GELD VERSTEHEN heißt.',
+          thumbnailUrl: new URL(f('b-per-name'), Astro.site).href,
+          uploadDate: '2026-07-10T07:36:17Z',
+          duration: 'PT8M29S',
+          contentUrl: VIDEO_URL,
+          embedUrl: `https://www.youtube-nocookie.com/embed/${VIDEO_ID}`,
+          inLanguage: 'de',
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'GELD VERSTEHEN', item: new URL('/', Astro.site).href },
+            { '@type': 'ListItem', position: 2, name: 'Die App', item: new URL('/app/', Astro.site).href },
+            { '@type': 'ListItem', position: 3, name: 'stern TV', item: seite },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faq.map((q) => ({
+            '@type': 'Question',
+            name: q.frage,
+            acceptedAnswer: { '@type': 'Answer', text: q.antwort },
+          })),
         },
         organisation,
       ],
@@ -315,6 +376,13 @@ const streifenBeitrag = [
   .st-kurz { border: 1px solid var(--gv-border); border-radius: 14px; padding: 24px 28px; margin-top: 72px; }
   .st-kurz h2 { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1; color: var(--gv-ink); margin: 0 0 12px; }
   .st-kurz ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 16px; line-height: 1.55; color: var(--gv-ink); }
+  .st-marke-ohne::before { display: none; }
+  .st-faq details { border-bottom: 1px solid var(--gv-border); }
+  .st-faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 20px 0; font-size: 18px; font-weight: 700; color: var(--gv-ink); }
+  .st-faq summary::-webkit-details-marker { display: none; }
+  .st-faq summary::after { content: '+'; flex: none; font-size: 24px; color: var(--gv-blue); transition: transform .15s ease; }
+  .st-faq details[open] summary::after { transform: rotate(45deg); }
+  .st-faq p { margin: 0 0 24px; font-size: 16px; line-height: 1.6; color: var(--gv-ink); }
   .st-klein { font-size: 14px; line-height: 1.6; color: var(--gv-ink); margin: 0; }
 
   @media (max-width: 900px) {

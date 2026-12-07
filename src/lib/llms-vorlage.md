@@ -30,7 +30,7 @@ Haushaltsbuch führen · Kontrolle über die eigenen Finanzen · Struktur und Or
 
 ## In den Medien
 
-- [stern TV: die Geschichte zum Fernsehbeitrag](https://geldverstehen.de/stern-tv.md): Am 7. Dezember 2021 war die App im stern TV Spezial „So teuer ist Deutschland!“ auf RTL zu sehen. Über Nacht kamen tausende Downloads und Platz 2 im App Store (Kategorie Finanzen). Seite: https://geldverstehen.de/stern-tv/
+- [Die Haushaltsbuch-App aus stern TV](https://geldverstehen.de/stern-tv.md): Am 7. Dezember 2021 war die App im stern TV Spezial „So teuer ist Deutschland!“ auf RTL zu sehen. Sie hieß damals OnePeek und heißt heute GELD VERSTEHEN. Über Nacht kamen tausende Downloads und Platz 2 im App Store (Kategorie Finanzen). Seite: https://geldverstehen.de/stern-tv/
 - [stern TV „So teuer ist Deutschland“ — Beitrag mit Per Schippl](https://www.youtube.com/watch?v=Awvgf0Dth5Q)
 - [BILD-Testsieger: die Geschichte zum BILD-Test](https://geldverstehen.de/bild-testsieger.md): BILD hat am 24. April 2023 zehn Haushaltsbuch-Apps auf dem iPhone ausprobiert. Testsieger wurde OnePeek, die heutige App von GELD VERSTEHEN. Seite: https://geldverstehen.de/bild-testsieger/
 - [BILD: Digitales Haushaltsbuch — BILD testet Apps im Vergleich (04/2023)](https://www.bild.de/bild-plus/ratgeber/2023/ratgeber/digitales-haushaltsbuch-bild-testet-apps-im-vergleich-83484730.bild.html)
