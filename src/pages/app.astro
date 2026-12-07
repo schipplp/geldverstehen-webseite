@@ -10,8 +10,6 @@ import { organisation, person } from '../lib/strukturdaten';
 const APP_STORE = 'https://apps.apple.com/de/app/id1571656912';
 const BILD_ARTIKEL =
   'https://www.bild.de/bild-plus/ratgeber/2023/ratgeber/digitales-haushaltsbuch-bild-testet-apps-im-vergleich-83484730.bild.html';
-// Derselbe stern-TV-Beitrag, der auch auf der Über-Seite eingebettet ist.
-const STERN_TV_VIDEO = 'https://www.youtube.com/watch?v=Awvgf0Dth5Q';
 
 const vorteile = [
   {
@@ -273,7 +271,7 @@ const faq = [
           <p class="gv-eyebrow-plain" style="color:var(--gv-yellow); margin:18px 0 8px;">BEKANNT AUS STERN TV</p>
           <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(30px,4.2vw,48px); line-height:1.04; color:#fff; margin:0; max-width:420px;">„So teuer ist Deutschland“</h2>
           <p style="font-size:17px; line-height:1.6; color:#FFFFFF; max-width:440px; margin:20px 0 20px;">In der stern-TV-Sondersendung durfte Per Schippl über die Entstehung und die Hintergründe der App sprechen.</p>
-          <a href={STERN_TV_VIDEO} target="_blank" rel="noopener" style="font-family:var(--font-display); font-size:16px; letter-spacing:.08em; color:var(--gv-yellow); text-decoration:underline; text-underline-offset:4px;">BEITRAG ANSEHEN</a>
+          <a href={u('/stern-tv/')} style="font-family:var(--font-display); font-size:16px; letter-spacing:.08em; color:var(--gv-yellow); text-decoration:underline; text-underline-offset:4px;">BEITRAG ANSEHEN</a>
         </div>
         <div style="position:relative; width:100%; height:340px; border-radius:16px; overflow:hidden; background:#000;">
           <YouTubeEmbed id="Awvgf0Dth5Q" title="stern TV Beitrag mit Per Schippl" poster={img.sternTvCover} />
