@@ -104,36 +104,6 @@ const kurz: Stimme[] = [
   { kern: 'Beste App- schlank, zielgerichtet, kostenlos', store: 'App Store', jahr: 2024 },
 ];
 
-const paare: Stimme[] = [
-  {
-    vor: 'Die „Teilen“-Funktion ist das i-Tüpfelchen, so können ',
-    kern: 'mein Mann und ich die Haushaltsbücher bearbeiten',
-    nach: ' und der andere ist immer auf dem aktuellen Stand.',
-    store: 'App Store',
-    jahr: 2024,
-  },
-  {
-    vor: 'Das Haushaltsbuch für Lebensmittel teile ich mit meiner Frau (wir gehen beide Einkaufen und so haben wir nen super Überblick über unser monatliches Budget). ',
-    kern: 'Die eingegebenen Ausgaben erscheinen dann in Echtzeit auf beiden Handys.',
-    store: 'Google Play',
-    jahr: 2024,
-    blau: true,
-  },
-  {
-    kern: 'Endlich eine Haushaltsapp die man problemlos und unkompliziert als Paar benutzen kann',
-    nach: ' um die Finanzen und laufende Ausgaben zu organisieren.',
-    store: 'Google Play',
-    jahr: 2024,
-  },
-  {
-    vor: 'Denn nur wenn der Rest der Familie auch in die App schaut, ',
-    kern: 'hilft sie uns tatsächlich, das Geld gut zu verwalten.',
-    store: 'App Store',
-    jahr: 2024,
-    blau: true,
-  },
-];
-
 const premiumStimme: Stimme = {
   kern: 'Nach 2 Monaten kostenloser Version habe mich für ein Jahresabo entschieden, weil ich dann die monatliche Ausgabenliste ausdrucken und Notizen machen kann. Außerdem habe ich dann keine Werbung!',
   store: 'Google Play',
@@ -294,15 +264,6 @@ const premiumStimme: Stimme = {
               </div>
             </div>
           </div>
-        ))}
-      </div>
-      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:72px 0 20px;">SO KLINGT DAS BEI PAAREN UND FAMILIEN</p>
-      <div class="ap-bubbles">
-        {paare.map((st) => (
-          <figure class:list={['ap-bubble', { 'ap-bubble-blau': st.blau }]}>
-            <blockquote class="ap-q">„{st.vor}<strong>{st.kern}</strong>{st.nach}“</blockquote>
-            <figcaption class="ap-src"><span class="st" aria-hidden="true">★★★★★</span>{st.store} · {st.jahr}</figcaption>
-          </figure>
         ))}
       </div>
       <p style="margin:48px 0 0; font-size:17px; line-height:1.6; color:var(--gv-ink-soft); max-width:640px;">Wie ihr als Paar eure gemeinsamen Finanzen regelt, hörst du im Podcast: <a href={u('/podcast/gemeinsame-finanzen-6-tipps-fuer-paare-und-familien')} style="color:var(--gv-blue); text-decoration:underline;">Gemeinsame Finanzen: 6 Tipps für Paare und Familien</a> und <a href={u('/podcast/gemeinsames-konto-oder-getrennte-kassen-eine-klare-antwort')} style="color:var(--gv-blue); text-decoration:underline;">Gemeinsames Konto oder getrennte Kassen?</a></p>
@@ -623,13 +584,6 @@ const premiumStimme: Stimme = {
   .ap-stimme-blau .ap-q strong { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .ap-kurz-q { margin: 0; font-family: var(--font-display); font-size: clamp(28px, 3vw, 40px); line-height: 1; color: var(--gv-blue); }
 
-  /* Stimmen von Paaren */
-  .ap-bubbles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
-  .ap-bubble { margin: 0; background: #fff; border: 1px solid var(--gv-border); border-radius: 18px 18px 18px 4px; padding: 22px 24px; box-shadow: 0 10px 28px rgba(16,32,56,.07); }
-  .ap-bubble-blau { background: var(--gv-blue); border-color: var(--gv-blue); border-radius: 18px 18px 4px 18px; }
-  .ap-bubble-blau .ap-q, .ap-bubble-blau .ap-src, .ap-bubble-blau .ap-src .st { color: #fff; }
-  .ap-bubble-blau .ap-q strong { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-
   /* Premium: Stimme */
   .ap-premium-q { margin: 56px 0 0; border: 1px solid rgba(232,199,122,.35); border-radius: 14px; padding: 36px 40px; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; }
   .ap-premium-q-mark { font-family: var(--font-display); font-size: 96px; line-height: .7; color: #F2DFA8; }
@@ -638,7 +592,7 @@ const premiumStimme: Stimme = {
   .ap-premium-q .ap-src .st { color: #F2DFA8; }
 
   @media (max-width: 900px) {
-    .ap-stimmen, .ap-kurz, .ap-bubbles { grid-template-columns: 1fr; }
+    .ap-stimmen, .ap-kurz { grid-template-columns: 1fr; }
     .ap-spar { grid-template-columns: 1fr; gap: 28px; padding: 32px 24px; }
     .ap-premium-q { grid-template-columns: 1fr; gap: 8px; padding: 28px 24px; }
   }
