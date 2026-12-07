@@ -1,0 +1,43 @@
+---
+// „Alles zum Haushaltsbuch“: die Artikel des Ratgebers als ruhige Liste am
+// Ende jedes Artikels. Die aktuelle Seite ist markiert, nicht verlinkt.
+import { ratgeber } from '../lib/ratgeber';
+import { u } from '../lib/url';
+
+export interface Props { aktuell: string }
+const { aktuell } = Astro.props;
+---
+<nav class="ru" aria-labelledby="ru-kopf">
+  <h2 id="ru-kopf" class="ru-kopf">Alles zum Haushaltsbuch</h2>
+  <ol class="ru-liste">
+    {ratgeber.map((s, i) => {
+      const hier = s.pfad === aktuell;
+      return (
+        <li class:list={['ru-eintrag', { 'ru-hier': hier }]}>
+          <span class="ru-nr" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            {hier
+              ? <span class="ru-name" aria-current="page">{s.name} <span class="ru-marke">Du bist hier</span></span>
+              : <a class="ru-name" href={u(s.pfad)}>{s.name}</a>}
+            <span class="ru-teaser">{s.teaser}</span>
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+
+<style>
+  .ru { margin: 56px 0 0; }
+  .ru-kopf { margin-top: 0 !important; }
+  .ru-liste { list-style: none; padding: 0 !important; margin: 0 !important; display: grid !important; gap: 0 !important; border-top: 1px solid var(--gv-border); }
+  .ru-eintrag { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 16px 4px !important; border-bottom: 1px solid var(--gv-border); }
+  .ru-nr { font-family: var(--font-display); font-size: 20px; line-height: 1.3; color: var(--gv-muted); }
+  .ru-name { display: block; font-family: var(--font-body); font-weight: 700; font-size: 18px; line-height: 1.35; color: var(--gv-ink); }
+  a.ru-name { color: var(--gv-blue) !important; text-decoration: none !important; }
+  a.ru-name:hover { text-decoration: underline !important; }
+  .ru-teaser { display: block; font-size: 16px; line-height: 1.55; color: var(--gv-muted); margin-top: 2px; }
+  .ru-hier { background: var(--gv-surface); }
+  .ru-hier .ru-nr { color: var(--gv-blue); }
+  .ru-marke { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--gv-blue-050); color: var(--gv-blue); font-size: 12px; font-weight: 700; letter-spacing: .02em; vertical-align: 2px; }
+</style>

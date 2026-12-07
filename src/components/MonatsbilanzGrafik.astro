@@ -6,18 +6,21 @@ import ArtikelGrafik from './ArtikelGrafik.astro';
 
 // Die Bildunterschrift lässt sich überschreiben, wenn die Grafik außerhalb
 // des Ratgebers steht (Coaching-Seite).
-export interface Props { fazit?: string }
-const { fazit = 'Die Monatsbilanz zeigt dir deinen wahren monatlichen Spielraum.' } = Astro.props;
+// mitRuecklagen: vierte Zeile für die monatlichen Rücklagen (Pers Buch,
+// Kapitel 6: Sie gehören in die Bilanz wie Fix- und Flexkosten).
+export interface Props { fazit?: string; mitRuecklagen?: boolean }
+const { fazit = 'Die Monatsbilanz zeigt dir deinen wahren monatlichen Spielraum.', mitRuecklagen = false } = Astro.props;
 
 const zeilen = [
   { op: '', name: 'Einkommen', farbe: 'gruen' },
   { op: '–', name: 'Fixkosten', farbe: 'blau' },
   { op: '–', name: 'Flexkosten', farbe: 'gelb' },
+  ...(mitRuecklagen ? [{ op: '–', name: 'Rücklagen', farbe: 'grau' }] : []),
 ];
 ---
 <ArtikelGrafik
   fazit={fazit}
-  beschreibung="Die Monatsbilanz: Einkommen minus Fixkosten minus Flexkosten ergibt dein Monatsergebnis."
+  beschreibung={`Die Monatsbilanz: Einkommen minus Fixkosten minus Flexkosten${mitRuecklagen ? ' minus Rücklagen' : ''} ergibt dein Monatsergebnis.`}
 >
   <div class="mb">
     {zeilen.map((z) => (
@@ -51,6 +54,7 @@ const zeilen = [
   .mb-gruen { border-left-color: #84D294; }
   .mb-blau { border-left-color: #7B97C8; }
   .mb-gelb { border-left-color: #F0CB63; }
+  .mb-grau { border-left-color: #A9B3C1; }
   .mb-ergebnis { border: 2px solid var(--gv-ink); margin-top: 6px; }
   .mb-zeile:last-child .mb-op { margin-top: 6px; }
 

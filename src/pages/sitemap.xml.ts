@@ -11,10 +11,12 @@ import type { APIRoute } from 'astro';
 import { execFileSync } from 'node:child_process';
 import { alleFolgen } from '../lib/podcast';
 import { alternativen } from '../lib/alternativen';
+import { unterseiten } from '../lib/ratgeber';
 
 const seiten = [
   '/',
   '/haushaltsbuch-fuehren/',
+  ...unterseiten.map((s) => s.pfad),
   '/app/',
   '/app/monatsrueckblick/',
   '/haushaltsbuch-apps-vergleich/',

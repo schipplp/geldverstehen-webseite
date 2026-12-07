@@ -8,6 +8,7 @@ import { alleFolgen, kurzbeschreibung } from '../lib/podcast';
 import { alternativen } from '../lib/alternativen';
 import { alleApps } from '../lib/apps-vergleich';
 import { funktionen } from '../lib/funktionen';
+import { unterseiten } from '../lib/ratgeber';
 
 export const GET: APIRoute = async ({ site }) => {
   const folgen = await alleFolgen();
@@ -33,7 +34,12 @@ export const GET: APIRoute = async ({ site }) => {
   const funktionsListe = funktionen
     .map((f) => `  - [${f.name}](${url(`/app/${f.slug}.md`)}): ${f.text} ${f.fakten} Seite: ${url(`/app/${f.slug}/`)}`)
     .join('\n');
-  const mitFunktionen = vorlage.replace(/^(- \[Die GELD VERSTEHEN App[^\n]*\n)/m, `$1${funktionsListe}\n`);
+  // Unterseiten des Ratgebers direkt unter dem Eintrag zum Hauptartikel.
+  const ratgeberListe = unterseiten
+    .map((s) => `  - [${s.h1}](${url(s.pfad)}): ${s.beschreibung}`)
+    .join('\n');
+  const mitRatgeber = vorlage.replace(/^(- \[Haushaltsbuch führen[^\n]*\n)/m, `$1${ratgeberListe}\n`);
+  const mitFunktionen = mitRatgeber.replace(/^(- \[Die GELD VERSTEHEN App[^\n]*\n)/m, `$1${funktionsListe}\n`);
   // Folgen-Abschnitt vor „## Optional" einfügen (Optional gehört laut Format ans Ende).
   const basis = mitFunktionen.includes('## In den Medien')
     ? mitFunktionen.replace('## In den Medien', `${vergleichAbschnitt}\n## In den Medien`)

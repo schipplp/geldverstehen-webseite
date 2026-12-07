@@ -1,0 +1,14 @@
+---
+// Sprungmenü im Text. Erscheint nur auf schmalen Bildschirmen; auf dem
+// Desktop zeigt das Layout das Inhaltsverzeichnis mitlaufend links.
+export interface Props { kapitel: { id: string; titel: string }[] }
+const { kapitel } = Astro.props;
+---
+<nav class="gv-toc" aria-label="Inhalt des Artikels">
+  <p class="gv-toc-kopf">Worum es geht</p>
+  <ol class="gv-toc-liste">
+    {kapitel.map((k) => (
+      <li><a href={`#${k.id}`}>{k.titel}</a></li>
+    ))}
+  </ol>
+</nav>
