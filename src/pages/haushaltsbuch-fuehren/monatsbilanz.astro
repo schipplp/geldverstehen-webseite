@@ -1,0 +1,183 @@
+---
+// Unterseite des Ratgebers: die Monatsbilanz.
+// Text aus dem Hauptartikel („der fehlende Nenner“) und aus Pers Buch,
+// Kapitel 5 und 6 (Manuskript v3), von Per für die Website freigegeben.
+// Das Rücklagen-Beispiel und die Zeilen des Rechners stammen aus Kapitel 6.
+import RatgeberArtikel from '../../layouts/RatgeberArtikel.astro';
+import ArtikelInhalt from '../../components/ArtikelInhalt.astro';
+import MehrDazu from '../../components/MehrDazu.astro';
+import MonatsbilanzGrafik from '../../components/MonatsbilanzGrafik.astro';
+import NennerGrafik from '../../components/NennerGrafik.astro';
+import UmrechnungGrafik from '../../components/UmrechnungGrafik.astro';
+import AchterbahnGrafik from '../../components/AchterbahnGrafik.astro';
+import MonatsRechner from '../../components/MonatsRechner.astro';
+import { MONATSBILANZ, FIXKOSTEN, FLEXKOSTEN, HAPPY_BALANCE } from '../../lib/ratgeber';
+import { u } from '../../lib/url';
+
+const LESEZEIT = 8;
+
+const kapitel = [
+  { id: 'was-ist-die-monatsbilanz', titel: 'Was ist eine Monatsbilanz?' },
+  { id: 'kontostand', titel: 'Warum dich der Kontostand täuscht' },
+  { id: 'warum-der-monat', titel: 'Warum ausgerechnet der Monat?' },
+  { id: 'ruecklagen', titel: 'Unregelmäßige Ausgaben: monatliche Rücklagen' },
+  { id: 'ohne-ruecklagen', titel: 'Was passiert, wenn du das nicht tust' },
+  { id: 'was-sie-zeigt', titel: 'Was die Bilanz dir zeigt – und was nicht' },
+  { id: 'faq', titel: 'Häufige Fragen' },
+];
+
+const faq = [
+  {
+    frage: 'Was ist eine Monatsbilanz?',
+    antwort: 'Die Monatsbilanz bringt alle deine Geldflüsse auf einen gemeinsamen Nenner, den Monat: Einkommen minus Fixkosten minus Flexkosten minus Rücklagen ergibt dein Monatsergebnis. Auch jährliche und unregelmäßige Ausgaben fließen ein, auf den Monat umgerechnet. So zeigt sie dir deinen wahren monatlichen Spielraum.',
+  },
+  {
+    frage: 'Was ist der Unterschied zwischen Haushaltsbuch und Monatsbilanz?',
+    antwort: 'Das Haushaltsbuch erfasst deine Geldflüsse. Die Monatsbilanz bringt sie auf einen gemeinsamen Nenner – den Monat – und zeigt dir dein echtes Monatsergebnis inklusive aller unregelmäßigen Ausgaben. Erst die Monatsbilanz macht aus gesammelten Daten echte Klarheit.',
+  },
+  {
+    frage: 'Wie berechne ich Rücklagen für unregelmäßige Ausgaben?',
+    antwort: 'Schätze für jeden Posten den Betrag im Jahr und teile ihn durch 12. Autoreparaturen von 600 Euro im Jahr sind 50 Euro Rücklage im Monat. Die Summe aller Rücklagen gehört in deine Monatsbilanz – genauso wie Miete oder Lebensmittel.',
+  },
+  {
+    frage: 'Wie hoch sollte mein Notfallpuffer sein?',
+    antwort: 'Das ist sehr individuell. Orientiere dich daran, was Notfälle und Reparaturen – am Haus, am Auto – dich in den vergangenen Jahren gekostet haben. Wichtig ist vor allem, dass es den Puffer gibt.',
+  },
+  {
+    frage: 'Wie oft sollte ich meine Monatsbilanz anpassen?',
+    antwort: 'Immer dann, wenn du merkst, dass etwas nicht mehr passt. Deine Zahlen verändern sich mit der Zeit – durch Gehaltserhöhungen, neue Verträge, veränderte Gewohnheiten. Besonders bei den Flexkosten lohnt es sich, am Ball zu bleiben.',
+  },
+];
+---
+<RatgeberArtikel
+  seite={MONATSBILANZ}
+  lesezeit={LESEZEIT}
+  kapitel={kapitel}
+  faq={faq}
+  bild="/og/monatsbilanz.png"
+  bildAlt="Die Monatsbilanz: was dir jeden Monat wirklich übrig bleibt"
+  datePublished="2026-12-07"
+  dateModified="2026-12-07"
+  buchKapitel="Kapitel 5 „Wir machen Inventur!“ und Kapitel 6 „Planbare Kosten – dein Schutzschild gegen Überraschungen“"
+>
+  <p>Viele Menschen führen ein Haushaltsbuch. Manche sogar sehr sorgfältig, mit Kategorien und Auswertungen. Und trotzdem wächst das Konto nicht. Trotzdem wird es am Monatsende knapp. Trotzdem kommen immer wieder Ausgaben, die den Plan sprengen.</p>
+  <p>Warum? <strong>Weil ihre Zahlen keinen gemeinsamen Nenner haben.</strong> Genau den liefert die Monatsbilanz. Für mich ist sie die vielleicht wichtigste Erkenntnis rund ums Haushaltsbuch.</p>
+
+  <aside class="gv-kurz" aria-label="Kurz gesagt">
+    <p class="gv-kurz-kopf">Kurz gesagt</p>
+    <ul>
+      <li>Die <strong>Monatsbilanz</strong> rechnet alle Geldflüsse auf den Monat um – auch die jährlichen und unregelmäßigen.</li>
+      <li>Die Formel: <strong>Einkommen – Fixkosten – Flexkosten – Rücklagen = Monatsergebnis.</strong></li>
+      <li>Für planbare unregelmäßige Ausgaben bildest du <strong>monatliche Rücklagen</strong>: Jahresbetrag ÷ 12.</li>
+      <li>Das Ergebnis ist dein <strong>wahrer monatlicher Spielraum</strong> – nicht die Zahl, die in einem guten Monat übrig bleibt.</li>
+    </ul>
+  </aside>
+
+  <ArtikelInhalt kapitel={kapitel} />
+
+  <h2 id="was-ist-die-monatsbilanz">Was ist eine Monatsbilanz?</h2>
+  <p>Sobald du deine drei Kategorien ermittelt hast – <a href={u('/haushaltsbuch-fuehren/#anleitung')}>Einkommen</a>, <a href={u(FIXKOSTEN.pfad)}>Fixkosten</a> und <a href={u(FLEXKOSTEN.pfad)}>Flexkosten</a> –, bringst du sie in eine Bilanz. Dazu kommen die monatlichen Rücklagen für unregelmäßige Ausgaben (dazu gleich mehr). Die Formel ist denkbar einfach:</p>
+  <MonatsbilanzGrafik mitRuecklagen />
+  <p>Das klingt simpel. Und das ist es auch. Aber genau darin liegt die Kraft: Alle Ausgaben – auch die jährlichen, auch die unregelmäßigen, auch die zukünftig geplanten – fließen ein. Auf den Monat umgerechnet. Immer.</p>
+  <p>Damit weißt du, was dein Leben wirklich kostet. Nicht diesen Monat – sondern im Durchschnitt. Monat für Monat, fair und vollständig. Das ist dein <strong>wahrer monatlicher Spielraum</strong>: nicht die Zahl, die in einem guten Monat übrig bleibt, sondern die Zahl, die wirklich, verlässlich, dauerhaft übrig bleibt.</p>
+
+  <h2 id="kontostand">Warum dich der Kontostand täuscht</h2>
+  <p>Die meisten Haushaltsbücher erfassen nur die Ausgaben, die in diesem Monat passieren. Was im Januar abgebucht wird, steht im Januar. Und was nur einmal im Jahr kommt – die KFZ-Versicherung, der Rundfunkbeitrag, die neuen Winterreifen – fehlt in elf von zwölf Monaten komplett. Bis es plötzlich da ist. Und dann wirkt es wie eine Überraschung, obwohl es vollkommen absehbar war.</p>
+  <p>Das dazugehörige Verhalten kennst du wahrscheinlich: der Blick auf den Kontostand. Man sieht „da ist noch genug Geld“ – und orientiert sich daran, ob eine Ausgabe gerade drin ist. Genau das ist der Fehler. Denn der Kontostand sagt dir nur, was heute auf dem Konto liegt. Er sagt dir nichts über die Zahlungen, die längst feststehen, aber noch nicht abgebucht sind. Auf dem Konto kann also „genug Geld“ liegen, obwohl ein großer Teil davon in Wahrheit schon vergeben ist.</p>
+  <NennerGrafik />
+  <p>Das ist der Unterschied zwischen „auf den Kontostand schauen“ und „seine Zahlen kennen“.</p>
+
+  <h2 id="warum-der-monat">Warum ausgerechnet der Monat?</h2>
+  <p>Warum rechnen wir alles auf den Monat um – nicht auf die Woche, nicht aufs Jahr? Weil der Monat die natürliche Einheit unseres Finanzlebens ist. Das Gehalt kommt monatlich, die meisten Rechnungen sind monatlich, und auch unser Denken über Geld – „Was kann ich mir leisten? Was bleibt übrig?“ – findet im Monatsrhythmus statt.</p>
+  <p>Stell dir vor, du willst verschiedene Urlaubsangebote vergleichen. Eines kostet 1.200 Euro alles inklusive, eines 900 Euro ohne Flug, eines 600 Euro ohne Flug und ohne Hotel. Ohne eine gemeinsame Vergleichsgröße kannst du nicht entscheiden. Genau das macht die Monatsbilanz mit deinen Geldflüssen: Sie bringt alles auf einen Nenner – und macht Vergleichbarkeit erst möglich. Erst dann siehst du wirklich:</p>
+  <ul>
+    <li>Was kostet mein aktueller Lebensstil mich wirklich pro Monat?</li>
+    <li>Was bleibt nach allem übrig?</li>
+    <li>Wo gibt es Stellschrauben?</li>
+  </ul>
+  <p>Das ist der Unterschied zwischen „ich glaube, es läuft gut“ und „ich weiß, es läuft gut“. Zwischen Bauchgefühl und Klarheit.</p>
+
+  <h2 id="ruecklagen">Unregelmäßige Ausgaben: monatliche Rücklagen</h2>
+  <p>Es gibt im Leben immer mal wieder größere Ausgaben, die auf uns zukommen. Manche kommen tatsächlich überraschend. Viele sind eigentlich planbar – wir planen sie nur nicht. Wir wissen, dass das Auto irgendwann zur Reparatur muss. Wir wissen, dass die Waschmaschine nicht ewig lebt. Wir wissen, dass Weihnachten jedes Jahr im Dezember ist. Und trotzdem trifft uns die Ausgabe wie ein Schlag, wenn sie kommt.</p>
+  <p>Typische unregelmäßige Ausgaben:</p>
+  <ul>
+    <li>Autoreparaturen und TÜV</li>
+    <li>Neue Haushaltsgeräte – Waschmaschine, Spülmaschine, Kühlschrank</li>
+    <li>Größere Anschaffungen – Computer, Fahrrad, Möbel</li>
+    <li>Urlaub und Reisen</li>
+    <li>Weihnachtsgeschenke und Geburtstage</li>
+    <li>Arzt- und Zahnarztkosten</li>
+    <li>Kleidung für besondere Anlässe</li>
+  </ul>
+  <p>Der Unterschied zu Flexkosten: Hier geht es um größere Summen, von deren Nutzen du über einen längeren Zeitraum profitierst. Eine neue Waschmaschine kaufst du nicht für diesen Monat, sondern für die nächsten Jahre. Deshalb ist es so sinnvoll, diese Kosten monatlich zu verteilen – denn genau so nutzt du sie auch.</p>
+
+  <h3>Schritt 1: Deine Liste erstellen</h3>
+  <p>Schau in die Vergangenheit – Kontoauszüge, alte Rechnungen, Erinnerungen – und frag dich:</p>
+  <ul>
+    <li>Welche unregelmäßigen Ausgaben sind in den letzten Monaten auf dich zugekommen?</li>
+    <li>Welche werden in den nächsten Monaten auf dich zukommen?</li>
+    <li>Auf was willst du vorbereitet sein?</li>
+    <li>Was hat dich in der Vergangenheit überrascht und aus dem Plan gebracht?</li>
+  </ul>
+  <p>Es geht nicht darum, alles perfekt vorherzusagen – sondern darum, bekannte Ausgaben nicht länger zu ignorieren.</p>
+
+  <h3>Schritt 2: Monatliche Rücklagen berechnen</h3>
+  <p>Für jeden Posten auf deiner Liste teilst du den geschätzten Jahresbetrag durch 12. Ein Beispiel:</p>
+  <UmrechnungGrafik
+    posten={[
+      { name: 'Autoreparaturen', betrag: '600 €', rhythmus: 'pro Jahr', teiler: '÷ 12', monat: '50 €' },
+      { name: 'Urlaub', betrag: '1.200 €', rhythmus: 'pro Jahr', teiler: '÷ 12', monat: '100 €' },
+      { name: 'Neue Elektronik', betrag: '360 €', rhythmus: 'pro Jahr', teiler: '÷ 12', monat: '30 €' },
+      { name: 'Weihnachten, Geschenke', betrag: '300 €', rhythmus: 'pro Jahr', teiler: '÷ 12', monat: '25 €' },
+      { name: 'Zahnarzt', betrag: '240 €', rhythmus: 'pro Jahr', teiler: '÷ 12', monat: '20 €' },
+    ]}
+    summeName="Rücklagen im Monat"
+    summe="225 €"
+    fazit="Unregelmäßige Ausgaben, als monatliche Rücklage eingeplant."
+  />
+  <p>Diese 225 Euro tauchen in deiner Monatsbilanz auf – genauso wie Miete oder Lebensmittel. Denn sie sind genauso real. Du siehst sie nur nicht jeden Monat auf dem Konto.</p>
+  <p>Und genau das ist der Trick: Das Geld ist in deiner Rechnung bereits „verbraucht“ – auch wenn es noch auf dem Konto liegt. Es steht dir nicht zur freien Verfügung. So schützt du dich vor dem Parkinsonschen Gesetz: Geld, das da ist, wird ausgegeben.</p>
+  <p>Jetzt du: Trag deine eigenen Posten ein. Der Rechner ist auf „pro Jahr“ eingestellt, du kannst den Rhythmus aber für jede Zeile ändern. Es wird nichts gespeichert oder verschickt.</p>
+  <MonatsRechner
+    id="ruecklagen"
+    titel="Meine Rücklagen"
+    zeilen={['Auto (Reparatur, TÜV, Steuer)', 'Urlaub / Reisen', 'Haushalt / Geräte', 'Gesundheit / Zahnarzt', 'Geschenke / Weihnachten', 'Kleidung / besondere Anlässe', 'Sonstiges']}
+    rhythmus="jahr"
+    summeName="Rücklagen im Monat"
+    fazit="Diese Summe gehört in deine Monatsbilanz."
+  />
+  <h3>Dazu: ein kleiner Notfallpuffer</h3>
+  <p>Plane zusätzlich zu deinen berechneten Rücklagen einen kleinen Notfallpuffer ein – für die Dinge, die sich wirklich nicht vorhersehen lassen. Auch hier hilft der Blick zurück: Was haben Notfälle und Reparaturen – am Haus, am Auto – dich in den vergangenen Jahren gekostet? Wie hoch dein Puffer am Ende sein sollte, ist sehr individuell. Wichtig ist nur, dass es ihn gibt.</p>
+
+  <h3>Schritt 3: Aktives Sparen nicht vergessen</h3>
+  <p>Es gibt noch eine zweite Art unregelmäßiger Ausgaben: solche, auf die du dich aktiv vorbereiten möchtest. Nicht weil sie kommen müssen – sondern weil du sie willst. Der große Urlaub. Das neue Fahrrad. Die Weiterbildung. Das neue Sofa. Auch diese gehören in deine Monatsbilanz, als monatliche Rücklage.</p>
+  <p>Ein Beispiel: Du möchtest im Sommer für 1.200 Euro verreisen, und der Urlaub ist in sechs Monaten. Du planst ab sofort 200 Euro pro Monat als Rücklage ein – und hast das Geld pünktlich zusammen, ohne deinen sonstigen Plan zu stören.</p>
+  <p>Das ist kein Verzicht. Das ist vorausschauendes Denken.</p>
+
+  <h2 id="ohne-ruecklagen">Was passiert, wenn du das nicht tust</h2>
+  <p>Ohne monatliche Rücklagen passiert verlässlich immer wieder dasselbe: Die Bilanz sieht gut aus. Du hast Spielraum. Du gibst das Geld aus – für Dinge, die dir im Moment wichtig erscheinen. Dann kommt die Ausgabe, die du nicht eingeplant hattest. Das Konto leert sich. Du sparst im nächsten Monat mehr, um den Verlust auszugleichen. Und dann kommt die nächste unerwartete Ausgabe.</p>
+  <AchterbahnGrafik fazit="Ohne Rücklagen fährt der Kontostand Achterbahn – immer auf und ab, nie wirklich vorwärts." />
+  <p>Der einfachste Weg heraus: Plane die Ausgaben ein, die du kennst. Alle. Immer. Dann funktioniert dein Plan nicht nur in guten Monaten – sondern immer.</p>
+
+  <h2 id="was-sie-zeigt">Was die Bilanz dir zeigt – und was nicht</h2>
+  <p>Die Monatsbilanz zeigt dir deine finanzielle Ausgangslage. Glasklar, schwarz auf weiß. Sie zeigt dir, ob du im Plus oder im Minus bist. Sie zeigt dir, wo dein Geld hingeht und welche Bereiche unverhältnismäßig groß sind. Vielleicht fällt dir auf, dass ein Großteil deiner Ausgaben durch dein Auto anfällt. Oder dass ein anderer Posten größer ist, als er sich angefühlt hat. Jetzt kannst du neu entscheiden – auf Basis echter Zahlen, nicht auf Basis eines Gefühls.</p>
+  <p>Was sie dir nicht zeigt: was du tun sollst. Das ist deine Entscheidung. Und zwar eine, die du mit einem ganz anderen Gefühl treffen kannst – weil du weißt, womit du es zu tun hast.</p>
+  <h3>Kein Schock, sondern Erleichterung</h3>
+  <p>Viele schieben das genaue Hinschauen jahrelang vor sich her – weil sie ahnen, dass etwas nicht stimmt. Aber wenn die Zahlen in meinen Coachings zum ersten Mal vollständig auf dem Tisch liegen, passiert immer wieder dasselbe: Es ist kein Schock. Es ist Erleichterung.</p>
+  <p>Ein Beispiel: Jemand lebt seit Jahren mit dem vagen Gefühl, dass am Ende des Monats „irgendwie nie etwas übrig bleibt“. Dann machen wir die Bilanz, und heraus kommt: 150 Euro im Minus. Ist das unangenehm? Klar. Aber es ist eben auch nur das: 150 Euro. Keine unbezwingbare Wand, sondern eine Zahl, an der man arbeiten kann. Zwei, drei konkrete Stellschrauben – und aus dem Minus wird ein Plus.</p>
+  <p>Die Ungewissheit war die eigentliche Last, nicht die Zahlen. Meine Erfahrung aus all diesen Gesprächen: Die Wahrheit ist so gut wie immer freundlicher als die Angst vor ihr.</p>
+  <h3>Im Blick behalten</h3>
+  <p>Deine Zahlen werden sich im Laufe der Zeit verändern – durch Gehaltserhöhungen, neue Verträge, veränderte Gewohnheiten. Korrigiere deine Bilanz, wenn du feststellst, dass etwas nicht mehr passt. Besonders bei den Flexkosten lohnt es sich, am Ball zu bleiben. Wenn du mit der GELD VERSTEHEN App arbeitest, zeigt dir der <a href={u('/app/monatsrueckblick')}>Monatsrückblick</a> am 1. des Folgemonats, was übrig blieb.</p>
+  <p>Und wenn die Bilanz steht und du anfangen willst aufzuräumen: Dafür gibt es die Happy-Balance-Analyse.</p>
+  <MehrDazu seite={HAPPY_BALANCE} />
+
+  <h2 id="faq">Häufige Fragen zur Monatsbilanz</h2>
+  <div class="gv-faq">
+    {faq.map((f) => (
+      <details class="gv-faq-item">
+        <summary>{f.frage}</summary>
+        <div class="gv-faq-body"><p>{f.antwort}</p></div>
+      </details>
+    ))}
+  </div>
+</RatgeberArtikel>

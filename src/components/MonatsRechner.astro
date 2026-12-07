@@ -1,0 +1,109 @@
+---
+// Rechner zum Ausfüllen: Beträge mit beliebigem Rhythmus eintragen, der
+// Rechner zeigt jeden Posten und die Summe pro Monat. Die Zeilen entsprechen
+// den Tabellen zum Ausfüllen in Pers Buch (Kapitel 5 und 6). Es wird nichts
+// gespeichert oder verschickt – alles bleibt im Browser.
+import '../styles/grafik.css';
+
+export interface Props {
+  /** Eindeutiger Name, falls mehrere Rechner auf einer Seite stehen */
+  id: string;
+  titel: string;
+  zeilen: string[];
+  /** Vorauswahl für den Rhythmus */
+  rhythmus?: 'woche' | 'monat' | 'quartal' | 'halbjahr' | 'jahr';
+  summeName: string;
+  fazit: string;
+}
+const { id, titel, zeilen, rhythmus = 'monat', summeName, fazit } = Astro.props;
+
+const rhythmen = [
+  { wert: 'woche', text: 'pro Woche' },
+  { wert: 'monat', text: 'pro Monat' },
+  { wert: 'quartal', text: 'pro Quartal' },
+  { wert: 'halbjahr', text: 'pro Halbjahr' },
+  { wert: 'jahr', text: 'pro Jahr' },
+];
+---
+<figure class="ag mr" data-rechner={id}>
+  <p class="mr-titel">{titel}</p>
+  <div class="mr-kopfzeile" aria-hidden="true">
+    <span>Posten</span><span>Betrag</span><span>Rhythmus</span><span class="mr-rechts">im Monat</span>
+  </div>
+  <ul class="mr-liste">
+    {zeilen.map((z, i) => (
+      <li class="mr-zeile">
+        <label class="mr-name" for={`${id}-b${i}`}>{z}</label>
+        <span class="mr-betrag">
+          <input id={`${id}-b${i}`} type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label={`${z}: Betrag in Euro`} />
+          <span aria-hidden="true">€</span>
+        </span>
+        <select aria-label={`${z}: Rhythmus`}>
+          {rhythmen.map((r) => <option value={r.wert} selected={r.wert === rhythmus}>{r.text}</option>)}
+        </select>
+        <output class="mr-monat" aria-label={`${z} im Monat`}>–</output>
+      </li>
+    ))}
+  </ul>
+  <div class="mr-summe">
+    <span>{summeName}</span>
+    <output class="mr-gesamt" aria-live="polite">0 €</output>
+  </div>
+  <figcaption class="ag-fazit">{fazit}</figcaption>
+</figure>
+
+<script>
+  // Teiler je Rhythmus: Woche × 52 ÷ 12, Quartal ÷ 3, Halbjahr ÷ 6, Jahr ÷ 12
+  const PRO_MONAT: Record<string, number> = { woche: 52 / 12, monat: 1, quartal: 1 / 3, halbjahr: 1 / 6, jahr: 1 / 12 };
+  const euro = (n: number) =>
+    new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 === 0 ? 0 : 2, minimumFractionDigits: 0 }).format(n);
+
+  for (const r of document.querySelectorAll<HTMLElement>('[data-rechner]')) {
+    const rechne = () => {
+      let summe = 0;
+      for (const zeile of r.querySelectorAll<HTMLElement>('.mr-zeile')) {
+        const betrag = parseFloat(zeile.querySelector('input')!.value.replace(',', '.'));
+        const faktor = PRO_MONAT[zeile.querySelector('select')!.value] ?? 1;
+        const out = zeile.querySelector('output')!;
+        if (isNaN(betrag) || betrag <= 0) { out.textContent = '–'; continue; }
+        const monat = Math.round(betrag * faktor * 100) / 100;
+        summe += monat;
+        out.textContent = euro(monat);
+      }
+      r.querySelector('.mr-gesamt')!.textContent = euro(Math.round(summe * 100) / 100);
+    };
+    r.addEventListener('input', rechne);
+    r.addEventListener('change', rechne);
+  }
+</script>
+
+<style>
+  .mr-titel { font-family: var(--font-display); font-size: 22px !important; letter-spacing: .04em; color: var(--gv-ink) !important; margin: 0 0 14px !important; line-height: 1.1 !important; }
+  .mr-kopfzeile, .mr-zeile { display: grid; grid-template-columns: minmax(0, 1.5fr) 128px 140px 96px; gap: 10px; align-items: center; }
+  .mr-kopfzeile { padding: 0 14px 6px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--gv-muted); }
+  .mr-rechts { text-align: right; }
+  .mr-liste { list-style: none; margin: 0 !important; padding: 0 !important; display: grid !important; gap: 8px !important; }
+  .mr-zeile { background: #fff; border: 1px solid var(--gv-border); border-radius: 12px; padding: 10px 14px !important; }
+  .mr-name { font-weight: 700; font-size: 16px; color: var(--gv-ink); line-height: 1.3; }
+  .mr-betrag { display: flex; align-items: center; gap: 6px; font-size: 16px; color: var(--gv-muted); }
+  .mr input, .mr select {
+    font: inherit; font-size: 16px; color: var(--gv-ink); background: #fff;
+    border: 1px solid var(--gv-border); border-radius: 8px; padding: 8px 10px; min-width: 0; width: 100%;
+  }
+  .mr input:focus, .mr select:focus { outline: 2px solid var(--gv-blue); outline-offset: 1px; border-color: var(--gv-blue); }
+  .mr-monat { justify-self: end; font-family: var(--font-display); font-size: 22px; line-height: 1; color: var(--gv-blue); white-space: nowrap; }
+  .mr-summe {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px;
+    background: var(--gv-yellow); border-radius: 12px; padding: 14px 16px;
+    font-weight: 700; font-size: 17px; color: var(--gv-ink);
+  }
+  .mr-gesamt { font-family: var(--font-display); font-size: 30px; line-height: 1; font-weight: 400; }
+
+  @media (max-width: 620px) {
+    .mr-kopfzeile { display: none; }
+    .mr-zeile { grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+    .mr-name { grid-column: 1; }
+    .mr-monat { grid-column: 2; grid-row: 1; }
+    .mr-betrag { grid-column: 1; }
+  }
+</style>

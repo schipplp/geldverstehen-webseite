@@ -1,0 +1,303 @@
+---
+// Rahmen für alle Artikel im Ratgeber „Haushaltsbuch“: blauer Kopf mit
+// Brotkrumen, auf dem Desktop links ein mitlaufendes Inhaltsverzeichnis und
+// rechts eine Lesespalte. Darunter die Übersicht „Alles zum Haushaltsbuch“,
+// der Crashkurs und Pers Autorenzeile. Die strukturierten Daten (Artikel,
+// Brotkrumen, FAQ) entstehen hier aus den Angaben der Seite.
+import Base from './Base.astro';
+import EmailOptIn from '../components/EmailOptIn.astro';
+import RatgeberUebersicht from '../components/RatgeberUebersicht.astro';
+import { organisation, person } from '../lib/strukturdaten';
+import { HAUPTARTIKEL, type RatgeberSeite } from '../lib/ratgeber';
+import { u } from '../lib/url';
+import { img } from '../lib/images';
+
+export interface Props {
+  seite: RatgeberSeite;
+  /** Minuten, gerechnet mit 200 Wörtern pro Minute */
+  lesezeit: number;
+  kapitel: { id: string; titel: string }[];
+  faq?: { frage: string; antwort: string }[];
+  /** Vorschaubild unter public/ (1200 × 630) */
+  bild?: string;
+  bildAlt?: string;
+  datePublished: string;
+  dateModified: string;
+  /** Kapitel aus Pers Buch, auf dem die Seite beruht (z. B. „Kapitel 7: Die Happy-Balance-Analyse“) */
+  buchKapitel?: string;
+  /** Weitere Einträge für den JSON-LD-Graphen (z. B. HowTo) */
+  schemaExtra?: Record<string, unknown>[];
+}
+
+const { seite, lesezeit, kapitel, faq = [], bild, bildAlt, datePublished, dateModified, buchKapitel, schemaExtra = [] } = Astro.props;
+const istHaupt = seite.pfad === HAUPTARTIKEL.pfad;
+const seitenUrl = new URL(seite.pfad, Astro.site).href;
+const abs = (p: string) => new URL(p, Astro.site).href;
+
+const brotkrumen = [
+  { name: 'Startseite', pfad: '/' },
+  ...(istHaupt ? [] : [{ name: HAUPTARTIKEL.name, pfad: HAUPTARTIKEL.pfad }]),
+  { name: seite.name, pfad: seite.pfad },
+];
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Article',
+    '@id': `${seitenUrl}#artikel`,
+    headline: seite.h1,
+    description: seite.beschreibung,
+    inLanguage: 'de',
+    datePublished,
+    dateModified,
+    ...(bild ? { image: abs(bild) } : {}),
+    mainEntityOfPage: seitenUrl,
+    author: { '@id': person['@id'] },
+    publisher: { '@id': organisation['@id'] },
+    ...(istHaupt ? {} : { isPartOf: { '@id': `${abs(HAUPTARTIKEL.pfad)}#artikel` } }),
+  },
+  person,
+  organisation,
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: brotkrumen.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.name,
+      item: abs(b.pfad),
+    })),
+  },
+  ...(faq.length
+    ? [{
+        '@type': 'FAQPage',
+        mainEntity: faq.map((f) => ({
+          '@type': 'Question',
+          name: f.frage,
+          acceptedAnswer: { '@type': 'Answer', text: f.antwort },
+        })),
+      }]
+    : []),
+  ...schemaExtra,
+];
+---
+<Base
+  title={seite.titel}
+  description={seite.beschreibung}
+  active=""
+  bild={bild}
+  bildAlt={bildAlt}
+  ogTyp="article"
+>
+  <slot name="head" slot="head" />
+
+  <!-- KOPF -->
+  <div class="ra-kopf">
+    <div class="ra-wrap">
+      <div class="ra-kopf-text">
+        {istHaupt
+          ? <div class="ra-eyebrow">RATGEBER</div>
+          : (
+            <nav class="ra-crumbs" aria-label="Brotkrumen">
+              <a href={u(HAUPTARTIKEL.pfad)}>Ratgeber: {HAUPTARTIKEL.name}</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{seite.name}</span>
+            </nav>
+          )}
+        <h1 class="ra-h1">{seite.h1}</h1>
+        <p class="ra-byline">
+          <img src={img.perHero} alt="" width="40" height="40" class="ra-byline-img" />
+          <span>Von Per Schippl, Finanzcoach und Gründer von GELD VERSTEHEN<span class="ra-byline-zeit"> · {lesezeit} Minuten Lesezeit</span></span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTIKEL -->
+  <section class="ra-sektion">
+    <div class="ra-wrap ra-raster">
+      <aside class="ra-seite" aria-label="Inhalt">
+        <div class="ra-seite-innen">
+          {!istHaupt && (
+            <a class="ra-zurueck" href={u(HAUPTARTIKEL.pfad)}>← {HAUPTARTIKEL.name}</a>
+          )}
+          <p class="ra-seite-kopf">Inhalt</p>
+          <ol class="ra-seite-liste">
+            {kapitel.map((k) => (
+              <li><a href={`#${k.id}`} data-kapitel={k.id}>{k.titel}</a></li>
+            ))}
+          </ol>
+        </div>
+      </aside>
+
+      <article class="gv-article">
+        <slot />
+
+        {buchKapitel && (
+          <aside class="ra-buch" aria-label="Aus dem Buch">
+            <p class="ra-buch-kopf">Aus dem Buch</p>
+            <p>Diese Seite beruht auf {buchKapitel} aus meinem Buch „GELD VERSTEHEN – Struktur und Ordnung in deinen Finanzen“. <a href={u('/buch')}>Mehr zum Buch</a></p>
+          </aside>
+        )}
+
+        <RatgeberUebersicht aktuell={seite.pfad} />
+
+        <!-- CTA mit integriertem Opt-in -->
+        <div class="gv-article-cta">
+          <h2 style="margin-top:0;">Der nächste Schritt: Bring Struktur in deine Finanzen</h2>
+          <p>Ein Haushaltsbuch ist der Anfang – der Schritt, mit dem du Klarheit gewinnst. Der zweite Schritt ist eine Struktur, mit der dein Geld automatisch dorthin fließt, wo du es haben willst, sodass du den Überblick nie wieder verlierst.</p>
+          <p>Genau dafür habe ich einen <strong>kostenlosen Crashkurs</strong> erstellt: Schritt für Schritt, direkt in dein Postfach, ohne Fachchinesisch – und ohne Verzichtspredigten.</p>
+          <div class="gv-article-optin">
+            <EmailOptIn
+              source="crashkurs"
+              cta="Jetzt kostenlos eintragen"
+              theme="on-surface"
+              successText="Bitte bestätige deine Anmeldung in der E-Mail, die wir dir gerade geschickt haben."
+            />
+          </div>
+        </div>
+
+        <div class="gv-article-author">
+          <img class="gv-article-author-img" src={img.perHero} alt="Per Schippl, Finanzcoach und Gründer von GELD VERSTEHEN" width="72" height="72" loading="lazy" />
+          <p>Per Schippl ist Finanzcoach, Podcaster und Gründer von GELD VERSTEHEN. Er hat in unzähligen 1:1- und Gruppen-Coachings Menschen dabei begleitet, Struktur und Ordnung in ihre Finanzen zu bringen. Seine Philosophie: Verstehen statt Verzichten.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+
+  <script>
+    // Markiert im Inhaltsverzeichnis das Kapitel, in dem man gerade liest.
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.ra-seite-liste a[data-kapitel]')];
+    const ziele = links
+      .map((a) => document.getElementById(a.dataset.kapitel!))
+      .filter((el): el is HTMLElement => el !== null);
+    if (links.length && ziele.length) {
+      let aktuell = '';
+      const pruefe = () => {
+        // Das letzte Kapitel, dessen Überschrift das obere Drittel erreicht hat
+        let aktiv = ziele[0].id;
+        for (const z of ziele) {
+          if (z.getBoundingClientRect().top < window.innerHeight * 0.33) aktiv = z.id;
+        }
+        if (aktiv === aktuell) return;
+        aktuell = aktiv;
+        for (const a of links) {
+          if (a.dataset.kapitel === aktiv) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        }
+      };
+      let geplant = false;
+      window.addEventListener('scroll', () => {
+        if (geplant) return;
+        geplant = true;
+        requestAnimationFrame(() => { geplant = false; pruefe(); });
+      }, { passive: true });
+      pruefe();
+    }
+  </script>
+</Base>
+
+<style is:global>
+  /* ---------- Rahmen ---------- */
+  .ra-wrap { max-width: 1180px; margin: 0 auto; padding: 0 40px; }
+  .ra-kopf { background: var(--gv-blue); }
+  .ra-kopf .ra-wrap { padding-top: 56px; padding-bottom: 64px; }
+  .ra-kopf-text { max-width: 860px; }
+  .ra-eyebrow { font-family: var(--font-display); font-size: 16px; letter-spacing: .16em; color: var(--gv-yellow); margin-bottom: 16px; }
+  .ra-crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: #FFFFFF; margin-bottom: 18px; }
+  .ra-crumbs a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+  .ra-crumbs a:hover { color: var(--gv-yellow); }
+  .ra-crumbs [aria-current] { color: var(--gv-yellow); }
+  .ra-h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; color: #fff; line-height: 1.02; margin: 0; font-size: clamp(38px, 5vw, 68px); }
+  .ra-byline { display: flex; align-items: center; gap: 12px; font-family: var(--font-body); font-size: 16px; color: #FFFFFF; margin: 24px 0 0; }
+  .ra-byline-img { flex: none; width: 40px; height: 40px; border-radius: 999px; object-fit: cover; object-position: center top; background: rgba(255,255,255,.15); }
+  .ra-byline-zeit { color: rgba(255,255,255,.75); }
+
+  .ra-sektion { background: #fff; }
+  .ra-sektion > .ra-wrap { padding-top: 64px; padding-bottom: 88px; }
+  .ra-raster { display: grid; grid-template-columns: 232px minmax(0, 760px); gap: 64px; justify-content: start; align-items: start; }
+
+  /* ---------- Mitlaufendes Inhaltsverzeichnis (Desktop) ---------- */
+  .ra-seite { position: sticky; top: 28px; max-height: calc(100vh - 56px); overflow-y: auto; }
+  .ra-zurueck { display: inline-block; font-size: 15px; font-weight: 700; color: var(--gv-blue); margin: 0 0 22px; }
+  .ra-zurueck:hover { text-decoration: underline; }
+  .ra-seite-kopf { font-family: var(--font-display); font-size: 16px; letter-spacing: .14em; color: var(--gv-muted); margin: 0 0 12px; }
+  .ra-seite-liste { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--gv-border); }
+  .ra-seite-liste li { margin: 0; }
+  .ra-seite-liste a {
+    display: block; margin-left: -2px; padding: 7px 0 7px 16px; border-left: 2px solid transparent;
+    font-size: 15px; line-height: 1.4; color: var(--gv-ink-soft); text-decoration: none;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .ra-seite-liste a:hover { color: var(--gv-blue); }
+  .ra-seite-liste a[aria-current] { color: var(--gv-ink); font-weight: 700; border-left-color: var(--gv-blue); }
+
+  /* ---------- Lesespalte ---------- */
+  .gv-article { min-width: 0; }
+  .gv-article > p:first-child { margin-top: 0; }
+  .gv-article h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; color: var(--gv-ink); line-height: 1.06; font-size: clamp(28px, 3.4vw, 40px); margin: 52px 0 16px; scroll-margin-top: 24px; }
+  .gv-article h3 { font-family: var(--font-body); font-weight: 700; color: var(--gv-ink); font-size: 21px; line-height: 1.3; margin: 34px 0 8px; scroll-margin-top: 24px; }
+  .gv-article p { font-size: 18px; line-height: 1.75; color: var(--gv-ink-soft); margin: 0 0 18px; }
+  .gv-article ul, .gv-article ol { font-size: 18px; line-height: 1.7; color: var(--gv-ink-soft); margin: 0 0 20px; padding-left: 24px; display: grid; gap: 10px; }
+  .gv-article li { padding-left: 4px; }
+  .gv-article strong { color: var(--gv-ink); }
+  .gv-article a { color: var(--gv-blue); text-decoration: underline; }
+  .gv-article a:hover { color: var(--gv-blue-600); }
+
+  /* Kurzantwort */
+  .gv-kurz { margin: 36px 0 0; padding: 22px 26px 8px; background: var(--gv-yellow-050); border-left: 4px solid var(--gv-yellow); border-radius: 0 14px 14px 0; }
+  .gv-kurz-kopf { font-family: var(--font-display); font-size: 17px !important; letter-spacing: .12em; color: var(--gv-ink) !important; margin: 0 0 10px !important; }
+  .gv-kurz ol, .gv-kurz ul { margin-bottom: 14px; }
+
+  /* Sprungmenü im Text – nur auf schmalen Bildschirmen, auf dem Desktop
+     übernimmt das mitlaufende Inhaltsverzeichnis */
+  .gv-toc { display: none; margin: 40px 0 8px; padding: 24px 26px 26px; background: var(--gv-surface); border: 1px solid var(--gv-border); border-radius: 14px; }
+  .gv-toc-kopf { font-family: var(--font-display); font-size: 17px !important; letter-spacing: .12em; color: var(--gv-blue) !important; margin: 0 0 14px !important; }
+  .gv-toc-liste { list-style: none; margin: 0 !important; padding: 0 !important; display: grid; gap: 10px; counter-reset: toc; font-size: 17px !important; }
+  .gv-toc-liste li { counter-increment: toc; display: flex; gap: 12px; padding-left: 0; }
+  .gv-toc-liste li::before { content: counter(toc, decimal-leading-zero); font-family: var(--font-display); color: var(--gv-muted); flex: none; }
+  .gv-toc-liste a { color: var(--gv-ink) !important; text-decoration: none !important; }
+  .gv-toc-liste a:hover { color: var(--gv-blue) !important; text-decoration: underline !important; }
+
+  /* FAQ-Akkordeon */
+  .gv-faq { display: grid; gap: 12px; margin: 8px 0 24px; }
+  .gv-faq-item { border: 1px solid var(--gv-border); border-radius: 12px; background: #fff; overflow: hidden; transition: border-color .15s ease, box-shadow .15s ease; }
+  .gv-faq-item[open] { border-color: var(--gv-blue); box-shadow: 0 6px 20px rgba(30,115,190,.08); }
+  .gv-faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 18px 22px; font-family: var(--font-body); font-weight: 700; font-size: 18px; line-height: 1.35; color: var(--gv-ink); }
+  .gv-faq-item summary::-webkit-details-marker { display: none; }
+  .gv-faq-item summary::after { content: ""; flex: none; margin-left: auto; width: 12px; height: 12px; border-right: 2px solid var(--gv-blue); border-bottom: 2px solid var(--gv-blue); transform: rotate(45deg); transition: transform .2s ease; }
+  .gv-faq-item[open] summary::after { transform: rotate(-135deg); }
+  .gv-faq-item summary:hover { color: var(--gv-blue); }
+  .gv-faq-body { padding: 0 22px 20px; }
+  .gv-faq-body p { margin: 0; }
+
+  /* Hinweis aufs Buch */
+  .ra-buch { margin: 48px 0 0; padding: 20px 24px; border: 1px solid var(--gv-border); border-radius: 14px; background: var(--gv-surface); }
+  .ra-buch-kopf { font-family: var(--font-display); font-size: 16px !important; letter-spacing: .14em; color: var(--gv-muted) !important; margin: 0 0 6px !important; }
+  .ra-buch p:last-child { margin: 0; font-size: 16px; }
+
+  /* CTA-Box */
+  .gv-article-cta { margin: 56px 0 32px; padding: 32px 34px; background: var(--gv-surface); border: 1px solid var(--gv-border); border-radius: 16px; }
+  .gv-article-cta h2 { margin: 0 0 12px; font-size: clamp(26px, 3vw, 34px); }
+  .gv-article-optin { margin-top: 20px; max-width: 440px; }
+
+  /* Autoren-Box mit kleinem Portrait */
+  .gv-article-author { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--gv-border); display: flex; gap: 18px; align-items: flex-start; }
+  .gv-article-author-img { flex: none; width: 72px; height: 72px; border-radius: 999px; object-fit: cover; object-position: center top; }
+  .gv-article-author p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--gv-muted); font-style: italic; }
+
+  @media (max-width: 1100px) {
+    .ra-raster { grid-template-columns: minmax(0, 760px); }
+    .ra-seite { display: none; }
+    .gv-toc { display: block; }
+  }
+  @media (max-width: 860px) {
+    .ra-wrap { padding: 0 22px; }
+    .ra-kopf .ra-wrap { padding-top: 40px; padding-bottom: 48px; }
+    .ra-sektion > .ra-wrap { padding-top: 44px; padding-bottom: 64px; }
+    .gv-article p, .gv-article ul, .gv-article ol { font-size: 17px; }
+    .gv-faq-item summary { font-size: 17px; padding: 16px 18px; }
+    .gv-faq-body { padding: 0 18px 18px; }
+    .gv-article-cta { padding: 26px 22px; }
+  }
+</style>

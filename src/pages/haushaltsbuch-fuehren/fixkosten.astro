@@ -1,0 +1,129 @@
+---
+// Unterseite des Ratgebers: Fixkosten berechnen.
+// Text aus dem Hauptartikel (Schritt 2) und aus Pers Buch, Kapitel 5
+// (Manuskript v3), von Per für die Website freigegeben. Die Zeilen des
+// Rechners entsprechen der Tabelle „Meine Fixkosten“ im Buch.
+import RatgeberArtikel from '../../layouts/RatgeberArtikel.astro';
+import ArtikelInhalt from '../../components/ArtikelInhalt.astro';
+import MehrDazu from '../../components/MehrDazu.astro';
+import KategorienGrafik from '../../components/KategorienGrafik.astro';
+import MonatsRechner from '../../components/MonatsRechner.astro';
+import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../../lib/ratgeber';
+import { u } from '../../lib/url';
+
+const LESEZEIT = 4;
+
+const kapitel = [
+  { id: 'was-sind-fixkosten', titel: 'Was sind Fixkosten?' },
+  { id: 'die-falle', titel: 'Die Falle: Nicht alles läuft monatlich' },
+  { id: 'umrechnen', titel: 'Fixkosten auf den Monat umrechnen' },
+  { id: 'rechner', titel: 'Rechner: deine Fixkosten im Monat' },
+  { id: 'einkommen', titel: 'Gleiches gilt fürs Einkommen' },
+  { id: 'pruefen', titel: 'Fixkosten regelmäßig prüfen' },
+  { id: 'faq', titel: 'Häufige Fragen' },
+];
+
+const faq = [
+  {
+    frage: 'Was gehört zu den Fixkosten?',
+    antwort: 'Alle Ausgaben, die wiederkehrend und planbar auf dich zukommen – meist vertraglich festgelegt: Miete, Strom, Gas und Wasser, Versicherungsbeiträge, Vereinsbeiträge, Leasingraten, KFZ-Steuer, Telefon- und Internetvertrag, Streaming-Abos und andere regelmäßige Abos.',
+  },
+  {
+    frage: 'Wie rechne ich jährliche Fixkosten auf den Monat um?',
+    antwort: 'Teile den Jahresbetrag durch 12. Eine KFZ-Steuer von 120 Euro im Jahr sind 10 Euro im Monat. Quartalsbeträge teilst du durch 3, Halbjahresbeträge durch 6.',
+  },
+  {
+    frage: 'Sind Lebensmittel Fixkosten?',
+    antwort: 'Nein. Lebensmittel, Tanken, Friseur oder Restaurantbesuche sind Flexkosten: Sie fallen im Alltag an, und du kennst den genauen Betrag nicht im Voraus. Bei Fixkosten kennst du die Summe exakt.',
+  },
+  {
+    frage: 'Woher bekomme ich meine Fixkosten?',
+    antwort: 'Aus deinen Verträgen oder aus deinen Kontoauszügen der letzten Monate. Da du dich zu den meisten Zahlungen vertraglich verpflichtet hast, lassen sie sich relativ einfach ermitteln.',
+  },
+];
+---
+<RatgeberArtikel
+  seite={FIXKOSTEN}
+  lesezeit={LESEZEIT}
+  kapitel={kapitel}
+  faq={faq}
+  bild="/og/fixkosten.png"
+  bildAlt="Fixkosten berechnen: alle Verträge auf den Monat umrechnen"
+  datePublished="2026-12-07"
+  dateModified="2026-12-07"
+  buchKapitel="Kapitel 5 „Wir machen Inventur!“"
+>
+  <p>Fixkosten sind der planbare Teil deiner Ausgaben. Und trotzdem sind sie einer der häufigsten Gründe, warum ein Haushaltsbuch nicht die Wahrheit zeigt: Nicht alle Fixkosten kommen jeden Monat. Manche kommen quartalsweise, manche nur einmal im Jahr – und genau die treffen dich, wenn du sie vergessen hast.</p>
+  <p>Die gute Nachricht: Fixkosten sind auch der Teil, den du am genauesten kennen kannst. Einmal sauber ermittelt und auf den Monat umgerechnet, hast du eine Zahl, auf die du dich verlassen kannst.</p>
+
+  <aside class="gv-kurz" aria-label="Kurz gesagt">
+    <p class="gv-kurz-kopf">Kurz gesagt</p>
+    <ul>
+      <li><strong>Fixkosten</strong> sind alle Ausgaben, die wiederkehrend und planbar auf dich zukommen – meist vertraglich festgelegt.</li>
+      <li>Viele laufen <strong>nicht monatlich</strong>, sondern pro Quartal oder pro Jahr. Die werden leicht übersehen.</li>
+      <li>Rechne deshalb alles <strong>auf den Monat um</strong>: Jahresbetrag ÷ 12, Quartalsbetrag ÷ 3.</li>
+      <li>Die Beträge findest du in deinen Verträgen oder auf den Kontoauszügen der letzten Monate.</li>
+    </ul>
+  </aside>
+
+  <ArtikelInhalt kapitel={kapitel} />
+
+  <h2 id="was-sind-fixkosten">Was sind Fixkosten?</h2>
+  <p>Fixkosten sind alle Ausgaben, die wiederkehrend und planbar auf dich zukommen. Die meisten sind vertraglich festgelegt – du kannst sie fest einplanen. Typische Fixkosten:</p>
+  <ul>
+    <li>Miete</li>
+    <li>Strom, Gas, Wasser</li>
+    <li>Versicherungsbeiträge</li>
+    <li>Vereinsbeiträge</li>
+    <li>Leasingraten</li>
+    <li>KFZ-Steuer</li>
+    <li>Telefon- und Internetvertrag</li>
+    <li>Streaming-Abonnements und andere regelmäßige Abos</li>
+  </ul>
+  <p>Im Haushaltsbuch sind die Fixkosten eine von genau drei Kategorien: <strong>Einkommen</strong> – alles, was reinkommt. <strong>Fixkosten</strong> – alles, was planbar rausgeht. <strong>Flexkosten</strong> – alles, was flexibel rausgeht. Einkommen und Fixkosten sind planbar – das ist deine stabile Basis.</p>
+  <KategorienGrafik />
+  <p>Die Gemeinsamkeit aller Fixkosten: <strong>Du kennst die Summen exakt.</strong> Das unterscheidet sie von den <a href={u(FLEXKOSTEN.pfad)}>Flexkosten</a>, bei denen du den genauen Betrag nicht im Voraus kennst.</p>
+
+  <h2 id="die-falle">Die Falle: Nicht alles läuft monatlich</h2>
+  <p>Hier lauert eine der häufigsten Fallen: <strong>Fixkosten laufen nicht alle monatlich.</strong> Manche kommen quartalsweise, manche jährlich. Versicherungen, Vereinsbeiträge, Fitnessstudio – sie werden oft nicht monatlich abgebucht und deshalb leicht übersehen. Sie geraten in Vergessenheit. Und genau dann treffen sie dich unvorbereitet.</p>
+  <p>In einem Haushaltsbuch, das nur erfasst, was in diesem Monat abgebucht wird, fehlen solche Posten in den meisten Monaten komplett. Der Monat sieht besser aus, als er ist – bis die Rechnung kommt.</p>
+
+  <h2 id="umrechnen">Fixkosten auf den Monat umrechnen</h2>
+  <p>Die Lösung für den unterschiedlichen Rhythmus: <strong>Rechne alles auf den Monat um.</strong> So bekommen alle Posten denselben Nenner, und du siehst, was deine Fixkosten dich wirklich jeden Monat kosten.</p>
+  <ul>
+    <li><strong>Pro Quartal:</strong> Betrag ÷ 3</li>
+    <li><strong>Pro Halbjahr:</strong> Betrag ÷ 6</li>
+    <li><strong>Pro Jahr:</strong> Betrag ÷ 12 – eine KFZ-Steuer von 120 € im Jahr sind 10 € im Monat.</li>
+  </ul>
+  <p>Der große Vorteil: Diese Summen kennst du exakt. Du findest sie in deinen Verträgen oder auf den Kontoauszügen der letzten Monate. Nimm dir die Zeit, diesen Wert vollständig zu ermitteln – es ist extrem wertvoll, ihn jederzeit klar zu kennen.</p>
+
+  <h2 id="rechner">Rechner: deine Fixkosten im Monat</h2>
+  <p>Trag deine Beträge ein und wähl jeweils den Rhythmus, in dem sie abgebucht werden. Der Rechner zeigt dir jeden Posten und die Summe pro Monat. Es wird nichts gespeichert oder verschickt.</p>
+  <MonatsRechner
+    id="fix"
+    titel="Meine Fixkosten"
+    zeilen={['Miete / Wohnen', 'Strom / Gas / Wasser', 'Telefon / Internet', 'Versicherungen', 'KFZ', 'Abos & Mitgliedschaften', 'Sonstige Fixkosten']}
+    summeName="Fixkosten im Monat"
+    fazit="Jeder Betrag, egal in welchem Rhythmus, auf den Monat umgerechnet."
+  />
+  <p>Die Summe, die hier steht, ist dein Wert für die <a href={u(MONATSBILANZ.pfad)}>Monatsbilanz</a>.</p>
+
+  <h2 id="einkommen">Gleiches gilt fürs Einkommen</h2>
+  <p>Auch dein Einkommen rechnest du auf den Monat um. Wer wöchentlich 100 Euro bekommt, hat monatlich rund 433 Euro. So entsteht ein vergleichbarer Wert.</p>
+  <p>Wichtig: Zum Einkommen zählen nur Einnahmen, mit denen du sicher rechnen kannst – Gehalt, Nebeneinkommen, Kindergeld, Unterhalt, Mieteinnahmen. Einmalige Einnahmen oder Geldgeschenke gehören nicht dazu.</p>
+
+  <h2 id="pruefen">Fixkosten regelmäßig prüfen</h2>
+  <p>Deine Fixkosten können sich im Laufe der Zeit verändern – durch neue Verträge, Preiserhöhungen oder Dinge, die du nicht mehr nutzt. Prüfe sie regelmäßig.</p>
+  <p>Und schau dabei nicht nur, ob ein Posten noch dazugehört, sondern auch, ob der Preis noch stimmt. In meinen Coachings finden wir fast immer zwei, drei Verträge, die dieselbe Leistung für weniger Geld liefern würden. Das ist die angenehmste Art zu sparen, die es gibt: Dein Leben ändert sich um exakt null – nur die Zahl auf der Rechnung.</p>
+  <MehrDazu seite={HAPPY_BALANCE} />
+
+  <h2 id="faq">Häufige Fragen zu Fixkosten</h2>
+  <div class="gv-faq">
+    {faq.map((f) => (
+      <details class="gv-faq-item">
+        <summary>{f.frage}</summary>
+        <div class="gv-faq-body"><p>{f.antwort}</p></div>
+      </details>
+    ))}
+  </div>
+</RatgeberArtikel>

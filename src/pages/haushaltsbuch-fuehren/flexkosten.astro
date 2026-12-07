@@ -1,0 +1,138 @@
+---
+// Unterseite des Ratgebers: Flexkosten erfassen.
+// Text aus dem Hauptartikel (Schritt 3) und aus Pers Buch, Kapitel 5
+// (Manuskript v3), inklusive der „zwei Abkürzungen“, von Per für die
+// Website freigegeben. Im Buch heißt die App noch OnePeek.
+import RatgeberArtikel from '../../layouts/RatgeberArtikel.astro';
+import ArtikelInhalt from '../../components/ArtikelInhalt.astro';
+import MehrDazu from '../../components/MehrDazu.astro';
+import BuendelnGrafik from '../../components/BuendelnGrafik.astro';
+import MonatGrafik from '../../components/MonatGrafik.astro';
+import { FLEXKOSTEN, FIXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../../lib/ratgeber';
+import { u } from '../../lib/url';
+
+const LESEZEIT = 7;
+
+const kapitel = [
+  { id: 'was-sind-flexkosten', titel: 'Was sind Flexkosten?' },
+  { id: 'warum-erfassen', titel: 'Warum du Flexkosten erfassen solltest' },
+  { id: 'so-erfassen', titel: 'So erfasst du Flexkosten, ohne aufzugeben' },
+  { id: 'abkuerzungen', titel: 'Zwei Abkürzungen für alle, die nicht alles aufschreiben wollen' },
+  { id: 'in-die-bilanz', titel: 'Flexkosten in der Monatsbilanz' },
+  { id: 'faq', titel: 'Häufige Fragen' },
+];
+
+const faq = [
+  {
+    frage: 'Was sind Flexkosten?',
+    antwort: 'Flexkosten sind alle Ausgaben im Alltag, die nicht fest planbar sind: Lebensmittel, Tanken, Friseur, Restaurant, Café, Drogerie, Kleidung, Geschenke, Freizeit. Der Unterschied zu Fixkosten: Du kennst den genauen Betrag nicht im Voraus. Den Begriff hat Per Schippl in seinen Coachings geprägt.',
+  },
+  {
+    frage: 'Muss ich jede einzelne Ausgabe aufschreiben?',
+    antwort: 'Am Anfang lohnt es sich, eine Zeit lang hinzuschauen – mit groben Kategorien und gerundeten Beträgen. Danach gibt es zwei Abkürzungen: Flexkosten als feste monatliche Pauschale einplanen oder für abgegrenzte Situationen wie den Urlaub ein strategisches Budget festlegen.',
+  },
+  {
+    frage: 'Wie hoch sollte eine Pauschale für Flexkosten sein?',
+    antwort: 'Entweder du erfasst deine Flexkosten einmalig ein bis drei Monate lang und kennst danach deinen echten Wert. Oder du gehst die Kontoauszüge der letzten zwei, drei Monate durch, ziehst alle Fixkosten ab und nimmst den Durchschnitt des Rests. Runde großzügig auf – eine zu knappe Pauschale ist der häufigste Fehler.',
+  },
+  {
+    frage: 'Was ist ein strategisches Budget?',
+    antwort: 'Du legst vorher fest, was eine abgegrenzte Situation kosten darf – zum Beispiel ein Urlaub. Innerhalb dieses Rahmens erfasst du nichts einzeln. Du machst nur einen Kassensturz vorher und hinterher und trägst die Differenz als eine einzige Position ein.',
+  },
+  {
+    frage: 'Wie genau muss ich Flexkosten erfassen?',
+    antwort: 'Nicht auf den Cent. Gerundete Beträge reichen vollkommen, Tendenzen sind wichtiger als Perfektion. Wer versucht, centgenau zu sein, gibt meistens nach zwei Wochen auf.',
+  },
+];
+---
+<RatgeberArtikel
+  seite={FLEXKOSTEN}
+  lesezeit={LESEZEIT}
+  kapitel={kapitel}
+  faq={faq}
+  bild="/og/flexkosten.png"
+  bildAlt="Flexkosten erfassen: Alltagsausgaben im Griff, ohne Strichliste"
+  datePublished="2026-12-07"
+  dateModified="2026-12-07"
+  buchKapitel="Kapitel 5 „Wir machen Inventur!“"
+>
+  <p>Flexkosten – ein Begriff, den ich geprägt habe, weil er es so treffend auf den Punkt bringt: <strong>flexible Ausgaben.</strong> Ich habe ihn in meinen Coachings immer wieder verwendet, und irgendwann ist er geblieben. Kein anderer Begriff trifft es so genau.</p>
+  <p>Flexkosten sind der Teil deines Geldlebens, bei dem sich am meisten bewegt – und bei dem die meisten Überraschungen schlummern. Hier erfährst du, warum sie so wichtig sind, wie du sie erfasst, ohne nach zwei Wochen aufzugeben, und welche zwei Abkürzungen es gibt, wenn du nicht alles aufschreiben willst.</p>
+
+  <aside class="gv-kurz" aria-label="Kurz gesagt">
+    <p class="gv-kurz-kopf">Kurz gesagt</p>
+    <ul>
+      <li><strong>Flexkosten</strong> sind alle Alltagsausgaben, die nicht fest planbar sind – Lebensmittel, Tanken, Friseur, Restaurant.</li>
+      <li>Erfasse sie eine Zeit lang mit <strong>groben Kategorien und gerundeten Beträgen</strong>. Tendenzen sind wichtiger als Centgenauigkeit.</li>
+      <li>Wer nicht alles aufschreiben will, hat zwei Abkürzungen: eine <strong>Pauschale</strong> oder <strong>strategische Budgets</strong>.</li>
+    </ul>
+  </aside>
+
+  <ArtikelInhalt kapitel={kapitel} />
+
+  <h2 id="was-sind-flexkosten">Was sind Flexkosten?</h2>
+  <p>Flexkosten sind alle Ausgaben im Alltag, die nicht fest planbar sind. Sie unterliegen keiner Regelmäßigkeit – auch wenn viele von ihnen wiederkehrend sein werden. Der entscheidende Unterschied zu den <a href={u(FIXKOSTEN.pfad)}>Fixkosten</a>: <strong>Du kennst den genauen Betrag nicht im Voraus.</strong></p>
+  <p>Typische Flexkosten: Haushaltseinkäufe, Lebensmittel, Friseurbesuch, Restaurantbesuche, Café-Besuche, das Brötchen beim Bäcker, Drogeriemarkt, Kleidung, Bustickets, Tankfüllung, Geschenke, Freizeitaktivitäten.</p>
+
+  <h2 id="warum-erfassen">Warum du Flexkosten erfassen solltest</h2>
+  <p>Drei Gründe:</p>
+  <ol>
+    <li><strong>Flexkosten sind ein erheblicher Teil deiner Ausgaben.</strong> Ohne sie kennst du nur die halbe Wahrheit über dein Geldleben.</li>
+    <li><strong>Viele dieser Ausgaben passieren fast automatisch</strong> – routinemäßig, ohne bewusste Entscheidung. Hier schlummern die echten Überraschungen. Nicht die großen Posten leeren das Konto, sondern die vielen kleinen, die sich summieren, ohne dass man es merkt.</li>
+    <li><strong>Allein das Aufschreiben verändert das Verhalten.</strong> Ich habe es selbst erlebt: Der Gedanke, jede Ausgabe notieren zu müssen, hat mich schon oft auf sinnlose Käufe verzichten lassen – ganz ohne Zwang und ohne schlechtes Gewissen.</li>
+  </ol>
+
+  <h2 id="so-erfassen">So erfasst du Flexkosten, ohne aufzugeben</h2>
+  <p>Am einfachsten geht es mit einer Smartphone-App – zum Beispiel mit der <a href={u('/app')}>GELD VERSTEHEN App</a>, die genau für diesen Zweck entstanden ist. Das Handy hat man immer dabei. Handschriftliche Notizen oder eine einfache Tabelle funktionieren genauso gut. Wichtig ist nur: Wähle eine Methode, die alltagstauglich ist und die du wirklich durchhältst.</p>
+  <h3>Praktische Tipps</h3>
+  <ul>
+    <li>Lass dir an der Kasse immer den Kassenzettel geben – so hast du alles zusammen und kannst es abends eintragen.</li>
+    <li>Feste Rituale helfen: abends kurz alles eintragen, Wecker stellen, Zettel am Schreibtisch.</li>
+    <li>Es muss nicht auf den Cent stimmen. Gerundete Beträge reichen vollkommen.</li>
+  </ul>
+  <h3>Grobe Kategorien reichen</h3>
+  <p>Teil nicht alles haargenau auf – Lebensmittel, Bio-Lebensmittel, Getränke, Drogerie, Tiernahrung, alles separat. Das kostet mehr Zeit, als es bringt, und überfordert auf Dauer. Wenige grobe Kategorien genügen, zum Beispiel: Lebensmittel und Supermarkt, Restaurants und Café, Kleidung, Freizeit und Ausgehen, Körperpflege und Drogerie, Mobilität, Sonstiges.</p>
+  <BuendelnGrafik />
+  <p>Wer versucht, centgenau zu sein, gibt meistens nach zwei Wochen auf. Wer mit groben Kategorien und gerundeten Beträgen arbeitet, bleibt dran. Und nur wer dranbleibt, sieht echte Ergebnisse.</p>
+  <h3>Erst nach einem vollen Monat auswerten</h3>
+  <p>Drei Wochen Daten – und schon werden große Schlüsse gezogen? Das ist, als würdest du einen Marathon nach dem ersten Kilometer bewerten. Erst nach einem vollen Monat entsteht ein aussagekräftiges Bild deiner Flexkosten.</p>
+  <MonatGrafik />
+
+  <h2 id="abkuerzungen">Zwei Abkürzungen für alle, die nicht alles aufschreiben wollen</h2>
+  <p>„Jede einzelne Ausgabe notieren? Das ist nichts für mich.“ Das höre ich in meinen Coachings ständig. Und ich verstehe es. Manche finden schnell Gefallen am Erfassen – für andere fühlt es sich an wie eine Strafarbeit. Wenn du zur zweiten Gruppe gehörst: Es gibt zwei Abkürzungen, mit denen das System trotzdem funktioniert. Denn eines ist mir wichtiger als jede Methode: dass du dranbleibst.</p>
+
+  <h3>Abkürzung 1: Flexkosten als Pauschale einplanen</h3>
+  <p>Statt jede Ausgabe einzeln zu erfassen, planst du für deine Flexkosten einen festen monatlichen Betrag ein – eine Pauschale. Sie wandert wie ein ganz normaler Posten in deine Monatsbilanz, und ab da behandelst du sie wie Fixkosten: Dieser Betrag ist für deinen Alltag reserviert. Punkt.</p>
+  <p>Wie hoch soll die Pauschale sein? Dafür gibt es zwei Wege:</p>
+  <ul>
+    <li><strong>Der genaue Weg:</strong> Du erfasst deine Flexkosten trotzdem für ein bis drei Monate – einmalig, als Startmessung. Danach kennst du deinen echten Wert und kannst mit gutem Gewissen auf die Pauschale umsteigen.</li>
+    <li><strong>Der schnelle Weg:</strong> Du gehst deine Kontoauszüge der letzten zwei, drei Monate durch, ziehst alle Fixkosten ab – und was übrig bleibt, waren deine Flexkosten. Nimm den Durchschnitt und runde großzügig auf.</li>
+  </ul>
+  <p>Und dieses „großzügig“ meine ich ernst. <strong>Eine zu knapp bemessene Pauschale ist der häufigste Fehler an dieser Stelle.</strong> Sie fühlt sich auf dem Papier gut an – und wird in der Realität jeden Monat gerissen. Das frustriert, und irgendwann glaubst du deiner eigenen Bilanz nicht mehr. Lieber eine ehrliche, bequeme Pauschale, die verlässlich hält, als eine ehrgeizige Wunschzahl, die dich jeden Monat scheitern lässt.</p>
+  <p>Den Preis dieser Abkürzung solltest du kennen: Du verzichtest auf die Erkenntnisse. Wo dein Geld im Alltag wirklich hinwandert, welche Geldfresser sich still und leise eingenistet haben – das bleibt im Nebel. Auch die <a href={u(HAPPY_BALANCE.pfad)}>Happy-Balance-Analyse</a> kann bei den Flexkosten dann nur eingeschränkt arbeiten.</p>
+  <p>Deshalb mein klarer Rat: <strong>Die Pauschale ist eine wunderbare Dauerlösung – aber kein guter Startpunkt.</strong> Schau erst einmal wirklich hin. Danach darfst du abkürzen, so viel du willst.</p>
+  <p>Und ein Signal solltest du kennen: Wenn deine Pauschale regelmäßig nicht reicht, ist das kein Grund, sie stillschweigend immer weiter zu erhöhen. Es ist eine Einladung, noch einmal für einen Monat genau hinzuschauen. Meistens hat sich etwas verändert – und du willst wissen, was.</p>
+
+  <h3>Abkürzung 2: Strategische Budgets nutzen</h3>
+  <p>Es gibt Situationen, da will wirklich niemand Buch führen. Im Urlaub zum Beispiel. Willst du dir am Strand jede Kugel Eis notieren? Beim Abendessen mit Blick aufs Meer das Handy zücken, um 34,50 Euro einzutippen? Eben.</p>
+  <p>Und jetzt kommt vielleicht die Überraschung: Ich – der Typ, der seit Jahren konsequent jede Ausgabe erfasst – mache im Urlaub genau das auch nicht. Kein einziger Eintrag. Seit Jahren löse ich das mit dem, was ich <strong>strategische Budgets</strong> nenne. Es ist eine meiner liebsten Methoden überhaupt, weil sie beides vereint: volle Klarheit und volle Leichtigkeit. Das Prinzip hat zwei Teile, und beide stecken schon im Namen.</p>
+  <p><strong>Strategisch heißt: Ich entscheide vorher.</strong> Bevor der Urlaub losgeht, lege ich fest, was er kosten darf. Sagen wir: 1.500 Euro. Diese Zahl ist keine Hoffnung und keine Schätzung ins Blaue – sie ist meine bewusste Entscheidung. Und idealerweise ist sie längst als Rücklage angespart. Ich gebe kein Geld aus und hoffe, dass es schon irgendwie passen wird. Ich gebe ein Budget aus, das genau dafür da ist. Das ist der Unterschied zwischen Bauchschmerzen beim Eisstand – und entspannt Eis kaufen.</p>
+  <p><strong>Budget heißt: Innerhalb des Rahmens bin ich frei.</strong> Keine Einzelerfassung, keine Kategorien, kein Notieren. Ich mache nur zwei Dinge: einen Kassensturz vorher und einen Kassensturz hinterher. Was hatte ich zur Verfügung, was ist noch da? Die Differenz trage ich als eine einzige Position ein: „Urlaub – 1.480 Euro“. Fertig. Meine Bilanz bleibt vollständig, mein Kopf bleibt frei – und ich habe den Urlaub tatsächlich genossen, statt ihn zu verwalten.</p>
+  <p>Das kannst du eins zu eins übernehmen – überall dort, wo eine klar abgegrenzte Situation viele kleine Ausgaben produziert: der Städtetrip, das Festival, das Wochenende bei Freunden, die Vorweihnachtszeit mit ihren Geschenkekäufen. Rahmen festlegen, frei bewegen, hinterher eine Zahl notieren.</p>
+  <p>Und wenn der Kassensturz zeigt, dass du über dem Rahmen lagst? Dann ist das kein Grund für ein schlechtes Gewissen – es ist eine Information. Beim nächsten Mal planst du realistischer. Mir ging es in den ersten Jahren übrigens genauso – meine Budgets sind mit der Zeit immer treffsicherer geworden.</p>
+  <p>Es geht nie darum, perfekt zu sein. Es geht darum, ein System zu haben, das zu deinem Leben passt – und das du wirklich durchhältst. Verstehen statt Verzichten gilt auch fürs Erfassen selbst.</p>
+
+  <h2 id="in-die-bilanz">Flexkosten in der Monatsbilanz</h2>
+  <p>In deine Monatsbilanz gehen die Flexkosten als <strong>monatlicher Durchschnitt</strong> ein – zusammen mit deinem Einkommen und deinen Fixkosten. Besonders bei den Flexkosten lohnt es sich, am Ball zu bleiben: Sie verändern sich mit deinen Gewohnheiten, und sie sind der Teil, bei dem du am meisten über dich lernst.</p>
+  <MehrDazu seite={MONATSBILANZ} />
+
+  <h2 id="faq">Häufige Fragen zu Flexkosten</h2>
+  <div class="gv-faq">
+    {faq.map((f) => (
+      <details class="gv-faq-item">
+        <summary>{f.frage}</summary>
+        <div class="gv-faq-body"><p>{f.antwort}</p></div>
+      </details>
+    ))}
+  </div>
+</RatgeberArtikel>

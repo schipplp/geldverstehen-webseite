@@ -2,15 +2,29 @@
 // Pers Rechenbeispiel aus Schritt 2: unterschiedliche Rhythmen, auf den
 // Monat umgerechnet. Ersetzt die Aufzählung im Text, damit das Beispiel
 // nicht doppelt dasteht. Beträge 1:1 aus dem Artikel.
+// Mit eigenen Posten auch für andere Rechnungen nutzbar (z. B. die
+// Rücklagen aus Pers Buch, Kapitel 6).
 import ArtikelGrafik from './ArtikelGrafik.astro';
 
-const posten = [
-  { name: 'Miete', betrag: '500 €', rhythmus: 'pro Monat', teiler: null, monat: '500 €' },
-  { name: 'Haftpflicht', betrag: '40 €', rhythmus: 'pro Quartal', teiler: '÷ 4', monat: '10 €' },
-  { name: 'KFZ-Steuer', betrag: '120 €', rhythmus: 'pro Jahr', teiler: '÷ 12', monat: '10 €' },
-];
+interface Posten { name: string; betrag: string; rhythmus: string; teiler: string | null; monat: string }
+export interface Props {
+  posten?: Posten[];
+  summeName?: string;
+  summe?: string;
+  fazit?: string;
+}
+const {
+  posten = [
+    { name: 'Miete', betrag: '500 €', rhythmus: 'pro Monat', teiler: null, monat: '500 €' },
+    { name: 'Haftpflicht', betrag: '40 €', rhythmus: 'pro Quartal', teiler: '÷ 4', monat: '10 €' },
+    { name: 'KFZ-Steuer', betrag: '120 €', rhythmus: 'pro Jahr', teiler: '÷ 12', monat: '10 €' },
+  ],
+  summeName = 'Fixkosten im Monat',
+  summe = '520 €',
+  fazit = 'Quartals- und Jahresbeträge, auf den Monat umgerechnet.',
+} = Astro.props;
 ---
-<ArtikelGrafik fazit="Quartals- und Jahresbeträge, auf den Monat umgerechnet.">
+<ArtikelGrafik fazit={fazit}>
   <ul class="ug">
     {posten.map((p) => (
       <li class="ug-zeile">
@@ -21,8 +35,8 @@ const posten = [
       </li>
     ))}
     <li class="ug-zeile ug-summe">
-      <span class="ug-name">Fixkosten im Monat</span>
-      <span class="ug-monat">520 €</span>
+      <span class="ug-name">{summeName}</span>
+      <span class="ug-monat">{summe}</span>
     </li>
   </ul>
 </ArtikelGrafik>

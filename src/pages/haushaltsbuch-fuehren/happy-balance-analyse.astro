@@ -1,0 +1,175 @@
+---
+// Unterseite des Ratgebers: die Happy-Balance-Analyse.
+// Text aus Pers Buch, Kapitel 7 (Manuskript v3), von Per für die Website
+// freigegeben. Die Gruppennamen folgen der GELD VERSTEHEN App
+// (Notwendigkeiten → Stammspieler, Gönn-ich-mir → Happymacher), die
+// Kurzbeschreibungen der Gruppen sind die Texte aus der App.
+import RatgeberArtikel from '../../layouts/RatgeberArtikel.astro';
+import ArtikelInhalt from '../../components/ArtikelInhalt.astro';
+import MehrDazu from '../../components/MehrDazu.astro';
+import HappyBalanceGrafik from '../../components/HappyBalanceGrafik.astro';
+import HappyBalanceSortierer from '../../components/HappyBalanceSortierer.astro';
+import AchterbahnGrafik from '../../components/AchterbahnGrafik.astro';
+import { HAPPY_BALANCE, MONATSBILANZ } from '../../lib/ratgeber';
+import { u } from '../../lib/url';
+
+const LESEZEIT = 8;
+
+const kapitel = [
+  { id: 'und-jetzt', titel: 'Die Zahlen liegen auf dem Tisch – und jetzt?' },
+  { id: 'ziel', titel: 'Das eigentliche Ziel der Auswertung' },
+  { id: 'so-funktioniert-es', titel: 'So funktioniert die Analyse: drei Schritte' },
+  { id: 'vier-gruppen', titel: 'Die vier Gruppen' },
+  { id: 'goldene-regel', titel: 'Die goldene Regel' },
+  { id: 'ausprobieren', titel: 'Zum Ausprobieren: sortier selbst' },
+  { id: 'wie-oft', titel: 'Wie oft und wie lange?' },
+  { id: 'ehrlichkeit', titel: 'Ein Wort zur Ehrlichkeit' },
+  { id: 'faq', titel: 'Häufige Fragen' },
+];
+
+const schritte = [
+  { titel: 'Deine Liste', text: 'Nimm deine monatliche Ausgabenliste – Fixkosten, Flexkosten und Rücklagen, auf den Monat umgerechnet. Alles zusammen.' },
+  { titel: 'Sortieren', text: 'Sortiere jede Ausgabe in eine der vier Gruppen. Sei dabei so ehrlich wie möglich mit dir selbst – nicht mit dem, was „richtig“ klingt, sondern mit dem, was wirklich stimmt.' },
+  { titel: 'Konsequenz ziehen', text: 'Ziehe pro Gruppe die klare Konsequenz. Nicht mehr, nicht weniger.' },
+];
+
+const faq = [
+  {
+    frage: 'Was ist die Happy-Balance-Analyse?',
+    antwort: 'Eine einfache Methode, deine Ausgaben auszuwerten, ohne in die Verzichts-Falle zu tappen. Du sortierst jede Ausgabe in eine von vier Gruppen – Stammspieler, Happymacher, Wackelkandidat, Geldfresser – und gehst nur die Geldfresser an. Sie ist kein Sparwerkzeug, sondern ein Klarheitswerkzeug.',
+  },
+  {
+    frage: 'Wann sollte ich mit der Analyse anfangen?',
+    antwort: 'Wenn deine Monatsbilanz steht – also nach mindestens einem vollen Monat mit sauberen Daten. Vorher fehlt das aussagekräftige Bild, und du ziehst zu früh Schlüsse.',
+  },
+  {
+    frage: 'Muss ich große Ausgaben automatisch streichen?',
+    antwort: 'Nein. Die Höhe einer Ausgabe sagt nichts über ihre Gruppe aus. Entscheidend ist einzig, was sie dir gibt. Eine große Ausgabe, die dir viel bedeutet, ist ein Happymacher – und bleibt.',
+  },
+  {
+    frage: 'Was mache ich mit Ausgaben, bei denen ich unsicher bin?',
+    antwort: 'Sie sind Wackelkandidaten. Noch nichts entscheiden, einfach einen weiteren Monat beobachten. Meistens beantwortet sich die Frage danach von selbst.',
+  },
+  {
+    frage: 'Wie oft sollte ich die Happy-Balance-Analyse machen?',
+    antwort: 'In den ersten Monaten jeden Monat. Die Gruppen werden schärfer, je länger du hinschaust. Mit der Zeit brauchst du die Analyse seltener, weil sich deine Gewohnheiten verändert haben und deine Prioritäten klar sind.',
+  },
+];
+
+const seitenUrl = new URL(HAPPY_BALANCE.pfad, Astro.site).href;
+const howTo = {
+  '@type': 'HowTo',
+  '@id': `${seitenUrl}#anleitung`,
+  name: 'Die Happy-Balance-Analyse in drei Schritten',
+  description: 'Ausgaben in vier Gruppen sortieren und nur die Geldfresser angehen.',
+  inLanguage: 'de',
+  step: schritte.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.titel, text: s.text })),
+};
+---
+<RatgeberArtikel
+  seite={HAPPY_BALANCE}
+  lesezeit={LESEZEIT}
+  kapitel={kapitel}
+  faq={faq}
+  bild="/og/happy-balance-analyse.png"
+  bildAlt="Die Happy-Balance-Analyse: Stammspieler, Happymacher, Wackelkandidat, Geldfresser"
+  datePublished="2026-12-07"
+  dateModified="2026-12-07"
+  buchKapitel="Kapitel 7 „Die Happy-Balance-Analyse“"
+  schemaExtra={[howTo]}
+>
+  <p>Du hast deine <a href={u(MONATSBILANZ.pfad)}>Monatsbilanz</a>. Du kennst dein Einkommen, deine Fixkosten, deine Flexkosten und deine Rücklagen. Du weißt, was dein Leben wirklich kostet – monatlich, vollständig, ehrlich.</p>
+  <p>Jetzt stellt sich die nächste Frage: Was machst du damit?</p>
+
+  <aside class="gv-kurz" aria-label="Kurz gesagt">
+    <p class="gv-kurz-kopf">Kurz gesagt</p>
+    <p>Die Happy-Balance-Analyse sortiert deine Ausgaben in vier Gruppen:</p>
+    <ul>
+      <li><strong>Stammspieler</strong> – alles, was du auf jeden Fall brauchst. Behalten, Preis prüfen.</li>
+      <li><strong>Happymacher</strong> – darauf könntest du verzichten, willst du aber nicht. Behalten, ohne schlechtes Gewissen.</li>
+      <li><strong>Wackelkandidat</strong> – alles, wo du dir nicht sicher bist. Einen Monat weiter beobachten.</li>
+      <li><strong>Geldfresser</strong> – das muss raus. Streichen oder reduzieren, jetzt.</li>
+    </ul>
+    <p>Die goldene Regel: <strong>Geh immer nur die Geldfresser an. Alles andere lässt du in Ruhe.</strong></p>
+  </aside>
+
+  <ArtikelInhalt kapitel={kapitel} />
+
+  <h2 id="und-jetzt">Die Zahlen liegen auf dem Tisch – und jetzt?</h2>
+  <p>Das ist der Moment, an dem viele Menschen einen entscheidenden Fehler machen. Sie sehen die Zahlen – und reagieren hektisch. Sie streichen, was groß aussieht. Sie verzichten auf Dinge, die ihnen wichtig sind. Sie versuchen, auf einmal alles zu optimieren.</p>
+  <p>Das Ergebnis: Die Achterbahn beginnt. Erst Enthaltsamkeit, dann Rückfall, dann Frust. Und irgendwann gibt man auf – nicht weil man es nicht wollte, sondern weil der Ansatz falsch war.</p>
+  <AchterbahnGrafik />
+  <p>Genau diesen Moment habe ich in meinen Coachings immer wieder erlebt: Die Monatsbilanz war fertig, die Zahlen lagen auf dem Tisch. Und dann kam die Frage: „Okay – und was mache ich jetzt damit?“</p>
+  <p>Meine ehrliche Antwort hat viele überrascht: <strong>Am besten gar nichts.</strong></p>
+  <p>Denn in den allermeisten Fällen bringt es schon so viel Veränderung, wenn man zum ersten Mal wirklich schwarz auf weiß sieht, wie man sein Geld ausgibt. Man erkennt seine Prioritäten – und stellt fest, dass sie oft nicht ganz so aussehen, wie man es sich vorgestellt hatte. Allein dieser Moment verändert das Verhalten. Das Haushaltsbuch wirkt – einfach dadurch, dass man hinschaut.</p>
+  <p>Und trotzdem: Irgendwann kommt bei den meisten das Bedürfnis, etwas aufzuräumen. Klarer zu werden, was bleiben soll – und was nicht. Für genau diesen Moment habe ich ein einfaches Muster entwickelt. Es entstand nicht am Schreibtisch, sondern aus hunderten von Coachings, in denen ich immer wieder beobachtet habe, was funktioniert und was nicht. Es ist bewusst einfach gehalten. Denn was einfach ist, setzt man um.</p>
+
+  <h2 id="ziel">Das eigentliche Ziel der Auswertung</h2>
+  <p>Es geht nicht darum, so wenig wie möglich auszugeben. <strong>Es geht darum, dein Geld für die richtigen Dinge auszugeben</strong> – für die Dinge, die dir wirklich wichtig sind.</p>
+  <p>Das ist Verstehen statt Verzichten in Reinform. Du sparst nicht, indem du dir Dinge verbietest. Du verstehst, wohin dein Geld fließt – und dann fällt ein Teil der Ausgaben von ganz alleine weg, weil du merkst: Das wollte ich eigentlich gar nicht.</p>
+  <p>Viele Ausgaben passieren automatisch. Routinemäßig. Weil man es immer so gemacht hat. Weil es bequem ist. Weil man nie wirklich hinterfragt hat, ob es einem das wert ist. Die Auswertung ist die Gelegenheit, genau das zu tun – nicht als Selbstkritik, sondern als ehrliche Bestandsaufnahme: Was davon ist Gewohnheit – und was ist tatsächlich meine Entscheidung?</p>
+  <h3>Weniger ist mehr</h3>
+  <p>Bei der Auswertung gilt das Pareto-Prinzip besonders stark. Du musst nicht jede Ausgabe hinterfragen und nicht jede Kategorie optimieren. Konzentriere dich auf die wenigen Posten, bei denen sich eine Veränderung wirklich lohnt – und lass den Rest in Ruhe. Wer versucht, alles auf einmal zu verändern, verändert am Ende nichts.</p>
+
+  <h2 id="so-funktioniert-es">So funktioniert die Analyse: drei Schritte</h2>
+  <ol>
+    {schritte.map((s) => <li><strong>{s.titel}:</strong> {s.text}</li>)}
+  </ol>
+  <p>Das war’s. Keine Diagramme, keine Prozentwerte, keine Analyseparalyse. Drei Schritte, vier Gruppen, eine klare Handlung pro Gruppe.</p>
+
+  <h2 id="vier-gruppen">Die vier Gruppen</h2>
+  <HappyBalanceGrafik />
+
+  <h3>Stammspieler: alles, was du auf jeden Fall brauchst</h3>
+  <p>Miete, Strom, Lebensmittel, Krankenversicherung. Diese Ausgaben stehen nicht zur Debatte – sie sind das Fundament.</p>
+  <p><strong>Handlung: Behalten.</strong> Aber regelmäßig prüfen, ob der Preis noch stimmt – günstigerer Anbieter, besserer Vertrag?</p>
+  <p>Denn die Gruppe schützt die Ausgabe – nicht den Preis. Strom brauchst du, keine Frage. Aber der Stromvertrag, der seit sechs Jahren unangetastet läuft und längst 30 Euro im Monat teurer ist als nötig? Der ist kein Stammspieler, sondern Bequemlichkeit. In meinen Coachings finden wir bei den Stammspielern fast immer zwei, drei Verträge, die dieselbe Leistung für weniger Geld liefern würden. Das ist die angenehmste Art zu sparen, die es gibt: Dein Leben ändert sich um exakt null – nur die Zahl auf der Rechnung.</p>
+
+  <h3>Happymacher: darauf könntest du verzichten – willst du aber nicht</h3>
+  <p>Ausgaben, die dir wirklich wichtig sind und echte Freude bereiten. Dein Lieblingsrestaurant. Das Konzert. Das Abo, das du wirklich und regelmäßig nutzt. Die Ausgaben, bei denen du weißt: Das bin ich, das gehört zu mir.</p>
+  <p><strong>Handlung: Behalten – ohne schlechtes Gewissen.</strong> Happymacher sind gesetzt und werden nicht in Frage gestellt. Diese Ausgaben sind der Sinn von Geld.</p>
+  <p>Hier möchte ich mit einem Missverständnis aufräumen, das mir ständig begegnet: Viele glauben, große Ausgaben müssten automatisch Geldfresser sein. Ich erinnere mich an eine Coaching-Teilnehmerin, die fast verschämt ihre Reitbeteiligung auf den Tisch legte – ein ordentlicher dreistelliger Betrag, jeden Monat. Sie war sicher, ich würde ihr sagen: Das muss weg. Aber als wir ehrlich hinschauten, war klar: Das war der Posten, der ihr von allen am meisten bedeutete. Ihr Ausgleich, ihre Freude, ihre Priorität. Gestrichen haben wir am Ende ganz andere Dinge – kleinere, die ihr nichts bedeuteten.</p>
+  <p><strong>Die Höhe einer Ausgabe sagt nichts über ihre Gruppe aus. Entscheidend ist einzig, was sie dir gibt.</strong></p>
+
+  <h3>Wackelkandidat: alles, wo du dir nicht sicher bist</h3>
+  <p>Du weißt nicht genau, ob du darauf verzichten könntest – oder nicht. Vielleicht nutzt du es manchmal, aber nicht regelmäßig. Vielleicht hast du es mal gebraucht, aber jetzt nicht mehr so richtig. Wenn du dir nicht sicher bist: Wackelkandidat.</p>
+  <p><strong>Handlung: Beobachten.</strong> Noch nichts entscheiden, einen weiteren Monat laufen lassen. Im nächsten Monat ist meistens viel klarer, ob es ein Happymacher oder ein Geldfresser ist.</p>
+  <p>Der Klassiker ist das Fitnessstudio. „Ich will ja eigentlich wieder hingehen“ – diesen Satz habe ich unzählige Male gehört. Genau deshalb ist diese Gruppe so wertvoll: Sie nimmt dir den Druck, sofort ein Urteil zu fällen. Du beobachtest einfach einen Monat weiter. Warst du dort? Hast du es vermisst? Meistens beantwortet sich die Frage danach von selbst – und die Entscheidung fühlt sich nicht wie Verzicht an, sondern wie Aufräumen.</p>
+
+  <h3>Geldfresser: das muss raus</h3>
+  <p>Ausgaben, bei denen du beim ehrlichen Hinschauen merkst: Das brauche ich eigentlich nicht. Das nutze ich kaum. Das gibt mir keinen echten Mehrwert – und wenn ich ehrlich bin, würde ich es nicht vermissen. Hier schlummern die echten Einsparmöglichkeiten. Oft sind es nicht die großen Posten, sondern viele kleine, die sich still und leise summieren.</p>
+  <p><strong>Handlung: Streichen oder reduzieren – und zwar jetzt, nicht „irgendwann“.</strong></p>
+  <p>Das Tückische an Geldfressern: Sie tarnen sich als Kleinigkeiten. 12,99 Euro für ein Streaming-Abo, das man seit Monaten nicht öffnet – klingt harmlos. Aber rechne es hoch: Das sind über 150 Euro im Jahr. Für nichts. Und selten ist es nur eines. In einem Coaching haben wir einmal alle vergessenen Abos und Mitgliedschaften zusammengezählt – kleine Beträge, jeder für sich unauffällig. In Summe: über 80 Euro. Monat für Monat. Fast 1.000 Euro im Jahr, die still und leise abflossen, ohne dass sie irgendjemandem etwas gegeben hätten.</p>
+
+  <h2 id="goldene-regel">Die goldene Regel: immer nur die Geldfresser angehen</h2>
+  <p>Das ist die wichtigste Regel der ganzen Analyse – und gleichzeitig die, die am häufigsten missachtet wird:</p>
+  <p><strong>Geh immer nur die Geldfresser an. Alles andere lässt du in Ruhe.</strong></p>
+  <p>Kein Anpassen der Wackelkandidaten. Kein schlechtes Gewissen wegen der Happymacher. Keine große Umstrukturierung. Nur die Geldfresser – konsequent, sofort.</p>
+  <p>Warum? Weil alles andere zur Achterbahn führt. Wer zu viel auf einmal verändert, hält es nicht durch. Und weil du bei Geldfressern auf nichts verzichtest: Es fällt nichts weg, das dir etwas bedeutet – es hört nur etwas auf zu verschwinden.</p>
+  <p>Das Ziel ist nicht, kurzfristig zu sparen und dann wieder zurückzufallen. Sondern deine Finanzen nach und nach so zu sortieren, dass sie wirklich zu dir passen – dauerhaft, mit gutem Gefühl.</p>
+
+  <h2 id="ausprobieren">Zum Ausprobieren: sortier selbst</h2>
+  <p>Hier sind ein paar Ausgaben, die in meinen Coachings immer wieder auf den Tisch kommen. Sortier sie so, wie es für dich stimmt – und schau, was die goldene Regel daraus macht.</p>
+  <HappyBalanceSortierer />
+
+  <h2 id="wie-oft">Wie oft und wie lange?</h2>
+  <p>Die Happy-Balance-Analyse ist keine einmalige Aktion, sondern ein monatlicher Prozess. Wiederhole sie jeden Monat – zumindest in den ersten Monaten. Du wirst merken, dass sich das Bild verändert. Was im ersten Monat noch ein Wackelkandidat war, ist im zweiten oft klar ein Geldfresser oder ein Happymacher. Die Gruppen werden schärfer, je länger du hinschaust.</p>
+  <p>Mit der Zeit brauchst du die Analyse seltener. Deine Gewohnheiten haben sich verändert, deine Prioritäten sind klar, und dein Geld fließt dorthin, wo du es haben möchtest – fast automatisch.</p>
+  <p>Achte vor allem darauf, wie du dich standardmäßig verhältst. Wenn deine Gewohnheiten zu deinem langfristigen Plan passen, ist alles andere Feintuning. Ausnahmen sind ausdrücklich erlaubt – und sollten einfach eingeplant sein.</p>
+
+  <h2 id="ehrlichkeit">Ein Wort zur Ehrlichkeit</h2>
+  <p>Die Analyse funktioniert nur, wenn du ehrlich mit dir selbst bist. Das klingt selbstverständlich – ist aber der schwierigste Teil. Denn wir neigen dazu, bei Ausgaben, die wir mögen, automatisch „Happymacher“ zu denken. Und bei Ausgaben, bei denen wir ein schlechtes Gewissen haben, sofort „Geldfresser“. Beides kann falsch sein.</p>
+  <p>Der Café-Besuch jeden Morgen ist vielleicht tatsächlich ein Happymacher – weil er dir echte Freude bereitet und Teil deiner Morgenroutine ist. Dann bleib dabei. Aber das Streaming-Abo, das du seit vier Monaten nicht geöffnet hast? Das ist ein Geldfresser – auch wenn du dir sagst, du wirst es bald wieder nutzen.</p>
+  <p>Sei ehrlich. Nur dann sortierst du deine Finanzen so, wie sie zu dir passen – und nicht so, wie sie sich gut anhören.</p>
+  <MehrDazu seite={MONATSBILANZ} />
+
+  <h2 id="faq">Häufige Fragen zur Happy-Balance-Analyse</h2>
+  <div class="gv-faq">
+    {faq.map((f) => (
+      <details class="gv-faq-item">
+        <summary>{f.frage}</summary>
+        <div class="gv-faq-body"><p>{f.antwort}</p></div>
+      </details>
+    ))}
+  </div>
+</RatgeberArtikel>

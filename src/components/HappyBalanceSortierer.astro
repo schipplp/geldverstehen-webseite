@@ -1,0 +1,107 @@
+---
+// Zum Ausprobieren: Ausgaben aus Pers Buch (Kapitel 7) selbst in die vier
+// Gruppen sortieren. Es gibt kein Richtig oder Falsch – die Grafik zeigt nur,
+// was die goldene Regel daraus macht: Angegangen werden nur die Geldfresser.
+import '../styles/grafik.css';
+
+const gruppen = [
+  { wert: 'stamm', name: 'Stammspieler' },
+  { wert: 'happy', name: 'Happymacher' },
+  { wert: 'wackel', name: 'Wackelkandidat' },
+  { wert: 'fresser', name: 'Geldfresser' },
+];
+
+const ausgaben = [
+  'Miete',
+  'Strom',
+  'Lebensmittel',
+  'Lieblingsrestaurant',
+  'Konzert',
+  'Café jeden Morgen',
+  'Fitnessstudio',
+  'Streaming-Abo, seit Monaten nicht geöffnet',
+];
+---
+<figure class="ag hs" data-sortierer>
+  <p class="hs-titel">Sortier selbst</p>
+  <p class="hs-hinweis">Es gibt kein Richtig oder Falsch. Entscheidend ist, was dir die Ausgabe gibt.</p>
+  <ul class="hs-liste">
+    {ausgaben.map((a, i) => (
+      <li>
+        <fieldset class="hs-zeile">
+          <legend class="hs-name">{a}</legend>
+          <div class="hs-wahl">
+            {gruppen.map((g) => (
+              <label class={`hs-knopf hs-${g.wert}`}>
+                <input type="radio" name={`hs-${i}`} value={g.wert} />
+                <span>{g.name}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </li>
+    ))}
+  </ul>
+  <div class="hs-ergebnis" aria-live="polite">
+    <p class="hs-ergebnis-kopf">Was die goldene Regel daraus macht</p>
+    <p class="hs-ergebnis-text" data-text>Sortier ein paar Ausgaben – hier siehst du, was du angehst und was du in Ruhe lässt.</p>
+  </div>
+  <figcaption class="ag-fazit">Nur die Geldfresser gehst du an. Alles andere lässt du in Ruhe.</figcaption>
+</figure>
+
+<script>
+  for (const s of document.querySelectorAll<HTMLElement>('[data-sortierer]')) {
+    const text = s.querySelector<HTMLElement>('[data-text]')!;
+    const liste = (namen: string[]) =>
+      namen.length <= 1 ? namen.join('') : `${namen.slice(0, -1).join(', ')} und ${namen[namen.length - 1]}`;
+    s.addEventListener('change', () => {
+      const fresser: string[] = [];
+      const wackel: string[] = [];
+      let behalten = 0;
+      for (const zeile of s.querySelectorAll('fieldset')) {
+        const wahl = zeile.querySelector<HTMLInputElement>('input:checked')?.value;
+        const name = zeile.querySelector('legend')!.textContent!.trim();
+        if (wahl === 'fresser') fresser.push(name);
+        else if (wahl === 'wackel') wackel.push(name);
+        else if (wahl) behalten++;
+      }
+      const teile: string[] = [];
+      teile.push(fresser.length
+        ? `Angehen, jetzt: ${liste(fresser)}.`
+        : 'Noch kein Geldfresser dabei – dann gibt es auch nichts zu streichen.');
+      if (wackel.length) teile.push(`Einen Monat weiter beobachten: ${liste(wackel)}.`);
+      if (behalten) teile.push(`${behalten === 1 ? 'Eine Ausgabe bleibt' : `${behalten} Ausgaben bleiben`} – ohne schlechtes Gewissen.`);
+      text.textContent = teile.join(' ');
+    });
+  }
+</script>
+
+<style>
+  .hs-titel { font-family: var(--font-display); font-size: 22px !important; letter-spacing: .04em; color: var(--gv-ink) !important; margin: 0 0 4px !important; line-height: 1.1 !important; }
+  .hs-hinweis { font-size: 15px !important; line-height: 1.5 !important; color: var(--gv-muted) !important; margin: 0 0 16px !important; }
+  .hs-liste { display: grid !important; gap: 8px !important; }
+  .hs-zeile { margin: 0; border: 1px solid var(--gv-border); border-radius: 12px; background: #fff; padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+  .hs-name { float: left; padding: 0; font-weight: 700; font-size: 16px; line-height: 1.35; color: var(--gv-ink); }
+  .hs-wahl { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  .hs-knopf { position: relative; cursor: pointer; }
+  .hs-knopf input { position: absolute; opacity: 0; pointer-events: none; }
+  .hs-knopf span {
+    display: inline-block; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--gv-border);
+    font-size: 13px; font-weight: 700; line-height: 1.2; color: var(--gv-ink-soft); background: #fff;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .hs-knopf:hover span { border-color: var(--gv-ink-soft); }
+  .hs-knopf input:focus-visible + span { outline: 2px solid var(--gv-blue); outline-offset: 2px; }
+  .hs-stamm input:checked + span { background: #3A6496; border-color: #3A6496; color: #fff; }
+  .hs-happy input:checked + span { background: #2F8566; border-color: #2F8566; color: #fff; }
+  .hs-wackel input:checked + span { background: #E2A93B; border-color: #E2A93B; color: #3A2C0E; }
+  .hs-fresser input:checked + span { background: #C4513F; border-color: #C4513F; color: #fff; }
+  .hs-ergebnis { margin-top: 14px; padding: 16px 18px; border-radius: 12px; background: #fff; border: 2px solid var(--gv-ink); }
+  .hs-ergebnis-kopf { font-family: var(--font-display); font-size: 16px !important; letter-spacing: .12em; color: var(--gv-muted) !important; margin: 0 0 4px !important; }
+  .hs-ergebnis-text { font-size: 16px !important; line-height: 1.6 !important; color: var(--gv-ink) !important; margin: 0 !important; }
+
+  @media (max-width: 760px) {
+    .hs-zeile { grid-template-columns: 1fr; }
+    .hs-wahl { justify-content: flex-start; }
+  }
+</style>
