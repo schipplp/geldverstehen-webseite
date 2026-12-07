@@ -216,7 +216,7 @@ export const alternativen: Alternative[] = [
       wir: {
         frei: ['Einnahmen und Ausgaben eintragen', 'Echte Monatsbilanz', 'Mehrere Haushaltsbücher', 'Teilen per QR-Code'],
         name: 'Premium',
-        bezahlt: ['Zukunft planen', 'PDF-Download', 'Werbefreie App', 'Belege hinterlegen', 'Notizen an Ausgaben', 'App-Sperre'],
+        bezahlt: ['Zukunft planen', 'Export als PDF, Excel oder CSV', 'Suche in der Bilanz', 'Werbefreie App', 'Belege hinterlegen', 'Notizen an Ausgaben', 'App-Sperre'],
         preis: 'Jederzeit kündbar. Den Preis siehst du im Store.',
       },
     },
@@ -433,7 +433,7 @@ export const alternativen: Alternative[] = [
       wir: {
         frei: ['Einnahmen und Ausgaben eintragen', 'Echte Monatsbilanz', 'Mehrere Haushaltsbücher', 'Teilen per QR-Code'],
         name: 'Premium',
-        bezahlt: ['Zukunft planen', 'PDF-Download', 'Werbefreie App', 'Belege hinterlegen', 'Notizen an Ausgaben', 'App-Sperre'],
+        bezahlt: ['Zukunft planen', 'Export als PDF, Excel oder CSV', 'Suche in der Bilanz', 'Werbefreie App', 'Belege hinterlegen', 'Notizen an Ausgaben', 'App-Sperre'],
         preis: 'Jederzeit kündbar. Den Preis siehst du im Store.',
       },
     },
@@ -633,7 +633,7 @@ export const alternativen: Alternative[] = [
       wir: {
         frei: ['Einnahmen und Ausgaben eintragen', 'Echte Monatsbilanz', 'Mehrere Haushaltsbücher', 'Teilen per QR-Code'],
         name: 'Premium',
-        bezahlt: ['Zukunft planen', 'PDF-Download', 'Werbefreie App', 'Belege hinterlegen', 'Notizen an Ausgaben', 'App-Sperre'],
+        bezahlt: ['Zukunft planen', 'Export als PDF, Excel oder CSV', 'Suche in der Bilanz', 'Werbefreie App', 'Belege hinterlegen', 'Notizen an Ausgaben', 'App-Sperre'],
         preis: 'Jederzeit kündbar. Den Preis siehst du im Store.',
       },
     },
@@ -828,7 +828,7 @@ export const alternativen: Alternative[] = [
       wir: {
         frei: ['Einnahmen und Ausgaben eintragen', 'Echte Monatsbilanz', 'Mehrere Haushaltsbücher', 'Teilen per QR-Code'],
         name: 'Premium',
-        bezahlt: ['Zukunft planen', 'PDF-Download', 'Werbefreie App', 'Belege hinterlegen', 'Notizen an Ausgaben', 'App-Sperre'],
+        bezahlt: ['Zukunft planen', 'Export als PDF, Excel oder CSV', 'Suche in der Bilanz', 'Werbefreie App', 'Belege hinterlegen', 'Notizen an Ausgaben', 'App-Sperre'],
         preis: 'Jederzeit kündbar. Den Preis siehst du im Store.',
       },
     },
@@ -1015,7 +1015,7 @@ export const alternativen: Alternative[] = [
       wir: {
         frei: ['Einnahmen und Ausgaben eintragen', 'Echte Monatsbilanz', 'Mehrere Haushaltsbücher', 'Teilen per QR-Code'],
         name: 'Premium',
-        bezahlt: ['Zukunft planen', 'PDF-Download', 'Werbefreie App', 'Belege hinterlegen', 'Notizen an Ausgaben', 'App-Sperre'],
+        bezahlt: ['Zukunft planen', 'Export als PDF, Excel oder CSV', 'Suche in der Bilanz', 'Werbefreie App', 'Belege hinterlegen', 'Notizen an Ausgaben', 'App-Sperre'],
         preis: 'Jederzeit kündbar. Den Preis siehst du im Store.',
       },
     },

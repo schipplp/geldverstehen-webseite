@@ -36,7 +36,7 @@ export const vorteileText = [
 
 export const premium = [
   { titel: 'Zukunft planen', text: 'Sieh voraus, wie sich dein Geld in den kommenden Monaten entwickelt.' },
-  { titel: 'PDF-Download', text: 'Deine Übersicht als PDF sichern oder weitergeben.' },
+  { titel: 'Export und Suche', text: 'Deine Bilanz als PDF, Excel oder CSV – und jeden Eintrag finden, mit der Summe der Treffer.' },
   { titel: 'Werbefreie App', text: 'Keine Werbung, nur deine Zahlen.' },
   { titel: 'Belege hinterlegen', text: 'Kassenzettel und Dokumente direkt an die Ausgabe hängen.' },
   { titel: 'Notizen an Ausgaben', text: 'Halt fest, worum es bei einer Buchung ging.' },
@@ -86,6 +86,6 @@ export const faq = [
   },
   {
     frage: 'Wie bekomme ich meine Daten aus der App heraus?',
-    antwort: 'Über den PDF-Export kannst du deine Bilanz jederzeit sichern oder weitergeben.',
+    antwort: 'Mit Premium exportierst du deine Monats- oder Jahresbilanz als PDF, Excel-Datei oder CSV – zum Ablegen, Weiterrechnen oder für jede Tabellen-App.',
   },
 ];
