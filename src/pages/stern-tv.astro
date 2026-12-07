@@ -19,6 +19,8 @@
 //   3. Zahlen: „tausende Downloads“ und „hunderte E-Mails“ stehen so, wie
 //      Per sie erzählt hat. Genaue Zahlen gern nachliefern.
 //   4. Beispiele, welche Funktionen aus den E-Mails entstanden sind.
+//   5. Die Zitate aus dem Beitrag sind nach dem Transkript leicht geglättet.
+//      Bitte gegen das Video prüfen.
 import Base from '../layouts/Base.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import YouTubeEmbed from '../components/YouTubeEmbed.astro';
@@ -50,7 +52,7 @@ const streifenBeitrag = [
 ];
 ---
 <Base
-  title="stern TV: der Abend, der alles verändert hat"
+  title="stern TV und die Nacht danach"
   description="2021 war unsere Haushaltsbuch-App bei stern TV auf RTL zu sehen. Über Nacht kamen tausende Downloads und Platz 2 im App Store. Die Geschichte dazu."
   active="app"
   ogTyp="article"
@@ -68,7 +70,7 @@ const streifenBeitrag = [
       <div>
         <p class="st-vor">stern TV · RTL · 7. Dezember 2021</p>
         <h1 class="st-h1">Ein Abend im Fernsehen. <span>Tausende Downloads über Nacht.</span></h1>
-        <p class="st-sub">Ein Fernsehteam kommt zu uns nach Oldenburg. Ein Drehtag, ein paar Minuten Sendezeit. Danach war bei unserer App nichts mehr wie vorher.</p>
+        <p class="st-sub">Im Dezember 2021 war stern TV bei uns in Oldenburg. Was ein Drehtag und ein paar Minuten RTL bei uns ausgelöst haben.</p>
         <p class="st-sub" style="margin:0;"><a href="#video" class="st-zumvideo">Zum Beitrag ↓</a></p>
       </div>
       <div class="st-kopf-bilder">
@@ -88,34 +90,40 @@ const streifenBeitrag = [
   <article class="st-story">
     <div class="gv-wrap">
 
-      <p class="st-s st-lead">Ende 2021 war unsere App noch ziemlich einfach. Ein paar Menschen aus dem Coaching haben sie genutzt und fanden sie gut. Reichweite hatten wir keine.</p>
-      <p class="st-s">Wir waren uns auch nicht sicher, wie sie bei vielen ankommt. Ein Haushaltsbuch, in das man alles selbst einträgt: Will das überhaupt jemand?</p>
-      <p class="st-s st-frage">Dann kam die Anfrage von stern TV.</p>
+      <p class="st-s st-lead">Dezember 2021. Die App gab es schon, aber in einer ziemlich rudimentären Version. Ein paar Leute aus dem Coaching haben sie genutzt und fanden sie cool. Reichweite hatten wir keine.</p>
+      <p class="st-s">Ob so ein Haushaltsbuch auch bei vielen ankommt, wussten wir nicht.</p>
+      <p class="st-s st-frage">Dann kam stern TV.</p>
 
-      <h2 class="st-s st-marke">Ein Fernsehteam im Büro</h2>
-      <p class="st-s">Am Drehtag stand das Team bei uns im Büro im Lambertihof in Oldenburg: Kamera, Ton, Licht und eine Redakteurin. Aus unserem Besprechungsraum wurde ein kleines Studio.</p>
+      <h2 class="st-s st-marke">Drehtag im Lambertihof</h2>
+      <p class="st-s">Gedreht wurde bei uns im Büro im Lambertihof in Oldenburg. Kamera, Ton, Scheinwerfer, und mittendrin Per am Laptop.</p>
       <figure class="st-bild">
-        <img src={f('g-set')} alt="Der Besprechungsraum als Fernsehset: vorne ein Scheinwerfer, hinten Per Schippl am Laptop" width="1400" height="1050" loading="lazy" decoding="async" />
-        <figcaption>Unser Besprechungsraum, für einen Tag ein Fernsehset.</figcaption>
+        <img src={f('g-set')} alt="Das Büro als Fernsehset: vorne ein Scheinwerfer, hinten Per Schippl am Laptop" width="1400" height="1050" loading="lazy" decoding="async" />
+        <figcaption>Unser Büro, für einen Tag ein Fernsehset.</figcaption>
       </figure>
-      <p class="st-s">Auf dem Tisch lagen das Buch, ein Haufen Kassenzettel und alte Haushaltsbücher aus Papier. Per sollte zeigen, wie er seit 20 Jahren seine Ausgaben aufschreibt. Früher im Heft, heute in der App.</p>
+      <p class="st-s">Auf dem Tisch lagen das Buch, ein Haufen Kassenzettel und alte Haushaltsbücher aus Papier. Per führt Haushaltsbuch, seit er 17 ist. Vor der Kamera erzählt er, wie das anfing:</p>
+      <blockquote class="st-s st-zitat">
+        <p>„Da bin ich mit Freunden ausgegangen, das waren meine Ausgaben hauptsächlich. Mit 18 hatte ich dann auch ein Auto, und dementsprechend war das Tanken Thema. Das weiß ich noch ganz genau.“</p>
+        <footer>Per im Beitrag</footer>
+      </blockquote>
       <div class="st-paar">
         <figure><img src={f('g-buecher')} alt="Per Schippl blättert am Tisch in alten Haushaltsbüchern aus Papier" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
         <figure><img src={f('g-tisch')} alt="Der Tisch von oben: Laptop, das Buch GELD VERSTEHEN, Kassenzettel und alte Haushaltsbücher, am Rand die Kamera" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
       </div>
-      <p class="st-s">Gedreht wurde am Laptop, am Fenster, am Telefon. Die Kamera war immer ganz nah dran.</p>
+      <p class="st-s">Dann die App. Per tippt ein Beispiel ein: einen Minijob als Einnahme, 15 Euro für den Handyvertrag, 63,55 Euro aus dem Supermarkt. Ganz unten steht, was vom Monat übrig bleibt. In dem Fall 1.151 Euro.</p>
       <figure class="st-bild">
         <img src={f('g-monitor')} alt="Blick über die Schulter: Per Schippl am Laptop, davor die Kamera, auf ihrem Monitor das Bild für die Sendung" width="1400" height="1050" loading="lazy" decoding="async" />
-        <figcaption>Auf dem kleinen Monitor der Kamera: das Bild, das später im Fernsehen läuft.</figcaption>
+        <figcaption>Auf dem Monitor der Kamera: das Bild, das später im Fernsehen läuft.</figcaption>
       </figure>
-      <p class="st-s">Dazu kam ein langes Interview.</p>
-      <div class="st-paar">
-        <figure><img src={f('g-telefon')} alt="Per Schippl telefoniert am Fenster, das Team filmt von hinten" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
-        <figure><img src={f('g-laptop')} alt="Per Schippl am Laptop, neben ihm Buch und Kassenzettel" width="1400" height="1050" loading="lazy" decoding="async" /></figure>
-      </div>
+      <p class="st-s">Und so sah das dann im Fernsehen aus:</p>
+      <figure class="st-streifen">
+        <div class="st-streifen-in st-vier">
+          {streifenBeitrag.map((b) => <img src={b.src} alt={b.alt} width="1280" height="720" loading="lazy" decoding="async" />)}
+        </div>
+        <figcaption><span>Per im Büro, die alten Hefte, die App mit der Monatsbilanz.</span><span class="st-quelle">Aus dem Beitrag · Bilder: stern TV / RTL</span></figcaption>
+      </figure>
 
-      <h2 class="st-s st-marke">Und dann raus</h2>
-      <p class="st-s">Ein großer Teil ist draußen entstanden. Erst unten im Lambertihof, dann auf dem Markt vor der Tür. Es hat geregnet. Gedreht wurde trotzdem.</p>
+      <h2 class="st-s st-marke">Raus auf den Markt</h2>
+      <p class="st-s">Danach ging es raus. Erst runter in die Passage vom Lambertihof, dann auf den Markt.</p>
       <div class="st-paar st-paar-hoch">
         <figure>
           <img src={f('lambertihof')} alt="Dreh im Lambertihof: Per Schippl steht in der Passage unter dem Glasdach, vor ihm der Kameramann" width="1213" height="1400" loading="lazy" decoding="async" />
@@ -126,64 +134,63 @@ const streifenBeitrag = [
           <figcaption>Auf dem Markt, hinter der Kamera.</figcaption>
         </figure>
       </div>
-      <p class="st-s">Überall dasselbe Spiel: Käse kaufen, Tomaten kaufen, Kaffee bestellen. Und jeden Betrag sofort in die App tippen.</p>
+      <p class="st-s">Per kauft Käse und tippt den Betrag ein. Per kauft Tomaten und tippt den Betrag ein. Beim Bäcker dasselbe. Im Beitrag sagt er dazu:</p>
+      <blockquote class="st-s st-zitat">
+        <p>„Wenn man anfängt mit dem Haushaltsbuch, ist es aus meiner Sicht super wichtig, sich erstmal darauf zu konzentrieren, die Ausgaben zu erfassen. Also wirklich alle. Dass man so eine Routine aufbaut.“</p>
+        <footer>Per im Beitrag</footer>
+      </blockquote>
       <figure class="st-streifen">
         <div class="st-streifen-in st-vier">
           {streifenMarkt.map((b) => <img src={b.src} alt={b.alt} width="1280" height="720" loading="lazy" decoding="async" />)}
         </div>
-        <figcaption><span>Über den Markt, zwischen den Ständen, Betrag eintippen, Kassenzettel ablegen.</span><span class="st-quelle">Aus dem Beitrag · Bilder: stern TV / RTL</span></figcaption>
+        <figcaption><span>Über den Markt, Betrag eintippen, Kassenzettel dazu.</span><span class="st-quelle">Aus dem Beitrag · Bilder: stern TV / RTL</span></figcaption>
       </figure>
-      <p class="st-s">Mit dabei war Christoph, mit dem Per die App entwickelt hat. Zu zweit durch die Stadt, zu zweit ins Café. Auch der Kaffee kam ins Haushaltsbuch.</p>
+      <p class="st-s">Christoph war auch dabei. Mit ihm hat Per die App entwickelt. Die beiden laufen durch die Fußgängerzone und setzen sich auf einen Kaffee vors Café.</p>
       <figure class="st-streifen">
         <div class="st-streifen-in st-drei">
           {streifenStadt.map((b) => <img src={b.src} alt={b.alt} width="1280" height="720" loading="lazy" decoding="async" />)}
         </div>
-        <figcaption><span>Durch die Fußgängerzone und auf einen Kaffee.</span><span class="st-quelle">Aus dem Beitrag · Bilder: stern TV / RTL</span></figcaption>
+        <figcaption><span>Christoph und Per in der Stadt.</span><span class="st-quelle">Aus dem Beitrag · Bilder: stern TV / RTL</span></figcaption>
       </figure>
 
       <h2 class="st-s st-marke">Dienstagabend, RTL</h2>
-      <p class="st-s">7. Dezember 2021. Steffen Hallaschka moderiert das stern TV Spezial „So teuer ist Deutschland!“. Es geht um steigende Preise: Tanken, Strom, Lebensmittel. Im Studio sitzt der Finanzexperte Hermann-Josef Tenhagen.</p>
-      <p class="st-s">Und es geht darum, was man selbst tun kann. Da kommen wir ins Spiel.</p>
+      <p class="st-s">7. Dezember 2021. Das stern TV Spezial heißt „So teuer ist Deutschland!“. Es geht um Spritpreise und Inflation. Dann fragt Moderator Steffen Hallaschka den Finanzexperten Hermann-Josef Tenhagen nach dem Haushaltsbuch. Man sei ja geneigt, das als schrullig abzutun. Ob er es zeitgemäß finde?</p>
+      <p class="st-s">„Ja, finde ich zeitgemäß“, sagt Tenhagen.</p>
+      <p class="st-s">Dann wird der Beitrag angekündigt. Die Reporterin Karin Wendland habe einen getroffen:</p>
+      <blockquote class="st-s st-zitat">
+        <p>„Der ist erst 37 Jahre jung, führt aber schon seit 20 Jahren Haushaltsbuch.“</p>
+        <footer>Aus der Anmoderation bei stern TV</footer>
+      </blockquote>
       <figure class="st-streifen">
         <div class="st-streifen-in">
           <img src={f('b-studio')} alt="Standbild aus stern TV: Moderator Steffen Hallaschka und Finanzexperte Hermann-Josef Tenhagen im Studio, hinter ihnen groß das Logo von OnePeek und der Titel So teuer ist Deutschland, Haushaltsbuch" width="1280" height="720" loading="lazy" decoding="async" />
         </div>
-        <figcaption><span>Hinter dem Moderator: unser Logo, so groß wie die ganze Studiowand. Die App hieß damals noch OnePeek.</span><span class="st-quelle">Aus der Sendung · Bild: stern TV / RTL</span></figcaption>
+        <figcaption><span>Im Studio hängt unser Logo an der Wand. Die App hieß damals noch OnePeek.</span><span class="st-quelle">Aus der Sendung · Bild: stern TV / RTL</span></figcaption>
       </figure>
-      <p class="st-s">Dann läuft der Beitrag. Per im Büro, die alten Hefte, die App groß im Bild. Der Markt, der Bäcker, das Café. Ein paar Minuten im Abendprogramm.</p>
-      <figure class="st-streifen">
-        <div class="st-streifen-in st-vier">
-          {streifenBeitrag.map((b) => <img src={b.src} alt={b.alt} width="1280" height="720" loading="lazy" decoding="async" />)}
-        </div>
-        <figcaption><span>Aus unserem Drehtag sind diese Bilder geworden.</span><span class="st-quelle">Aus dem Beitrag · Bilder: stern TV / RTL</span></figcaption>
-      </figure>
-      <p class="st-s">Hier ist der ganze Beitrag zum Nachsehen:</p>
+      <p class="st-s">Hier kannst du dir den Beitrag ansehen:</p>
       <div id="video" class="st-video">
         <div class="st-video-in"><YouTubeEmbed id="Awvgf0Dth5Q" title="stern TV Beitrag mit Per Schippl" poster={f('b-per-name')} /></div>
       </div>
 
       <h2 class="st-s st-marke">Die Nacht danach</h2>
-      <p class="st-s">Kurz nach dem Beitrag geht es los. Über Nacht laden tausende Menschen die App. So etwas hatten wir noch nie gesehen.</p>
+      <p class="st-s">Und dann war richtig Alarm. Tausende Downloads über Nacht.</p>
       <div class="st-platz">
         <div>
-          <p class="st-platz2"><b>Platz 2</b><span>im App Store, Kategorie Finanzen. Vor uns nur PayPal.</span></p>
-          <p>Für kurze Zeit stehen wir damit vor den Apps der Sparkassen und Volksbanken. Eine App, die am Tag davor kaum jemand kannte.</p>
+          <p class="st-platz2"><b>Platz 2</b><span>im App Store, Kategorie Finanzen. Vor uns nur noch PayPal.</span></p>
+          <p>Hinter uns: die Apps der Sparkassen und Volksbanken. Lange gehalten hat das nicht. Den Screenshot haben wir aufgehoben.</p>
         </div>
         <figure class="st-handy">
           <img src={f('charts')} alt="Screenshot aus dem App Store um 07:42 Uhr, Charts der Kategorie Finanzen: Platz 1 PayPal, Platz 2 OnePeek, Platz 3 S-pushTAN, Platz 4 Sparkasse, Platz 5 VR SecureGo plus, Platz 6 VR Banking" width="474" height="680" loading="lazy" decoding="async" />
           <figcaption>Unser Screenshot von damals, 07:42 Uhr.</figcaption>
         </figure>
       </div>
-      <p class="st-s">Dann kam die Post. Hunderte E-Mails von Menschen, die die App gerade zum ersten Mal ausprobiert hatten. Sie haben uns geschrieben, was ihnen gefällt und was fehlt. In den Stores kam Bewertung um Bewertung dazu.</p>
-      <p class="st-s">Später hat sich auch RTL gemeldet: Nach keinem Thema der Sendung wurde auf Social Media so viel gefragt wie nach unserer App.</p>
+      <p class="st-s">Dann kamen die E-Mails. Hunderte. Die Leute haben uns ziemlich genau geschrieben, was wir an der App besser machen können. Dazu Bewertungen ohne Ende.</p>
+      <p class="st-s">Auch RTL hat sich gemeldet: Auf den Social-Media-Kanälen der Sendung wurde nach nichts so viel gefragt wie nach unserer App.</p>
 
-      <h2 class="st-s st-marke">Was davon geblieben ist</h2>
-      <p class="st-s">Das Wertvollste an diesem Abend waren nicht die Downloads. Es war das, was danach kam.</p>
-      <p class="st-s">Vorher waren wir nicht sicher, ob viele Menschen ein Haushaltsbuch wollen, in das sie alles selbst eintragen. Danach wussten wir es.</p>
-      <p class="st-s">Und wir wussten, was fehlt. In den E-Mails stand ziemlich genau, was die App besser machen würde. Zum ersten Mal hatten wir echtes Feedback von vielen, nicht nur von ein paar Bekannten aus dem Coaching.</p>
-      <p class="st-s">Also haben wir gelesen, sortiert und gebaut. Wunsch für Wunsch, Version für Version. Erst dadurch haben wir verstanden, wohin die Reise gehen muss.</p>
-      <p class="st-s st-frage">Der Fernsehabend hat uns keine fertige App beschert. Er hat uns die Nutzer gebracht, die sie dazu gemacht haben.</p>
-      <p class="st-s">Knapp anderthalb Jahre später hat BILD zehn Haushaltsbuch-Apps getestet. <a href={u('/bild-testsieger/')}>Testsieger wurde unsere.</a></p>
+      <h2 class="st-s st-marke">Was wir daraus gemacht haben</h2>
+      <p class="st-s">Mit diesen E-Mails haben wir gearbeitet. Zum ersten Mal hatten wir echtes Feedback von vielen Nutzern und nicht nur von ein paar Leuten aus dem Coaching.</p>
+      <p class="st-s">Wir haben die App danach Stück für Stück besser gemacht. Und erst darüber so richtig verstanden, in welche Richtung sie gehen muss.</p>
+      <p class="st-s">Im April 2023 hat BILD zehn Haushaltsbuch-Apps getestet. <a href={u('/bild-testsieger/')}>Testsieger wurde unsere.</a></p>
 
       <aside class="st-s st-kurz">
         <h2>Die Geschichte in Kürze</h2>
@@ -223,7 +230,7 @@ const streifenBeitrag = [
         {
           '@type': 'Article',
           '@id': `${seite}#artikel`,
-          headline: 'stern TV: der Abend, der alles verändert hat',
+          headline: 'stern TV und die Nacht danach',
           url: seite,
           inLanguage: 'de',
           mainEntityOfPage: seite,
@@ -278,12 +285,16 @@ const streifenBeitrag = [
   /* Filmstreifen: Bilder aus dem Beitrag */
   .st-story .st-streifen { background: var(--gv-ink); border-radius: 16px; padding: 14px 14px 12px; }
   .st-streifen-in { display: grid; gap: 10px; }
-  .st-vier { grid-template-columns: repeat(4, 1fr); }
-  .st-drei { grid-template-columns: repeat(3, 1fr); }
+  .st-vier, .st-drei { grid-template-columns: 1fr 1fr; }
+  .st-drei img:first-child { grid-column: 1 / -1; }
   .st-streifen img { display: block; width: 100%; height: auto; border-radius: 8px; background: #0b1f38; }
   .st-story .st-streifen figcaption { display: flex; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; color: #fff; padding: 12px 4px 0; }
   .st-quelle { opacity: .75; }
 
+  .st-story .st-streifen { max-width: 1120px; }
+  .st-story .st-zitat { margin-top: 30px; margin-bottom: 34px; padding-left: 22px; border-left: 6px solid var(--gv-yellow); }
+  .st-story .st-zitat p { font-size: 23px; line-height: 1.45; font-weight: 600; margin: 0 0 10px; }
+  .st-zitat footer { font-size: 14px; color: var(--gv-ink); }
   .st-video { max-width: 940px; }
   .st-video-in { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 24px 56px rgba(16,32,56,.28); }
 
@@ -313,8 +324,9 @@ const streifenBeitrag = [
     .st-marke { margin-top: 64px; }
     .st-story .st-bild, .st-story .st-paar, .st-story .st-streifen, .st-story .st-video, .st-story .st-platz { margin: 28px auto 32px; }
     .st-paar { gap: 10px; }
-    .st-vier { grid-template-columns: 1fr 1fr; }
-    .st-drei { grid-template-columns: 1fr; }
+    .st-vier, .st-drei { grid-template-columns: 1fr; }
+    .st-story .st-zitat p { font-size: 20px; }
+    .st-story .st-streifen { padding: 8px 8px 10px; border-radius: 12px; }
     .st-platz { grid-template-columns: 1fr; gap: 36px; }
     .st-handy { max-width: 240px; }
   }
