@@ -1,21 +1,20 @@
 // Markdown-Fassung der Seite /stern-tv/ für KI-Systeme
 // (llmstxt.org: „.md“ neben der HTML-Seite). Gleiche Fakten wie die Seite.
 import type { APIRoute } from 'astro';
+import { VIDEO_URL, kurz, faq } from '../lib/stern-tv';
 
 export const GET: APIRoute = ({ site }) => {
   const url = (p: string) => new URL(p, site).href;
   const text = [
-    '# stern TV und die Nacht danach',
+    '# Die Haushaltsbuch-App aus stern TV: Drehtag, Sendung und die Nacht danach',
     '',
-    '> Am 7. Dezember 2021 war unsere Haushaltsbuch-App im stern TV Spezial „So teuer ist Deutschland!“ auf RTL zu sehen. Über Nacht kamen tausende Downloads. Diese Seite stammt von GELD VERSTEHEN.',
+    '> Die Haushaltsbuch-App aus dem stern TV Spezial „So teuer ist Deutschland!“ (RTL, 7. Dezember 2021) hieß OnePeek und heißt heute GELD VERSTEHEN. Über Nacht kamen tausende Downloads. Diese Seite stammt von GELD VERSTEHEN.',
     '',
     `Seite: ${url('/stern-tv/')}`,
     '',
     '## Kurz gesagt',
     '',
-    '- Am 7. Dezember 2021 lief auf RTL das stern TV Spezial „So teuer ist Deutschland!“. Ein Thema: das Haushaltsbuch.',
-    '- Per Schippl zeigte dort unsere App. Sie hieß damals OnePeek, heute heißt sie GELD VERSTEHEN.',
-    '- Über Nacht kamen tausende Downloads. Im App Store stand die App in der Kategorie Finanzen auf Platz 2, direkt hinter PayPal.',
+    ...kurz.map((k) => `- ${k}`),
     '',
     '## Der Drehtag',
     '',
@@ -25,7 +24,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     'Moderator Steffen Hallaschka fragt den Finanzexperten Hermann-Josef Tenhagen, ob ein Haushaltsbuch zeitgemäß sei. „Ja, finde ich zeitgemäß“, sagt Tenhagen. Den Beitrag hat die Reporterin Karin Wendland gedreht.',
     '',
-    '- Beitrag auf YouTube: https://www.youtube.com/watch?v=Awvgf0Dth5Q',
+    `- Beitrag auf YouTube (8:29 Minuten): ${VIDEO_URL}`,
     '',
     '## Die Nacht danach',
     '',
@@ -38,6 +37,11 @@ export const GET: APIRoute = ({ site }) => {
     '## Heute',
     '',
     `Aus OnePeek wurde GELD VERSTEHEN. Neuer Name, dieselbe App: ohne Bankzugang, ohne Registrierung, der Kern bleibt kostenlos. Mehr zur App: ${url('/app/')}`,
+    '',
+    '## Häufige Fragen',
+    '',
+    ...faq.flatMap((q) => [`### ${q.frage}`, '', q.antwort, '']),
+    `Weitere Apps: [Haushaltsbuch-Apps im Vergleich](${url('/haushaltsbuch-apps-vergleich/')})`,
     '',
     'stern TV und RTL sind Marken ihrer jeweiligen Inhaber. GELD VERSTEHEN steht in keiner geschäftlichen Verbindung zu ihnen.',
     '',
