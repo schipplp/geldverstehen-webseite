@@ -2,6 +2,7 @@
 // dazu und erscheint damit automatisch im Abschnitt „Funktionen im Detail“
 // auf /app. Reihenfolge = Reihenfolge auf der Seite.
 import { karten } from './rueckblick';
+import { bilanz, auswertungNovember } from './bilanzblatt';
 
 export interface Funktion {
   slug: string;
@@ -25,5 +26,14 @@ export const funktionen: Funktion[] = [
     fakten: 'Kommt am 1. des Folgemonats in der Auswertung, kostenlos, ohne Premium. Wenig eingetragen? Dann wird er kürzer.',
     vorschau: [karten.bilanz(), karten.voll(), karten.cover()],
     farbe: 'var(--gv-blue)',
+  },
+  {
+    slug: 'monatsbilanz',
+    name: 'Monats- und Jahresbilanz',
+    titel: 'Dein Monat auf einen Blick.',
+    text: 'Tipp auf die Summe des Monats und sieh deine Monats- und Jahresbilanz: jede Einnahme, jede Ausgabe und was am Ende übrig bleibt.',
+    fakten: 'Kostenlos, ohne Premium. Einträge mit derselben Bezeichnung stehen zusammen, jährliche Kosten zählen mit ihrem Monatsanteil. Mit Premium: Suche in der Bilanz und Export als PDF, Excel oder CSV.',
+    vorschau: [auswertungNovember, bilanz.jahr(), bilanz.monat(false)],
+    farbe: '#102741',
   },
 ];
