@@ -3,6 +3,7 @@
 // auf /app. Reihenfolge = Reihenfolge auf der Seite.
 import { karten } from './rueckblick';
 import { bilanz, auswertungNovember } from './bilanzblatt';
+import { teilen, hinzufuegen, familieStart } from './buecher';
 
 export interface Funktion {
   slug: string;
@@ -35,5 +36,14 @@ export const funktionen: Funktion[] = [
     fakten: 'Kostenlos, ohne Premium. Einträge mit derselben Bezeichnung stehen zusammen, jährliche Kosten zählen mit ihrem Monatsanteil. Mit Premium: Suche in der Bilanz und Export als PDF, Excel oder CSV.',
     vorschau: [auswertungNovember, bilanz.jahr(), bilanz.monat(false)],
     farbe: '#102741',
+  },
+  {
+    slug: 'gemeinsames-haushaltsbuch',
+    name: 'Gemeinsames Haushaltsbuch',
+    titel: 'Ein Buch. Zwei Handys.',
+    text: 'Teil dein Haushaltsbuch per QR-Code mit Partner oder Familie und führ so viele Bücher, wie du brauchst – jedes mit eigener Bilanz.',
+    fakten: 'Kostenlos, ohne Premium und ohne Registrierung, auch zwischen iPhone und Android. Einträge stehen sofort auf allen Handys, die das Buch haben. Der QR-Code gilt wenige Minuten.',
+    vorschau: [teilen, hinzufuegen, familieStart],
+    farbe: 'var(--gv-blue)',
   },
 ];

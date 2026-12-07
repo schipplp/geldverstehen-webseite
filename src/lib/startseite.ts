@@ -4,9 +4,10 @@
 // 390 Punkte Breite, über P() mit dem Telefon skaliert (siehe
 // src/lib/rueckblick.ts).
 //
-// Zahlen wie im Beispielmonat der Monatsbilanz (src/lib/bilanzblatt.ts):
-// November 2026, Einkommen 3.676 €, Fixkosten 1.480 €, Flexkosten
-// 680,30 €, übrig 1.515,70 €.
+// Standard: Zahlen wie im Beispielmonat der Monatsbilanz
+// (src/lib/bilanzblatt.ts): November 2026, Einkommen 3.676 €, Fixkosten
+// 1.480 €, Flexkosten 680,30 €, übrig 1.515,70 €. startseiteInhalt() nimmt
+// andere Zahlen, etwa für das geteilte Buch auf /app/gemeinsames-haushaltsbuch.
 import { P, T, telefon } from './rueckblick';
 
 const TEXT = '#4B5670';
@@ -26,23 +27,32 @@ const pflanze =
   '<path d="M12 10c0-3 2-5 6-5 0 3-2 5-6 5z" fill="#5DBB46"></path>' +
   '<path d="M12 11c0-2.5-1.7-4.2-5-4.2 0 2.5 1.7 4.2 5 4.2z" fill="#5DBB46"></path></svg>';
 
-const inhalt =
+export interface Monat {
+  buch: string;
+  monat: string;
+  ein: string;
+  fix: string;
+  flex: string;
+  summe: string;
+}
+
+export const startseiteInhalt = (m: Monat) =>
   // „Hol dir Premium“ oben rechts
   `<span style="position:absolute;top:${P(75)};right:${P(16)};padding:${P(6)} ${P(12)};border-radius:${P(14)};background:linear-gradient(180deg,#F3CB62,#DFA733);color:#3A2C0E;font-size:${P(12.5)};font-weight:800;white-space:nowrap">Hol dir Premium</span>` +
   // Name des Haushaltsbuchs
   `<div style="position:absolute;top:${P(167)};left:0;right:0;display:flex;justify-content:center">` +
-  `<span style="display:inline-flex;align-items:center;gap:${P(12)};height:${P(58)};padding:0 ${P(26)};border-radius:${P(29)};background:#2A85CD;font-size:${P(17)};font-weight:800;color:#FFFFFF;white-space:nowrap">${pflanze}Mein Haushaltsbuch</span></div>` +
+  `<span style="display:inline-flex;align-items:center;gap:${P(12)};height:${P(58)};padding:0 ${P(26)};border-radius:${P(29)};background:#2A85CD;font-size:${P(17)};font-weight:800;color:#FFFFFF;white-space:nowrap">${pflanze}${m.buch}</span></div>` +
   // Karte des Monats
   `<div style="position:absolute;top:${P(272)};left:${P(16)};right:${P(16)};height:${P(377)};border-radius:${P(22)};background:#FFFFFF">` +
   `<div style="position:absolute;top:${P(23)};left:${P(23)};width:${P(38)};height:${P(38)};border-radius:${P(10)};background:#F2F4F7;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:${P(16)};height:${P(16)}" fill="none" stroke="${TEXT}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></div>` +
-  `<p style="position:absolute;top:${P(28)};left:0;right:0;margin:0;text-align:center;font-size:${P(21)};line-height:${P(28)};font-weight:800;color:${TEXT}">November 2026</p>` +
+  `<p style="position:absolute;top:${P(28)};left:0;right:0;margin:0;text-align:center;font-size:${P(21)};line-height:${P(28)};font-weight:800;color:${TEXT}">${m.monat}</p>` +
   linie(78) +
-  zeile(92, 'Einkommen', '3.676,00&nbsp;€') +
-  zeile(162, 'Fixkosten', '-&nbsp;1.480,00&nbsp;€') +
-  zeile(232, 'Flexkosten', '-&nbsp;680,30&nbsp;€') +
+  zeile(92, 'Einkommen', m.ein) +
+  zeile(162, 'Fixkosten', `-&nbsp;${m.fix}`) +
+  zeile(232, 'Flexkosten', `-&nbsp;${m.flex}`) +
   linie(306) +
   `<svg viewBox="0 0 24 24" style="position:absolute;top:${P(330)};left:${P(22)};width:${P(19)};height:${P(19)}" fill="none" stroke="#8A93A6" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6M21 15v6h-6"></path></svg>` +
-  `<p style="position:absolute;top:${P(320)};right:${P(26)};margin:0;font-size:${P(30)};line-height:${P(40)};font-weight:800;color:${TEXT}">1.515,70&nbsp;€</p>` +
+  `<p style="position:absolute;top:${P(320)};right:${P(26)};margin:0;font-size:${P(30)};line-height:${P(40)};font-weight:800;color:${TEXT}">${m.summe}</p>` +
   '</div>' +
   // Leiste unten: Haushaltsbücher, Eintragen, Wechseln
   `<svg viewBox="0 0 24 24" style="position:absolute;top:${P(762)};left:${P(49)};width:${P(21)};height:${P(21)}" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"></rect></svg>` +
@@ -51,6 +61,13 @@ const inhalt =
 
 export const startseite = telefon(
   T.blue,
-  inhalt,
+  startseiteInhalt({
+    buch: 'Mein Haushaltsbuch',
+    monat: 'November 2026',
+    ein: '3.676,00&nbsp;€',
+    fix: '1.480,00&nbsp;€',
+    flex: '680,30&nbsp;€',
+    summe: '1.515,70&nbsp;€',
+  }),
   'Startseite der App im November 2026: Einkommen 3.676 €, Fixkosten 1.480 €, Flexkosten 680,30 €, übrig bleiben 1.515,70 €',
 );

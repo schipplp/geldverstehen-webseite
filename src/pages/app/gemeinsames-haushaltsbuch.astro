@@ -1,0 +1,257 @@
+---
+// Funktionsseite „Gemeinsames Haushaltsbuch“ unter
+// /app/gemeinsames-haushaltsbuch: ein Buch teilen und mehrere Bücher führen.
+// Per freigegeben am 07.12.2026. Verlinkt über src/lib/funktionen.ts (/app,
+// llms.txt), den Teaser auf /app und die Sitemap. Markdown-Fassung:
+// /app/gemeinsames-haushaltsbuch.md.
+//
+// Quellen der Texte: siehe src/lib/gemeinsam.ts. Die Telefone stehen in
+// src/lib/buecher.ts (Beispiel: geteiltes Buch „Familie“, November 2026).
+import '@fontsource/manrope/800.css';
+import '../../styles/telefon.css';
+import Base from '../../layouts/Base.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import { u } from '../../lib/url';
+import { auswahl, hinzufuegen, teilen, familieStart } from '../../lib/buecher';
+import { titel, beschreibung, schritte, zusammen, buecher, faq } from '../../lib/gemeinsam';
+import { organisation, app } from '../../lib/strukturdaten';
+
+const seite = new URL('/app/gemeinsames-haushaltsbuch/', Astro.site).href;
+const schrittPhones = [teilen, hinzufuegen, familieStart];
+---
+<Base
+  title={titel}
+  description={beschreibung}
+  active="app"
+  bild="/og/gemeinsames-haushaltsbuch.png"
+  bildAlt="Gemeinsames Haushaltsbuch in der GELD VERSTEHEN App: teilen per QR-Code"
+>
+  <link slot="head" rel="alternate" type="text/markdown" href={u('/app/gemeinsames-haushaltsbuch.md')} title="Diese Seite als Markdown" />
+  <!-- KOPF -->
+  <section class="gh-hero">
+    <div class="gv-wrap gh-hero-in">
+      <div class="gh-hero-text">
+        <nav aria-label="Brotkrumen" class="gh-crumbs">
+          <a href={u('/app')}>App</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Gemeinsames Haushaltsbuch</span>
+        </nav>
+        <p class="gh-kicker">GEMEINSAMES HAUSHALTSBUCH</p>
+        <h1 class="gh-h1">Ein Buch. <span>Zwei Handys.</span></h1>
+        <p class="gh-lead">Teil dein Haushaltsbuch per QR-Code mit Partner oder Familie. Ihr tragt beide ein und seht dieselben Zahlen – auf iPhone und Android.</p>
+        <StoreButtons />
+      </div>
+      <div class="rb-fan">
+        <div class="rb-fan-l" set:html={auswahl} />
+        <div class="rb-fan-r" set:html={familieStart} />
+        <div class="rb-fan-m" set:html={teilen} />
+      </div>
+    </div>
+  </section>
+
+  <!-- SO TEILT IHR -->
+  <section class="gh-surface">
+    <div class="gv-wrap gh-pad">
+      <div class="gv-bar"></div>
+      <p class="gh-kicker gh-kicker-b">SO TEILT IHR EIN BUCH</p>
+      <h2 class="gh-h2">In drei Schritten auf beiden Handys.</h2>
+      <div class="gh-steps">
+        {schritte.map((s, i) => (
+          <div class="gh-step">
+            <div class="gh-phone" set:html={schrittPhones[i]} />
+            <div class="gh-step-t">
+              <span class="gh-num">{i + 1}</span>
+              <span><b>{s.titel}</b><span>{s.text}</span></span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="gh-facts" style="max-width:none;">Der QR-Code gilt nur wenige Minuten. Zum Scannen braucht das zweite Handy Internet.</p>
+    </div>
+  </section>
+
+  <!-- GEMEINSAM -->
+  <section style="background:#fff;">
+    <div class="gv-wrap gh-pad gh-split gh-split-r">
+      <div class="gh-split-text">
+        <div class="gv-bar"></div>
+        <p class="gh-kicker gh-kicker-b">EIN BUCH, ZWEI HANDYS</p>
+        <h2 class="gh-h2">Ihr seht dieselben Zahlen.</h2>
+        <p class="gh-intro">Einer kauft ein, der andere tankt – beides landet im selben Buch. Am Monatsende seht ihr zusammen, was übrig bleibt.</p>
+        <ul class="gh-checks gh-checks-hell">
+          {zusammen.map((z) => <li>{z}</li>)}
+        </ul>
+      </div>
+      <div class="gh-duo">
+        <div set:html={familieStart} />
+        <div set:html={familieStart} />
+      </div>
+    </div>
+  </section>
+
+  <!-- MEHRERE BÜCHER -->
+  <section class="gh-surface">
+    <div class="gv-wrap gh-pad gh-split">
+      <div class="gh-phone" set:html={auswahl} />
+      <div class="gh-split-text">
+        <div class="gv-bar"></div>
+        <p class="gh-kicker gh-kicker-b">MEHRERE HAUSHALTSBÜCHER</p>
+        <h2 class="gh-h2">Was zusammengehört, steht zusammen.</h2>
+        <p class="gh-intro">Dein eigenes Geld, die gemeinsame Kasse, die Wohnung: Leg für jeden Teil ein eigenes Haushaltsbuch an. Nichts vermischt sich.</p>
+        <ul class="gh-checks gh-checks-hell">
+          {buecher.map((b) => <li>{b}</li>)}
+        </ul>
+        <p class="gh-zitat">„Erstelle dir weitere Haushaltsbücher. Zum Beispiel für deine Familie, deinen Sportverein oder dein Unternehmen.“<span>AUS DER APP</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRAGEN -->
+  <section id="faq" style="background:#fff;">
+    <div class="gv-wrap gh-pad gh-faq-wrap">
+      <div class="gv-bar"></div>
+      <p class="gh-kicker gh-kicker-b">HÄUFIGE FRAGEN</p>
+      <h2 class="gh-h2" style="margin-bottom:32px;">Fragen zum gemeinsamen Haushaltsbuch</h2>
+      <div class="gh-faq">
+        {faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.frage}</summary>
+            <p>{f.antwort}</p>
+          </details>
+        ))}
+      </div>
+      <p style="margin:32px 0 0; font-size:17px; line-height:1.6; color:var(--gv-ink-soft); max-width:640px;">Wie ihr als Paar eure gemeinsamen Finanzen regelt, hörst du im Podcast: <a href={u('/podcast/gemeinsame-finanzen-6-tipps-fuer-paare-und-familien')} style="color:var(--gv-blue); text-decoration:underline;">Gemeinsame Finanzen: 6 Tipps für Paare und Familien</a> und <a href={u('/podcast/gemeinsames-konto-oder-getrennte-kassen-eine-klare-antwort')} style="color:var(--gv-blue); text-decoration:underline;">Gemeinsames Konto oder getrennte Kassen?</a></p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:var(--gv-blue);">
+    <div class="gv-wrap" style="padding-top:96px; padding-bottom:96px; text-align:center;">
+      <h2 class="gh-h2" style="color:#fff; margin:0 auto 18px; max-width:none;">Fangt gemeinsam an.</h2>
+      <p style="font-size:19px; line-height:1.6; color:#FFFFFF; margin:0 auto 34px; max-width:480px;">Ladet beide die GELD VERSTEHEN App, teilt ein Buch und seht, was euch am Monatsende bleibt.</p>
+      <div style="display:flex; justify-content:center;">
+        <StoreButtons />
+      </div>
+      <p style="margin:28px 0 0;"><a href={u('/app')} style="color:#fff; text-decoration:underline; text-underline-offset:3px;">Alles über die GELD VERSTEHEN App</a></p>
+    </div>
+  </section>
+
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': `${seite}#seite`,
+          url: seite,
+          name: titel,
+          description: beschreibung,
+          inLanguage: 'de',
+          image: new URL('/og/gemeinsames-haushaltsbuch.png', Astro.site).href,
+          isPartOf: { '@id': new URL('/app/#seite', Astro.site).href },
+          about: { '@id': app['@id'] },
+          publisher: { '@id': organisation['@id'] },
+          breadcrumb: { '@id': `${seite}#brotkrumen` },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${seite}#brotkrumen`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'GELD VERSTEHEN', item: new URL('/', Astro.site).href },
+            { '@type': 'ListItem', position: 2, name: 'Die App', item: new URL('/app/', Astro.site).href },
+            { '@type': 'ListItem', position: 3, name: 'Gemeinsames Haushaltsbuch', item: seite },
+          ],
+        },
+        {
+          '@type': 'HowTo',
+          name: 'So teilst du ein Haushaltsbuch in der GELD VERSTEHEN App',
+          step: schritte.map((st, i) => ({ '@type': 'HowToStep', position: i + 1, name: st.titel, text: st.text })),
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faq.map((q) => ({
+            '@type': 'Question',
+            name: q.frage,
+            acceptedAnswer: { '@type': 'Answer', text: q.antwort },
+          })),
+        },
+        app,
+        organisation,
+      ],
+    })}
+  />
+</Base>
+
+<style>
+  .gh-hero { background: var(--gv-blue); overflow: hidden; }
+  .gh-hero-in { display: flex; flex-wrap: wrap; gap: 56px 48px; align-items: center; padding-top: 72px; padding-bottom: 88px; }
+  .gh-hero-text { flex: 1 1 380px; min-width: 0; }
+  .gh-crumbs { font-size: 14px; color: #fff; margin-bottom: 26px; display: flex; gap: 8px; }
+  .gh-crumbs a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .gh-kicker { font-family: var(--font-display); font-size: 18px; letter-spacing: .14em; color: var(--gv-yellow); margin: 0 0 14px; }
+  .gh-kicker-b { color: var(--gv-blue); margin-top: 18px; }
+  .gh-h1 { font-family: var(--font-display); font-weight: 400; line-height: .96; letter-spacing: .01em; color: #fff; margin: 0; font-size: clamp(56px, 7.4vw, 100px); }
+  .gh-h1 span { color: var(--gv-yellow); white-space: nowrap; }
+  .gh-lead { font-size: 20px; line-height: 1.6; color: #fff; max-width: 460px; margin: 26px 0 34px; }
+  .gh-h2 { font-family: var(--font-display); font-weight: 400; line-height: 1; color: var(--gv-ink); margin: 0; font-size: clamp(40px, 5.2vw, 64px); max-width: 720px; }
+  .gh-pad { padding-top: 104px; padding-bottom: 112px; }
+  .gh-intro { font-size: 19px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 520px; margin: 22px 0 0; }
+  .gh-surface { background: var(--gv-surface); border-bottom: 1px solid var(--gv-border); }
+
+  .gh-split { display: flex; flex-wrap: wrap-reverse; gap: 56px 80px; align-items: center; }
+  .gh-split-r { flex-wrap: wrap; }
+  .gh-phone { flex: 0 1 320px; min-width: 220px; margin: 0 auto; }
+  .gh-phone :global(.rb-phone) { box-shadow: 0 30px 60px rgba(16,39,65,.25); }
+  .gh-split-text { flex: 1 1 420px; min-width: 0; }
+
+  .gh-list { list-style: none; padding: 0; margin: 36px 0 0; display: flex; flex-direction: column; gap: 26px; max-width: 500px; }
+  .gh-list li { display: flex; gap: 20px; align-items: flex-start; }
+  .gh-num { flex: none; width: 34px; font-family: var(--font-display); font-size: 56px; line-height: .8; color: var(--gv-yellow); }
+  .gh-list b { display: block; font-size: 19px; color: var(--gv-ink); }
+  .gh-list b + span { display: block; margin-top: 4px; font-size: 17px; line-height: 1.55; color: var(--gv-ink-soft); }
+  .gh-note { margin: 32px 0 0; font-size: 14px; color: #5F6878; }
+  .gh-facts { margin: 36px 0 0; padding-top: 24px; border-top: 1px solid var(--gv-border); font-size: 15px; line-height: 1.7; color: var(--gv-ink-soft); max-width: 500px; }
+
+  .gh-premium { background: #0C2138; }
+  .gh-premium .gh-phone :global(.rb-phone) { box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+  .gh-pill { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(232,199,122,.45); border-radius: 999px; padding: 7px 16px; font-family: var(--font-display); font-size: 16px; letter-spacing: .14em; color: #E7C46E; }
+  .gh-pill span { width: 6px; height: 6px; border-radius: 50%; background: #E7C46E; }
+  .gh-checks { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-direction: column; gap: 16px; max-width: 500px; }
+  .gh-checks li { position: relative; padding-left: 34px; font-size: 17px; line-height: 1.55; color: #fff; }
+  .gh-checks-hell li { color: var(--gv-ink); }
+  .gh-checks-hell li::before { border-color: var(--gv-blue) !important; background: var(--gv-blue); color: #fff !important; }
+  .gh-checks li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(232,199,122,.6); color: #E7C46E; font-size: 13px; line-height: 22px; text-align: center; }
+  .gh-export { margin: 36px 0 0; padding-top: 24px; border-top: 1px solid rgba(232,199,122,.28); font-size: 16px; line-height: 1.6; color: #F2DFA8; max-width: 500px; }
+
+  .gh-faq-wrap { max-width: 880px; }
+  .gh-faq details { border-bottom: 1px solid var(--gv-border); }
+  .gh-faq summary {
+    cursor: pointer; font-family: var(--font-display); font-weight: 400; font-size: 21px; letter-spacing: .01em; line-height: 1.15;
+    color: var(--gv-ink); padding: 22px 0; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .gh-faq summary::-webkit-details-marker { display: none; }
+  .gh-faq summary::after { content: "+"; flex: none; font-size: 26px; color: var(--gv-blue); transition: transform .15s ease; }
+  .gh-faq details[open] summary::after { transform: rotate(45deg); }
+  .gh-faq p { margin: 0 0 26px; font-size: 16px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 720px; }
+
+  .gh-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 56px; }
+  .gh-step .gh-phone { max-width: 260px; }
+  .gh-step-t { display: flex; gap: 16px; align-items: flex-start; margin-top: 32px; }
+  .gh-step-t b { display: block; font-size: 19px; color: var(--gv-ink); }
+  .gh-step-t b + span { display: block; margin-top: 4px; font-size: 16px; line-height: 1.55; color: var(--gv-ink-soft); }
+  .gh-duo { flex: 0 1 460px; min-width: 260px; margin: 0 auto; position: relative; aspect-ratio: 460 / 520; }
+  .gh-duo > div { position: absolute; width: 52%; }
+  .gh-duo > div:first-child { left: 0; top: 6%; transform: rotate(-5deg); }
+  .gh-duo > div:last-child { right: 0; top: 0; transform: rotate(4deg); }
+  .gh-duo :global(.rb-phone) { box-shadow: 0 30px 60px rgba(16,39,65,.25); }
+  .gh-zitat { margin: 32px 0 0; padding: 22px 26px; border-radius: 14px; background: #fff; border: 1px solid var(--gv-border); font-size: 17px; line-height: 1.55; color: var(--gv-ink); max-width: 500px; }
+  .gh-zitat span { display: block; margin-top: 8px; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--gv-ink-soft); }
+  @media (max-width: 900px) { .gh-steps { grid-template-columns: 1fr; gap: 64px; } }
+
+  @media (max-width: 600px) {
+    .gh-hero-in { padding-top: 40px; padding-bottom: 64px; }
+    .gh-pad { padding-top: 72px; padding-bottom: 80px; }
+  }
+</style>
