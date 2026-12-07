@@ -11,7 +11,6 @@ import MonatsRechner from '../../components/MonatsRechner.astro';
 import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../../lib/ratgeber';
 import { u } from '../../lib/url';
 
-const LESEZEIT = 4;
 
 const kapitel = [
   { id: 'was-sind-fixkosten', titel: 'Was sind Fixkosten?' },
@@ -44,11 +43,12 @@ const faq = [
 ---
 <RatgeberArtikel
   seite={FIXKOSTEN}
-  lesezeit={LESEZEIT}
+  themen={['fixkosten','monatsbilanz']}
+  stichworte={['Fixkosten berechnen','Fixkosten Liste','Fixkosten pro Monat','jährliche Kosten auf den Monat umrechnen','Verträge prüfen','Haushaltsbuch']}
   kapitel={kapitel}
   faq={faq}
-  bild="/og/fixkosten.png"
-  bildAlt="Fixkosten berechnen: alle Verträge auf den Monat umrechnen"
+  bild="/og/ratgeber/fixkosten.png"
+  bildAlt="Fixkosten berechnen: Miete, Haftpflicht und KFZ-Steuer auf den Monat umgerechnet, zusammen 520 € im Monat"
   datePublished="2026-12-07"
   dateModified="2026-12-07"
   buchKapitel="Kapitel 5 „Wir machen Inventur!“"

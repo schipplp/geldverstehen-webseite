@@ -11,7 +11,6 @@ import MonatGrafik from '../../components/MonatGrafik.astro';
 import { FLEXKOSTEN, FIXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../../lib/ratgeber';
 import { u } from '../../lib/url';
 
-const LESEZEIT = 7;
 
 const kapitel = [
   { id: 'was-sind-flexkosten', titel: 'Was sind Flexkosten?' },
@@ -47,11 +46,12 @@ const faq = [
 ---
 <RatgeberArtikel
   seite={FLEXKOSTEN}
-  lesezeit={LESEZEIT}
+  themen={['flexkosten','strategisches-budget']}
+  stichworte={['Flexkosten','variable Kosten','Alltagsausgaben erfassen','Ausgaben aufschreiben','Haushaltsbuch Kategorien','Budget für Lebensmittel','Haushaltsbuch']}
   kapitel={kapitel}
   faq={faq}
-  bild="/og/flexkosten.png"
-  bildAlt="Flexkosten erfassen: Alltagsausgaben im Griff, ohne Strichliste"
+  bild="/og/ratgeber/flexkosten.png"
+  bildAlt="Flexkosten erfassen: statt zu feiner Kategorien wie Lebensmittel, Getränke und Drogerie eine grobe Kategorie"
   datePublished="2026-12-07"
   dateModified="2026-12-07"
   buchKapitel="Kapitel 5 „Wir machen Inventur!“"

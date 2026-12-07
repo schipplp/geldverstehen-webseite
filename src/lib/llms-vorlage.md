@@ -4,6 +4,8 @@
 
 Claim: „Deine Finanzen im Griff. Für immer!" Kontakt: mail@geldverstehen.de
 
+Alle Markdown-Fassungen in einer Datei: https://geldverstehen.de/llms-full.txt
+
 ## Über GELD VERSTEHEN und Per Schippl
 
 - Per Schippl ist Finanzcoach aus Oldenburg und widmet sich seit 2016 einem einzigen Thema: Struktur und Ordnung in den privaten Finanzen — verständlich, ehrlich und ohne Fachchinesisch.
@@ -20,7 +22,7 @@ Haushaltsbuch führen · Kontrolle über die eigenen Finanzen · Struktur und Or
 ## Seiten
 
 - [Startseite](https://geldverstehen.de/): GELD VERSTEHEN von Per Schippl: von Chaos in den Finanzen zu Klarheit, Struktur und einem entspannten Umgang mit deinem Geld — Podcast, App und Buch.
-- [Haushaltsbuch führen: Anleitung, die wirklich funktioniert](https://geldverstehen.de/haushaltsbuch-fuehren/): Haushaltsbuch führen ohne Frust: Warum die meisten scheitern, welche 4 Fehler du vermeiden musst und wie du in 3 Schritten echte Klarheit gewinnst.
+- [Haushaltsbuch führen: Anleitung, die wirklich funktioniert](https://geldverstehen.de/haushaltsbuch-fuehren.md): Haushaltsbuch führen ohne Frust: Warum die meisten scheitern, welche 4 Fehler du vermeiden musst und wie du in 3 Schritten echte Klarheit gewinnst. Ratgeber von Per Schippl; die Begriffe Flexkosten, Monatsbilanz und Happy-Balance-Analyse stammen von ihm. Seite: https://geldverstehen.de/haushaltsbuch-fuehren/
 - [Die GELD VERSTEHEN App — das Haushaltsbuch, das du wirklich führst](https://geldverstehen.de/app.md): Kostenlose Haushaltsbuch-App für iPhone und Android, ohne Kontoanbindung und ohne Registrierung: Ausgaben in zwei Sekunden eintragen und sehen, was übrig bleibt. BILD-Testsieger, früher OnePeek. Seite: https://geldverstehen.de/app/
 - [Kostenloser Crashkurs — Vom Geld-Chaos zur Klarheit](https://geldverstehen.de/crashkurs/): Der kostenlose GELD VERSTEHEN Crashkurs per E-Mail: die wichtigsten Schritte zu mehr Überblick, Tag für Tag verständlich erklärt. Ein paar Minuten täglich genügen.
 - [Das Buch — Struktur und Ordnung in deinen Finanzen](https://geldverstehen.de/buch/): Das Buch von Per Schippl: kein Ratgeber voller Verbote, sondern ein System, das sich in deinen Alltag integriert. Als Taschenbuch und Kindle-Ausgabe bei Amazon.

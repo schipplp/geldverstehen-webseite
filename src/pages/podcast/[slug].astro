@@ -8,6 +8,7 @@ import { u } from '../../lib/url';
 import { img } from '../../lib/images';
 import { organisation, person } from '../../lib/strukturdaten';
 import { SPOTIFY, APPLE, alleFolgen, kurzbeschreibung, passendeFolgen, type Folge } from '../../lib/podcast';
+import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../../lib/ratgeber';
 
 export async function getStaticPaths() {
   const folgen = await alleFolgen();
@@ -35,6 +36,23 @@ const lesezeit = woerter ? Math.max(1, Math.round(woerter / 200)) : 0;
 const themen = t?.themen ?? [];
 const zumHaushaltsbuch = themen.includes('haushaltsbuch') || /haushalts?buch|\bapp\b/i.test(folge.title);
 const fuerPaare = themen.includes('paare') || /paare|beziehung|partner/i.test(folge.title);
+
+// Geht es in der Folge spürbar um eins der Ratgeber-Themen, verlinkt sie die
+// passende Unterseite (höchstens zwei, die häufigsten zuerst). Gezählt wird
+// in Titel und Transkript; „Rücklage“ fällt oft nebenbei, daher ab drei.
+const ratgeberThemen = [
+  { seite: HAPPY_BALANCE, muster: /happy.?balance|geldfresser|happymacher|wackelkandidat|stammspieler/gi, ab: 2 },
+  { seite: MONATSBILANZ, muster: /monatsbilanz|rücklage|unregelmäßig/gi, ab: 3 },
+  { seite: FIXKOSTEN, muster: /fixkosten/gi, ab: 2 },
+  { seite: FLEXKOSTEN, muster: /flexkosten/gi, ab: 2 },
+];
+const suchtext = `${folge.title} ${t?.text ?? ''}`;
+const zumRatgeber = ratgeberThemen
+  .map((r) => ({ ...r, treffer: suchtext.match(r.muster)?.length ?? 0 }))
+  .filter((r) => r.treffer >= r.ab)
+  .sort((a, b) => b.treffer - a.treffer)
+  .slice(0, 2)
+  .map((r) => r.seite);
 
 // URLs in der Folgenbeschreibung klickbar machen (Text vorher escapen).
 function escape(s: string) {
@@ -134,10 +152,11 @@ const ld = {
           </div>
         )}
 
-        {(zumHaushaltsbuch || fuerPaare) && (
+        {(zumHaushaltsbuch || fuerPaare || zumRatgeber.length > 0) && (
           <aside class="gv-weiter" aria-label="Weiterlesen">
             <p class="gv-weiter-kopf">PASSEND ZUR FOLGE</p>
             <ul>
+              {zumRatgeber.map((r) => <li><a href={u(r.pfad)}>{r.h1}</a></li>)}
               {zumHaushaltsbuch && <li><a href={u('/haushaltsbuch-fuehren')}>Haushaltsbuch führen: die Anleitung</a></li>}
               {fuerPaare
                 ? <li><a href={`${u('/app')}#paare`}>Die kostenlose Haushaltsbuch-App – auch gemeinsam mit Partner oder Familie</a></li>

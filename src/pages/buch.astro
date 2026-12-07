@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { u } from '../lib/url';
 import { img } from '../lib/images';
 import { organisation, person } from '../lib/strukturdaten';
+import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../lib/ratgeber';
 
 // Amazon-Links zur veröffentlichten Ausgabe (saubere Kurzform amazon.de/dp/<ASIN>).
 const amazonTaschenbuch = 'https://www.amazon.de/dp/B0HFXP5X8B'; // Taschenbuch
@@ -64,6 +65,14 @@ const voices = [
   { name: 'Cielo', text: `Gestern angefangen zu lesen und jetzt sitze ich gerade wieder mit dem Buch in der Hand und hatte das dringende Bedürfnis mich bei dir zu bedanken! Mir und meinem Freund (ich habe gestern Abend – statt TV zu sehen – Zeile für Zeile laut vorgelesen) haben deine Worte die Augen geöffnet und uns sehr deutlich gemacht, wo unser Knackpunkt ist. Vielen Dank für den richtigen Schubs in die richtige Richtung!` },
   { name: 'Julia', text: `Mir geht es in Summe gut mit meinen Finanzen, habe mir über den Sommer einiges gegönnt, aber bin auch mit dem Bilden von Rücklagen vorangekommen. Ich habe das Gefühl, es pendelt sich langsam ein.` },
   { name: 'Fatih', text: `Das Geld hat seinen „Fluss" bekommen.` },
+];
+
+// Ratgeber-Seiten, die auf Kapiteln des Buchs beruhen (siehe RatgeberArtikel buchKapitel)
+const reinlesen = [
+  { seite: FIXKOSTEN, kapitel: 'Kapitel 5' },
+  { seite: FLEXKOSTEN, kapitel: 'Kapitel 5' },
+  { seite: MONATSBILANZ, kapitel: 'Kapitel 5 und 6' },
+  { seite: HAPPY_BALANCE, kapitel: 'Kapitel 7' },
 ];
 ---
 <Base
@@ -172,6 +181,13 @@ const voices = [
         </ul>
         <p style="font-size:17px; line-height:1.7; color:var(--gv-ink-soft); margin:24px 0 14px;">Das System funktioniert für kleine Budgets genauso wie für große, für Singles genauso wie für Familien.</p>
         <p style="font-size:19px; line-height:1.6; color:var(--gv-ink); font-weight:700; margin:0;">Es ist so einfach, dass du dich fragen wirst, warum dir das nie jemand früher gezeigt hat.</p>
+        <aside class="bk-lesen" aria-label="Zum Reinlesen">
+          <p class="bk-lesen-kopf">ZUM REINLESEN</p>
+          <p style="font-size:17px; line-height:1.6; color:var(--gv-ink-soft); margin:0 0 10px;">Aus den Kapiteln 5 bis 7 sind Ratgeber-Seiten entstanden, die du kostenlos lesen kannst:</p>
+          <ul>
+            {reinlesen.map((r) => <li><a href={u(r.seite.pfad)}>{r.seite.name}</a> <span>· {r.kapitel}</span></li>)}
+          </ul>
+        </aside>
       </div>
     </div>
   </section>
@@ -316,4 +332,9 @@ const voices = [
     .bk-2 { grid-template-columns: 1fr !important; }
     .gv-split img { order: -1; }
   }
+  .bk-lesen { margin: 36px 0 0; padding: 22px 26px; border: 1px solid var(--gv-border); border-radius: 14px; }
+  .bk-lesen-kopf { font-family: var(--font-display); font-size: 17px; letter-spacing: .12em; color: var(--gv-blue); margin: 0 0 8px; }
+  .bk-lesen ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 17px; line-height: 1.6; }
+  .bk-lesen a { color: var(--gv-blue); text-decoration: underline; font-weight: 700; }
+  .bk-lesen span { color: var(--gv-muted); }
 </style>

@@ -13,7 +13,6 @@ import AchterbahnGrafik from '../../components/AchterbahnGrafik.astro';
 import { HAPPY_BALANCE, MONATSBILANZ } from '../../lib/ratgeber';
 import { u } from '../../lib/url';
 
-const LESEZEIT = 8;
 
 const kapitel = [
   { id: 'und-jetzt', titel: 'Die Zahlen liegen auf dem Tisch – und jetzt?' },
@@ -68,11 +67,12 @@ const howTo = {
 ---
 <RatgeberArtikel
   seite={HAPPY_BALANCE}
-  lesezeit={LESEZEIT}
+  themen={['happy-balance-analyse','stammspieler','happymacher','wackelkandidat','geldfresser']}
+  stichworte={['Happy-Balance-Analyse','Ausgaben analysieren','Ausgaben reduzieren ohne Verzicht','Haushaltsbuch auswerten','Geld sparen ohne Verzicht','Haushaltsbuch']}
   kapitel={kapitel}
   faq={faq}
-  bild="/og/happy-balance-analyse.png"
-  bildAlt="Die Happy-Balance-Analyse: Stammspieler, Happymacher, Wackelkandidat, Geldfresser"
+  bild="/og/ratgeber/happy-balance-analyse.png"
+  bildAlt="Die Happy-Balance-Analyse: Ausgaben in vier Gruppen – Stammspieler, Happymacher, Wackelkandidat, Geldfresser"
   datePublished="2026-12-07"
   dateModified="2026-12-07"
   buchKapitel="Kapitel 7 „Die Happy-Balance-Analyse“"
