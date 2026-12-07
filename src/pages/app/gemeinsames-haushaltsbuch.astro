@@ -30,8 +30,8 @@ const schrittPhones = [teilen, hinzufuegen, familieStart];
   title={titel}
   description={beschreibung}
   active="app"
-  bild="/og/gemeinsames-haushaltsbuch.png"
-  bildAlt="Gemeinsames Haushaltsbuch in der GELD VERSTEHEN App: teilen per QR-Code"
+  bild="/og/gemeinsames-haushaltsbuch-2.png"
+  bildAlt="Ein Buch. Zwei Handys. Paar in der Küche, davor die GELD VERSTEHEN App mit dem QR-Code zum Teilen"
 >
   <link slot="head" rel="alternate" type="text/markdown" href={u('/app/gemeinsames-haushaltsbuch.md')} title="Diese Seite als Markdown" />
   <!-- KOPF -->
@@ -212,7 +212,7 @@ const schrittPhones = [teilen, hinzufuegen, familieStart];
           name: titel,
           description: beschreibung,
           inLanguage: 'de',
-          image: new URL('/og/gemeinsames-haushaltsbuch.png', Astro.site).href,
+          image: new URL('/og/gemeinsames-haushaltsbuch-2.png', Astro.site).href,
           isPartOf: { '@id': new URL('/app/#seite', Astro.site).href },
           about: { '@id': app['@id'] },
           publisher: { '@id': organisation['@id'] },
