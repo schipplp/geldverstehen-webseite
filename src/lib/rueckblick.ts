@@ -197,6 +197,9 @@ const karten = {
 
 export { karten };
 
+// Bausteine auch für andere Funktionsseiten (src/lib/bilanzblatt.ts).
+export { P, T, telefon };
+
 // Storyboard: der ganze Rückblick des Beispielmonats in seiner Reihenfolge.
 export const storyboard = [
   { titel: 'Cover', text: 'Dein Monat ist erfasst.', html: karten.cover() },
@@ -211,7 +214,7 @@ export const storyboard = [
 
 // Auswertung eines abgeschlossenen Monats, nach dem Design-Board (Issue
 // #848, Screen 1a) und den Texten der App (de.json, „Evaluation“).
-function kachel(icon: string, titel: string, unter: string, premium = false): string {
+export function kachel(icon: string, titel: string, unter: string, premium = false): string {
   const b = premium
     ? `<span style="margin-left:${P(8)};padding:${P(3)} ${P(8)};border-radius:${P(6)};background:linear-gradient(180deg,#F3CB62,#DFA733);color:#3A2C0E;font-size:${P(11)};font-weight:800;letter-spacing:.08em;vertical-align:middle">PREMIUM</span>`
     : '';
@@ -221,12 +224,12 @@ function kachel(icon: string, titel: string, unter: string, premium = false): st
 <svg viewBox="0 0 24 24" style="flex:none;width:${P(18)};height:${P(18)}" fill="none" stroke="#C3DDF4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
 </div>`;
 }
-const pdf = `<svg viewBox="0 0 24 24" style="width:${P(24)};height:${P(24)}" fill="none" stroke="#DCE9F5" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path><path d="M14 3v4h4"></path><rect x="3" y="11" width="11" height="6" rx="1.2" fill="#DCE9F5" stroke="none"></rect></svg>`;
-const rueckIcon = `<span style="display:flex;gap:${P(2)};margin-bottom:${P(4)}"><span style="width:${P(6)};height:${P(2.5)};border-radius:${P(2)};background:#C3DDF4"></span><span style="width:${P(6)};height:${P(2.5)};border-radius:${P(2)};background:#C3DDF4"></span><span style="width:${P(6)};height:${P(2.5)};border-radius:${P(2)};background:rgba(195,221,244,0.4)"></span></span><span style="width:0;height:0;border-left:${P(12)} solid #C3DDF4;border-top:${P(7)} solid transparent;border-bottom:${P(7)} solid transparent;margin-left:${P(3)}"></span>`;
+export const pdf = `<svg viewBox="0 0 24 24" style="width:${P(24)};height:${P(24)}" fill="none" stroke="#DCE9F5" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path><path d="M14 3v4h4"></path><rect x="3" y="11" width="11" height="6" rx="1.2" fill="#DCE9F5" stroke="none"></rect></svg>`;
+export const rueckIcon = `<span style="display:flex;gap:${P(2)};margin-bottom:${P(4)}"><span style="width:${P(6)};height:${P(2.5)};border-radius:${P(2)};background:#C3DDF4"></span><span style="width:${P(6)};height:${P(2.5)};border-radius:${P(2)};background:#C3DDF4"></span><span style="width:${P(6)};height:${P(2.5)};border-radius:${P(2)};background:rgba(195,221,244,0.4)"></span></span><span style="width:0;height:0;border-left:${P(12)} solid #C3DDF4;border-top:${P(7)} solid transparent;border-bottom:${P(7)} solid transparent;margin-left:${P(3)}"></span>`;
 const monIcon = `<span style="font-size:${P(16)}">10</span><span style="font-size:${P(10)};margin-top:${P(2)}">/26</span>`;
-const abschnitt = (txt: string, oben: number) =>
+export const abschnitt = (txt: string, oben: number) =>
   `<p style="position:absolute;top:${P(oben)};left:${P(20)};margin:0;font-size:${P(13)};font-weight:800;letter-spacing:.1em;color:#C3DDF4">${txt}</p>`;
-const liste = (oben: number, inhalt: string) =>
+export const liste = (oben: number, inhalt: string) =>
   `<div style="position:absolute;top:${P(oben)};left:${P(20)};right:${P(20)};display:flex;flex-direction:column;gap:${P(10)}">${inhalt}</div>`;
 
 export const auswertung = telefon(
