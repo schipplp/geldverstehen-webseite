@@ -57,3 +57,39 @@ export const person = {
   award: PODCAST_AWARD,
   sameAs: ['https://www.amazon.de/stores/Per-Schippl/author/B0HB7CD56L'],
 };
+
+// Die App als schema.org-Objekt. Steht auf /app/ und auf jeder Funktionsseite
+// unter /app/<funktion>, die per `@id` darauf zeigt. Name und Preismodell laut
+// Per: grundsätzlich kostenlos, Premium als optionales Upgrade. Bewertungen
+// bewusst nicht ausgezeichnet — die müssten aus den Stores stammen.
+export const app = {
+  '@type': 'MobileApplication',
+  '@id': `${SITE}/app/#app`,
+  name: 'Haushaltsbuch: Geld verstehen',
+  alternateName: ['GELD VERSTEHEN App', 'OnePeek'],
+  description:
+    'Haushaltsbuch-App ohne Kontoanbindung und ohne Registrierung: Einnahmen und Ausgaben selbst eintragen und sehen, was am Monatsende übrig bleibt.',
+  url: `${SITE}/app/`,
+  image: `${SITE}/og/app.png`,
+  operatingSystem: 'iOS, Android',
+  applicationCategory: 'FinanceApplication',
+  applicationSubCategory: 'Haushaltsbuch',
+  inLanguage: 'de',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  featureList: [
+    'Einkommen, Fixkosten und Flexkosten eintragen, ohne Kontoanbindung',
+    'Echte Monatsbilanz: jährliche und vierteljährliche Kosten werden auf den Monat umgerechnet',
+    'Mehrere Haushaltsbücher, z. B. „Persönlich“, „Familie“ und „Haushalt“',
+    'Haushaltsbuch per QR-Code mit Partner oder Familie teilen',
+    'Monatsrückblick: am 1. jedes Monats der Vormonat in ein paar Karten',
+    'Premium: Zukunft planen, PDF-Download, werbefrei, Belege, Notizen, App-Sperre',
+  ],
+  publisher: { '@id': `${SITE}/#organisation` },
+  author: { '@id': `${SITE}/ueber/#person` },
+  award: 'BILD-Testsieger: beste Haushaltsbuch-App (04/2023)',
+  sameAs: [
+    'https://apps.apple.com/de/app/id1571656912',
+    'https://play.google.com/store/apps/details?id=app.onepeek',
+  ],
+};
