@@ -1,0 +1,400 @@
+---
+// Funktionsseite „Monatsrückblick“ — erste Seite einer Reihe von
+// Funktionsseiten unter /app/<funktion>.
+//
+// Quellen der Texte (nichts frei erfunden):
+// - Store-Text zur Einführung (swoo-digital/onepeek, fastlane/release-notes/issue-848.json)
+//   und zum Öffnen aus Mitteilungen (issue-909.json)
+// - Texte der Karten und der Kachel aus der App (src/Localization/de.json, „Review“)
+// - Verhalten aus der Spezifikation im Issue swoo-digital/onepeek#848
+//
+// TODO(Per): Vor dem Livegang Texte freigeben und die Beispielwerte im
+// Telefon (Oktober, 1.360 €, 37 Cent) bestätigen oder durch echte Screens
+// aus der App ersetzen. Danach LIVE = true setzen und die Seite in
+// sitemap.xml.ts, llms.txt.ts und auf /app verlinken.
+import Base from '../../layouts/Base.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import { u } from '../../lib/url';
+
+const LIVE = false;
+
+// Beispielmonat im Telefon. Farben je Karte wie in der App
+// (src/Screens/Review/theme.ts): Cover und letzte Seite Navy, dazwischen
+// wechselnde Farben.
+const karten = [
+  { id: 'cover', bg: '#102741', fg: '#FFFFFF', sub: '#8DC1EC' },
+  { id: 'bilanz', bg: '#1E73BE', fg: '#FFFFFF', sub: '#C3DDF4' },
+  { id: 'bleibt', bg: '#2F8566', fg: '#FFFFFF', sub: '#BFE3D4' },
+  { id: 'plus', bg: '#F4F2ED', fg: '#102741', sub: '#7B8494' },
+  { id: 'last', bg: '#102741', fg: '#FFFFFF', sub: '#8DC1EC' },
+];
+
+const inhalte = [
+  {
+    farbe: '#1E73BE',
+    titel: 'Der Überblick',
+    text: 'Was du ausgegeben hast, fix und flex. Was übrig geblieben ist oder gefehlt hat. Und wie viel von jedem Euro dir bleibt.',
+    zitat: '… von jedem Euro bleiben dir.',
+  },
+  {
+    farbe: '#2F8566',
+    titel: 'Deine Erfolge',
+    text: 'Ein gut erfasster Monat, dein erster ganzer Monat, Monate in Folge, ein runder Eintrag — oder endlich wieder im Plus.',
+    zitat: 'Wieder im Plus.',
+  },
+  {
+    farbe: '#4B3B8F',
+    titel: 'Was sich verändert hat',
+    text: 'Fixkosten, die teurer, günstiger, neu oder weggefallen sind. Ausgaben, die es zum ersten Mal gab. Und was diesmal nicht dabei war.',
+    zitat: '… gab es diesen Monat zum ersten Mal.',
+    hinweis: 'Diese Karten kommen, wenn du auch den Monat davor eingetragen hast.',
+  },
+  {
+    farbe: '#0F5E6E',
+    titel: 'Was auffällt',
+    text: 'Dein teuerster Tag, dein teuerster Wochentag, deine häufigste Ausgabe — und wohin nach den Fixkosten das meiste Geld ging.',
+    zitat: 'Nach den Fixkosten ging hier das meiste Geld hin.',
+  },
+];
+
+const faq = [
+  {
+    frage: 'Wann kommt mein Rückblick?',
+    antwort:
+      'Am 1. des nächsten Monats. Solange ein Monat noch läuft, zeigt dir die Kachel in der Auswertung, ab wann sein Rückblick da ist.',
+  },
+  {
+    frage: 'Kostet der Monatsrückblick etwas?',
+    antwort: 'Nein. Der Rückblick gehört zur kostenlosen GELD VERSTEHEN App, ganz ohne Premium.',
+  },
+  {
+    frage: 'Was, wenn ich nur wenig eingetragen habe?',
+    antwort:
+      'Dann wird er kürzer. Bei weniger als 10 Einträgen zeigt er das Wichtigste: was du ausgegeben hast, deine Bilanz und was übrig bleibt.',
+  },
+  {
+    frage: 'Gibt es auch für einen leeren Monat einen Rückblick?',
+    antwort: 'Nein. Für einen Monat ohne Einträge zeigt die Auswertung keine Rückblick-Kachel.',
+  },
+];
+---
+<Base
+  title="Monatsrückblick — dein Monat in ein paar Seiten"
+  description="Der Monatsrückblick der GELD VERSTEHEN App: Nach jedem Monat zeigt dir die Auswertung in ein paar Karten, was übrig blieb, was neu war und was sich verändert hat. Kostenlos."
+  active="app"
+  noindex={!LIVE}
+>
+  {!LIVE && (
+    <div style="background:var(--gv-yellow); color:var(--gv-ink); font-size:14px; padding:10px 0;">
+      <div class="gv-wrap"><strong>PROTOTYP</strong> — nicht veröffentlicht. Texte und Beispielwerte warten auf Freigabe.</div>
+    </div>
+  )}
+
+  <!-- KOPF -->
+  <div style="background:var(--gv-blue);">
+    <div class="gv-wrap mr-hero">
+      <div>
+        <nav aria-label="Brotkrumen" class="mr-crumbs">
+          <a href={u('/app')}>App</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Monatsrückblick</span>
+        </nav>
+        <div class="mr-eyebrow">NEU IN DER GELD VERSTEHEN APP</div>
+        <h1 class="mr-h1">Dein Monat in <span>ein paar Seiten.</span></h1>
+        <p class="mr-lead">Nach jedem Monat zeigt dir die Auswertung in ein paar Karten, was übrig blieb, was neu war und was sich verändert hat.</p>
+        <StoreButtons />
+      </div>
+
+      <!-- Telefon mit Beispielmonat, gespielt wie in der App -->
+      <figure class="mr-demo">
+        <div class="mr-phone" id="mr-phone" style={`--bg:${karten[0].bg}`}>
+          <div class="mr-bars" aria-hidden="true">
+            {karten.map(() => <span><i></i></span>)}
+          </div>
+
+          <div class="mr-cards" aria-live="polite">
+            <!-- Cover -->
+            <section class="mr-card is-on" data-bg={karten[0].bg} data-fg={karten[0].fg} style={`--fg:${karten[0].fg}; --sub:${karten[0].sub};`}>
+              <p class="mr-kicker">Dein</p>
+              <p class="mr-big mr-huge">Oktober</p>
+              <p class="mr-sent">ist erfasst.</p>
+              <p class="mr-hint">Antippen zum Weiterlesen</p>
+            </section>
+
+            <!-- Bilanz -->
+            <section class="mr-card" data-bg={karten[1].bg} data-fg={karten[1].fg} style={`--fg:${karten[1].fg}; --sub:${karten[1].sub};`}>
+              <p class="mr-big">+ 1.360 €</p>
+              <p class="mr-sent">sind im Oktober übrig geblieben.</p>
+            </section>
+
+            <!-- Was bleibt -->
+            <section class="mr-card" data-bg={karten[2].bg} data-fg={karten[2].fg} style={`--fg:${karten[2].fg}; --sub:${karten[2].sub};`}>
+              <div class="mr-coin" aria-hidden="true">
+                {Array.from({ length: 100 }, (_, i) => <i class={i < 37 ? 'on' : ''}></i>)}
+              </div>
+              <p class="mr-big">37 Cent</p>
+              <p class="mr-sent">von jedem Euro bleiben dir.</p>
+            </section>
+
+            <!-- Wieder im Plus -->
+            <section class="mr-card" data-bg={karten[3].bg} data-fg={karten[3].fg} style={`--fg:${karten[3].fg}; --sub:${karten[3].sub};`}>
+              <div class="mr-plus" aria-hidden="true">
+                <div><span class="rein" style="height:62%"></span><span class="raus" style="height:78%"></span><em>Sep</em></div>
+                <div><span class="rein" style="height:80%"></span><span class="raus" style="height:56%"></span><em>Okt</em></div>
+              </div>
+              <p class="mr-legend" aria-hidden="true"><b class="rein"></b>Rein <b class="raus"></b>Raus</p>
+              <p class="mr-big">Wieder im Plus.</p>
+              <p class="mr-sent">Im September ging mehr raus als rein, im Oktober wieder mehr rein als raus.</p>
+            </section>
+
+            <!-- Letzte Seite -->
+            <section class="mr-card" data-bg={karten[4].bg} data-fg={karten[4].fg} style={`--fg:${karten[4].fg}; --sub:${karten[4].sub};`}>
+              <p class="mr-big">Das war dein Oktober.</p>
+              <p class="mr-sent">Der nächste Rückblick kommt am 1. November.</p>
+            </section>
+          </div>
+
+          <button type="button" class="mr-tap mr-tap-l" data-dir="-1" aria-label="Vorige Karte"></button>
+          <button type="button" class="mr-tap mr-tap-r" data-dir="1" aria-label="Nächste Karte"></button>
+        </div>
+        <figcaption class="mr-cap">Ein Beispielmonat. Tipp rechts für weiter, links für zurück.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- SO KOMMST DU HIN -->
+  <section style="background:#fff;">
+    <div class="gv-wrap" style="padding-top:96px; padding-bottom:104px;">
+      <div class="gv-bar"></div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">SO KOMMST DU HIN</p>
+      <h2 class="gv-h2 mr-h2">Einen Monat eintragen. Am 1. ist er da.</h2>
+
+      <ol class="mr-steps">
+        <li>
+          <div class="mr-num">1</div>
+          <h3>Deinen Monat eintragen</h3>
+          <p>Einkommen, Fixkosten und Flexkosten — wie immer. Mehr braucht der Rückblick nicht.</p>
+        </li>
+        <li>
+          <div class="mr-num">2</div>
+          <h3>Kachel in der Auswertung</h3>
+          <p>In der Auswertung findest du unter „Monat“ die Kachel „Rückblick“. Solange der Monat läuft, steht dort, ab wann er kommt.</p>
+          <div class="mr-tiles" aria-hidden="true">
+            <div class="mr-tile is-soon">
+              <span class="mr-icon"><span class="mr-icon-bars"><i></i><i></i><i></i></span><span class="mr-icon-play"></span></span>
+              <span><b>Rückblick</b><small>Ab 1. November</small></span>
+              <span class="mr-chev">›</span>
+            </div>
+            <div class="mr-tile">
+              <span class="mr-icon"><span class="mr-icon-bars"><i></i><i></i><i></i></span><span class="mr-icon-play"></span></span>
+              <span><b>Rückblick</b><small>Dein Oktober in ein paar Seiten</small></span>
+              <span class="mr-chev">›</span>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="mr-num">3</div>
+          <h3>Durchtippen</h3>
+          <p>Wie eine Story: Tipp rechts für weiter, links für zurück. Herunterziehen schließt.</p>
+          <p class="mr-note">Mitteilungen von uns können dich direkt zu deinem Monatsrückblick bringen.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- WAS DRINSTEHT -->
+  <section style="background:var(--gv-surface); border-top:1px solid var(--gv-border); border-bottom:1px solid var(--gv-border);">
+    <div class="gv-wrap" style="padding-top:96px; padding-bottom:104px;">
+      <div class="gv-bar"></div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">WAS DRINSTEHT</p>
+      <h2 class="gv-h2 mr-h2">Jeder Monat ist anders. Jeder Rückblick auch.</h2>
+      <p class="mr-intro">Der Rückblick zeigt nur die Karten, die zu deinem Monat passen. Sie kommen immer in derselben Reihenfolge.</p>
+
+      <div class="mr-grid">
+        {inhalte.map((b, i) => (
+          <article class="mr-box" style={`--c:${b.farbe}`}>
+            <div class="mr-box-num">{i + 1}</div>
+            <h3>{b.titel}</h3>
+            <p>{b.text}</p>
+            <blockquote>{b.zitat}</blockquote>
+            {b.hinweis && <p class="mr-box-note">{b.hinweis}</p>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FRAGEN -->
+  <section style="background:#fff;">
+    <div class="gv-wrap" style="padding-top:96px; padding-bottom:104px;">
+      <div class="gv-bar"></div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">HÄUFIGE FRAGEN</p>
+      <h2 class="gv-h2 mr-h2" style="margin-bottom:36px;">Fragen zum Monatsrückblick</h2>
+      <div class="mr-faq">
+        {faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.frage}</summary>
+            <p>{f.antwort}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:var(--gv-blue);">
+    <div class="gv-wrap" style="padding-top:88px; padding-bottom:88px; text-align:center;">
+      <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(34px,4.6vw,52px); line-height:1; color:#fff; margin:0 0 16px;">Dein erster Rückblick wartet</h2>
+      <p style="font-size:18px; line-height:1.6; color:#FFFFFF; margin:0 auto 32px; max-width:460px;">Lade die GELD VERSTEHEN App, trag deinen Monat ein — und am 1. siehst du ihn in ein paar Seiten.</p>
+      <div style="display:flex; justify-content:center;">
+        <StoreButtons />
+      </div>
+      <p style="margin:28px 0 0;"><a href={u('/app')} style="color:#fff; text-decoration:underline; text-underline-offset:3px;">Alles über die GELD VERSTEHEN App</a></p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Spielt die Karten wie in der App: Balken je Karte, Tipp rechts weiter,
+  // links zurück. Läuft von selbst, solange niemand tippt und die
+  // Bewegung nicht reduziert ist.
+  const phone = document.getElementById('mr-phone');
+  if (phone) {
+    const cards = [...phone.querySelectorAll<HTMLElement>('.mr-card')];
+    const bars = [...phone.querySelectorAll<HTMLElement>('.mr-bars span')];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DAUER = 4200;
+    let index = 0;
+    let timer: number | undefined;
+    let auto = !still;
+
+    const show = (next: number) => {
+      index = (next + cards.length) % cards.length;
+      cards.forEach((c, i) => c.classList.toggle('is-on', i === index));
+      bars.forEach((b, i) => {
+        b.classList.toggle('done', i < index);
+        b.classList.toggle('run', i === index && auto);
+      });
+      phone.style.setProperty('--bg', cards[index].dataset.bg ?? '#102741');
+      phone.style.setProperty('--bar', cards[index].dataset.fg ?? '#FFFFFF');
+      window.clearTimeout(timer);
+      if (auto) timer = window.setTimeout(() => show(index + 1), DAUER);
+    };
+
+    phone.querySelectorAll<HTMLButtonElement>('.mr-tap').forEach(btn =>
+      btn.addEventListener('click', () => {
+        auto = false;
+        show(index + Number(btn.dataset.dir));
+      }),
+    );
+    show(0);
+  }
+</script>
+
+<style>
+  .mr-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; padding-top: 56px; padding-bottom: 72px; }
+  .mr-crumbs { font-size: 14px; color: #fff; margin-bottom: 22px; display: flex; gap: 8px; }
+  .mr-crumbs a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .mr-eyebrow { font-family: var(--font-display); font-size: 17px; letter-spacing: .12em; color: var(--gv-yellow); margin-bottom: 18px; }
+  .mr-h1 { font-family: var(--font-display); font-weight: 400; line-height: 1; letter-spacing: .01em; color: #fff; margin: 0; font-size: clamp(44px, 6vw, 80px); }
+  .mr-h1 span { color: var(--gv-yellow); }
+  .mr-lead { font-size: 19px; line-height: 1.6; color: #fff; max-width: 470px; margin: 24px 0 32px; }
+  .mr-h2 { font-size: clamp(30px, 4.2vw, 48px); max-width: 640px; }
+
+  /* Telefon */
+  .mr-demo { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .mr-phone {
+    position: relative; width: 300px; height: 620px; border-radius: 46px; overflow: hidden;
+    background: var(--bg); border: 10px solid #0B1626; box-shadow: 0 30px 70px rgba(8,24,48,.35);
+    transition: background-color .35s ease;
+  }
+  .mr-bars { position: absolute; top: 22px; left: 18px; right: 18px; display: flex; gap: 4px; z-index: 2; }
+  .mr-bars span { flex: 1; height: 3px; border-radius: 2px; background: rgba(127,140,160,.35); overflow: hidden; }
+  .mr-bars i { display: block; height: 100%; width: 0; background: currentColor; }
+  .mr-phone .mr-bars { color: var(--bar, #fff); }
+  .mr-bars span.done i { width: 100%; }
+  .mr-bars span.run i { animation: mr-fill 4.2s linear forwards; }
+  @keyframes mr-fill { from { width: 0; } to { width: 100%; } }
+
+  .mr-cards { position: absolute; inset: 0; }
+  .mr-card {
+    position: absolute; inset: 0; padding: 64px 26px 40px; display: flex; flex-direction: column; justify-content: flex-end;
+    color: var(--fg); opacity: 0; transform: translateX(14px); transition: opacity .3s ease, transform .3s ease; pointer-events: none;
+  }
+  .mr-card.is-on { opacity: 1; transform: none; }
+  .mr-card p { margin: 0; }
+  .mr-kicker { font-size: 20px; font-weight: 700; color: var(--sub); }
+  .mr-big { font-family: var(--font-body); font-weight: 700; font-size: 34px; line-height: 1.08; letter-spacing: -.01em; margin: 4px 0 10px !important; }
+  .mr-huge { font-size: 54px; }
+  .mr-sent { font-size: 17px; line-height: 1.4; color: var(--sub); }
+  .mr-hint { margin-top: auto !important; padding-top: 24px; font-size: 13px; color: var(--sub); opacity: .8; }
+  .mr-card:first-child { justify-content: center; }
+  .mr-card:first-child .mr-hint { position: absolute; bottom: 32px; left: 26px; }
+
+  .mr-coin { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-bottom: auto; margin-top: 18px; }
+  .mr-coin i { aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.2); }
+  .mr-coin i.on { background: #fff; }
+
+  .mr-plus { display: flex; gap: 28px; height: 210px; margin: 18px 0 8px; align-items: flex-end; justify-content: center; }
+  .mr-plus div { position: relative; display: flex; gap: 8px; align-items: flex-end; height: 100%; padding-bottom: 24px; }
+  .mr-plus span { width: 34px; border-radius: 8px 8px 3px 3px; }
+  .mr-plus em { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; font-style: normal; font-size: 13px; color: #7B8494; }
+  .rein { background: #51637D; }
+  .raus { background: #F19F00; }
+  .mr-legend { font-size: 13px; color: #7B8494; display: flex; align-items: center; gap: 6px; margin-bottom: auto !important; justify-content: center; }
+  .mr-legend b { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .mr-legend b + b, .mr-legend b:last-of-type { margin-left: 10px; }
+
+  .mr-tap { position: absolute; top: 0; bottom: 0; width: 38%; border: 0; background: transparent; cursor: pointer; z-index: 3; }
+  .mr-tap-l { left: 0; }
+  .mr-tap-r { right: 0; width: 62%; }
+  .mr-tap:focus-visible { outline: 3px solid var(--gv-yellow); outline-offset: -6px; border-radius: 36px; }
+  .mr-cap { font-size: 14px; color: #fff; text-align: center; }
+
+  /* Schritte */
+  .mr-steps { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .mr-num { font-family: var(--font-display); font-size: clamp(72px, 9vw, 120px); line-height: .8; color: var(--gv-yellow); }
+  .mr-steps h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3vw, 36px); line-height: 1.04; color: var(--gv-ink); margin: 18px 0 10px; }
+  .mr-steps p { font-size: 17px; line-height: 1.55; color: var(--gv-ink-soft); margin: 0; }
+  .mr-note { margin-top: 18px !important; padding: 14px 16px; border-left: 3px solid var(--gv-blue); background: var(--gv-blue-050); font-size: 15px !important; }
+
+  /* Kachel wie in der Auswertung der App */
+  .mr-tiles { margin-top: 22px; padding: 14px; border-radius: 22px; background: var(--gv-blue); display: grid; gap: 10px; }
+  .mr-tile { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 18px; background: #2A85CD; color: #fff; }
+  .mr-tile b { display: block; font-size: 16px; }
+  .mr-tile small { display: block; font-size: 13px; color: #C3DDF4; }
+  .mr-chev { margin-left: auto; color: #C3DDF4; font-size: 22px; }
+  .mr-icon { flex: none; width: 44px; height: 44px; border-radius: 12px; background: #1E73BE; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .mr-tile.is-soon .mr-icon { opacity: .45; }
+  .mr-icon-bars { display: flex; gap: 2px; }
+  .mr-icon-bars i { width: 6px; height: 2.5px; border-radius: 2px; background: #C3DDF4; }
+  .mr-icon-bars i:last-child { background: rgba(195,221,244,.4); }
+  .mr-icon-play { width: 0; height: 0; border-left: 10px solid #C3DDF4; border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin-left: 3px; }
+
+  /* Inhalte */
+  .mr-intro { font-size: 18px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 620px; margin: 18px 0 0; }
+  .mr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 44px; }
+  .mr-box { background: #fff; border: 1px solid var(--gv-border); border-top: 5px solid var(--c); border-radius: 16px; padding: 28px 28px 30px; }
+  .mr-box-num { font-family: var(--font-display); font-size: 20px; color: var(--c); letter-spacing: .08em; }
+  .mr-box h3 { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1.04; color: var(--gv-ink); margin: 6px 0 10px; }
+  .mr-box p { font-size: 16px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0; }
+  .mr-box blockquote { margin: 18px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--c); color: #fff; font-weight: 700; font-size: 16px; line-height: 1.4; }
+  .mr-box-note { margin-top: 14px !important; font-size: 14px !important; }
+
+  /* Fragen */
+  .mr-faq details { border-bottom: 1px solid var(--gv-border); }
+  .mr-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; padding: 22px 0; font-weight: 700; font-size: 18px; color: var(--gv-ink); }
+  .mr-faq summary::-webkit-details-marker { display: none; }
+  .mr-faq summary::after { content: "+"; flex: none; font-size: 24px; color: var(--gv-blue); transition: transform .15s ease; }
+  .mr-faq details[open] summary::after { transform: rotate(45deg); }
+  .mr-faq p { margin: 0 0 26px; font-size: 16px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 760px; }
+
+  @media (max-width: 900px) {
+    .mr-hero { grid-template-columns: 1fr; gap: 48px; padding-top: 36px; }
+    .mr-steps { grid-template-columns: 1fr; gap: 56px; }
+    .mr-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mr-card, .mr-phone { transition: none; }
+  }
+</style>
