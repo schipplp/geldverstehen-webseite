@@ -14,7 +14,7 @@
 
 export const titel = 'Monats- und Jahresbilanz in der Haushaltsbuch-App';
 export const beschreibung =
-  'Monats- und Jahresbilanz der GELD VERSTEHEN App: alle Einnahmen und Ausgaben auf einem Blatt, zusammengefasst nach Bezeichnung – und unten, was übrig bleibt.';
+  'Monats- und Jahresbilanz der GELD VERSTEHEN App: alle Einnahmen und Ausgaben auf einem Blatt, nach Bezeichnung zusammengefasst – und was übrig bleibt.';
 
 export const kurz = [
   'Monats- und Jahresbilanz sind Auswertungen in der GELD VERSTEHEN App, der Haushaltsbuch-App für iPhone und Android.',
