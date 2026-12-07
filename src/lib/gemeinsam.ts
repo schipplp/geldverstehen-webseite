@@ -101,3 +101,63 @@ export const faq = [
       'Für alles, was du getrennt sehen willst: dein eigenes Geld, die gemeinsame Haushaltskasse, die Wohnung. In der App heißt es dazu: „Zum Beispiel für deine Familie, deinen Sportverein oder dein Unternehmen.“ Jedes Buch hat seine eigene Bilanz.',
   },
 ];
+
+// Stimmen von Paaren und Familien, wörtlich aus Bewertungen im App Store und
+// bei Google Play (Tabelle rezensionen im Supabase-Projekt GELD VERSTEHEN),
+// alle mit 5 Sternen. Auslassungen sind mit „…“ markiert, `kern` wird blau
+// hervorgehoben. Bewusst ohne Fotos daneben: Die Zitate sollen nicht so
+// wirken, als gehörten sie zu abgebildeten Menschen.
+export interface Stimme {
+  titel?: string;
+  vor?: string;
+  kern: string;
+  nach?: string;
+  store: 'App Store' | 'Google Play';
+  jahr: number;
+}
+
+export const stimmen: Stimme[] = [
+  {
+    vor: 'Das Haushaltsbuch für Lebensmittel teile ich mit meiner Frau (wir gehen beide Einkaufen und so haben wir nen super Überblick über unser monatliches Budget). ',
+    kern: 'Die eingegebenen Ausgaben erscheinen dann in Echtzeit auf beiden Handys.',
+    store: 'Google Play',
+    jahr: 2024,
+  },
+  {
+    titel: 'Sehr komfortabel',
+    vor: 'Tolle Mehrbenutzer-App, bietet genau den Überblick den man braucht ohne überflüssigen Schnickschnack. … ',
+    kern: 'Endlich haben wir beide den Überblick über die Haushaltskasse.',
+    store: 'App Store',
+    jahr: 2024,
+  },
+  {
+    titel: 'Super benutzerfreundlich',
+    vor: 'Wir nutzen es zu zweit um unsere Ausgaben zu tracken. ',
+    kern: 'Es aktualisiert sich im Moment der Eingabe beim anderen',
+    nach: ', ist super übersichtlich und benutzerfreundlich …',
+    store: 'App Store',
+    jahr: 2024,
+  },
+  {
+    kern: 'Wir haben die App jetzt erstmals für unsere Ausgaben im Urlaub genutzt.',
+    nach: ' … Positiv ist auch, dass man die App mit mehreren Personen teilen kann.',
+    store: 'Google Play',
+    jahr: 2024,
+  },
+  {
+    titel: 'Super App :-)',
+    vor: 'Die „Teilen“-Funktion ist das i-Tüpfelchen, so können ',
+    kern: 'mein Mann und ich die Haushaltsbücher bearbeiten',
+    nach: ' und der andere ist immer auf dem aktuellen Stand.',
+    store: 'App Store',
+    jahr: 2024,
+  },
+  {
+    titel: 'gut geeignet für Budget-Muffel',
+    vor: 'Denn ',
+    kern: 'nur wenn der Rest der Familie auch in die App schaut',
+    nach: ', hilft sie uns tatsächlich, das Geld gut zu verwalten.',
+    store: 'App Store',
+    jahr: 2024,
+  },
+];
