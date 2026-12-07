@@ -93,6 +93,7 @@ export const app = {
   author: { '@id': `${SITE}/ueber/#person` },
   award: 'BILD-Testsieger: beste Haushaltsbuch-App (04/2023)',
   sameAs: [
+    'https://www.wikidata.org/wiki/Q142405062',
     'https://apps.apple.com/de/app/id1571656912',
     'https://play.google.com/store/apps/details?id=app.onepeek',
   ],
