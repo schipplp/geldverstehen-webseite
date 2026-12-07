@@ -33,7 +33,7 @@ const podcastLd = {
       award: PODCAST_AWARD,
       author: { '@id': person['@id'] },
       publisher: { '@id': organisation['@id'] },
-      sameAs: [SPOTIFY, APPLE, allEpisodes],
+      sameAs: ['https://www.wikidata.org/wiki/Q142404769', SPOTIFY, APPLE, allEpisodes],
     },
     ...episodes.map((ep) => ({
       '@type': 'PodcastEpisode',
