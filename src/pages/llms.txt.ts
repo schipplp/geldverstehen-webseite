@@ -7,6 +7,7 @@ import vorlage from '../lib/llms-vorlage.md?raw';
 import { alleFolgen, kurzbeschreibung } from '../lib/podcast';
 import { alternativen } from '../lib/alternativen';
 import { alleApps } from '../lib/apps-vergleich';
+import { funktionen } from '../lib/funktionen';
 
 export const GET: APIRoute = async ({ site }) => {
   const folgen = await alleFolgen();
@@ -27,10 +28,16 @@ export const GET: APIRoute = async ({ site }) => {
       .map((a) => `- [${a.h1}](${url(`/${a.slug}.md`)}): ${a.kurz.join(' ')} Seite: ${url(`/${a.slug}/`)}`),
   ].join('\n');
   const vergleichAbschnitt = `## App-Vergleiche\n\nVergleiche von GELD VERSTEHEN, ohne Noten und mit Quellen. Eine der Apps ist die eigene.\n\n${vergleiche}\n`;
+  // Funktionsseiten der App direkt unter dem Eintrag zur App, jeweils mit
+  // Markdown-Fassung. Neue Seiten aus lib/funktionen erscheinen automatisch.
+  const funktionsListe = funktionen
+    .map((f) => `  - [${f.name}](${url(`/app/${f.slug}.md`)}): ${f.text} ${f.fakten} Seite: ${url(`/app/${f.slug}/`)}`)
+    .join('\n');
+  const mitFunktionen = vorlage.replace(/^(- \[Die GELD VERSTEHEN App[^\n]*\n)/m, `$1${funktionsListe}\n`);
   // Folgen-Abschnitt vor „## Optional" einfügen (Optional gehört laut Format ans Ende).
-  const basis = vorlage.includes('## In den Medien')
-    ? vorlage.replace('## In den Medien', `${vergleichAbschnitt}\n## In den Medien`)
-    : `${vorlage.trimEnd()}\n\n${vergleichAbschnitt}`;
+  const basis = mitFunktionen.includes('## In den Medien')
+    ? mitFunktionen.replace('## In den Medien', `${vergleichAbschnitt}\n## In den Medien`)
+    : `${mitFunktionen.trimEnd()}\n\n${vergleichAbschnitt}`;
   const text = basis.includes('## Optional')
     ? basis.replace('## Optional', `${abschnitt}\n## Optional`)
     : `${basis.trimEnd()}\n\n${abschnitt}`;

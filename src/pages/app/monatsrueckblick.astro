@@ -17,18 +17,20 @@ import Base from '../../layouts/Base.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
 import { u } from '../../lib/url';
 import { karten, storyboard, auswertung } from '../../lib/rueckblick';
+import { titel, beschreibung, schritte, faq } from '../../lib/monatsrueckblick';
+import { organisation, app } from '../../lib/strukturdaten';
 
-const schritte = [
-  { titel: 'Trag deinen Monat ein', text: 'Einkommen, Fixkosten, Flexkosten — wie immer. Mehr braucht der Rückblick nicht.' },
-  { titel: 'Öffne die Auswertung', text: 'Unter „Monat“ wartet die Kachel „Rückblick“. Läuft der Monat noch, steht dort, ab wann er kommt.' },
-  { titel: 'Tipp dich durch', text: 'Wie eine Story: rechts weiter, links zurück.' },
-];
+const seite = new URL('/app/monatsrueckblick/', Astro.site).href;
+
 ---
 <Base
-  title="Monatsrückblick — dein Monat in ein paar Seiten"
-  description="Der Monatsrückblick der GELD VERSTEHEN App: Nach jedem Monat zeigt dir die Auswertung in ein paar Karten, was übrig blieb, was neu war und was sich verändert hat. Kostenlos."
+  title={titel}
+  description={beschreibung}
   active="app"
+  bild="/og/monatsrueckblick.png"
+  bildAlt="Der Monatsrückblick der GELD VERSTEHEN App: drei Karten eines Beispielmonats auf dem Handy"
 >
+  <link slot="head" rel="alternate" type="text/markdown" href={u('/app/monatsrueckblick.md')} title="Diese Seite als Markdown" />
   <!-- KOPF -->
   <section class="rb-hero">
     <div class="gv-wrap rb-hero-in">
@@ -94,6 +96,23 @@ const schritte = [
     </div>
   </section>
 
+  <!-- FRAGEN -->
+  <section id="faq" style="background:var(--gv-surface);">
+    <div class="gv-wrap rb-pad rb-faq-wrap">
+      <div class="gv-bar"></div>
+      <p class="rb-kicker rb-kicker-b">HÄUFIGE FRAGEN</p>
+      <h2 class="rb-h2" style="margin-bottom:32px;">Fragen zum Monatsrückblick</h2>
+      <div class="rb-faq">
+        {faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.frage}</summary>
+            <p>{f.antwort}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <section style="background:var(--gv-blue);">
     <div class="gv-wrap" style="padding-top:96px; padding-bottom:96px; text-align:center;">
@@ -105,6 +124,52 @@ const schritte = [
       <p style="margin:28px 0 0;"><a href={u('/app')} style="color:#fff; text-decoration:underline; text-underline-offset:3px;">Alles über die GELD VERSTEHEN App</a></p>
     </div>
   </section>
+
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': `${seite}#seite`,
+          url: seite,
+          name: titel,
+          description: beschreibung,
+          inLanguage: 'de',
+          image: new URL('/og/monatsrueckblick.png', Astro.site).href,
+          isPartOf: { '@id': new URL('/app/#seite', Astro.site).href },
+          about: { '@id': app['@id'] },
+          publisher: { '@id': organisation['@id'] },
+          breadcrumb: { '@id': `${seite}#brotkrumen` },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${seite}#brotkrumen`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'GELD VERSTEHEN', item: new URL('/', Astro.site).href },
+            { '@type': 'ListItem', position: 2, name: 'Die App', item: new URL('/app/', Astro.site).href },
+            { '@type': 'ListItem', position: 3, name: 'Monatsrückblick', item: seite },
+          ],
+        },
+        {
+          '@type': 'HowTo',
+          name: 'So öffnest du den Monatsrückblick in der GELD VERSTEHEN App',
+          step: schritte.map((st, i) => ({ '@type': 'HowToStep', position: i + 1, name: st.titel, text: st.text })),
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faq.map((q) => ({
+            '@type': 'Question',
+            name: q.frage,
+            acceptedAnswer: { '@type': 'Answer', text: q.antwort },
+          })),
+        },
+        app,
+        organisation,
+      ],
+    })}
+  />
 </Base>
 
 <style>
@@ -142,6 +207,18 @@ const schritte = [
   .rb-steps b { display: block; font-size: 19px; color: var(--gv-ink); }
   .rb-steps b + span { display: block; margin-top: 4px; font-size: 17px; line-height: 1.55; color: var(--gv-ink-soft); }
   .rb-facts { margin: 36px 0 0; padding-top: 24px; border-top: 1px solid var(--gv-border); font-size: 15px; line-height: 1.7; color: var(--gv-ink-soft); max-width: 480px; }
+
+  .rb-faq-wrap { max-width: 880px; }
+  .rb-faq details { border-bottom: 1px solid var(--gv-border); }
+  .rb-faq summary {
+    cursor: pointer; font-family: var(--font-display); font-weight: 400; font-size: 21px; letter-spacing: .01em; line-height: 1.15;
+    color: var(--gv-ink); padding: 22px 0; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .rb-faq summary::-webkit-details-marker { display: none; }
+  .rb-faq summary::after { content: "+"; flex: none; font-size: 26px; color: var(--gv-blue); transition: transform .15s ease; }
+  .rb-faq details[open] summary::after { transform: rotate(45deg); }
+  .rb-faq p { margin: 0 0 26px; font-size: 16px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 720px; }
 
   @media (max-width: 600px) {
     .rb-hero-in { padding-top: 40px; padding-bottom: 64px; }

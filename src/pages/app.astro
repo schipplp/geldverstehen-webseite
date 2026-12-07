@@ -6,12 +6,8 @@ import '../styles/telefon.css';
 import { img } from '../lib/images';
 import { funktionen } from '../lib/funktionen';
 import { u } from '../lib/url';
-import { organisation, person } from '../lib/strukturdaten';
-
-// Fallback ohne Kanal-Kennung — das Skript am Seitenende hängt sie an.
-const APP_STORE = 'https://apps.apple.com/de/app/id1571656912';
-const BILD_ARTIKEL =
-  'https://www.bild.de/bild-plus/ratgeber/2023/ratgeber/digitales-haushaltsbuch-bild-testet-apps-im-vergleich-83484730.bild.html';
+import { organisation, person, app } from '../lib/strukturdaten';
+import { APP_STORE, BILD_ARTIKEL, titel, beschreibung, premium, faq } from '../lib/app';
 
 const vorteile = [
   {
@@ -34,15 +30,6 @@ const vorteile = [
       'Persönliche Bücher bleiben trotzdem privat.',
     ],
   },
-];
-
-const premium = [
-  { titel: 'Zukunft planen', text: 'Sieh voraus, wie sich dein Geld in den kommenden Monaten entwickelt.' },
-  { titel: 'PDF-Download', text: 'Deine Übersicht als PDF sichern oder weitergeben.' },
-  { titel: 'Werbefreie App', text: 'Keine Werbung, nur deine Zahlen.' },
-  { titel: 'Belege hinterlegen', text: 'Kassenzettel und Dokumente direkt an die Ausgabe hängen.' },
-  { titel: 'Notizen an Ausgaben', text: 'Halt fest, worum es bei einer Buchung ging.' },
-  { titel: 'App-Sperre', text: 'Deine Finanzen bleiben hinter Code oder Face ID.' },
 ];
 
 // Bewertungen wörtlich aus den App-Store-Rezensionen (siehe Designpaket).
@@ -110,54 +97,15 @@ const bewertungen = [
   },
 ];
 
-const faq = [
-  {
-    frage: 'Wie funktioniert die echte Monatsbilanz?',
-    antwort:
-      'Kosten, die nicht monatlich abgehen — etwa jährliche Versicherungen oder Quartalsbeiträge — trägst du einmal mit ihrem Zeitraum ein. Die App rechnet sie automatisch auf den Monat um, sodass deine Bilanz jeden Monat stimmt.',
-  },
-  {
-    frage: 'Hieß die App nicht mal „OnePeek“?',
-    antwort:
-      'Ja. Die App heißt jetzt GELD VERSTEHEN. Es ist dieselbe App mit denselben Funktionen und deinen bestehenden Daten — nur unter dem Namen der Marke, zu der sie gehört. Wenn du OnePeek bereits installiert hast, bekommst du die Umbenennung einfach als Update.',
-  },
-  {
-    frage: 'Muss ich mich registrieren?',
-    antwort:
-      'Nein. Du kannst ohne Registrierung sofort starten und die App komplett anonym nutzen — ohne Konto, ohne Daten zu hinterlegen. Wenn du möchtest, kannst du dir ein Konto anlegen und bekommst damit zusätzliche Möglichkeiten. Freiwillig, nicht nötig.',
-  },
-  {
-    frage: 'Muss ich mein Bankkonto verbinden?',
-    antwort:
-      'Nein. Du trägst deine Einnahmen und Ausgaben selbst ein — eine Kontoanbindung ist nicht nötig. Du gibst keine Bankdaten, keine PIN und keine TAN preis.',
-  },
-  {
-    frage: 'Wie sicher sind meine Daten?',
-    antwort:
-      'Wir setzen auf Datenverschlüsselung nach neustem Standard. Ohne Konto bleiben deine Einträge ohnehin auf deinem Gerät — du hinterlegst nichts bei uns.',
-  },
-  {
-    frage: 'Was kostet die App?',
-    antwort:
-      'Der Kern und die Hauptfunktionen sind und bleiben kostenlos. Zusätzlich gibt es Premium-Funktionen für alle, die mehr wollen.',
-  },
-  {
-    frage: 'Kann ich die App mit meiner Familie oder meinem Partner teilen?',
-    antwort:
-      'Ja. Du kannst ein Haushaltsbuch per QR-Code teilen, sodass ihr eure gemeinsamen Finanzen zusammen verwaltet — parallel zu eigenen, persönlichen Haushaltsbüchern.',
-  },
-  {
-    frage: 'Wie bekomme ich meine Daten aus der App heraus?',
-    antwort: 'Über den PDF-Export kannst du deine Bilanz jederzeit sichern oder weitergeben.',
-  },
-];
 ---
 <Base
-  title="Die App — das Haushaltsbuch, das du wirklich führst"
-  description="Kostenlose Haushaltsbuch-App ohne Kontoanbindung und ohne Registrierung: Ausgaben in zwei Sekunden eintragen und sehen, was übrig bleibt. BILD-Testsieger, früher OnePeek."
+  title={titel}
+  description={beschreibung}
   active="app"
   bild="/og/app.png"
+  bildAlt="Die GELD VERSTEHEN App: das Haushaltsbuch fürs Handy"
 >
+  <link slot="head" rel="alternate" type="text/markdown" href={u('/app.md')} title="Diese Seite als Markdown" />
   <!-- HERO -->
   <div style="background:var(--gv-blue);">
     <div class="gv-wrap" style="padding-top:64px; padding-bottom:72px;">
@@ -171,7 +119,7 @@ const faq = [
         <img
           src={img.appHeroPhones}
           fetchpriority="high"
-          alt="Die App von GELD VERSTEHEN auf zwei Smartphones"
+          alt="Die GELD VERSTEHEN App auf zwei Smartphones"
           width="640"
           height="840"
           style="width:100%; max-width:480px; height:auto; display:block; margin:0 auto;"
@@ -404,7 +352,7 @@ const faq = [
   <section style="background:var(--gv-blue);">
     <div class="gv-wrap" style="padding-top:88px; padding-bottom:88px; text-align:center;">
       <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(34px,4.6vw,52px); line-height:1; color:#fff; margin:0 0 16px;">Jetzt herunterladen</h2>
-      <p style="font-size:18px; line-height:1.6; color:#FFFFFF; margin:0 auto 32px; max-width:460px;">Lade die App von GELD VERSTEHEN und sieh, was am Monatsende wirklich übrig bleibt.</p>
+      <p style="font-size:18px; line-height:1.6; color:#FFFFFF; margin:0 auto 32px; max-width:460px;">Lade die GELD VERSTEHEN App und sieh, was am Monatsende wirklich übrig bleibt.</p>
       <div style="display:flex; justify-content:center;">
         <StoreButtons />
       </div>
@@ -416,7 +364,7 @@ const faq = [
     <div class="gv-wrap" style="padding-top:96px; padding-bottom:112px;">
       <div class="gv-bar"></div>
       <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">HÄUFIGE FRAGEN</p>
-      <h2 class="gv-h2 ap-h2" style="max-width:600px; margin-bottom:36px;">Fragen zur App von GELD VERSTEHEN</h2>
+      <h2 class="gv-h2 ap-h2" style="max-width:600px; margin-bottom:36px;">Fragen zur GELD VERSTEHEN App</h2>
       <div class="ap-faq">
         {faq.map((f, i) => (
           <details open={i === 0}>
@@ -460,28 +408,33 @@ const faq = [
       });
     })();
   </script>
-  {/* Strukturierte Daten zur App. Name und Preismodell laut Per:
-      grundsätzlich kostenlos, Premium als optionales Upgrade. Bewertungen
-      bewusst nicht ausgezeichnet — die müssten aus den Stores stammen. */}
+  {/* Strukturierte Daten: die App (siehe lib/strukturdaten), ihre
+      Funktionsseiten und die Fragen von der Seite. */}
   <script
     type="application/ld+json"
     set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@graph': [
         {
-          '@type': 'MobileApplication',
-          name: 'Haushaltsbuch: Geld verstehen',
-          alternateName: 'OnePeek',
+          ...app,
+          subjectOf: funktionen.map((f) => ({ '@id': new URL(`/app/${f.slug}/#seite`, Astro.site).href })),
+        },
+        {
+          '@type': 'WebPage',
+          '@id': new URL('/app/#seite', Astro.site).href,
           url: new URL('/app/', Astro.site).href,
-          image: new URL('/og/app.png', Astro.site).href,
-          operatingSystem: 'iOS, Android',
-          applicationCategory: 'FinanceApplication',
+          name: titel,
+          description: beschreibung,
           inLanguage: 'de',
-          offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+          about: { '@id': app['@id'] },
           publisher: { '@id': organisation['@id'] },
-          author: { '@id': person['@id'] },
-          award: 'BILD-Testsieger: beste Haushaltsbuch-App (04/2023)',
-          sameAs: [APP_STORE, 'https://play.google.com/store/apps/details?id=app.onepeek'],
+          hasPart: funktionen.map((f) => ({
+            '@type': 'WebPage',
+            '@id': new URL(`/app/${f.slug}/#seite`, Astro.site).href,
+            url: new URL(`/app/${f.slug}/`, Astro.site).href,
+            name: f.name,
+            description: f.text,
+          })),
         },
         {
           '@type': 'FAQPage',
@@ -492,6 +445,7 @@ const faq = [
           })),
         },
         organisation,
+        person,
       ],
     })}
   />
