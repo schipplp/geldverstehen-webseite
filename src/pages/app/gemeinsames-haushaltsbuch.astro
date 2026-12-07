@@ -15,6 +15,13 @@ import { u } from '../../lib/url';
 import { auswahl, hinzufuegen, teilen, familieStart } from '../../lib/buecher';
 import { titel, beschreibung, schritte, zusammen, buecher, faq, stimmen } from '../../lib/gemeinsam';
 import { organisation, app } from '../../lib/strukturdaten';
+// Alltagsfotos: von Per ausgewählt, kostenlose Downloads von Unsplash
+// (Unsplash-Lizenz). Bewusst getrennt von den Bewertungen, damit die Zitate
+// nicht so wirken, als gehörten sie zu den abgebildeten Menschen.
+import fotoEinkauf from '../../../design/uploads/alltag-einkauf-web.webp?url';
+import fotoKueche from '../../../design/uploads/alltag-kueche-web.webp?url';
+import fotoCafe from '../../../design/uploads/alltag-cafe-web.webp?url';
+import fotoFamilie from '../../../design/uploads/alltag-familie-web.webp?url';
 
 const seite = new URL('/app/gemeinsames-haushaltsbuch/', Astro.site).href;
 const schrittPhones = [teilen, hinzufuegen, familieStart];
@@ -45,6 +52,25 @@ const schrittPhones = [teilen, hinzufuegen, familieStart];
         <div class="rb-fan-l" set:html={auswahl} />
         <div class="rb-fan-r" set:html={familieStart} />
         <div class="rb-fan-m" set:html={teilen} />
+      </div>
+    </div>
+  </section>
+
+  <!-- IM SELBEN MOMENT -->
+  <section style="background:#fff;">
+    <div class="gv-wrap gh-pad">
+      <div class="gv-bar"></div>
+      <p class="gh-kicker gh-kicker-b">IM SELBEN MOMENT</p>
+      <h2 class="gh-h2">Einer kauft ein. Beide wissen Bescheid.</h2>
+      <div class="gh-fotos">
+        <figure class="gh-foto">
+          <img src={fotoEinkauf} alt="Einkauf im Supermarkt mit vollem Einkaufskorb" width="1200" height="900" loading="lazy" decoding="async" style="aspect-ratio:4/3;" />
+          <figcaption><strong>An der Kasse:</strong> eingetragen.</figcaption>
+        </figure>
+        <figure class="gh-foto">
+          <img src={fotoKueche} alt="Ein Paar in der Küche schaut gemeinsam aufs Handy" width="1200" height="675" loading="lazy" decoding="async" style="aspect-ratio:4/3; object-position:64% center;" />
+          <figcaption><strong>Zu Hause:</strong> schon da.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -125,8 +151,27 @@ const schrittPhones = [teilen, hinzufuegen, familieStart];
     </div>
   </section>
 
+  <!-- AUS DEM ALLTAG -->
+  <section style="background:#fff;">
+    <div class="gv-wrap gh-pad">
+      <div class="gv-bar"></div>
+      <p class="gh-kicker gh-kicker-b">AUS DEM ALLTAG</p>
+      <h2 class="gh-h2">Ein Buch für alles, was ihr zusammen bezahlt.</h2>
+      <div class="gh-fotos gh-fotos-gross">
+        <figure class="gh-foto">
+          <img src={fotoCafe} alt="Zwei Menschen im Café, zwei Tassen auf dem Tisch" width="1200" height="800" loading="lazy" decoding="async" style="aspect-ratio:3/2; object-position:center 55%;" />
+          <figcaption><span class="gh-foto-t">UNTERWEGS</span>Ein eigenes Buch für die Reise, geteilt mit allen, die mitfahren.</figcaption>
+        </figure>
+        <figure class="gh-foto">
+          <img src={fotoFamilie} alt="Eine Familie beim Frühstück am Küchentisch" width="1200" height="800" loading="lazy" decoding="async" style="aspect-ratio:3/2; object-position:center 60%;" />
+          <figcaption><span class="gh-foto-t">MIT DER FAMILIE</span>Ein Buch für den ganzen Haushalt. Jeder trägt ein, alle sehen dieselben Zahlen.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- FRAGEN -->
-  <section id="faq" style="background:#fff;">
+  <section id="faq" style="background:#fff; border-top:1px solid var(--gv-border);">
     <div class="gv-wrap gh-pad gh-faq-wrap">
       <div class="gv-bar"></div>
       <p class="gh-kicker gh-kicker-b">HÄUFIGE FRAGEN</p>
@@ -243,6 +288,13 @@ const schrittPhones = [teilen, hinzufuegen, familieStart];
   .gh-checks li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(232,199,122,.6); color: #E7C46E; font-size: 13px; line-height: 22px; text-align: center; }
   .gh-export { margin: 36px 0 0; padding-top: 24px; border-top: 1px solid rgba(232,199,122,.28); font-size: 16px; line-height: 1.6; color: #F2DFA8; max-width: 500px; }
 
+  .gh-fotos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px 28px; margin-top: 44px; }
+  .gh-fotos-gross { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .gh-foto { margin: 0; }
+  .gh-foto img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 20px; }
+  .gh-foto figcaption { margin-top: 16px; font-size: 17px; line-height: 1.5; color: var(--gv-ink); }
+  .gh-foto strong { font-weight: 800; }
+  .gh-foto-t { display: block; margin-bottom: 6px; font-family: var(--font-display); font-size: 17px; letter-spacing: .14em; color: var(--gv-blue); }
   .gh-faq-wrap { max-width: 880px; }
   .gh-faq details { border-bottom: 1px solid var(--gv-border); }
   .gh-faq summary {
