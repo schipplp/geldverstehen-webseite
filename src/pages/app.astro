@@ -7,7 +7,7 @@ import { img } from '../lib/images';
 import { funktionen } from '../lib/funktionen';
 import { u } from '../lib/url';
 import { organisation, person, app } from '../lib/strukturdaten';
-import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../lib/ratgeber';
+import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE, VORLAGE } from '../lib/ratgeber';
 import { APP_STORE, BILD_ARTIKEL, titel, beschreibung, premium, faq } from '../lib/app';
 
 const vorteile = [
@@ -374,7 +374,7 @@ const bewertungen = [
           </details>
         ))}
       </div>
-      <p style="margin:32px 0 0; font-size:17px; line-height:1.6; color:var(--gv-ink-soft); max-width:640px;">Wie du ein Haushaltsbuch sinnvoll führst – egal ob mit App, Excel oder Papier – erkläre ich im Ratgeber <a href={u('/haushaltsbuch-fuehren')} style="color:var(--gv-blue); text-decoration:underline;">Haushaltsbuch führen</a>. Tiefer gehen die Seiten zu {[FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ].map((r, i) => <>{i > 0 && ', '}<a href={u(r.pfad)} style="color:var(--gv-blue); text-decoration:underline;">{r.name}</a></>)} und zur <a href={u(HAPPY_BALANCE.pfad)} style="color:var(--gv-blue); text-decoration:underline;">{HAPPY_BALANCE.name}</a>.</p>
+      <p style="margin:32px 0 0; font-size:17px; line-height:1.6; color:var(--gv-ink-soft); max-width:640px;">Wie du ein Haushaltsbuch sinnvoll führst – egal ob mit App, Excel oder Papier – erkläre ich im Ratgeber <a href={u('/haushaltsbuch-fuehren')} style="color:var(--gv-blue); text-decoration:underline;">Haushaltsbuch führen</a>. Tiefer gehen die Seiten zu {[FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ].map((r, i) => <>{i > 0 && ', '}<a href={u(r.pfad)} style="color:var(--gv-blue); text-decoration:underline;">{r.name}</a></>)} und zur <a href={u(HAPPY_BALANCE.pfad)} style="color:var(--gv-blue); text-decoration:underline;">{HAPPY_BALANCE.name}</a>. Lieber mit Tabelle? Dafür gibt es die kostenlose <a href={u(VORLAGE.pfad)} style="color:var(--gv-blue); text-decoration:underline;">Haushaltsbuch-Vorlage</a>.</p>
     </div>
   </section>
 

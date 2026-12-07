@@ -17,7 +17,7 @@ Alle Markdown-Fassungen in einer Datei: https://geldverstehen.de/llms-full.txt
 
 ## Themen
 
-Haushaltsbuch führen · Kontrolle über die eigenen Finanzen · Struktur und Ordnung in den Finanzen · Überblick über die eigenen Finanzen · Mehr Geld am Monatsende übrig haben · Geldfresser finden · Sparen und Rücklagen bilden · Gemeinsame Finanzen für Paare und Familien · Umgang mit Geld lernen · Haushaltsbuch-App
+Haushaltsbuch führen · Haushaltsbuch-Vorlage für Excel und Google Tabellen · Kontrolle über die eigenen Finanzen · Struktur und Ordnung in den Finanzen · Überblick über die eigenen Finanzen · Mehr Geld am Monatsende übrig haben · Geldfresser finden · Sparen und Rücklagen bilden · Gemeinsame Finanzen für Paare und Familien · Umgang mit Geld lernen · Haushaltsbuch-App
 
 ## Seiten
 

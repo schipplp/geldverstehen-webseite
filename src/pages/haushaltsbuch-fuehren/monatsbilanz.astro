@@ -11,7 +11,7 @@ import NennerGrafik from '../../components/NennerGrafik.astro';
 import UmrechnungGrafik from '../../components/UmrechnungGrafik.astro';
 import AchterbahnGrafik from '../../components/AchterbahnGrafik.astro';
 import MonatsRechner from '../../components/MonatsRechner.astro';
-import { MONATSBILANZ, FIXKOSTEN, FLEXKOSTEN, HAPPY_BALANCE } from '../../lib/ratgeber';
+import { MONATSBILANZ, FIXKOSTEN, FLEXKOSTEN, HAPPY_BALANCE, VORLAGE } from '../../lib/ratgeber';
 import { u } from '../../lib/url';
 
 
@@ -162,6 +162,7 @@ const howTo = {
     summeName="Rücklagen im Monat"
     fazit="Diese Summe gehört in deine Monatsbilanz."
   />
+  <MehrDazu seite={VORLAGE} />
   <h3>Dazu: ein kleiner Notfallpuffer</h3>
   <p>Plane zusätzlich zu deinen berechneten Rücklagen einen kleinen Notfallpuffer ein – für die Dinge, die sich wirklich nicht vorhersehen lassen. Auch hier hilft der Blick zurück: Was haben Notfälle und Reparaturen – am Haus, am Auto – dich in den vergangenen Jahren gekostet? Wie hoch dein Puffer am Ende sein sollte, ist sehr individuell. Wichtig ist nur, dass es ihn gibt.</p>
 

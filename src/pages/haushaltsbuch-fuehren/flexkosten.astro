@@ -8,7 +8,7 @@ import ArtikelInhalt from '../../components/ArtikelInhalt.astro';
 import MehrDazu from '../../components/MehrDazu.astro';
 import BuendelnGrafik from '../../components/BuendelnGrafik.astro';
 import MonatGrafik from '../../components/MonatGrafik.astro';
-import { FLEXKOSTEN, FIXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../../lib/ratgeber';
+import { FLEXKOSTEN, FIXKOSTEN, MONATSBILANZ, HAPPY_BALANCE, VORLAGE } from '../../lib/ratgeber';
 import { u } from '../../lib/url';
 
 
@@ -83,7 +83,7 @@ const faq = [
   </ol>
 
   <h2 id="so-erfassen">So erfasst du Flexkosten, ohne aufzugeben</h2>
-  <p>Am einfachsten geht es mit einer Smartphone-App – zum Beispiel mit der <a href={u('/app')}>GELD VERSTEHEN App</a>, die genau für diesen Zweck entstanden ist. Das Handy hat man immer dabei. Handschriftliche Notizen oder eine einfache Tabelle funktionieren genauso gut. Wichtig ist nur: Wähle eine Methode, die alltagstauglich ist und die du wirklich durchhältst.</p>
+  <p>Am einfachsten geht es mit einer Smartphone-App – zum Beispiel mit der <a href={u('/app')}>GELD VERSTEHEN App</a>, die genau für diesen Zweck entstanden ist. Das Handy hat man immer dabei. Handschriftliche Notizen oder eine einfache Tabelle – etwa unsere kostenlose <a href={u(VORLAGE.pfad)}>Haushaltsbuch-Vorlage</a> – funktionieren genauso gut. Wichtig ist nur: Wähle eine Methode, die alltagstauglich ist und die du wirklich durchhältst.</p>
   <h3>Praktische Tipps</h3>
   <ul>
     <li>Lass dir an der Kasse immer den Kassenzettel geben – so hast du alles zusammen und kannst es abends eintragen.</li>

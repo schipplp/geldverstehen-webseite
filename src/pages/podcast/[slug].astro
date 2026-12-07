@@ -8,7 +8,7 @@ import { u } from '../../lib/url';
 import { img } from '../../lib/images';
 import { organisation, person } from '../../lib/strukturdaten';
 import { SPOTIFY, APPLE, alleFolgen, kurzbeschreibung, passendeFolgen, type Folge } from '../../lib/podcast';
-import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../../lib/ratgeber';
+import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE, VORLAGE } from '../../lib/ratgeber';
 
 export async function getStaticPaths() {
   const folgen = await alleFolgen();
@@ -45,6 +45,7 @@ const ratgeberThemen = [
   { seite: MONATSBILANZ, muster: /monatsbilanz|rücklage|unregelmäßig/gi, ab: 3 },
   { seite: FIXKOSTEN, muster: /fixkosten/gi, ab: 2 },
   { seite: FLEXKOSTEN, muster: /flexkosten/gi, ab: 2 },
+  { seite: VORLAGE, muster: /excel|vorlage/gi, ab: 2 },
 ];
 const suchtext = `${folge.title} ${t?.text ?? ''}`;
 const zumRatgeber = ratgeberThemen

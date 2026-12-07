@@ -75,7 +75,7 @@ export const VORLAGE: RatgeberSeite = {
   pfad: '/haushaltsbuch-vorlage/',
   name: 'Haushaltsbuch-Vorlage',
   h1: 'Haushaltsbuch-Vorlage: kostenlos für Excel und Google Tabellen',
-  titel: 'Haushaltsbuch-Vorlage kostenlos für Excel und Google Tabellen',
+  titel: 'Haushaltsbuch-Vorlage kostenlos: Excel & Google Tabellen',
   beschreibung:
     'Kostenlose Haushaltsbuch-Vorlage zum Herunterladen: Einkommen, Fixkosten, Flexkosten und Rücklagen auf den Monat umgerechnet – mit Monatsbilanz.',
   teaser: 'Die Tabelle zur Methode: zum Herunterladen, für Excel und Google Tabellen.',

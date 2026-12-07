@@ -57,18 +57,43 @@ const faq = [
 ];
 
 const seitenUrl = new URL(VORLAGE.pfad, Astro.site).href;
-const vorlageKnoten = {
+const abs = (p: string) => new URL(p, Astro.site).href;
+const datei = (id: string, name: string, pfad: string) => ({
   '@type': 'DigitalDocument',
-  '@id': `${seitenUrl}#vorlage`,
-  name: 'Haushaltsbuch-Vorlage von GELD VERSTEHEN',
-  description: 'Tabellenvorlage für das Haushaltsbuch: Einkommen, Fixkosten, Flexkosten und Rücklagen auf den Monat umgerechnet, mit Monatsbilanz und Happy-Balance-Analyse.',
+  '@id': `${seitenUrl}#${id}`,
+  name,
+  description: 'Tabellenvorlage für das Haushaltsbuch: Einkommen, Fixkosten, Flexkosten und Rücklagen auf den Monat umgerechnet, mit Monatsbilanz und Happy-Balance-Analyse. Für Excel und Google Tabellen.',
   inLanguage: 'de',
   encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-  url: new URL(LEER, Astro.site).href,
+  url: abs(pfad),
+  contentUrl: abs(pfad),
   isAccessibleForFree: true,
-  author: { '@id': new URL('/ueber/#person', Astro.site).href },
-  publisher: { '@id': new URL('/#organisation', Astro.site).href },
+  author: { '@id': abs('/ueber/#person') },
+  publisher: { '@id': abs('/#organisation') },
   mainEntityOfPage: seitenUrl,
+  dateModified: '2026-12-07',
+});
+const vorlageLeer = datei('vorlage', 'Haushaltsbuch-Vorlage von GELD VERSTEHEN', LEER);
+const vorlageBeispiel = {
+  ...datei('vorlage-beispiel', 'Haushaltsbuch-Vorlage von GELD VERSTEHEN, mit Beispielen', BEISPIEL),
+  exampleOfWork: { '@id': `${seitenUrl}#vorlage` },
+};
+
+// „So nutzt du die Vorlage“ als HowTo; Texte aus dem Abschnitt.
+const howTo = {
+  '@type': 'HowTo',
+  '@id': `${seitenUrl}#anleitung`,
+  name: 'Haushaltsbuch mit der Vorlage führen',
+  description: 'In fünf Schritten von den ersten Zahlen bis zur Auswertung mit der Haushaltsbuch-Vorlage.',
+  inLanguage: 'de',
+  tool: [{ '@id': `${seitenUrl}#vorlage` }],
+  step: [
+    { titel: 'Einkommen und Fixkosten eintragen', text: 'Fang mit dem Planbaren an: nur Einnahmen, mit denen du sicher rechnen kannst, und alle Fixkosten – auch die, die nicht monatlich kommen.' },
+    { titel: 'Einen Monat lang Flexkosten erfassen', text: 'Trag deine Alltagsausgaben ein – mit groben Kategorien, gerundeten Beträgen und ohne Perfektionsanspruch.' },
+    { titel: 'Rücklagen einplanen', text: 'Für jede planbare unregelmäßige Ausgabe den Betrag im Jahr schätzen. Die Tabelle teilt durch 12 und nimmt die Summe in die Monatsbilanz auf.' },
+    { titel: 'Die Monatsbilanz lesen', text: 'Nach einem vollen Monat zeigt das Blatt Monatsbilanz dein Monatsergebnis – deinen wahren monatlichen Spielraum.' },
+    { titel: 'Mit der Happy-Balance-Analyse auswerten', text: 'Jeder Ausgabe eine Gruppe zuordnen und immer nur die Geldfresser angehen.' },
+  ].map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.titel, text: s.text, url: `${seitenUrl}#so-gehts` })),
 };
 ---
 <RatgeberArtikel
@@ -81,7 +106,7 @@ const vorlageKnoten = {
   bildAlt="Haushaltsbuch-Vorlage: die Monatsbilanz für Januar – Einkommen minus Fixkosten, Flexkosten und Rücklagen ergibt 119 € Monatsergebnis"
   datePublished="2026-12-07"
   dateModified="2026-12-07"
-  schemaExtra={[vorlageKnoten]}
+  schemaExtra={[vorlageLeer, vorlageBeispiel, howTo]}
 >
   <p>Du willst dein Haushaltsbuch lieber in einer Tabelle führen? Dann ist diese Vorlage für dich. Sie folgt genau der Methode aus diesem Ratgeber: alle Geldflüsse in drei Kategorien – Einkommen, Fixkosten, Flexkosten –, alles auf den Monat umgerechnet. Und am Ende steht die Monatsbilanz, die dir zeigt, was dir jeden Monat wirklich übrig bleibt.</p>
 

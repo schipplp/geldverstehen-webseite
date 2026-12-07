@@ -10,7 +10,7 @@ import MehrDazu from '../../components/MehrDazu.astro';
 import HappyBalanceGrafik from '../../components/HappyBalanceGrafik.astro';
 import HappyBalanceSortierer from '../../components/HappyBalanceSortierer.astro';
 import AchterbahnGrafik from '../../components/AchterbahnGrafik.astro';
-import { HAPPY_BALANCE, MONATSBILANZ } from '../../lib/ratgeber';
+import { HAPPY_BALANCE, MONATSBILANZ, VORLAGE } from '../../lib/ratgeber';
 import { u } from '../../lib/url';
 
 
@@ -151,6 +151,7 @@ const howTo = {
   <h2 id="ausprobieren">Zum Ausprobieren: sortier selbst</h2>
   <p>Hier sind ein paar Ausgaben, die in meinen Coachings immer wieder auf den Tisch kommen. Sortier sie so, wie es für dich stimmt – und schau, was die goldene Regel daraus macht.</p>
   <HappyBalanceSortierer />
+  <p>Für deine eigenen Ausgaben gibt es in der kostenlosen <a href={u(VORLAGE.pfad)}>Haushaltsbuch-Vorlage</a> ein Blatt, das die vier Gruppen für dich zusammenrechnet.</p>
 
   <h2 id="wie-oft">Wie oft und wie lange?</h2>
   <p>Die Happy-Balance-Analyse ist keine einmalige Aktion, sondern ein monatlicher Prozess. Wiederhole sie jeden Monat – zumindest in den ersten Monaten. Du wirst merken, dass sich das Bild verändert. Was im ersten Monat noch ein Wackelkandidat war, ist im zweiten oft klar ein Geldfresser oder ein Happymacher. Die Gruppen werden schärfer, je länger du hinschaust.</p>
