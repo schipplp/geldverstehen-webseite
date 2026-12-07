@@ -24,8 +24,6 @@ import appEinkommen from '../../design/uploads/1-einkommen-eintragen.webp?url';
 import appFixkosten from '../../design/uploads/2-fixkosten-eintragen.webp?url';
 import appFlexkosten from '../../design/uploads/3-flexkosten-betrag.webp?url';
 import appDashboard from '../../design/uploads/8-dashboard.webp?url';
-import appHaushaltsbuecher from '../../design/uploads/5-haushaltsbuecher.webp?url';
-import appTeilen from '../../design/uploads/6-haushaltsbuch-teilen.webp?url';
 import sternTvCover from '../../design/uploads/stern-tv-cover.webp?url';
 
 export const img = {
@@ -43,7 +41,5 @@ export const img = {
   appFixkosten,
   appFlexkosten,
   appDashboard,
-  appHaushaltsbuecher,
-  appTeilen,
   sternTvCover,
 };

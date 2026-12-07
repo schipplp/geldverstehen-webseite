@@ -12,28 +12,14 @@ import { APP_STORE, BILD_ARTIKEL, titel, beschreibung, premium, faq } from '../l
 import { karten } from '../lib/rueckblick';
 import { bilanz } from '../lib/bilanzblatt';
 import { startseite } from '../lib/startseite';
+import { auswahl, familieStart, teilen } from '../lib/buecher';
 
-const vorteile = [
-  {
-    bild: img.appHaushaltsbuecher,
-    alt: 'Mehrere Haushaltsbücher in der App: „Persönlich“, „Familie“ und „Haushalt“ nebeneinander',
-    titel: 'Mehrere Haushaltsbücher',
-    punkte: [
-      'Trenne „Persönlich“, „Familie“ und „Haushalt“ sauber voneinander.',
-      'Jedes Buch hat seine eigene Bilanz — nichts vermischt sich.',
-      'Mit einem Tipp wechselst du zwischen ihnen.',
-    ],
-  },
-  {
-    bild: img.appTeilen,
-    alt: 'Haushaltsbuch per QR-Code mit Partner oder Familie teilen',
-    titel: 'Gemeinsam mit Partner oder Familie',
-    punkte: [
-      'Teile ein Buch per QR-Code mit deinem Partner oder deiner Familie — in Sekunden, ohne Konto.',
-      'Ihr seht beide dieselben Zahlen, jederzeit aktuell.',
-      'Persönliche Bücher bleiben trotzdem privat.',
-    ],
-  },
+// Punkte im Teaser, gleiche Aussagen wie auf /app/gemeinsames-haushaltsbuch
+// (src/lib/gemeinsam.ts).
+const gemeinsamPunkte = [
+  'Was einer einträgt, steht sofort auch auf dem anderen Handy.',
+  'Mehrere Haushaltsbücher: jedes mit eigener Bilanz.',
+  'Kein Konto, keine Registrierung, kein Premium.',
 ];
 
 // Stimmen wörtlich aus Rezensionen im App Store und bei Google Play
@@ -240,33 +226,33 @@ const premiumStimme: Stimme = {
     </div>
   </section>
 
-  <!-- WEITERE VORTEILE -->
+  <!-- GEMEINSAM — Teaser auf /app/gemeinsames-haushaltsbuch -->
   <section id="paare" style="background:#fff;">
-    <div class="gv-wrap" style="padding-top:112px; padding-bottom:40px;">
-      <div class="gv-bar"></div>
-      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">WEITERE VORTEILE</p>
-      <h2 class="gv-h2 ap-h2" style="max-width:600px;">Ein Haushaltsbuch für jeden Teil deines Lebens</h2>
-    </div>
-    <div class="gv-wrap" style="padding-top:44px; padding-bottom:88px;">
-      <div class="gv-split" style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px;">
-        {vorteile.map((v) => (
-          <div class="ap-vorteil">
-            <img src={v.bild} alt={v.alt} width="660" height="1293" loading="lazy" decoding="async" style="width:150px; height:auto; display:block;" />
-            <div>
-              <h3 style="font-family:var(--font-display); font-weight:400; font-size:26px; line-height:1.05; color:var(--gv-ink); margin:0 0 16px;">{v.titel}</h3>
-              <div style="display:grid; gap:12px;">
-                {v.punkte.map((p) => (
-                  <div class="ap-check">
-                    <span class="tick" aria-hidden="true">✓</span>
-                    <span style="font-size:15px; line-height:1.5; color:var(--gv-ink);">{p}</span>
-                  </div>
-                ))}
+    <div class="gv-wrap" style="padding-top:104px; padding-bottom:104px;">
+      <div class="ap-gem">
+        <div>
+          <div class="gv-bar"></div>
+          <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">GEMEINSAMES HAUSHALTSBUCH</p>
+          <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(44px,6vw,76px); line-height:.95; color:var(--gv-ink); margin:0;">Ein Buch. <span style="color:var(--gv-blue); display:block;">Zwei Handys.</span></h2>
+          <p style="font-size:17px; line-height:1.6; color:var(--gv-ink); max-width:460px; margin:22px 0 26px;">Teil dein Haushaltsbuch per QR-Code mit Partner oder Familie. Ihr tragt beide ein und seht dieselben Zahlen – auf iPhone und Android.</p>
+          <div style="display:grid; gap:12px; margin-bottom:34px;">
+            {gemeinsamPunkte.map((p) => (
+              <div class="ap-check">
+                <span class="tick" aria-hidden="true">✓</span>
+                <span style="font-size:15px; line-height:1.5; color:var(--gv-ink);">{p}</span>
               </div>
-            </div>
+            ))}
           </div>
-        ))}
+          <a class="gv-btn-ghost-b" href={u('/app/gemeinsames-haushaltsbuch')}>So teilt ihr ein Buch <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="ap-gem-bild" aria-hidden="true">
+          <div class="rb-fan">
+            <div class="rb-fan-l" set:html={auswahl} />
+            <div class="rb-fan-r" set:html={familieStart} />
+            <div class="rb-fan-m" set:html={teilen} />
+          </div>
+        </div>
       </div>
-      <p style="margin:48px 0 0; font-size:17px; line-height:1.6; color:var(--gv-ink-soft); max-width:640px;">Wie ihr als Paar eure gemeinsamen Finanzen regelt, hörst du im Podcast: <a href={u('/podcast/gemeinsame-finanzen-6-tipps-fuer-paare-und-familien')} style="color:var(--gv-blue); text-decoration:underline;">Gemeinsame Finanzen: 6 Tipps für Paare und Familien</a> und <a href={u('/podcast/gemeinsames-konto-oder-getrennte-kassen-eine-klare-antwort')} style="color:var(--gv-blue); text-decoration:underline;">Gemeinsames Konto oder getrennte Kassen?</a></p>
     </div>
   </section>
 
@@ -483,8 +469,8 @@ const premiumStimme: Stimme = {
 </Base>
 
 <style>
-  .ap-fn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 24px; margin-top: 48px; }
-  .ap-fn { display: flex; flex-wrap: wrap; background: #fff; border: 1px solid var(--gv-border); border-radius: 20px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 18px 44px rgba(16,32,56,.06); transition: transform .2s ease, box-shadow .2s ease; }
+  .ap-fn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; margin-top: 48px; }
+  .ap-fn { display: flex; flex-wrap: wrap; align-content: flex-start; background: #fff; border: 1px solid var(--gv-border); border-radius: 20px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 18px 44px rgba(16,32,56,.06); transition: transform .2s ease, box-shadow .2s ease; }
   .ap-fn:hover { transform: translateY(-3px); box-shadow: 0 24px 54px rgba(16,32,56,.12); }
   .ap-fn:focus-visible { outline: 3px solid var(--gv-blue); outline-offset: 3px; }
   .ap-fn-bild { flex: 1 1 340px; display: flex; align-items: center; justify-content: center; padding: 44px 32px 32px; overflow: hidden; }
@@ -535,8 +521,11 @@ const premiumStimme: Stimme = {
     padding: 28px 30px 30px; transform: rotate(-1.8deg); box-shadow: 0 18px 44px rgba(0,0,0,.18);
   }
 
-  /* Weitere Vorteile */
-  .ap-vorteil { display: grid; grid-template-columns: 150px 1fr; gap: 28px; align-items: start; }
+  /* Gemeinsames Haushaltsbuch */
+  .ap-gem { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .ap-gem-bild { background: var(--gv-blue); border-radius: 24px; padding: 48px 32px 40px; }
+  .ap-gem-bild .rb-fan { width: 90%; max-width: 440px; }
+  @media (max-width: 860px) { .ap-gem { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
   .ap-check { display: flex; gap: 12px; align-items: flex-start; }
   .ap-check .tick {
     flex: none; width: 24px; height: 24px; border-radius: 50%;
@@ -614,8 +603,6 @@ const premiumStimme: Stimme = {
     /* Grid-Kinder dürfen unter ihre Inhaltsbreite schrumpfen */
     .gv-split > * { min-width: 0; }
     .ap-premium { grid-template-columns: 1fr; }
-    .ap-vorteil { grid-template-columns: 110px 1fr; gap: 20px; }
-    .ap-vorteil img { width: 110px !important; }
     /* Screenshot-Paare passen sich der Bildschirmbreite an, statt zu überlaufen */
     .ap-shots img { flex: 1 1 0; min-width: 0; width: auto !important; max-width: 230px; }
     .ap-shots-tall img { height: auto; }

@@ -160,7 +160,7 @@ const ld = {
               {zumRatgeber.map((r) => <li><a href={u(r.pfad)}>{r.h1}</a></li>)}
               {zumHaushaltsbuch && <li><a href={u('/haushaltsbuch-fuehren')}>Haushaltsbuch führen: die Anleitung</a></li>}
               {fuerPaare
-                ? <li><a href={`${u('/app')}#paare`}>Die kostenlose Haushaltsbuch-App – auch gemeinsam mit Partner oder Familie</a></li>
+                ? <li><a href={u('/app/gemeinsames-haushaltsbuch')}>Die kostenlose Haushaltsbuch-App – auch gemeinsam mit Partner oder Familie</a></li>
                 : <li><a href={u('/app')}>Die kostenlose Haushaltsbuch-App von GELD VERSTEHEN</a></li>}
             </ul>
           </aside>
