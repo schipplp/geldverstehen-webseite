@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import YouTubeEmbed from '../components/YouTubeEmbed.astro';
+import '../styles/telefon.css';
 import { img } from '../lib/images';
+import { funktionen } from '../lib/funktionen';
 import { u } from '../lib/url';
 import { organisation, person } from '../lib/strukturdaten';
 
@@ -253,7 +255,6 @@ const faq = [
           <div class="ap-num">3</div>
           <h3 class="ap-step-h">Und du siehst, was übrig bleibt</h3>
           <p class="ap-step-p">Jeden Tag aktuell. Jährliche Kosten sind schon eingerechnet.</p>
-          <p class="ap-step-p" style="margin-top:16px;">Und nach jedem Monat zeigt dir der <a href={u('/app/monatsrueckblick')} style="color:var(--gv-blue); text-decoration:underline; text-underline-offset:3px;">Monatsrückblick</a> deinen Monat in ein paar Seiten.</p>
         </div>
         <div class="ap-shots ap-shots-tall">
           <img src={img.appDashboard} alt="Dashboard der App mit dem Überblick über den laufenden Monat" width="660" height="1293" loading="lazy" decoding="async" />
@@ -308,6 +309,34 @@ const faq = [
         ))}
       </div>
       <p style="margin:48px 0 0; font-size:17px; line-height:1.6; color:var(--gv-ink-soft); max-width:640px;">Wie ihr als Paar eure gemeinsamen Finanzen regelt, hörst du im Podcast: <a href={u('/podcast/gemeinsame-finanzen-6-tipps-fuer-paare-und-familien')} style="color:var(--gv-blue); text-decoration:underline;">Gemeinsame Finanzen: 6 Tipps für Paare und Familien</a> und <a href={u('/podcast/gemeinsames-konto-oder-getrennte-kassen-eine-klare-antwort')} style="color:var(--gv-blue); text-decoration:underline;">Gemeinsames Konto oder getrennte Kassen?</a></p>
+    </div>
+  </section>
+
+  <!-- FUNKTIONEN IM DETAIL — Liste in src/lib/funktionen.ts -->
+  <section id="funktionen" style="background:var(--gv-surface); border-top:1px solid var(--gv-border);">
+    <div class="gv-wrap" style="padding-top:104px; padding-bottom:112px;">
+      <div class="gv-bar"></div>
+      <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:18px 0 8px;">FUNKTIONEN IM DETAIL</p>
+      <h2 class="gv-h2 ap-h2" style="max-width:780px;">Schau dir an, was die App für dich macht</h2>
+      <div class="ap-fn-grid">
+        {funktionen.map((f) => (
+          <a class="ap-fn" href={u(`/app/${f.slug}`)}>
+            <div class="ap-fn-bild" style={`background:${f.farbe}`} aria-hidden="true">
+              <div class="rb-fan">
+                <div class="rb-fan-l" set:html={f.vorschau[0]} />
+                <div class="rb-fan-r" set:html={f.vorschau[1]} />
+                <div class="rb-fan-m" set:html={f.vorschau[2]} />
+              </div>
+            </div>
+            <div class="ap-fn-text">
+              <p class="ap-fn-name">{f.name.toUpperCase()}</p>
+              <h3 class="ap-fn-titel">{f.titel}</h3>
+              <p class="ap-fn-p">{f.text}</p>
+              <span class="ap-fn-mehr">Mehr erfahren <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -469,6 +498,17 @@ const faq = [
 </Base>
 
 <style>
+  .ap-fn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 24px; margin-top: 48px; }
+  .ap-fn { display: flex; flex-wrap: wrap; background: #fff; border: 1px solid var(--gv-border); border-radius: 20px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 18px 44px rgba(16,32,56,.06); transition: transform .2s ease, box-shadow .2s ease; }
+  .ap-fn:hover { transform: translateY(-3px); box-shadow: 0 24px 54px rgba(16,32,56,.12); }
+  .ap-fn:focus-visible { outline: 3px solid var(--gv-blue); outline-offset: 3px; }
+  .ap-fn-bild { flex: 1 1 340px; display: flex; align-items: center; justify-content: center; padding: 44px 32px 32px; overflow: hidden; }
+  .ap-fn-bild .rb-fan { max-width: 380px; }
+  .ap-fn-text { flex: 1 1 340px; padding: 44px 40px; display: flex; flex-direction: column; justify-content: center; }
+  .ap-fn-name { margin: 0; font-family: var(--font-display); font-size: 17px; letter-spacing: .14em; color: var(--gv-blue); }
+  .ap-fn-titel { margin: 10px 0 14px; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4vw, 48px); line-height: 1; color: var(--gv-ink); }
+  .ap-fn-p { margin: 0 0 26px; font-size: 17px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 420px; }
+  .ap-fn-mehr { font-weight: 700; color: var(--gv-blue); text-decoration: underline; text-underline-offset: 4px; }
   /* Sektionsüberschrift dieser Seite eine Spur kleiner als die globale .gv-h2 */
   .ap-h2 { font-size: clamp(30px, 4.2vw, 48px); }
 
