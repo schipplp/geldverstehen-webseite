@@ -2,7 +2,7 @@
 // KI-Systeme (llmstxt.org: „.md“ neben der HTML-Seite). Gleiche Fakten wie
 // die Seite (src/lib/gemeinsam.ts).
 import type { APIRoute } from 'astro';
-import { kurz, schritte, zusammen, buecher, faq } from '../../lib/gemeinsam';
+import { kurz, schritte, zusammen, buecher, faq, stimmen } from '../../lib/gemeinsam';
 import { APP_STORE, PLAY_STORE } from '../../lib/app';
 
 export const GET: APIRoute = ({ site }) => {
@@ -32,6 +32,11 @@ export const GET: APIRoute = ({ site }) => {
     '',
     ...buecher.map((b) => `- ${b}`),
     '',
+    '## Was Paare und Familien schreiben',
+    '',
+    'Wörtlich aus Bewertungen im App Store und bei Google Play (5 Sterne):',
+    '',
+    ...stimmen.map((st) => `> „${st.vor ?? ''}${st.kern}${st.nach ?? ''}“ (${st.store}, ${st.jahr})\n`),
     '## Häufige Fragen',
     '',
     ...faq.flatMap((f) => [`### ${f.frage}`, '', f.antwort, '']),
