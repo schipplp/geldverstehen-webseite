@@ -1,0 +1,63 @@
+---
+// Die Haushaltsbuch-Vorlage auf einen Blick: ihre Tabellenblätter und das
+// Blatt Monatsbilanz mit den Zahlen aus der Beispiel-Vorlage (Januar).
+// Die Zahlen rechnet die Beispieldatei selbst aus, sie stammen aus Pers
+// ursprünglichen Google-Tabellen.
+import ArtikelGrafik from './ArtikelGrafik.astro';
+
+const blaetter = ["So geht's", 'Einkommen', 'Fixkosten', 'Flexkosten', 'Rücklagen', 'Monatsbilanz', 'Happy-Balance'];
+const zeilen = [
+  { op: '', name: 'Einkommen', betrag: '2.041,67 €', farbe: 'vg-gruen' },
+  { op: '–', name: 'Fixkosten', betrag: '1.295,67 €', farbe: 'vg-blau' },
+  { op: '–', name: 'Flexkosten', betrag: '477,00 €', farbe: 'vg-gelb' },
+  { op: '–', name: 'Rücklagen', betrag: '150,00 €', farbe: 'vg-grau' },
+];
+---
+<ArtikelGrafik
+  fazit="Das Blatt Monatsbilanz in der Beispiel-Vorlage: Am Ende steht, was dir im Januar wirklich übrig bleibt."
+  beschreibung="Die sieben Tabellenblätter der Vorlage. Darunter die Monatsbilanz für Januar aus der Beispiel-Vorlage: 2.041,67 Euro Einkommen minus 1.295,67 Euro Fixkosten minus 477 Euro Flexkosten minus 150 Euro Rücklagen ergibt 119 Euro Monatsergebnis."
+>
+  <div class="vg">
+    <ul class="vg-reiter" aria-hidden="true">
+      {blaetter.map((b) => <li class:list={{ 'vg-aktiv': b === 'Monatsbilanz' }}>{b}</li>)}
+    </ul>
+    <div class="vg-blatt" aria-hidden="true">
+      <p class="vg-monat">Januar</p>
+      <ul class="vg-zeilen">
+        {zeilen.map((z) => (
+          <li class:list={['vg-zeile', z.farbe]}>
+            <span class="vg-op">{z.op}</span>
+            <span class="vg-name">{z.name}</span>
+            <span class="vg-betrag">{z.betrag}</span>
+          </li>
+        ))}
+        <li class="vg-zeile vg-ergebnis">
+          <span class="vg-op">=</span>
+          <span class="vg-name">Monatsergebnis</span>
+          <span class="vg-betrag">119,00 €</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</ArtikelGrafik>
+
+<style>
+  .vg { max-width: 560px; margin: 0 auto; }
+  .vg-reiter { list-style: none; display: flex !important; flex-wrap: wrap; gap: 6px; margin: 0 0 10px !important; padding: 0 !important; }
+  .vg-reiter li { margin: 0 !important; padding: 5px 11px !important; border: 1px solid var(--gv-border); border-radius: 8px; background: #fff; font-family: var(--font-body); font-size: 13px; line-height: 1.3; color: var(--gv-muted); }
+  .vg-reiter li.vg-aktiv { background: var(--gv-blue); border-color: var(--gv-blue); color: #fff; font-weight: 700; }
+  .vg-blatt { background: #fff; border: 1px solid var(--gv-border); border-radius: 12px; padding: 16px 18px; }
+  .vg-monat { margin: 0 0 10px !important; font-family: var(--font-display); font-size: 20px !important; letter-spacing: .04em; line-height: 1.1 !important; color: var(--gv-ink) !important; }
+  .vg-zeilen { list-style: none; display: grid !important; gap: 6px; margin: 0 !important; padding: 0 !important; }
+  .vg-zeile { display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: 10px; margin: 0 !important; padding: 9px 14px !important; border-radius: 8px; border-left: 4px solid transparent; background: var(--gv-surface); font-family: var(--font-body); font-size: 16px; line-height: 1.3; color: var(--gv-ink-soft); }
+  .vg-op { font-weight: 700; color: var(--gv-muted); text-align: center; }
+  .vg-name { font-weight: 700; color: var(--gv-ink); }
+  .vg-betrag { font-variant-numeric: tabular-nums; color: var(--gv-ink); }
+  .vg-gruen { border-left-color: #84D294; }
+  .vg-blau { border-left-color: #7B97C8; }
+  .vg-gelb { border-left-color: #F0CB63; }
+  .vg-grau { border-left-color: #A9B3C1; }
+  .vg-ergebnis { background: var(--gv-yellow); margin-top: 4px !important; }
+  .vg-ergebnis .vg-op { color: var(--gv-ink); }
+  .vg-ergebnis .vg-betrag { font-family: var(--font-display); font-size: 26px; line-height: 1; }
+</style>

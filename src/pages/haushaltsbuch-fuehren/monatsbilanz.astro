@@ -11,10 +11,9 @@ import NennerGrafik from '../../components/NennerGrafik.astro';
 import UmrechnungGrafik from '../../components/UmrechnungGrafik.astro';
 import AchterbahnGrafik from '../../components/AchterbahnGrafik.astro';
 import MonatsRechner from '../../components/MonatsRechner.astro';
-import { MONATSBILANZ, FIXKOSTEN, FLEXKOSTEN, HAPPY_BALANCE } from '../../lib/ratgeber';
+import { MONATSBILANZ, FIXKOSTEN, FLEXKOSTEN, HAPPY_BALANCE, VORLAGE } from '../../lib/ratgeber';
 import { u } from '../../lib/url';
 
-const LESEZEIT = 8;
 
 const kapitel = [
   { id: 'was-ist-die-monatsbilanz', titel: 'Was ist eine Monatsbilanz?' },
@@ -48,14 +47,31 @@ const faq = [
     antwort: 'Immer dann, wenn du merkst, dass etwas nicht mehr passt. Deine Zahlen verändern sich mit der Zeit – durch Gehaltserhöhungen, neue Verträge, veränderte Gewohnheiten. Besonders bei den Flexkosten lohnt es sich, am Ball zu bleiben.',
   },
 ];
+
+// Die drei Schritte zu den Rücklagen als HowTo; Texte aus dem Abschnitt „Rücklagen“.
+const seitenUrl = new URL(MONATSBILANZ.pfad, Astro.site).href;
+const howTo = {
+  '@type': 'HowTo',
+  '@id': `${seitenUrl}#anleitung`,
+  name: 'Monatliche Rücklagen für unregelmäßige Ausgaben einplanen',
+  description: 'Unregelmäßige Ausgaben auf den Monat verteilen, damit sie in der Monatsbilanz stehen.',
+  inLanguage: 'de',
+  step: [
+    { titel: 'Deine Liste erstellen', text: 'Schau in die Vergangenheit – Kontoauszüge, alte Rechnungen, Erinnerungen – und notiere, welche unregelmäßigen Ausgaben auf dich zugekommen sind und welche noch kommen werden.' },
+    { titel: 'Monatliche Rücklagen berechnen', text: 'Für jeden Posten auf deiner Liste teilst du den geschätzten Jahresbetrag durch 12. Die Summe gehört in deine Monatsbilanz.' },
+    { titel: 'Aktives Sparen nicht vergessen', text: 'Ausgaben, auf die du dich aktiv vorbereiten möchtest – der große Urlaub, das neue Fahrrad –, gehören ebenfalls als monatliche Rücklage in deine Monatsbilanz.' },
+  ].map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.titel, text: s.text, url: `${seitenUrl}#ruecklagen` })),
+};
 ---
 <RatgeberArtikel
   seite={MONATSBILANZ}
-  lesezeit={LESEZEIT}
+  themen={['monatsbilanz','ruecklage','fixkosten','flexkosten']}
+  stichworte={['Monatsbilanz','Monatsbudget berechnen','Rücklagen bilden','unregelmäßige Ausgaben','Sinking Funds','Notfallpuffer','Haushaltsbuch']}
   kapitel={kapitel}
   faq={faq}
-  bild="/og/monatsbilanz.png"
-  bildAlt="Die Monatsbilanz: was dir jeden Monat wirklich übrig bleibt"
+  bild="/og/ratgeber/monatsbilanz.png"
+  bildAlt="Die Monatsbilanz: Einkommen minus Fixkosten, Flexkosten und Rücklagen ergibt dein Monatsergebnis"
+  schemaExtra={[howTo]}
   datePublished="2026-12-07"
   dateModified="2026-12-07"
   buchKapitel="Kapitel 5 „Wir machen Inventur!“ und Kapitel 6 „Planbare Kosten – dein Schutzschild gegen Überraschungen“"
@@ -146,6 +162,7 @@ const faq = [
     summeName="Rücklagen im Monat"
     fazit="Diese Summe gehört in deine Monatsbilanz."
   />
+  <MehrDazu seite={VORLAGE} />
   <h3>Dazu: ein kleiner Notfallpuffer</h3>
   <p>Plane zusätzlich zu deinen berechneten Rücklagen einen kleinen Notfallpuffer ein – für die Dinge, die sich wirklich nicht vorhersehen lassen. Auch hier hilft der Blick zurück: Was haben Notfälle und Reparaturen – am Haus, am Auto – dich in den vergangenen Jahren gekostet? Wie hoch dein Puffer am Ende sein sollte, ist sehr individuell. Wichtig ist nur, dass es ihn gibt.</p>
 

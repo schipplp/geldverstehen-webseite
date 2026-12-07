@@ -34,9 +34,10 @@ export const GET: APIRoute = async ({ site }) => {
   const funktionsListe = funktionen
     .map((f) => `  - [${f.name}](${url(`/app/${f.slug}.md`)}): ${f.text} ${f.fakten} Seite: ${url(`/app/${f.slug}/`)}`)
     .join('\n');
-  // Unterseiten des Ratgebers direkt unter dem Eintrag zum Hauptartikel.
+  // Unterseiten des Ratgebers direkt unter dem Eintrag zum Hauptartikel,
+  // jeweils mit Markdown-Fassung (entsteht beim Build, integrations/ratgeber-markdown.mjs).
   const ratgeberListe = unterseiten
-    .map((s) => `  - [${s.h1}](${url(s.pfad)}): ${s.beschreibung}`)
+    .map((s) => `  - [${s.h1}](${url(`${s.pfad.replace(/\/$/, '')}.md`)}): ${s.beschreibung} Seite: ${url(s.pfad)}`)
     .join('\n');
   const mitRatgeber = vorlage.replace(/^(- \[Haushaltsbuch führen[^\n]*\n)/m, `$1${ratgeberListe}\n`);
   const mitFunktionen = mitRatgeber.replace(/^(- \[Die GELD VERSTEHEN App[^\n]*\n)/m, `$1${funktionsListe}\n`);

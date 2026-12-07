@@ -19,6 +19,7 @@ import { u } from '../../lib/url';
 import { karten, storyboard, auswertung } from '../../lib/rueckblick';
 import { titel, beschreibung, schritte, faq } from '../../lib/monatsrueckblick';
 import { organisation, app } from '../../lib/strukturdaten';
+import { MONATSBILANZ } from '../../lib/ratgeber';
 
 const seite = new URL('/app/monatsrueckblick/', Astro.site).href;
 
@@ -110,6 +111,7 @@ const seite = new URL('/app/monatsrueckblick/', Astro.site).href;
           </details>
         ))}
       </div>
+      <p style="margin:32px 0 0; font-size:17px; line-height:1.6; color:var(--gv-ink-soft); max-width:640px;">Warum der Monat die richtige Einheit für deine Finanzen ist und wie du auch jährliche Ausgaben einplanst, erklärt der Ratgeber <a href={u(MONATSBILANZ.pfad)} style="color:var(--gv-blue); text-decoration:underline;">{MONATSBILANZ.h1}</a>.</p>
     </div>
   </section>
 

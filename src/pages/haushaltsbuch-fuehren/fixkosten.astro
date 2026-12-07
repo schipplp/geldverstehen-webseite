@@ -8,10 +8,9 @@ import ArtikelInhalt from '../../components/ArtikelInhalt.astro';
 import MehrDazu from '../../components/MehrDazu.astro';
 import KategorienGrafik from '../../components/KategorienGrafik.astro';
 import MonatsRechner from '../../components/MonatsRechner.astro';
-import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../../lib/ratgeber';
+import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE, VORLAGE } from '../../lib/ratgeber';
 import { u } from '../../lib/url';
 
-const LESEZEIT = 4;
 
 const kapitel = [
   { id: 'was-sind-fixkosten', titel: 'Was sind Fixkosten?' },
@@ -44,11 +43,12 @@ const faq = [
 ---
 <RatgeberArtikel
   seite={FIXKOSTEN}
-  lesezeit={LESEZEIT}
+  themen={['fixkosten','monatsbilanz']}
+  stichworte={['Fixkosten berechnen','Fixkosten Liste','Fixkosten pro Monat','jährliche Kosten auf den Monat umrechnen','Verträge prüfen','Haushaltsbuch']}
   kapitel={kapitel}
   faq={faq}
-  bild="/og/fixkosten.png"
-  bildAlt="Fixkosten berechnen: alle Verträge auf den Monat umrechnen"
+  bild="/og/ratgeber/fixkosten.png"
+  bildAlt="Fixkosten berechnen: Miete, Haftpflicht und KFZ-Steuer auf den Monat umgerechnet, zusammen 520 € im Monat"
   datePublished="2026-12-07"
   dateModified="2026-12-07"
   buchKapitel="Kapitel 5 „Wir machen Inventur!“"
@@ -106,7 +106,7 @@ const faq = [
     summeName="Fixkosten im Monat"
     fazit="Jeder Betrag, egal in welchem Rhythmus, auf den Monat umgerechnet."
   />
-  <p>Die Summe, die hier steht, ist dein Wert für die <a href={u(MONATSBILANZ.pfad)}>Monatsbilanz</a>.</p>
+  <p>Die Summe, die hier steht, ist dein Wert für die <a href={u(MONATSBILANZ.pfad)}>Monatsbilanz</a>. Willst du deine Fixkosten dauerhaft festhalten, gibt es dafür ein eigenes Blatt in der kostenlosen <a href={u(VORLAGE.pfad)}>Haushaltsbuch-Vorlage</a>.</p>
 
   <h2 id="einkommen">Gleiches gilt fürs Einkommen</h2>
   <p>Auch dein Einkommen rechnest du auf den Monat um. Wer wöchentlich 100 Euro bekommt, hat monatlich rund 433 Euro. So entsteht ein vergleichbarer Wert.</p>

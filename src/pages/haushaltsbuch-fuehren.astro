@@ -2,7 +2,7 @@
 import RatgeberArtikel from '../layouts/RatgeberArtikel.astro';
 import ArtikelInhalt from '../components/ArtikelInhalt.astro';
 import MehrDazu from '../components/MehrDazu.astro';
-import { HAUPTARTIKEL, FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../lib/ratgeber';
+import { HAUPTARTIKEL, FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE, VORLAGE } from '../lib/ratgeber';
 import { u } from '../lib/url';
 import NennerGrafik from '../components/NennerGrafik.astro';
 import HappyBalanceGrafik from '../components/HappyBalanceGrafik.astro';
@@ -15,7 +15,6 @@ import EbenenGrafik from '../components/EbenenGrafik.astro';
 import BuendelnGrafik from '../components/BuendelnGrafik.astro';
 import AchterbahnGrafik from '../components/AchterbahnGrafik.astro';
 
-const LESEZEIT = 10; // 1.953 Wörter bei 200 Wörtern pro Minute
 
 const faq = [
   {
@@ -45,13 +44,31 @@ const kapitel = [
   { id: 'womit-fuehren', titel: 'App, Excel oder Papier – womit führt man ein Haushaltsbuch am besten?' },
   { id: 'faq', titel: 'Häufige Fragen zum Haushaltsbuch führen' },
 ];
+
+// Die drei Schritte der Anleitung als HowTo; Texte aus dem Abschnitt „Anleitung“.
+const seitenUrl = new URL(HAUPTARTIKEL.pfad, Astro.site).href;
+const howTo = {
+  '@type': 'HowTo',
+  '@id': `${seitenUrl}#anleitung`,
+  name: 'Haushaltsbuch führen in 3 Schritten',
+  description: 'Alle Geldflüsse in genau drei Kategorien einteilen: Einkommen, Fixkosten, Flexkosten.',
+  inLanguage: 'de',
+  step: [
+    { titel: 'Dein Einkommen ermitteln', text: 'Alles, was regelmäßig als Plus auf deinem Konto landet – nur Einnahmen, mit denen du sicher rechnen kannst. Rechne alles auf den Monat um.', anker: 'anleitung' },
+    { titel: 'Deine Fixkosten ermitteln', text: 'Alle Ausgaben, die wiederkehrend und planbar auf dich zukommen. Rechne auch quartalsweise und jährliche Fixkosten auf den Monat um.', anker: 'anleitung' },
+    { titel: 'Deine Flexkosten erfassen', text: 'Alles, was im Alltag anfällt und nicht fest planbar ist, eine Zeit lang aktiv protokollieren – mit groben Kategorien, gerundeten Beträgen und ohne Perfektionsanspruch.', anker: 'anleitung' },
+  ].map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.titel, text: s.text, url: `${seitenUrl}#${s.anker}` })),
+};
 ---
 <RatgeberArtikel
   seite={HAUPTARTIKEL}
-  lesezeit={LESEZEIT}
+  themen={['haushaltsbuch','fixkosten','flexkosten','monatsbilanz','happy-balance-analyse']}
+  stichworte={['Haushaltsbuch führen','Haushaltsbuch Anleitung','Haushaltsbuch Kategorien','Einnahmen und Ausgaben erfassen','Fixkosten','Flexkosten','Monatsbilanz','Happy-Balance-Analyse','Haushaltsbuch App']}
   kapitel={kapitel}
   faq={faq}
-  bild="/og/haushaltsbuch-fuehren.png"
+  bild="/og/ratgeber/haushaltsbuch-fuehren.png"
+  bildAlt="Haushaltsbuch führen: die Anleitung, die wirklich funktioniert – mit drei Kategorien: Einkommen, Fixkosten, Flexkosten"
+  schemaExtra={[howTo]}
   datePublished="2016-12-01"
   dateModified="2026-12-07"
 >
@@ -160,6 +177,7 @@ const kapitel = [
   <p>Die ehrliche Antwort: Das Werkzeug ist zweitrangig. Entscheidend ist, dass du es einfach hältst und dranbleibst.</p>
   <WerkzeugGrafik />
   <p>Ich selbst durfte an der Entwicklung der <a href={`${u('/app')}?k=startseite`}>GELD VERSTEHEN App</a> mitwirken, in die genau die Prinzipien aus diesem Artikel eingeflossen sind – von den drei Geldfluss-Kategorien bis zur Monatsbilanz. Aber unabhängig vom Werkzeug gilt: Je einfacher dein System, desto höher deine Erfolgsrate. Wie sich die Apps unterscheiden, zeigt unser <a href={u('/haushaltsbuch-apps-vergleich')}>Vergleich der Haushaltsbuch-Apps</a>.</p>
+  <MehrDazu seite={VORLAGE} />
 
   <h2 id="faq">Häufige Fragen zum Haushaltsbuch führen</h2>
   <div class="gv-faq">

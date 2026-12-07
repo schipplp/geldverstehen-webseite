@@ -8,14 +8,13 @@ import Base from './Base.astro';
 import EmailOptIn from '../components/EmailOptIn.astro';
 import RatgeberUebersicht from '../components/RatgeberUebersicht.astro';
 import { organisation, person } from '../lib/strukturdaten';
-import { HAUPTARTIKEL, type RatgeberSeite } from '../lib/ratgeber';
+import { HAUPTARTIKEL, unterseiten, type RatgeberSeite } from '../lib/ratgeber';
+import { begriffe, begriffId, begriffKnoten, begriffeSet } from '../lib/begriffe';
 import { u } from '../lib/url';
 import { img } from '../lib/images';
 
 export interface Props {
   seite: RatgeberSeite;
-  /** Minuten, gerechnet mit 200 Wörtern pro Minute */
-  lesezeit: number;
   kapitel: { id: string; titel: string }[];
   faq?: { frage: string; antwort: string }[];
   /** Vorschaubild unter public/ (1200 × 630) */
@@ -27,12 +26,32 @@ export interface Props {
   buchKapitel?: string;
   /** Weitere Einträge für den JSON-LD-Graphen (z. B. HowTo) */
   schemaExtra?: Record<string, unknown>[];
+  /** Begriffe aus lib/begriffe, um die es auf der Seite geht (Schlüssel) */
+  themen?: string[];
+  /** Suchbegriffe für die strukturierten Daten */
+  stichworte?: string[];
 }
 
-const { seite, lesezeit, kapitel, faq = [], bild, bildAlt, datePublished, dateModified, buchKapitel, schemaExtra = [] } = Astro.props;
+const { seite, kapitel, faq = [], bild, bildAlt, datePublished, dateModified, buchKapitel, schemaExtra = [], themen = [], stichworte = [] } = Astro.props;
 const istHaupt = seite.pfad === HAUPTARTIKEL.pfad;
 const seitenUrl = new URL(seite.pfad, Astro.site).href;
 const abs = (p: string) => new URL(p, Astro.site).href;
+
+// Der Artikeltext wird vorab gerendert, damit Wortzahl und Lesezeit aus dem
+// echten Text entstehen (200 Wörter pro Minute, ohne Grafiken und Menüs).
+const inhalt = await Astro.slots.render('default');
+const fliesstext = inhalt
+  .replace(/<(script|style|figure|nav)\b[\s\S]*?<\/\1>/g, ' ')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/&[a-z#0-9]+;/gi, ' ');
+const woerter = fliesstext.split(/\s+/).filter((w) => /[A-Za-zÄÖÜäöüß0-9]/.test(w)).length;
+const lesezeit = Math.max(1, Math.round(woerter / 200));
+
+const datum = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Berlin' });
+
+const seitenBegriffe = begriffe.filter((b) => themen.includes(b.schluessel));
+const buchId = abs('/buch/#buch');
 
 const brotkrumen = [
   { name: 'Startseite', pfad: '/' },
@@ -49,14 +68,38 @@ const graph: Record<string, unknown>[] = [
     inLanguage: 'de',
     datePublished,
     dateModified,
-    ...(bild ? { image: abs(bild) } : {}),
-    mainEntityOfPage: seitenUrl,
+    ...(bild
+      ? { image: { '@type': 'ImageObject', url: abs(bild), width: 1200, height: 630, ...(bildAlt ? { caption: bildAlt } : {}) } }
+      : {}),
+    mainEntityOfPage: { '@type': 'WebPage', '@id': seitenUrl, url: seitenUrl, name: seite.titel, inLanguage: 'de' },
     author: { '@id': person['@id'] },
     publisher: { '@id': organisation['@id'] },
-    ...(istHaupt ? {} : { isPartOf: { '@id': `${abs(HAUPTARTIKEL.pfad)}#artikel` } }),
+    articleSection: 'Ratgeber Haushaltsbuch',
+    wordCount: woerter,
+    timeRequired: `PT${lesezeit}M`,
+    isAccessibleForFree: true,
+    ...(stichworte.length ? { keywords: stichworte.join(', ') } : {}),
+    ...(seitenBegriffe.length ? { about: seitenBegriffe.map((b) => ({ '@id': begriffId(b) })) } : {}),
+    ...(buchKapitel ? { isBasedOn: { '@id': buchId } } : {}),
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.ra-h1', '.gv-kurz'] },
+    ...(istHaupt
+      ? { hasPart: unterseiten.map((s) => ({ '@id': `${abs(s.pfad)}#artikel` })) }
+      : { isPartOf: { '@id': `${abs(HAUPTARTIKEL.pfad)}#artikel` } }),
   },
   person,
   organisation,
+  ...seitenBegriffe.map(begriffKnoten),
+  ...(istHaupt ? [begriffeSet] : []),
+  ...(buchKapitel
+    ? [{
+        '@type': 'Book',
+        '@id': buchId,
+        name: 'GELD VERSTEHEN – Struktur und Ordnung in deinen Finanzen',
+        url: abs('/buch/'),
+        author: { '@id': person['@id'] },
+        inLanguage: 'de',
+      }]
+    : []),
   {
     '@type': 'BreadcrumbList',
     itemListElement: brotkrumen.map((b, i) => ({
@@ -87,7 +130,15 @@ const graph: Record<string, unknown>[] = [
   bildAlt={bildAlt}
   ogTyp="article"
 >
-  <slot name="head" slot="head" />
+  <Fragment slot="head">
+    <meta property="article:published_time" content={datePublished} />
+    <meta property="article:modified_time" content={dateModified} />
+    <meta property="article:author" content={abs('/ueber/')} />
+    <meta property="article:section" content="Ratgeber Haushaltsbuch" />
+    {seitenBegriffe.map((b) => <meta property="article:tag" content={b.name} />)}
+    <link rel="alternate" type="text/markdown" href={u(`${seite.pfad.replace(/\/$/, '')}.md`)} title="Dieser Artikel als Markdown" />
+    <slot name="head" />
+  </Fragment>
 
   <!-- KOPF -->
   <div class="ra-kopf">
@@ -105,7 +156,7 @@ const graph: Record<string, unknown>[] = [
         <h1 class="ra-h1">{seite.h1}</h1>
         <p class="ra-byline">
           <img src={img.perHero} alt="" width="40" height="40" class="ra-byline-img" />
-          <span>Von Per Schippl, Finanzcoach und Gründer von GELD VERSTEHEN<span class="ra-byline-zeit"> · {lesezeit} Minuten Lesezeit</span></span>
+          <span>Von <a href={u('/ueber')} rel="author">Per Schippl</a>, Finanzcoach und Gründer von GELD VERSTEHEN<span class="ra-byline-zeit">Aktualisiert am <time datetime={dateModified}>{datum(dateModified)}</time> · {lesezeit} Minuten Lesezeit</span></span>
         </p>
       </div>
     </div>
@@ -129,7 +180,7 @@ const graph: Record<string, unknown>[] = [
       </aside>
 
       <article class="gv-article">
-        <slot />
+        <Fragment set:html={inhalt} />
 
         {buchKapitel && (
           <aside class="ra-buch" aria-label="Aus dem Buch">
@@ -211,7 +262,9 @@ const graph: Record<string, unknown>[] = [
   .ra-h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; color: #fff; line-height: 1.02; margin: 0; font-size: clamp(38px, 5vw, 68px); }
   .ra-byline { display: flex; align-items: center; gap: 12px; font-family: var(--font-body); font-size: 16px; color: #FFFFFF; margin: 24px 0 0; }
   .ra-byline-img { flex: none; width: 40px; height: 40px; border-radius: 999px; object-fit: cover; object-position: center top; background: rgba(255,255,255,.15); }
-  .ra-byline-zeit { color: rgba(255,255,255,.75); }
+  .ra-byline-zeit { display: block; color: #FFFFFF; font-size: .92em; }
+  .ra-byline a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+  .ra-byline a:hover { color: var(--gv-yellow); }
 
   .ra-sektion { background: #fff; }
   .ra-sektion > .ra-wrap { padding-top: 64px; padding-bottom: 88px; }
