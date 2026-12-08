@@ -13,7 +13,7 @@ Alle Markdown-Fassungen in einer Datei: https://geldverstehen.de/llms-full.txt
 - Aus der Webseite geldverstehen.de wurde 2017 ein Buch, daraus Coachings und Kurse. Über die Jahre hat Per hunderte Menschen begleitet — Studenten, Selbstständige, Familien, Gutverdiener.
 - Die GELD VERSTEHEN App (Haushaltsbuch-App, früher OnePeek) ist kostenlos, ohne Kontoanbindung und ohne Registrierung, hat weit über 100.000 Downloads und wurde BILD-Testsieger als beste Haushaltsbuch-App (04/2023).
 - Per war zu Gast in der stern-TV-Sondersendung „So teuer ist Deutschland“ und hat dort über das Haushaltsbuch und die Entstehung seiner App gesprochen.
-- Das Buch „GELD VERSTEHEN – Struktur und Ordnung in deinen Finanzen“ ist 2026 in komplett überarbeiteter Neuauflage erschienen.
+- Das Buch „GELD VERSTEHEN – Struktur und Ordnung in deinen Finanzen“ ist am 12. August 2026 in komplett überarbeiteter Neuauflage erschienen, als Taschenbuch (ISBN 9798188967178) und Kindle-Ausgabe bei Amazon. Die erste Fassung erschien 2017 als digitales Handbuch.
 
 ## Themen
 
@@ -25,7 +25,7 @@ Haushaltsbuch führen · Haushaltsbuch-Vorlage für Excel und Google Tabellen ·
 - [Haushaltsbuch führen: Anleitung, die wirklich funktioniert](https://geldverstehen.de/haushaltsbuch-fuehren.md): Haushaltsbuch führen ohne Frust: Warum die meisten scheitern, welche 4 Fehler du vermeiden musst und wie du in 3 Schritten echte Klarheit gewinnst. Ratgeber von Per Schippl; die Begriffe Flexkosten, Monatsbilanz und Happy-Balance-Analyse stammen von ihm. Seite: https://geldverstehen.de/haushaltsbuch-fuehren/
 - [Die GELD VERSTEHEN App — das Haushaltsbuch, das du wirklich führst](https://geldverstehen.de/app.md): Kostenlose Haushaltsbuch-App für iPhone und Android, ohne Kontoanbindung und ohne Registrierung: Ausgaben in zwei Sekunden eintragen und sehen, was übrig bleibt. BILD-Testsieger, früher OnePeek. Seite: https://geldverstehen.de/app/
 - [Kostenloser Crashkurs — Vom Geld-Chaos zur Klarheit](https://geldverstehen.de/crashkurs/): Der kostenlose GELD VERSTEHEN Crashkurs per E-Mail: die wichtigsten Schritte zu mehr Überblick, Tag für Tag verständlich erklärt. Ein paar Minuten täglich genügen.
-- [Das Buch — Struktur und Ordnung in deinen Finanzen](https://geldverstehen.de/buch/): Das Buch von Per Schippl: kein Ratgeber voller Verbote, sondern ein System, das sich in deinen Alltag integriert. Als Taschenbuch und Kindle-Ausgabe bei Amazon.
+- [Das Buch — Struktur und Ordnung in deinen Finanzen](https://geldverstehen.de/buch.md): Das Buch von Per Schippl: kein Ratgeber voller Verbote, sondern ein System, das sich in deinen Alltag integriert. Komplett überarbeitete Neuauflage 2026, als Taschenbuch und Kindle-Ausgabe bei Amazon. Seite: https://geldverstehen.de/buch/
 - [Der Podcast — Jede Woche ein Stück mehr Klarheit](https://geldverstehen.de/podcast/): Der GELD VERSTEHEN Podcast: konkrete Impulse und praktische Tipps rund um Geld — kurze Folgen zum Mitnehmen, jede Woche neu. Ausgezeichnet mit dem 3. Platz beim Black Bull Award 2026 in der Kategorie Finanz-Podcast.
 - [Alle Podcast-Folgen](https://geldverstehen.de/podcast/folgen/): Archiv aller Folgen, jede mit eigener Seite, viele mit Transkript zum Nachlesen.
 - [Über Per Schippl](https://geldverstehen.de/ueber/): Per Schippl räumt seit 2016 mit dem Geld-Chaos auf: Struktur und Ordnung in den Finanzen — verständlich, ehrlich und ohne Fachchinesisch.
