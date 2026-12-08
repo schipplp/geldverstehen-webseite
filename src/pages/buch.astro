@@ -5,11 +5,7 @@ import { img } from '../lib/images';
 import { organisation, person } from '../lib/strukturdaten';
 import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../lib/ratgeber';
 
-// Amazon-Links zur veröffentlichten Ausgabe (saubere Kurzform amazon.de/dp/<ASIN>).
-const amazonTaschenbuch = 'https://www.amazon.de/dp/B0HFXP5X8B'; // Taschenbuch
-const amazonKindle = 'https://www.amazon.de/dp/B0HF82CS8J';      // Kindle-Ausgabe
-
-// TODO(Per): finales Cover einsetzen — vorerst das bestehende Buch-Cover.
+import { amazonTaschenbuch, amazonKindle, coverAlt } from '../lib/buch';
 const coverImg = img.buchCover;
 
 // Leserstimmen — Reihenfolge und Wortlaut exakt aus dem Designpaket. Emojis bleiben erhalten.
@@ -96,7 +92,7 @@ const reinlesen = [
           </div>
         </div>
         <div style="display:flex; justify-content:center;">
-          <img src={coverImg} width="359" height="466" alt="Cover des Buchs „GELD VERSTEHEN — Struktur und Ordnung in deinen Finanzen“ von Per Schippl" style="width:100%; max-width:360px; height:auto; aspect-ratio:359/466; object-fit:cover; border-radius:14px; display:block; box-shadow:0 24px 60px rgba(0,0,0,.3);" />
+          <img src={coverImg} width="800" height="1200" alt={coverAlt} style="width:100%; max-width:340px; height:auto; aspect-ratio:2/3; object-fit:cover; border-radius:6px; display:block; box-shadow:0 24px 60px rgba(0,0,0,.3);" />
         </div>
       </div>
     </div>
