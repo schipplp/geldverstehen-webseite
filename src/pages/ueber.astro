@@ -1,4 +1,5 @@
 ---
+import EmailOptIn from '../components/EmailOptIn.astro';
 import Base from '../layouts/Base.astro';
 import YouTubeEmbed from '../components/YouTubeEmbed.astro';
 import { u } from '../lib/url';
@@ -235,10 +236,10 @@ const presse = [
     <div class="gv-wrap" style="padding-top:80px; padding-bottom:80px; text-align:center;">
       <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(38px,4.6vw,56px); line-height:1; color:#fff; margin:0 0 14px;">Lust, dein Geld zu verstehen?</h2>
       <p style="font-size:18px; line-height:1.6; color:#FFFFFF; margin:0 auto 28px; max-width:480px;">Starte mit dem kostenlosen Crashkurs oder hör dich durch den Podcast — in deinem Tempo.</p>
-      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
-        <a class="gv-btn" href={u('/crashkurs')}>Kostenlosen Crashkurs sichern</a>
-        <a class="gv-btn-ghost" href={u('/podcast')}>Zum Podcast</a>
+      <div style="max-width:460px; margin:0 auto; text-align:left;">
+        <EmailOptIn source="crashkurs" stelle="ueber" cta="Kostenlosen Crashkurs sichern" theme="on-blue" />
       </div>
+      <p style="margin:24px 0 0;"><a href={u('/podcast')} style="color:#fff; text-decoration:underline; text-underline-offset:3px;">Oder direkt zum Podcast</a></p>
     </div>
   </section>
   <script

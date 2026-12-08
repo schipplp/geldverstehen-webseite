@@ -15,6 +15,10 @@ export interface Props {
   successText?: string;
   /** Farbkontext: 'on-blue' (helle Hinweiszeile) | 'on-surface' (dunkle) */
   theme?: 'on-blue' | 'on-surface';
+  /** Stelle auf der Seite, z. B. 'start-oben' oder 'app'. Geht mit dem
+   *  Analytics-Ereignis „<source>_anmeldung“ als Parameter „stelle“ raus,
+   *  damit sich vergleichen lässt, welche Stelle Anmeldungen bringt. */
+  stelle?: string;
 }
 const {
   source,
@@ -23,10 +27,11 @@ const {
   successTitle = 'Fast geschafft!',
   successText = 'Bitte bestätige deine Anmeldung in der E-Mail, die wir dir gerade geschickt haben.',
   theme = 'on-blue',
+  stelle = 'unbekannt',
 } = Astro.props;
 const hint = '100% kostenlos. Deine Daten sind sicher und bleiben anonym. Kein Spam und mit einem Klick einfach zu beenden.';
 ---
-<div class="gv-optin-wrap" data-theme={theme} data-source={source}>
+<div class="gv-optin-wrap" data-theme={theme} data-source={source} data-stelle={stelle}>
   <form class="gv-optin" novalidate>
     <div class="gv-field">
       <input class="gv-input" type="email" name="EMAIL" placeholder="Deine E-Mailadresse" autocomplete="email" required aria-label="Deine E-Mailadresse" />
@@ -113,6 +118,13 @@ const hint = '100% kostenlos. Deine Daten sind sicher und bleiben anonym. Kein S
     if (!input || !errEl || !btn || !success) return;
     const label = btn.dataset.label || btn.textContent || '';
     const source = wrap?.dataset.source || 'newsletter';
+    const stelle = wrap?.dataset.stelle || 'unbekannt';
+    // Ereignis für Google Analytics. gtag gibt es nur nach Einwilligung
+    // (src/components/Consent.astro), sonst passiert nichts.
+    const melden = () => {
+      const gtag = (window as any).gtag;
+      if (typeof gtag === 'function') gtag('event', `${source}_anmeldung`, { stelle });
+    };
     let submitting = false;
 
     const clearError = () => {
@@ -150,7 +162,7 @@ const hint = '100% kostenlos. Deine Daten sind sicher und bleiben anonym. Kein S
 
       // Prototyp-Modus (keine Formular-URL): Erfolg simulieren.
       if (!BREVO_CONFIG.formUrl) {
-        window.setTimeout(() => { form.hidden = true; success.hidden = false; }, 300);
+        window.setTimeout(() => { form.hidden = true; success.hidden = false; melden(); }, 300);
         return;
       }
 
@@ -173,6 +185,7 @@ const hint = '100% kostenlos. Deine Daten sind sicher und bleiben anonym. Kein S
 
         form.hidden = true;
         success.hidden = false;
+        melden();
       } catch (err) {
         // no-cors wirft nur bei echtem Netzwerkfehler.
         console.error('Brevo-Anmeldung fehlgeschlagen:', err);

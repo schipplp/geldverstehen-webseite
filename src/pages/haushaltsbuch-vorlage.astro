@@ -10,6 +10,7 @@ import MehrDazu from '../components/MehrDazu.astro';
 import VorlageGrafik from '../components/VorlageGrafik.astro';
 import WerkzeugGrafik from '../components/WerkzeugGrafik.astro';
 import { VORLAGE, FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../lib/ratgeber';
+import EmailOptIn from '../components/EmailOptIn.astro';
 import { u } from '../lib/url';
 
 const LEER = '/downloads/haushaltsbuch-vorlage.xlsx';
@@ -129,6 +130,12 @@ const howTo = {
     <a class="gv-btn-ghost-b" href={u(BEISPIEL)} download="GELD-VERSTEHEN-Haushaltsbuch-Vorlage-Beispiel.xlsx" data-download="vorlage-beispiel">Mit Beispielen</a>
     <p class="hv-format">Excel-Datei (.xlsx) · kostenlos · ohne Anmeldung</p>
   </div>
+  <!-- Nach dem Klick auf einen Download: Angebot Crashkurs (der Download bleibt ohne Anmeldung) -->
+  <div class="hv-danach" hidden tabindex="-1">
+    <p class="hv-danach-titel">Deine Vorlage wird heruntergeladen.</p>
+    <p>Ein Haushaltsbuch ist der Anfang – der Schritt, mit dem du Klarheit gewinnst. Wie du daraus eine Struktur machst, mit der du den Überblick nie wieder verlierst, zeigt dir der <strong>kostenlose Crashkurs</strong>: Schritt für Schritt, direkt in dein Postfach.</p>
+    <EmailOptIn source="crashkurs" stelle="vorlage-download" cta="Crashkurs kostenlos dazu" theme="on-surface" />
+  </div>
 
   <h2 id="was-drin-ist">Was in der Vorlage steckt</h2>
   <p>Die Vorlage hat ein Blatt für jeden Schritt. Gelbe Felder füllst du aus, weiße Felder rechnen von selbst.</p>
@@ -183,7 +190,27 @@ const howTo = {
   </div>
 </RatgeberArtikel>
 
+<script>
+  // Download zählen (nur nach Einwilligung, siehe Consent.astro) und danach
+  // den Crashkurs anbieten.
+  const danach = document.querySelector<HTMLElement>('.hv-danach');
+  document.querySelectorAll<HTMLAnchorElement>('[data-download]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const gtag = (window as any).gtag;
+      if (typeof gtag === 'function') gtag('event', 'vorlage_download', { fassung: a.dataset.download });
+      if (danach && danach.hidden) {
+        danach.hidden = false;
+        danach.focus({ preventScroll: true });
+      }
+    });
+  });
+</script>
+
 <style>
+  .hv-danach { margin: 14px 0 8px; padding: 24px; background: #fff; border: 1px solid var(--gv-border); border-radius: 16px; box-shadow: 0 12px 32px rgba(20, 40, 70, .06); outline: none; }
+  .hv-danach p { margin: 0 0 14px; }
+  .hv-danach-titel { font-weight: 800; color: var(--gv-ink); font-size: 18px; }
+  .hv-danach :global(.gv-optin-wrap) { max-width: 440px; }
   .hv-download { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: 22px 0 8px; padding: 24px; background: var(--gv-surface); border: 1px solid var(--gv-border); border-radius: 16px; }
   .hv-download a { text-decoration: none !important; }
   .hv-download .gv-btn { color: var(--gv-ink) !important; }
