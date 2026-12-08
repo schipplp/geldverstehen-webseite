@@ -1,9 +1,10 @@
 ---
-// Blaue Navigationsleiste. active = '' | 'podcast' | 'app' | 'buch' | 'ueber'
+// Blaue Navigationsleiste. active = '' | 'neu-hier' | 'podcast' | 'app' | 'buch' | 'ueber'
 import { u } from '../lib/url';
 interface Props { active?: string; /** nur das Logo zeigen, keine Menüpunkte (z. B. Coaching-Seite) */ nurLogo?: boolean }
 const { active = '', nurLogo = false } = Astro.props;
 const links = [
+  { key: 'neu-hier', label: 'NEU HIER?', href: u('/neu-hier') },
   { key: 'ueber', label: 'ÜBER', href: u('/ueber') },
   { key: 'app', label: 'APP', href: `${u('/app')}?k=startseite` },
   { key: 'buch', label: 'BUCH', href: u('/buch') },
