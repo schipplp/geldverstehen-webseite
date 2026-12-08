@@ -7,7 +7,9 @@
 // Secrets (Supabase → Edge Functions → Secrets, projektweit):
 //   RESEND_API_KEY      Pflicht (dasselbe wie bei der Coaching-Bewerbung).
 //   KONTAKT_EMPFAENGER  optional, Standard: mail@geldverstehen.de
-//   KONTAKT_ABSENDER    optional, Standard: siehe unten.
+//   KONTAKT_ABSENDER    optional, Standard: siehe unten. Bewusst nicht
+//                       mail@geldverstehen.de: Absender = Empfänger lassen
+//                       manche Postfächer nicht im Posteingang erscheinen.
 //
 // Öffentlich aufrufbar (verify_jwt = false). Schutz: nur Aufrufe von der
 // eigenen Website (Origin), Honeypot, Längenbegrenzung, fester Empfänger,
@@ -20,7 +22,7 @@ const ERLAUBTE_ORIGINS = [
   'http://localhost:4321',
 ];
 const EMPFAENGER = Deno.env.get('KONTAKT_EMPFAENGER') ?? 'mail@geldverstehen.de';
-const ABSENDER = Deno.env.get('KONTAKT_ABSENDER') ?? 'GELD VERSTEHEN Website <mail@geldverstehen.de>';
+const ABSENDER = Deno.env.get('KONTAKT_ABSENDER') ?? 'GELD VERSTEHEN Kontaktformular <kontaktformular@geldverstehen.de>';
 const THEMEN = ['GELD VERSTEHEN App', 'Frage für den Podcast', 'Presse', 'Kooperation', 'Sonstiges'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -52,7 +54,10 @@ Deno.serve(async (req: Request) => {
   const feld = (k: string, max: number) => String(d[k] ?? '').trim().slice(0, max);
 
   // Honeypot: Bots füllen das versteckte Feld aus — still „Erfolg" melden.
-  if (d.botcheck) return antwort(200, { success: true });
+  if (d.botcheck) {
+    console.log('Honeypot ausgefüllt, nichts versendet');
+    return antwort(200, { success: true });
+  }
 
   const name = feld('name', 100);
   const email = feld('email', 200);
@@ -87,5 +92,7 @@ Deno.serve(async (req: Request) => {
     console.error('Resend-Fehler', res.status, await res.text());
     return antwort(502, { success: false, error: 'versand' });
   }
+  const { id } = await res.json().catch(() => ({ id: null }));
+  console.log('An Resend übergeben', { id, an: EMPFAENGER, von: ABSENDER });
   return antwort(200, { success: true });
 });
