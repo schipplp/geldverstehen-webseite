@@ -25,6 +25,7 @@ const seiten = [
   '/bild-testsieger/',
   '/stern-tv/',
   '/crashkurs/',
+  '/kontakt/',
   '/buch/',
   '/podcast/',
   '/podcast/folgen/',

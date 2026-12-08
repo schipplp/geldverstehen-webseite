@@ -1,0 +1,95 @@
+---
+// Kontaktseite: WhatsApp, E-Mail und Kontaktformular.
+// WhatsApp-Link und Adresse von Per (08.12.2026). Das Formular schickt über
+// die Edge Function „kontakt“ an mail@geldverstehen.de (src/lib/kontakt.js).
+import Base from '../layouts/Base.astro';
+import KontaktForm from '../components/KontaktForm.astro';
+import { u } from '../lib/url';
+import { img } from '../lib/images';
+import { WHATSAPP, EMAIL } from '../lib/kontakt.js';
+---
+<Base
+  title="Kontakt"
+  description="Schreib uns: per WhatsApp, per E-Mail an mail@geldverstehen.de oder über das Kontaktformular. Wir freuen uns, von dir zu hören."
+  active=""
+>
+  <!-- KOPF -->
+  <section class="kt-hero">
+    <div class="gv-wrap kt-hero-in">
+      <div>
+        <p class="kt-kicker">KONTAKT</p>
+        <h1 class="kt-h1">Schreib <span>uns.</span></h1>
+        <p class="kt-lead">Eine Frage zur GELD VERSTEHEN App, ein Thema für den Podcast oder einfach ein Hallo: Wir freuen uns, von dir zu hören.</p>
+        <div class="kt-wege">
+          <a class="kt-weg" href={WHATSAPP} target="_blank" rel="noopener">
+            <span class="kt-icon kt-icon-wa" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"></path><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.5"></path></svg>
+            </span>
+            <span><b>WhatsApp</b>Schreib uns direkt aufs Handy.</span>
+            <span class="kt-pfeil" aria-hidden="true">→</span>
+          </a>
+          <a class="kt-weg" href={`mailto:${EMAIL}`}>
+            <span class="kt-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5l8.5 6 8.5-6"></path></svg>
+            </span>
+            <span><b>E-Mail</b>{EMAIL}</span>
+            <span class="kt-pfeil" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+      <img class="kt-bild" src={img.perStory} alt="Per Schippl, Gründer von GELD VERSTEHEN" width="1200" height="800" />
+    </div>
+  </section>
+
+  <!-- FORMULAR -->
+  <section id="formular" class="kt-form-sec">
+    <div class="gv-wrap kt-form-in">
+      <div class="kt-form-text">
+        <div class="gv-bar"></div>
+        <p class="kt-kicker kt-kicker-b">KONTAKTFORMULAR</p>
+        <h2 class="gv-h2">Lieber hier schreiben?</h2>
+        <p>Name, E-Mail, ein paar Zeilen – fertig. Wir antworten dir per E-Mail.</p>
+        <ul class="kt-tipps">
+          <li>Du willst ins Coaching? Dafür gibt es die <a href={u('/coaching')}>Bewerbung</a>.</li>
+          <li>Alles zur GELD VERSTEHEN App findest du auf der <a href={`${u('/app')}?k=kontakt`}>App-Seite</a>.</li>
+        </ul>
+      </div>
+      <KontaktForm />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kt-hero { background: var(--gv-blue); }
+  .kt-hero-in { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding-top: 64px; padding-bottom: 80px; }
+  .kt-kicker { font-family: var(--font-display); font-size: 17px; letter-spacing: .12em; color: var(--gv-yellow); margin: 0 0 14px; }
+  .kt-kicker-b { color: var(--gv-blue); margin-top: 18px; }
+  .kt-h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; line-height: .98; font-size: clamp(56px, 7vw, 104px); color: #fff; margin: 0; }
+  .kt-h1 span { color: var(--gv-yellow); }
+  .kt-lead { font-size: 19px; line-height: 1.6; color: #fff; max-width: 500px; margin: 22px 0 30px; }
+  .kt-wege { display: grid; gap: 14px; max-width: 480px; }
+  .kt-weg { display: flex; align-items: center; gap: 16px; padding: 16px 20px 16px 16px; background: #fff; border-radius: 16px; color: var(--gv-ink-soft); font-size: 16px; line-height: 1.4; text-decoration: none; box-shadow: 0 12px 32px rgba(8, 24, 48, .18); transition: transform .15s ease, box-shadow .15s ease; }
+  .kt-weg:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(8, 24, 48, .24); }
+  .kt-weg b { display: block; color: var(--gv-ink); font-size: 18px; }
+  .kt-weg > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .kt-icon { flex: none; width: 52px; height: 52px; border-radius: 14px; background: var(--gv-blue); display: flex; align-items: center; justify-content: center; }
+  .kt-icon-wa { background: #1FA855; }
+  .kt-icon svg { width: 26px; height: 26px; }
+  .kt-pfeil { color: var(--gv-blue); font-size: 20px; }
+  .kt-bild { width: 100%; height: 520px; object-fit: cover; border-radius: 20px; display: block; box-shadow: 0 24px 60px rgba(0, 0, 0, .3); }
+
+  .kt-form-sec { background: var(--gv-surface); border-bottom: 1px solid var(--gv-border); }
+  .kt-form-in { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; padding-top: 96px; padding-bottom: 104px; }
+  .kt-form-text .gv-h2 { margin-bottom: 14px; }
+  .kt-form-text p:not(.kt-kicker) { font-size: 17px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0 0 18px; }
+  .kt-tipps { margin: 26px 0 0; padding: 22px 0 0; border-top: 1px solid var(--gv-border); list-style: none; display: grid; gap: 10px; font-size: 16px; line-height: 1.5; color: var(--gv-ink-soft); }
+  .kt-tipps a { color: var(--gv-blue); text-decoration: underline; }
+  .kt-form-in :global(.bw-wrap) { max-width: none; margin: 0; }
+  .kt-form-in :global(.bw-form) { border: 1px solid var(--gv-border); box-shadow: 0 12px 32px rgba(20, 40, 70, .06); }
+
+  @media (max-width: 900px) {
+    .kt-hero-in, .kt-form-in { grid-template-columns: 1fr; gap: 36px; }
+    .kt-bild { height: 340px; order: -1; }
+    .kt-form-in { padding-top: 64px; padding-bottom: 72px; }
+  }
+</style>
