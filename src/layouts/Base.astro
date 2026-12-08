@@ -14,6 +14,7 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import CrashkursBand from '../components/CrashkursBand.astro';
 import Consent from '../components/Consent.astro';
 import { u } from '../lib/url';
 
@@ -36,8 +37,11 @@ export interface Props {
   ohneMenue?: boolean;
   /** Cookie-Banner nicht von selbst zeigen (bleibt über den Footer erreichbar) */
   ohneBanner?: boolean;
+  /** Crashkurs-Block über dem Footer zeigen; der Wert ist die Stelle für die
+      Messung (z. B. 'app'). Nur für Seiten ohne eigenes Anmeldeformular. */
+  crashkurs?: string;
 }
-const { title, description, active = '', bild, bildAlt, ogTyp = 'website', noindex = false, ohneMenue = false, ohneBanner = false } = Astro.props;
+const { title, description, active = '', bild, bildAlt, ogTyp = 'website', noindex = false, ohneMenue = false, ohneBanner = false, crashkurs } = Astro.props;
 // Ohne eigenes Bild bekommt jede Seite das Vorschaubild der Startseite.
 const bildUrl = new URL(bild ?? '/og/startseite.png', Astro.site).href;
 const fullTitle = title ? `${title} · GELD VERSTEHEN` : 'GELD VERSTEHEN';
@@ -84,6 +88,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 <body>
   <SiteNav active={active} nurLogo={ohneMenue} />
   <slot />
+  {crashkurs && <CrashkursBand stelle={crashkurs} />}
   <SiteFooter minimal={ohneMenue} />
   <Consent still={ohneBanner} />
 </body>

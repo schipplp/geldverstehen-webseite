@@ -1,0 +1,49 @@
+---
+// Crashkurs-Block am Ende von Seiten, die sonst kein Anmeldeformular haben
+// (App- und Funktionsseiten, Vergleiche, Buch, stern TV, BILD-Testsieger).
+// Eingebunden über die Base-Eigenschaft `crashkurs` (Wert = Stelle für die
+// Messung, siehe EmailOptIn). Texte von der Crashkurs-Seite.
+import EmailOptIn from './EmailOptIn.astro';
+import { u } from '../lib/url';
+
+interface Props {
+  stelle: string;
+}
+const { stelle } = Astro.props;
+const lektionen = ['Der ehrliche Kassensturz', 'Fixkosten entlarven', 'Dein einfaches System', 'Dranbleiben leicht gemacht'];
+---
+<section class="ck-band" aria-labelledby="ck-band-h">
+  <div class="gv-wrap ck-in">
+    <div>
+      <div class="gv-bar"></div>
+      <p class="ck-kicker">KOSTENLOSER CRASHKURS</p>
+      <h2 id="ck-band-h" class="ck-h2">Vom Geld-Chaos zur Klarheit — in wenigen Tagen.</h2>
+      <p class="ck-p">Die wichtigsten Schritte zu mehr Überblick — gratis per E-Mail, Tag für Tag verständlich erklärt. Ein paar Minuten täglich genügen.</p>
+      <ol class="ck-lektionen">{lektionen.map((l) => <li>{l}</li>)}</ol>
+    </div>
+    <div class="ck-karte">
+      <EmailOptIn source="crashkurs" stelle={stelle} cta="Jetzt kostenlos starten" theme="on-surface" />
+      <p class="ck-mehr"><a href={u('/crashkurs')}>Mehr zum Crashkurs</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ck-band { background: var(--gv-surface); border-top: 1px solid var(--gv-border); }
+  .ck-in { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; padding-top: 88px; padding-bottom: 88px; }
+  .ck-kicker { font-family: var(--font-display); font-size: 17px; letter-spacing: .12em; color: var(--gv-blue); margin: 18px 0 10px; }
+  .ck-h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.02; color: var(--gv-ink); margin: 0 0 16px; max-width: 620px; }
+  .ck-p { font-size: 17px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0 0 20px; max-width: 540px; }
+  .ck-lektionen { margin: 0; padding: 0; list-style: none; counter-reset: l; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; max-width: 560px; }
+  .ck-lektionen li { counter-increment: l; display: flex; gap: 12px; align-items: center; font-size: 16px; font-weight: 700; color: var(--gv-ink); }
+  .ck-lektionen li::before { content: counter(l); flex: none; width: 28px; height: 28px; border-radius: 8px; background: #fff; border: 1px solid var(--gv-border); color: var(--gv-blue); font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .ck-karte { background: #fff; border: 1px solid var(--gv-border); border-radius: 16px; padding: 28px; box-shadow: 0 12px 32px rgba(20, 40, 70, .06); }
+  .ck-mehr { margin: 14px 0 0; font-size: 15px; }
+  .ck-mehr a { color: var(--gv-blue); text-decoration: underline; }
+  @media (max-width: 860px) {
+    .ck-in { grid-template-columns: 1fr; gap: 32px; padding-top: 64px; padding-bottom: 64px; }
+  }
+  @media (max-width: 480px) {
+    .ck-lektionen { grid-template-columns: 1fr; }
+  }
+</style>
