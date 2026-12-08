@@ -19,7 +19,6 @@
 // Messung: drei Formulare mit stelle neu-hier-oben / -mitte / -unten.
 import Base from '../layouts/Base.astro';
 import EmailOptIn from '../components/EmailOptIn.astro';
-import { u } from '../lib/url';
 import { img } from '../lib/images';
 
 const ansatz = [
@@ -138,7 +137,6 @@ const stimmen = [
       <div class="nh-schluss-optin">
         <EmailOptIn source="crashkurs" stelle="neu-hier-unten" cta="Jetzt kostenlos eintragen" theme="on-blue" />
       </div>
-      <p class="nh-schluss-mehr"><a href={u('/crashkurs')}>Mehr zum Crashkurs</a></p>
     </div>
   </section>
 </Base>
@@ -184,8 +182,6 @@ const stimmen = [
   .nh-h2-hell { font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 4.6vw, 56px); line-height: 1; color: #fff; margin: 0 0 14px; }
   .nh-schluss > p { font-size: 19px; line-height: 1.6; color: #fff; max-width: 520px; margin: 0 auto 30px; }
   .nh-schluss-optin { max-width: 440px; margin: 0 auto; text-align: left; }
-  .nh-schluss .nh-schluss-mehr { font-size: 15px; margin: 22px auto 0; }
-  .nh-schluss-mehr a { color: #fff; text-decoration: underline; }
 
   @media (max-width: 900px) {
     .nh-hero-in, .nh-per, .nh-optin { grid-template-columns: 1fr; gap: 32px; }

@@ -4,7 +4,6 @@
 // Eingebunden über die Base-Eigenschaft `crashkurs` (Wert = Stelle für die
 // Messung, siehe EmailOptIn). Texte von der Crashkurs-Seite.
 import EmailOptIn from './EmailOptIn.astro';
-import { u } from '../lib/url';
 
 interface Props {
   stelle: string;
@@ -21,7 +20,6 @@ const { stelle } = Astro.props;
     </div>
     <div class="ck-karte">
       <EmailOptIn source="crashkurs" stelle={stelle} cta="Jetzt kostenlos starten" theme="on-surface" />
-      <p class="ck-mehr"><a href={u('/crashkurs')}>Mehr zum Crashkurs</a></p>
     </div>
   </div>
 </section>
@@ -33,8 +31,6 @@ const { stelle } = Astro.props;
   .ck-h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.02; color: var(--gv-ink); margin: 0 0 16px; max-width: 620px; }
   .ck-p { font-size: 17px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0; max-width: 540px; }
   .ck-karte { background: #fff; border: 1px solid var(--gv-border); border-radius: 16px; padding: 28px; box-shadow: 0 12px 32px rgba(20, 40, 70, .06); }
-  .ck-mehr { margin: 14px 0 0; font-size: 15px; }
-  .ck-mehr a { color: var(--gv-blue); text-decoration: underline; }
   @media (max-width: 860px) {
     .ck-in { grid-template-columns: 1fr; gap: 32px; padding-top: 64px; padding-bottom: 64px; }
   }
