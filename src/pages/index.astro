@@ -4,6 +4,8 @@ import EmailOptIn from '../components/EmailOptIn.astro';
 import { u } from '../lib/url';
 import { organisation, person } from '../lib/strukturdaten';
 import { img } from '../lib/images';
+import { coverAlt } from '../lib/buch';
+import { fakten } from '../lib/fakten';
 import '@fontsource/playfair-display/600.css'; // „Bekannt aus"-Band
 ---
 <Base
@@ -49,6 +51,7 @@ import '@fontsource/playfair-display/600.css'; // „Bekannt aus"-Band
           <span>Augsburger Allgemeine</span>
           <span>NWZ</span>
           <span>Express</span>
+          <span><a href={u('/bild-testsieger/')} style="color:inherit; text-decoration:none;">BILD</a></span>
           <span><a href={u('/stern-tv/')} style="color:inherit; text-decoration:none;">stern TV</a></span>
         </div>
       </div>
@@ -88,6 +91,9 @@ import '@fontsource/playfair-display/600.css'; // „Bekannt aus"-Band
             <h2 class="gv-h2">Hi, ich bin Per.</h2>
             <p style="font-size:18px; line-height:1.75; color:var(--gv-ink-soft); margin:20px 0 14px;">Struktur und Ordnung waren für mich schon immer wichtig — und Geld hat mich schon immer fasziniert. 2016 habe ich <strong>geldverstehen.de</strong> gestartet, um das weiterzugeben, was für mich intuitiv funktioniert: einen Umgang mit Geld, der auf Verstehen basiert statt auf Verzicht.</p>
             <p style="font-size:18px; line-height:1.75; color:var(--gv-ink-soft); margin:0;">Daraus sind über die Jahre ein Buch, ein Podcast und meine App geworden. Der Kern ist immer derselbe geblieben: <strong>Wer chaotische Finanzen hat, dem fehlt keine Disziplin — dem fehlt ein System, das zu seinem Leben passt.</strong> Genau das findest du hier.</p>
+            <div class="gv-fakten">
+              {fakten.map((f) => <div class="gv-fakt"><b>{f.wert}</b><span>{f.text}</span></div>)}
+            </div>
             <div style="margin-top:30px;"><a class="gv-btn-ghost-b" href={u('/ueber')}>Mehr über mich</a></div>
           </div>
         </div>
@@ -114,11 +120,11 @@ import '@fontsource/playfair-display/600.css'; // „Bekannt aus"-Band
           </a>
 
           <a class="gv-tile" href={u('/buch')}>
-            <div class="gv-tile-media"><img loading="lazy" decoding="async" src={img.buchCover} alt="Cover des GELD VERSTEHEN Buchs" style="max-width:100%; max-height:100%; object-fit:contain; border-radius:10px; box-shadow:0 12px 30px rgba(15,35,58,.14);" /></div>
+            <div class="gv-tile-media"><img loading="lazy" decoding="async" src={img.buchCover} width="800" height="1200" alt={coverAlt} style="width:auto; height:100%; max-width:100%; object-fit:contain; border-radius:4px; box-shadow:0 12px 30px rgba(15,35,58,.22);" /></div>
             <div class="gv-tile-body">
               <div class="gv-tile-label"><span style="color:var(--gv-blue);">02</span>&nbsp;&nbsp;BUCH</div>
               <h3 class="gv-tile-title">GELD VERSTEHEN – Das Buch</h3>
-              <p class="gv-tile-text">Der komplette Ansatz zum Nachlesen. Erscheint bald in Neuauflage.</p>
+              <p class="gv-tile-text">Der komplette Ansatz zum Nachlesen. Jetzt in komplett überarbeiteter Neuauflage.</p>
               <span class="gv-mehr">Mehr erfahren &rarr;</span>
             </div>
           </a>
@@ -164,8 +170,8 @@ import '@fontsource/playfair-display/600.css'; // „Bekannt aus"-Band
 </Base>
 
 <style>
-  .gv-press { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 40px; }
-  .gv-press span { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 21px; color: #7c8794; }
+  .gv-press { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 32px; }
+  .gv-press span { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 20px; color: #7c8794; }
 
   /* „Worum es geht" — Text + hervorgehobenes Zitat als visueller Anker */
   .gv-worum { max-width: 1000px; }
@@ -189,6 +195,10 @@ import '@fontsource/playfair-display/600.css'; // „Bekannt aus"-Band
   .gv-tile-text { font-size: 15px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0; flex: 1; }
   .gv-mehr { margin-top: 12px; font-family: var(--font-body); font-weight: 700; font-size: 15px; color: var(--gv-blue); }
   .gv-tile:hover .gv-mehr { text-decoration: underline; }
+  /* Über Per: Kurzfakten (wie auf „Neu hier?“) */
+  .gv-fakten { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 26px 0 0; }
+  .gv-fakt { background: var(--gv-surface); border: 1px solid var(--gv-border); border-radius: 14px; padding: 16px 18px; color: var(--gv-ink-soft); font-size: 15px; line-height: 1.4; }
+  .gv-fakt b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1; color: var(--gv-blue); margin-bottom: 4px; }
 
   /* Hero */
   .gv-hero { position: relative; z-index: 1; }

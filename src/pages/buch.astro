@@ -5,11 +5,7 @@ import { img } from '../lib/images';
 import { organisation, person } from '../lib/strukturdaten';
 import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../lib/ratgeber';
 
-// Amazon-Links zur veröffentlichten Ausgabe (saubere Kurzform amazon.de/dp/<ASIN>).
-const amazonTaschenbuch = 'https://www.amazon.de/dp/B0HFXP5X8B'; // Taschenbuch
-const amazonKindle = 'https://www.amazon.de/dp/B0HF82CS8J';      // Kindle-Ausgabe
-
-// TODO(Per): finales Cover einsetzen — vorerst das bestehende Buch-Cover.
+import { amazonTaschenbuch, amazonKindle, coverAlt, BUCH_TITEL, ISBN_TASCHENBUCH, ERSCHIENEN, BUCH_BESCHREIBUNG, WIKIDATA_BUCH, fehler, lernen, fuerDich, nichtFuer } from '../lib/buch';
 const coverImg = img.buchCover;
 
 // Leserstimmen — Reihenfolge und Wortlaut exakt aus dem Designpaket. Emojis bleiben erhalten.
@@ -77,10 +73,11 @@ const reinlesen = [
 ---
 <Base
   title="Das Buch — Struktur und Ordnung in deinen Finanzen"
-  description="Das Buch von Per Schippl: kein Ratgeber voller Verbote, sondern ein System, das sich in deinen Alltag integriert. Als Taschenbuch und Kindle-Ausgabe bei Amazon."
+  description={BUCH_BESCHREIBUNG}
   active="buch"
   bild="/og/buch.png"
 >
+  <link slot="head" rel="alternate" type="text/markdown" href={u('/buch.md')} title="Diese Seite als Markdown" />
   <!-- ── BLOCK 1: HERO ── -->
   <div style="background:var(--gv-blue);">
     <div class="gv-wrap" style="padding-top:56px; padding-bottom:64px;">
@@ -96,7 +93,7 @@ const reinlesen = [
           </div>
         </div>
         <div style="display:flex; justify-content:center;">
-          <img src={coverImg} width="359" height="466" alt="Cover des Buchs „GELD VERSTEHEN — Struktur und Ordnung in deinen Finanzen“ von Per Schippl" style="width:100%; max-width:360px; height:auto; aspect-ratio:359/466; object-fit:cover; border-radius:14px; display:block; box-shadow:0 24px 60px rgba(0,0,0,.3);" />
+          <img src={coverImg} width="800" height="1200" alt={coverAlt} style="width:100%; max-width:340px; height:auto; aspect-ratio:2/3; object-fit:cover; border-radius:6px; display:block; box-shadow:0 24px 60px rgba(0,0,0,.3);" />
         </div>
       </div>
     </div>
@@ -144,21 +141,13 @@ const reinlesen = [
       <h2 class="gv-h2" style="max-width:820px;">Die drei häufigsten Fehler im Umgang mit Geld</h2>
       <p class="gv-lead" style="max-width:760px;">Ein paar Fehler, die Menschen davon abhalten, finanziell erfolgreich zu sein, begegnen mir als Finanzcoach immer wieder.</p>
       <div class="bk-3" style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:44px;">
-        <div class="bk-card-white">
-          <div class="bk-num">#1</div>
-          <h3 class="bk-card-h">Die »Vogel-Strauß-Taktik«</h3>
-          <p class="bk-card-p">Das Einfachste, was du tun kannst, ist wegzuschauen und das Thema aufzuschieben – getreu dem Motto »Es ist gerade nicht der richtige Zeitpunkt dafür«. Eines kann ich dir verraten: Ein besserer Zeitpunkt als jetzt wird nicht kommen.</p>
-        </div>
-        <div class="bk-card-white">
-          <div class="bk-num">#2</div>
-          <h3 class="bk-card-h">Die »Crash-Diät«</h3>
-          <p class="bk-card-p">Wer merkt, dass er mit seinem Geld nicht auskommt, denkt meistens zuerst: »Ich muss weniger ausgeben.« Also Verzicht – Ausgaben zusammenstreichen, das Leben auf den Kopf stellen. Man sieht schnell Ergebnisse, aber in 99 % der Fälle ist dieser Weg nicht nachhaltig: Wer sich nur hart beschneidet, verfällt schneller in alte Muster, als ihm lieb ist – und der Kontostand erlebt den bekannten Jojo-Effekt.</p>
-        </div>
-        <div class="bk-card-white">
-          <div class="bk-num">#3</div>
-          <h3 class="bk-card-h">Die »Hau-Ruck-Aktion«</h3>
-          <p class="bk-card-p">Sehr häufig erlebe ich Menschen, die sich bei ihren Finanzen verzettelt haben. Sie beschäftigen sich stundenlang damit, ihre Ausgaben akribisch auszuwerten, stecken viel Zeit und Energie hinein – aber unterm Strich kommen keine zufriedenstellenden Ergebnisse dabei heraus. Tatsächlich blockiert viele schlichtweg eine falsche Herangehensweise.</p>
-        </div>
+        {fehler.map((f, i) => (
+          <div class="bk-card-white">
+            <div class="bk-num">#{i + 1}</div>
+            <h3 class="bk-card-h">{f.titel}</h3>
+            <p class="bk-card-p">{f.text}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -173,11 +162,7 @@ const reinlesen = [
         <p style="font-size:17px; line-height:1.7; color:var(--gv-ink-soft); margin:0 0 14px;">Dieses Buch ist kein Ratgeber voller Verbote und erhobener Zeigefinger. Es geht nicht um Verzicht, nicht um Geiz und nicht darum, alles dem Kontostand unterzuordnen. Stattdessen bekommst du ein konkretes System, das sich in deinen Alltag integrieren lässt – so einfach, dass du am Ende fast nichts tun musst, um Ordnung zu halten.</p>
         <p style="font-size:17px; line-height:1.7; color:var(--gv-ink); font-weight:700; margin:24px 0 16px;">Du lernst unter anderem:</p>
         <ul class="bk-list">
-          <li class="bk-li"><span class="bk-ico bk-ico-check">✓</span><span>Wie du dir einen glasklaren Überblick über deine Finanzen verschaffst – und nie wieder verlierst.</span></li>
-          <li class="bk-li"><span class="bk-ico bk-ico-check">✓</span><span>Wie du eine Struktur in deine Finanzen bringst, die dir in Zukunft den Rücken freihält.</span></li>
-          <li class="bk-li"><span class="bk-ico bk-ico-check">✓</span><span>Wie du dich finanziell so aufstellst, dass nie wieder ein Monat kommt, in dem dir irgendeine nervige Ausgabe ein Loch ins Budget reißt.</span></li>
-          <li class="bk-li"><span class="bk-ico bk-ico-check">✓</span><span>Wie du ab sofort ein gutes Gefühl beim Geldausgeben hast, weil du zu 100 % weißt, was du dir leisten kannst.</span></li>
-          <li class="bk-li"><span class="bk-ico bk-ico-check">✓</span><span>Wie du deine Finanzen auf ein grundsolides Fundament stellst, mit dem dein Kontostand beginnt zu wachsen.</span></li>
+          {lernen.map((t) => <li class="bk-li"><span class="bk-ico bk-ico-check">✓</span><span>{t}</span></li>)}
         </ul>
         <p style="font-size:17px; line-height:1.7; color:var(--gv-ink-soft); margin:24px 0 14px;">Das System funktioniert für kleine Budgets genauso wie für große, für Singles genauso wie für Familien.</p>
         <p style="font-size:19px; line-height:1.6; color:var(--gv-ink); font-weight:700; margin:0;">Es ist so einfach, dass du dich fragen wirst, warum dir das nie jemand früher gezeigt hat.</p>
@@ -216,18 +201,13 @@ const reinlesen = [
         <div class="bk-card-surface">
           <h3 class="bk-card-h" style="margin-bottom:18px;">Das Buch ist für dich genau richtig, wenn …</h3>
           <ul class="bk-list">
-            <li class="bk-li"><span class="bk-ico bk-ico-check">✓</span><span>du ernsthaft interessiert bist, deine finanzielle Situation zu verbessern.</span></li>
-            <li class="bk-li"><span class="bk-ico bk-ico-check">✓</span><span>du deine Finanzen fest im Griff haben möchtest.</span></li>
-            <li class="bk-li"><span class="bk-ico bk-ico-check">✓</span><span>du dir wünschst, von Monat zu Monat mehr Geld auf dem Konto zu haben und finanziell immer »freier« zu werden.</span></li>
-            <li class="bk-li"><span class="bk-ico bk-ico-check">✓</span><span>du selber verstehen möchtest, wie du deine Finanzen zum Erfolg führst.</span></li>
+            {fuerDich.map((t) => <li class="bk-li"><span class="bk-ico bk-ico-check">✓</span><span>{t}</span></li>)}
           </ul>
         </div>
         <div class="bk-card-surface">
           <h3 class="bk-card-h" style="margin-bottom:18px;">Bitte nicht kaufen, wenn …</h3>
           <ul class="bk-list">
-            <li class="bk-li"><span class="bk-ico bk-ico-cross">✕</span><span>du schon ein absoluter »Finanzprofi« bist, der nicht bereit ist, etwas dazuzulernen.</span></li>
-            <li class="bk-li"><span class="bk-ico bk-ico-cross">✕</span><span>du auf der Suche nach der magischen Pille für Reichtum bist (dann solltest du eher Lotto spielen).</span></li>
-            <li class="bk-li"><span class="bk-ico bk-ico-cross">✕</span><span>du nicht bereit bist, dich mit deinem aktuellen Verhalten kritisch zu befassen und an deiner Situation etwas zu ändern.</span></li>
+            {nichtFuer.map((t) => <li class="bk-li"><span class="bk-ico bk-ico-cross">✕</span><span>{t}</span></li>)}
           </ul>
         </div>
       </div>
@@ -274,19 +254,20 @@ const reinlesen = [
         {
           '@type': 'Book',
           '@id': new URL('/buch/#buch', Astro.site).href,
-          name: 'GELD VERSTEHEN – Struktur und Ordnung in deinen Finanzen',
+          name: BUCH_TITEL,
+          description: BUCH_BESCHREIBUNG,
           url: new URL('/buch/', Astro.site).href,
           image: new URL(coverImg, Astro.site).href,
           author: { '@id': person['@id'] },
           inLanguage: 'de',
-          datePublished: '2026-08-12',
-          sameAs: ['https://www.wikidata.org/wiki/Q142405209'],
+          datePublished: ERSCHIENEN,
+          sameAs: [WIKIDATA_BUCH],
           workExample: [
             {
               '@type': 'Book',
               bookFormat: 'https://schema.org/Paperback',
-              isbn: '9798188967178',
-              datePublished: '2026-08-12',
+              isbn: ISBN_TASCHENBUCH,
+              datePublished: ERSCHIENEN,
               url: amazonTaschenbuch,
             },
             {
