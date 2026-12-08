@@ -9,7 +9,8 @@
 // - Kopf: Crashkurs-Seite (Einleitung)
 // - Kennst du das?: Über-Seite
 // - Ansatz: Über-Seite („Wofür ich stehe“)
-// - Lektionen, Stimmen, Schluss: Crashkurs-Seite
+// - Stimmen, Schluss: Crashkurs-Seite
+// Keine Lektionen-Liste: Per, 08.12.2026, die Inhalte stimmen nicht.
 // - Wer dahinter steckt: Startseite („Hi, ich bin Per.“), Fakten von Über-,
 //   App- und BILD-Seite
 // Neu formuliert sind nur Überschriften, Kicker und Überleitungen, ohne
@@ -27,12 +28,6 @@ const ansatz = [
   { titel: 'System statt Disziplin', text: 'Gute Finanzen sind keine Frage von Willenskraft. Wenn die Struktur einmal steht, läuft vieles wie von selbst.' },
 ];
 
-const lektionen = [
-  { titel: 'Der ehrliche Kassensturz', text: 'Wo stehst du wirklich? In 20 Minuten zum ersten klaren Überblick.' },
-  { titel: 'Fixkosten entlarven', text: 'Welche Kosten dich jeden Monat unbemerkt Geld kosten — und was du tust.' },
-  { titel: 'Dein einfaches System', text: 'Ein Aufteilungs-System, das zu dir passt — ohne Verzicht-Marathon.' },
-  { titel: 'Dranbleiben leicht gemacht', text: 'Wie du dein neues System mit Podcast und App locker beibehältst.' },
-];
 
 const fakten = [
   { wert: '2016', text: 'gestartet auf geldverstehen.de' },
@@ -77,7 +72,7 @@ const stimmen = [
     </div>
   </section>
 
-  <!-- 3 DER ANSATZ: warum der Crashkurs so aufgebaut ist -->
+  <!-- 3 DER ANSATZ, darunter Anmeldung -->
   <section class="gv-sec nh-surface">
     <div class="gv-wrap">
       <div class="gv-bar"></div>
@@ -92,30 +87,12 @@ const stimmen = [
           </div>
         ))}
       </div>
-      <p class="nh-weiter"><a class="gv-btn-ghost-b" href="#crashkurs">Was dich im Crashkurs erwartet ↓</a></p>
-    </div>
-  </section>
-
-  <!-- 4 DER CRASHKURS: vier Lektionen und Anmeldung -->
-  <section id="crashkurs" class="gv-sec" style="background:#fff;">
-    <div class="gv-wrap">
-      <div class="gv-bar"></div>
-      <p class="nh-kicker">DER KOSTENLOSE CRASHKURS</p>
-      <h2 class="gv-h2" style="max-width:760px;">Vom Geld-Chaos zur Klarheit — in vier kurzen Lektionen.</h2>
-      <div class="nh-kurs">
-        <ol class="nh-lektionen">
-          {lektionen.map((l, i) => (
-            <li>
-              <span class="nh-tag">Tag {i + 1}</span>
-              <div><h3>{l.titel}</h3><p>{l.text}</p></div>
-            </li>
-          ))}
-        </ol>
-        <div class="nh-optin">
+      <div class="nh-optin">
+        <div>
           <p class="nh-optin-titel">Starte heute. Kostenlos.</p>
           <p class="nh-optin-text">Trag dich ein und erhalte die erste Lektion sofort per E-Mail.</p>
-          <EmailOptIn source="crashkurs" stelle="neu-hier-mitte" cta="Jetzt kostenlos starten" theme="on-surface" />
         </div>
+        <EmailOptIn source="crashkurs" stelle="neu-hier-mitte" cta="Jetzt kostenlos starten" theme="on-surface" />
       </div>
     </div>
   </section>
@@ -187,17 +164,10 @@ const stimmen = [
   .nh-nr { font-family: var(--font-display); font-size: 22px; color: var(--gv-blue); letter-spacing: .06em; }
   .nh-karte h3 { font-size: 19px; line-height: 1.3; font-weight: 800; color: var(--gv-ink); margin: 8px 0 10px; }
   .nh-karte p { font-size: 16px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0; }
-  .nh-weiter { margin: 32px 0 0; }
 
-  .nh-kurs { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: start; margin-top: 40px; }
-  .nh-lektionen { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-  .nh-lektionen li { display: flex; gap: 22px; align-items: flex-start; background: var(--gv-surface); border: 1px solid var(--gv-border); border-radius: 16px; padding: 24px 26px; }
-  .nh-tag { flex: none; min-width: 64px; font-family: var(--font-display); font-size: 30px; line-height: 1; color: var(--gv-blue); }
-  .nh-lektionen h3 { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.1; color: var(--gv-ink); margin: 0 0 6px; }
-  .nh-lektionen p { font-size: 15px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0; }
-  .nh-optin { position: sticky; top: 96px; background: #fff; border: 1px solid var(--gv-border); border-radius: 16px; padding: 28px; box-shadow: 0 12px 32px rgba(20, 40, 70, .08); }
-  .nh-optin-titel { font-family: var(--font-display); font-size: 32px; line-height: 1; color: var(--gv-ink); margin: 0 0 8px; }
-  .nh-optin-text { font-size: 16px; line-height: 1.5; color: var(--gv-ink-soft); margin: 0 0 18px; }
+  .nh-optin { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 32px; background: #fff; border: 1px solid var(--gv-border); border-radius: 16px; padding: 32px; box-shadow: 0 12px 32px rgba(20, 40, 70, .08); }
+  .nh-optin-titel { font-family: var(--font-display); font-size: 36px; line-height: 1; color: var(--gv-ink); margin: 0 0 8px; }
+  .nh-optin-text { font-size: 17px; line-height: 1.5; color: var(--gv-ink-soft); margin: 0; }
 
   .nh-per { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
   .nh-per > img { width: 100%; height: 100%; max-height: 560px; object-fit: cover; border-radius: 20px; }
@@ -219,9 +189,8 @@ const stimmen = [
   .nh-schluss-mehr a { color: #fff; text-decoration: underline; }
 
   @media (max-width: 900px) {
-    .nh-hero-in, .nh-per, .nh-kurs { grid-template-columns: 1fr; gap: 32px; }
+    .nh-hero-in, .nh-per, .nh-optin { grid-template-columns: 1fr; gap: 32px; }
     .nh-hero-img { height: 300px; }
     .nh-drei, .nh-stimmen { grid-template-columns: 1fr; }
-    .nh-optin { position: static; }
   }
 </style>
