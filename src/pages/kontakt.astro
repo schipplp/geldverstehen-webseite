@@ -4,7 +4,6 @@
 // die Edge Function „kontakt“ an mail@geldverstehen.de (src/lib/kontakt.js).
 import Base from '../layouts/Base.astro';
 import KontaktForm from '../components/KontaktForm.astro';
-import { u } from '../lib/url';
 import { img } from '../lib/images';
 import { WHATSAPP, EMAIL } from '../lib/kontakt.js';
 ---
@@ -49,10 +48,6 @@ import { WHATSAPP, EMAIL } from '../lib/kontakt.js';
         <p class="kt-kicker kt-kicker-b">KONTAKTFORMULAR</p>
         <h2 class="gv-h2">Lieber hier schreiben?</h2>
         <p>Name, E-Mail, ein paar Zeilen – fertig. Wir antworten dir per E-Mail.</p>
-        <ul class="kt-tipps">
-          <li>Du willst ins Coaching? Dafür gibt es die <a href={u('/coaching')}>Bewerbung</a>.</li>
-          <li>Alles zur GELD VERSTEHEN App findest du auf der <a href={`${u('/app')}?k=kontakt`}>App-Seite</a>.</li>
-        </ul>
       </div>
       <KontaktForm />
     </div>
@@ -82,8 +77,6 @@ import { WHATSAPP, EMAIL } from '../lib/kontakt.js';
   .kt-form-in { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; padding-top: 96px; padding-bottom: 104px; }
   .kt-form-text .gv-h2 { margin-bottom: 14px; }
   .kt-form-text p:not(.kt-kicker) { font-size: 17px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0 0 18px; }
-  .kt-tipps { margin: 26px 0 0; padding: 22px 0 0; border-top: 1px solid var(--gv-border); list-style: none; display: grid; gap: 10px; font-size: 16px; line-height: 1.5; color: var(--gv-ink-soft); }
-  .kt-tipps a { color: var(--gv-blue); text-decoration: underline; }
   .kt-form-in :global(.bw-wrap) { max-width: none; margin: 0; }
   .kt-form-in :global(.bw-form) { border: 1px solid var(--gv-border); box-shadow: 0 12px 32px rgba(20, 40, 70, .06); }
 
