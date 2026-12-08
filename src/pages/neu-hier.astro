@@ -1,0 +1,195 @@
+---
+// „Neu hier“: Einstieg für alle, die zum ersten Mal auf geldverstehen.de
+// landen. Ziel der Seite: Anmeldung zum Crashkurs. Jeder Abschnitt führt
+// dorthin; App, Vorlage, Podcast, Buch und Coaching bekommen hier bewusst
+// keine eigene Bühne (Per, 08.12.2026: „roter Faden zum Crashkurs“).
+// In der Navigation als „Neu hier?“ (Per, 08.12.2026).
+//
+// Quellen der Texte (wörtlich übernommen, wo nicht anders vermerkt):
+// - Kopf: Crashkurs-Seite (Einleitung)
+// - Kennst du das?: Über-Seite
+// - Ansatz: Über-Seite („Wofür ich stehe“)
+// - Stimmen, Schluss: Crashkurs-Seite
+// Keine Lektionen-Liste: Per, 08.12.2026, die Inhalte stimmen nicht.
+// - Wer dahinter steckt: Startseite („Hi, ich bin Per.“), Fakten von Über-,
+//   App- und BILD-Seite
+// Neu formuliert sind nur Überschriften, Kicker und Überleitungen, ohne
+// neue Fakten.
+//
+// Messung: drei Formulare mit stelle neu-hier-oben / -mitte / -unten.
+import Base from '../layouts/Base.astro';
+import EmailOptIn from '../components/EmailOptIn.astro';
+import { u } from '../lib/url';
+import { img } from '../lib/images';
+
+const ansatz = [
+  { titel: 'Es fehlt nicht das Geld. Es fehlt der Überblick.', text: 'Ich habe Menschen mit kleinem Gehalt begleitet, die am Monatsende etwas übrig hatten. Und Gutverdiener, die sich jeden Monat fragten, wo das Geld geblieben ist.' },
+  { titel: 'Verstehen statt Verzichten', text: 'Es geht nicht darum, dir den Kaffee zu verbieten oder jeden Euro zweimal umzudrehen. Es geht darum, die Prinzipien zu verstehen, die hinter finanziellem Erfolg stecken.' },
+  { titel: 'System statt Disziplin', text: 'Gute Finanzen sind keine Frage von Willenskraft. Wenn die Struktur einmal steht, läuft vieles wie von selbst.' },
+];
+
+
+const fakten = [
+  { wert: '2016', text: 'gestartet auf geldverstehen.de' },
+  { wert: '100.000+', text: 'Downloads der App' },
+  { wert: 'BILD', text: 'Testsieger: beste Haushaltsbuch-App' },
+  { wert: 'Platz 3', text: 'Black Bull Award 2026, Finanz-Podcast' },
+];
+
+const stimmen = [
+  { text: 'Hallo und einen schönen guten Morgen Herr Schippl, vielen Dank für Ihre grundlegenden Überlegungen im Paket ‚Geld verstehen‘. Mir helfen Ihre Ansätze jetzt schon (nach nur einer knappen Woche) weiter.', name: 'Robert' },
+  { text: 'Das dumpfe Gefühl, keinen Überblick zu haben ist weg. Es läuft.', name: 'Edeltraud' },
+];
+---
+<Base
+  title="Neu hier? Fang mit dem Crashkurs an"
+  description="Neu bei GELD VERSTEHEN? Fang mit dem kostenlosen Crashkurs an: die wichtigsten Schritte zu mehr Überblick, gratis per E-Mail. Ein paar Minuten täglich genügen."
+  active="neu-hier"
+>
+  <!-- 1 KOPF: Begrüßung und gleich die Anmeldung -->
+  <section class="nh-hero">
+    <div class="gv-wrap nh-hero-in">
+      <div>
+        <p class="nh-kicker nh-kicker-gelb">NEU HIER?</p>
+        <h1 class="nh-h1">Schön, dass du <span>da bist.</span></h1>
+        <p class="nh-lead">Am besten fängst du mit dem kostenlosen Crashkurs an: die wichtigsten Schritte zu mehr Überblick — gratis per E-Mail, Tag für Tag verständlich erklärt. Ein paar Minuten täglich genügen.</p>
+        <div class="nh-hero-optin">
+          <EmailOptIn source="crashkurs" stelle="neu-hier-oben" cta="Crashkurs kostenlos starten" theme="on-blue" />
+        </div>
+      </div>
+      <img class="nh-hero-img" src={img.perUeberHero} alt="Per Schippl, Gründer von GELD VERSTEHEN" width="1200" height="800" />
+    </div>
+  </section>
+
+  <!-- 2 KENNST DU DAS? -->
+  <section class="gv-sec" style="background:#fff;">
+    <div class="gv-wrap nh-schmal">
+      <div class="gv-bar"></div>
+      <p class="nh-kicker">KENNST DU DAS?</p>
+      <p class="nh-gross">Menschen, die gut verdienen – und trotzdem am Ende des Monats nicht wissen, wo das Geld geblieben ist. Paare, die sich wegen Geld streiten. Nicht, weil zu wenig da ist, sondern weil keine Klarheit da ist. Menschen, die sich seit Jahren vornehmen, endlich etwas zurückzulegen – und es doch nie wirklich tun.</p>
+      <p class="nh-gross"><strong>Genau für diese Menschen gibt es GELD VERSTEHEN.</strong></p>
+    </div>
+  </section>
+
+  <!-- 3 DER ANSATZ, darunter Anmeldung -->
+  <section class="gv-sec nh-surface">
+    <div class="gv-wrap">
+      <div class="gv-bar"></div>
+      <p class="nh-kicker">DER ANSATZ</p>
+      <h2 class="gv-h2" style="max-width:760px;">Darauf baut der Crashkurs auf.</h2>
+      <div class="nh-drei">
+        {ansatz.map((z, i) => (
+          <div class="nh-karte">
+            <span class="nh-nr">0{i + 1}</span>
+            <h3>{z.titel}</h3>
+            <p>{z.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="nh-optin">
+        <div>
+          <p class="nh-optin-titel">Starte heute. Kostenlos.</p>
+          <p class="nh-optin-text">Trag dich ein und erhalte die erste Lektion sofort per E-Mail.</p>
+        </div>
+        <EmailOptIn source="crashkurs" stelle="neu-hier-mitte" cta="Jetzt kostenlos starten" theme="on-surface" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 WER DAHINTER STECKT -->
+  <section class="gv-sec nh-surface">
+    <div class="gv-wrap nh-per">
+      <img src={img.perUeberSplit} alt="Per Schippl im Porträt" width="1200" height="802" loading="lazy" />
+      <div>
+        <div class="gv-bar"></div>
+        <p class="nh-kicker">WER DAHINTER STECKT</p>
+        <h2 class="gv-h2">Hi, ich bin Per.</h2>
+        <p class="gv-lead">Struktur und Ordnung waren für mich schon immer wichtig — und Geld hat mich schon immer fasziniert. 2016 habe ich <strong>geldverstehen.de</strong> gestartet, um das weiterzugeben, was für mich intuitiv funktioniert: einen Umgang mit Geld, der auf Verstehen basiert statt auf Verzicht.</p>
+        <div class="nh-fakten">
+          {fakten.map((f) => <div class="nh-fakt"><b>{f.wert}</b><span>{f.text}</span></div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 STIMMEN zum Crashkurs -->
+  <section class="gv-sec" style="background:#fff;">
+    <div class="gv-wrap">
+      <div class="gv-bar"></div>
+      <p class="nh-kicker">STIMMEN</p>
+      <h2 class="gv-h2" style="max-width:760px;">Was Teilnehmer:innen sagen</h2>
+      <div class="nh-stimmen">
+        {stimmen.map((s) => (
+          <figure>
+            <div class="nh-sterne" aria-hidden="true">★★★★★</div>
+            <blockquote>„{s.text}“</blockquote>
+            <figcaption>— {s.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 SCHLUSS -->
+  <section style="background:var(--gv-blue);">
+    <div class="gv-wrap nh-schluss">
+      <h2 class="nh-h2-hell">Starte heute. Kostenlos.</h2>
+      <p>Trag dich ein und erhalte die erste Lektion sofort per E-Mail.</p>
+      <div class="nh-schluss-optin">
+        <EmailOptIn source="crashkurs" stelle="neu-hier-unten" cta="Jetzt kostenlos eintragen" theme="on-blue" />
+      </div>
+      <p class="nh-schluss-mehr"><a href={u('/crashkurs')}>Mehr zum Crashkurs</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nh-hero { background: var(--gv-blue); }
+  .nh-hero-in { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding-top: 64px; padding-bottom: 72px; }
+  .nh-kicker { font-family: var(--font-display); font-size: 17px; letter-spacing: .12em; color: var(--gv-blue); margin: 18px 0 10px; }
+  .nh-kicker-gelb { color: var(--gv-yellow); margin-top: 0; }
+  .nh-h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; line-height: .98; font-size: clamp(52px, 6vw, 92px); color: #fff; margin: 0; }
+  .nh-h1 span { color: var(--gv-yellow); display: block; }
+  .nh-lead { font-size: 19px; line-height: 1.6; color: #fff; max-width: 500px; margin: 24px 0 26px; }
+  .nh-hero-optin { max-width: 440px; }
+  .nh-hero-img { width: 100%; height: 480px; object-fit: cover; border-radius: 20px; display: block; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
+
+  .nh-surface { background: var(--gv-surface); border-top: 1px solid var(--gv-border); border-bottom: 1px solid var(--gv-border); }
+  .nh-schmal { max-width: 880px; }
+  .nh-gross { font-size: clamp(20px, 2vw, 24px); line-height: 1.55; color: var(--gv-ink); margin: 0 0 18px; }
+
+  .nh-drei { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+  .nh-karte { background: #fff; border: 1px solid var(--gv-border); border-radius: 16px; padding: 26px 24px; }
+  .nh-nr { font-family: var(--font-display); font-size: 22px; color: var(--gv-blue); letter-spacing: .06em; }
+  .nh-karte h3 { font-size: 19px; line-height: 1.3; font-weight: 800; color: var(--gv-ink); margin: 8px 0 10px; }
+  .nh-karte p { font-size: 16px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0; }
+
+  .nh-optin { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 32px; background: #fff; border: 1px solid var(--gv-border); border-radius: 16px; padding: 32px; box-shadow: 0 12px 32px rgba(20, 40, 70, .08); }
+  .nh-optin-titel { font-family: var(--font-display); font-size: 36px; line-height: 1; color: var(--gv-ink); margin: 0 0 8px; }
+  .nh-optin-text { font-size: 17px; line-height: 1.5; color: var(--gv-ink-soft); margin: 0; }
+
+  .nh-per { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+  .nh-per > img { width: 100%; height: 100%; max-height: 560px; object-fit: cover; border-radius: 20px; }
+  .nh-fakten { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 26px 0 0; }
+  .nh-fakt { background: #fff; border: 1px solid var(--gv-border); border-radius: 14px; padding: 16px 18px; color: var(--gv-ink-soft); font-size: 15px; line-height: 1.4; }
+  .nh-fakt b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1; color: var(--gv-blue); margin-bottom: 4px; }
+
+  .nh-stimmen { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; align-items: start; }
+  .nh-stimmen figure { margin: 0; padding: 26px; border: 1px solid var(--gv-border); border-radius: 16px; background: var(--gv-surface); }
+  .nh-sterne { color: var(--gv-yellow); font-size: 16px; margin-bottom: 10px; }
+  .nh-stimmen blockquote { margin: 0 0 14px; font-size: 17px; line-height: 1.6; color: var(--gv-ink); }
+  .nh-stimmen figcaption { font-size: 14px; color: var(--gv-muted); }
+
+  .nh-schluss { padding-top: 96px; padding-bottom: 96px; text-align: center; }
+  .nh-h2-hell { font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 4.6vw, 56px); line-height: 1; color: #fff; margin: 0 0 14px; }
+  .nh-schluss > p { font-size: 19px; line-height: 1.6; color: #fff; max-width: 520px; margin: 0 auto 30px; }
+  .nh-schluss-optin { max-width: 440px; margin: 0 auto; text-align: left; }
+  .nh-schluss .nh-schluss-mehr { font-size: 15px; margin: 22px auto 0; }
+  .nh-schluss-mehr a { color: #fff; text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .nh-hero-in, .nh-per, .nh-optin { grid-template-columns: 1fr; gap: 32px; }
+    .nh-hero-img { height: 300px; }
+    .nh-drei, .nh-stimmen { grid-template-columns: 1fr; }
+  }
+</style>
