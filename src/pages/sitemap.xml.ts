@@ -27,6 +27,7 @@ const seiten = [
   '/crashkurs/',
   '/neu-hier/',
   '/kontakt/',
+  '/presse/',
   '/buch/',
   '/podcast/',
   '/podcast/folgen/',
