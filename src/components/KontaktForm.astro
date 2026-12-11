@@ -1,10 +1,28 @@
 ---
-// Kontaktformular für /kontakt. Versand: Supabase Edge Function → Resend,
-// siehe src/lib/kontakt.js. Aufbau und Stil wie BewerbungForm.astro.
+// Kontaktformular für /kontakt und /podcast. Versand: Supabase Edge Function
+// → Resend, siehe src/lib/kontakt.js. Aufbau und Stil wie BewerbungForm.astro.
+// Mit `thema` steht das Thema fest (z. B. „Frage für den Podcast“), die
+// Auswahl entfällt. Das Thema muss in der Liste der Edge Function stehen.
+interface Props {
+  thema?: string;
+  stelle?: string;
+  nachrichtLabel?: string;
+  button?: string;
+  erfolgTitel?: string;
+  erfolgText?: string;
+}
+const {
+  thema,
+  stelle = 'kontakt',
+  nachrichtLabel = 'Deine Nachricht',
+  button = 'Nachricht senden',
+  erfolgTitel = 'Danke, deine Nachricht ist da',
+  erfolgText = 'Wir melden uns per E-Mail bei dir.',
+} = Astro.props;
 const themen = ['GELD VERSTEHEN App', 'Frage für den Podcast', 'Presse', 'Kooperation', 'Sonstiges'];
 ---
 <div class="bw-wrap">
-  <form class="bw-form kf-form" novalidate>
+  <form class="bw-form kf-form" data-stelle={stelle} novalidate>
     <div class="bw-zeile">
       <div class="bw-feld">
         <label for="kf-name">Name</label>
@@ -17,28 +35,32 @@ const themen = ['GELD VERSTEHEN App', 'Frage für den Podcast', 'Presse', 'Koope
         <p class="bw-fehler" role="alert" hidden></p>
       </div>
     </div>
+    {thema ? (
+      <input id="kf-thema" type="hidden" name="thema" value={thema} />
+    ) : (
+      <div class="bw-feld">
+        <label for="kf-thema">Worum geht’s?</label>
+        <select id="kf-thema" class="bw-input kf-select" name="thema">
+          {themen.map((t) => <option value={t}>{t}</option>)}
+        </select>
+      </div>
+    )}
     <div class="bw-feld">
-      <label for="kf-thema">Worum geht’s?</label>
-      <select id="kf-thema" class="bw-input kf-select" name="thema">
-        {themen.map((t) => <option value={t}>{t}</option>)}
-      </select>
-    </div>
-    <div class="bw-feld">
-      <label for="kf-nachricht">Deine Nachricht</label>
+      <label for="kf-nachricht">{nachrichtLabel}</label>
       <textarea id="kf-nachricht" class="bw-input bw-textarea" name="nachricht" rows="6" required></textarea>
       <p class="bw-fehler" role="alert" hidden></p>
     </div>
     <!-- Honeypot gegen Bots: muss leer bleiben -->
     <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="bw-honig" aria-hidden="true" />
-    <button class="gv-btn bw-btn" type="submit" data-label="Nachricht senden">Nachricht senden</button>
+    <button class="gv-btn bw-btn" type="submit" data-label={button}>{button}</button>
     <p class="bw-sendefehler" role="alert" hidden></p>
     <p class="bw-hinweis">Deine Angaben nutzen wir nur, um dir zu antworten. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
   </form>
   <div class="bw-erfolg" hidden tabindex="-1">
     <div class="bw-check">✓</div>
     <div>
-      <div class="bw-erfolg-titel">Danke, deine Nachricht ist da</div>
-      <div class="bw-erfolg-text">Wir melden uns per E-Mail bei dir.</div>
+      <div class="bw-erfolg-titel">{erfolgTitel}</div>
+      <div class="bw-erfolg-text">{erfolgText}</div>
     </div>
   </div>
 </div>
@@ -120,7 +142,7 @@ const themen = ['GELD VERSTEHEN App', 'Frage für den Podcast', 'Presse', 'Koope
     };
     const fertig = (thema: string) => {
       const gtag = (window as any).gtag;
-      if (typeof gtag === 'function') gtag('event', 'kontakt_gesendet', { thema });
+      if (typeof gtag === 'function') gtag('event', 'kontakt_gesendet', { thema, stelle: form.dataset.stelle || 'kontakt' });
       form.hidden = true;
       success.hidden = false;
       success.focus();
