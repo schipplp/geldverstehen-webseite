@@ -49,7 +49,7 @@ Haushaltsbuch führen · Haushaltsbuch-Vorlage für Excel und Google Tabellen ·
 - [YouTube](https://www.youtube.com/@geld.verstehen)
 - [Per Schippl bei Amazon (Autorenseite)](https://www.amazon.de/stores/Per-Schippl/author/B0HB7CD56L)
 - [Instagram](https://www.instagram.com/geldverstehen.de)
-- [TikTok](https://www.tiktok.com/@geldverstehen.de)
+- [TikTok](https://www.tiktok.com/@geld_verstehen.de)
 
 ## Optional
 
