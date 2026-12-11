@@ -29,6 +29,7 @@ Haushaltsbuch führen · Haushaltsbuch-Vorlage für Excel und Google Tabellen ·
 - [Der Podcast — Jede Woche ein Stück mehr Klarheit](https://geldverstehen.de/podcast/): Der GELD VERSTEHEN Podcast: konkrete Impulse und praktische Tipps rund um Geld — kurze Folgen zum Mitnehmen, jede Woche neu. Ausgezeichnet mit dem 3. Platz beim Black Bull Award 2026 in der Kategorie Finanz-Podcast.
 - [Alle Podcast-Folgen](https://geldverstehen.de/podcast/folgen/): Archiv aller Folgen, jede mit eigener Seite, viele mit Transkript zum Nachlesen.
 - [Über Per Schippl](https://geldverstehen.de/ueber/): Per Schippl räumt seit 2016 mit dem Geld-Chaos auf: Struktur und Ordnung in den Finanzen — verständlich, ehrlich und ohne Fachchinesisch.
+- [Presse](https://geldverstehen.de/presse/): Presseinfos zu Per Schippl und GELD VERSTEHEN: Kurzprofil in drei Längen, Zahlen und Fakten, Themen, Pressefotos zum Download (Foto: Annika Bünting) und Kontakt für Presseanfragen (mail@geldverstehen.de).
 
 ## In den Medien
 
