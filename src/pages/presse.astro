@@ -2,7 +2,7 @@
 // Presseseite: alles, was eine Redaktion für einen Beitrag über Per und
 // GELD VERSTEHEN braucht. Kontakt nur per E-Mail (Per, 11.12.2026).
 // Texte stammen aus Über-Seite, llms-vorlage.md und lib/fakten.ts.
-// Fotos: Annika Bünting (Angabe von Per, 11.12.2026). Die Downloads liegen
+// Fotos: Annika Bünting, honorarfrei mit Bildnachweis (Angabe von Per, 11.12.2026). Die Downloads liegen
 // unter public/presse/ (2000 px, ohne Metadaten), die Originale aus dem
 // Shooting gibt es bei Per auf Anfrage.
 import Base from '../layouts/Base.astro';
@@ -141,7 +141,7 @@ const abs = (p: string) => new URL(p, Astro.site).href;
           <div class="gv-bar"></div>
           <p class="gv-eyebrow-plain pr-eyebrow">PRESSEFOTOS</p>
           <h2 class="gv-h2">Fotos zum Download</h2>
-          <p class="pr-text">Bildnachweis: <b>Foto: {FOTOGRAFIN}</b>. Originale in höherer Auflösung schicken wir dir auf Anfrage.</p>
+          <p class="pr-text">Honorarfrei für die Berichterstattung über Per Schippl und GELD VERSTEHEN. Bildnachweis: <b>Foto: {FOTOGRAFIN}</b>. Originale in höherer Auflösung schicken wir dir auf Anfrage.</p>
         </div>
         <a class="gv-btn" href={ZIP} download>Alle Fotos als ZIP</a>
       </div>
@@ -223,7 +223,7 @@ const abs = (p: string) => new URL(p, Astro.site).href;
           thumbnailUrl: abs(f.vorschau),
           caption: f.alt,
           ...(fotos.includes(f as (typeof fotos)[number])
-            ? { creator: { '@type': 'Person', name: FOTOGRAFIN }, creditText: `Foto: ${FOTOGRAFIN}` }
+            ? { creator: { '@type': 'Person', name: FOTOGRAFIN }, creditText: `Foto: ${FOTOGRAFIN}`, copyrightNotice: `Foto: ${FOTOGRAFIN}. Honorarfrei für die Berichterstattung über Per Schippl und GELD VERSTEHEN.` }
             : {}),
           acquireLicensePage: abs('/presse/'),
         })),
