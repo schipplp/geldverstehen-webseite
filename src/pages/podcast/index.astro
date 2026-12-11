@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import KontaktForm from '../../components/KontaktForm.astro';
 import { u } from '../../lib/url';
 import { img } from '../../lib/images';
 import { RSS_URL, ALLE_PLATTFORMEN, SPOTIFY, APPLE, PODCAST_NAME, alleFolgen } from '../../lib/podcast';
@@ -163,6 +164,28 @@ const podcastLd = {
     </div>
   </section>
 
+  <!-- FRAGE EINREICHEN: Themen und Fragen für den Podcast, Versand wie das
+       Kontaktformular (Thema „Frage für den Podcast“). Direkt verlinkbar
+       über /podcast/#frage. -->
+  <section id="frage" class="pc-frage">
+    <div class="gv-wrap pc-frage-in">
+      <div class="pc-frage-text">
+        <div class="gv-bar"></div>
+        <p class="gv-eyebrow-plain" style="color:var(--gv-blue); margin:16px 0 8px;">DEINE FRAGE</p>
+        <h2 class="gv-h2">Dein Thema für den Podcast</h2>
+        <p>Du hast eine Frage zu deinen Finanzen oder ein Thema, das dich beschäftigt? Schick es uns – vielleicht wird daraus eine der nächsten Folgen.</p>
+      </div>
+      <KontaktForm
+        thema="Frage für den Podcast"
+        stelle="podcast"
+        nachrichtLabel="Deine Frage oder dein Thema"
+        button="Frage senden"
+        erfolgTitel="Danke, deine Frage ist angekommen"
+        erfolgText="Vielleicht hörst du sie bald im Podcast."
+      />
+    </div>
+  </section>
+
   <!-- CTA -->
   <section style="background:var(--gv-blue);">
     <div class="gv-wrap" style="padding-top:80px; padding-bottom:80px; text-align:center;">
@@ -175,6 +198,16 @@ const podcastLd = {
 </Base>
 
 <style>
+  /* Frage einreichen */
+  .pc-frage { background: #fff; border-top: 1px solid var(--gv-border); }
+  .pc-frage-in { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; padding-top: 84px; padding-bottom: 88px; }
+  .pc-frage-text .gv-h2 { margin-bottom: 14px; }
+  .pc-frage-text p:not(.gv-eyebrow-plain) { font-size: 17px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0; }
+  .pc-frage-in :global(.bw-wrap) { max-width: none; margin: 0; }
+  .pc-frage-in :global(.bw-form), .pc-frage-in :global(.bw-erfolg) { border: 1px solid var(--gv-border); box-shadow: 0 12px 32px rgba(20, 40, 70, .06); }
+  @media (max-width: 900px) {
+    .pc-frage-in { grid-template-columns: 1fr; gap: 28px; padding-top: 64px; padding-bottom: 72px; }
+  }
   .gv-topic { background: var(--gv-surface); border: 1px solid var(--gv-border); border-radius: 16px; padding: 28px; }
   .gv-topic-h { font-family: var(--font-display); font-weight: 400; font-size: 24px; color: var(--gv-ink); margin: 0 0 8px; }
   .gv-topic-p { font-size: 15px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0; }
