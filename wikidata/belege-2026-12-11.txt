@@ -15,6 +15,6 @@ Q142405062|P973|"https://www.youtube.com/watch?v=Awvgf0Dth5Q"|S854|"https://www.
 -Q142405062|P3861|"1571656912"
 Q142405062|P3861|"1571656912"
 Q142403104|P11245|"geld.verstehen"
-Q142403104|P7085|"geldverstehen.de"
+Q142403104|P7085|"geld_verstehen.de"
 Q142404769|P371|Q142402988|S854|"https://podcasts.apple.com/de/podcast/geld-verstehen-struktur-und-ordnung-in-deinen-finanzen/id1798477013"|S813|+2026-12-11T00:00:00Z/11
 Q142405209|P50|Q142402988|S854|"https://www.amazon.de/dp/B0HFXP5X8B"|S813|+2026-12-11T00:00:00Z/11

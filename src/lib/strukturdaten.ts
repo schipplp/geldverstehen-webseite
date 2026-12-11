@@ -40,7 +40,7 @@ export const organisation = {
   sameAs: [
     'https://www.wikidata.org/wiki/Q142403104',
     'https://www.instagram.com/geldverstehen.de',
-    'https://www.tiktok.com/@geldverstehen.de',
+    'https://www.tiktok.com/@geld_verstehen.de',
     'https://www.youtube.com/@geld.verstehen',
     'https://open.spotify.com/show/4eydcBTI1cYTk6LZndehWU',
     'https://podcasts.apple.com/de/podcast/geld-verstehen-struktur-und-ordnung-in-deinen-finanzen/id1798477013',
