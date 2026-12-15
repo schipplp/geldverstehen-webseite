@@ -116,9 +116,45 @@ const zusammenfassung = telefon(
   'Zusammenfassung: 12,40 € bei Rewe, Datum heute, Notiz und Kassenzettel mit Premium, der Knopf Eintragen ist markiert',
 );
 
+// 5 · Ergebnis: die Liste der Flexkosten mit dem neuen Eintrag
+// (src/Containers/CashFlowList/Once.tsx, src/Screens/CashFlowList/*:
+// Kopf „Flexkosten“ über dem Monat, Tage als Zwischenzeilen, Einträge wie
+// ListItem, unten Summe und „Flexkosten hinzufügen“). Der neue Eintrag springt
+// in der App kurz auf (BounceIn), hier mit dem gelben Ring markiert.
+const tag = (oben: number, text: string) =>
+  `<p style="position:absolute;top:${P(oben)};left:${P(24)};margin:0;font-size:${P(12)};line-height:${P(16)};font-weight:600;color:#C3DDF4">${text}</p>`;
+const eintrag = (oben: number, name: string, betrag: string) =>
+  `<div style="position:absolute;top:${P(oben)};left:${P(18)};right:${P(18)};height:${P(56)};border-radius:${P(12)};background:#2A85CD;display:flex;align-items:center;gap:${P(16)};padding:0 ${P(16)};box-sizing:border-box">` +
+  `<span style="flex:none;width:${P(6)};height:${P(32)};border-radius:${P(6)};background:#51A1DF"></span>` +
+  `<span style="flex:1;font-size:${P(16)};font-weight:600;color:#E4EEFA">${name}</span>` +
+  `<span style="font-size:${P(22)};line-height:${P(28)};font-weight:800;color:#FFFFFF">${betrag}</span></div>`;
+const liste = telefon(
+  T.blue,
+  zurueck +
+    `<p style="position:absolute;top:${P(70)};left:0;right:0;margin:0;text-align:center;font-size:${P(16)};line-height:${P(22)};font-weight:600;color:#C3DDF4">Flexkosten</p>` +
+    `<p style="position:absolute;top:${P(92)};left:0;right:0;margin:0;text-align:center;font-size:${P(22)};line-height:${P(34)};font-weight:800;color:#FFFFFF">Dezember 2026</p>` +
+    tag(160, 'Dienstag, 15.12.2026') +
+    eintrag(184, 'Rewe', '12,40&nbsp;€') +
+    ring(184, 18, 354, 56, 12) +
+    tag(268, 'Montag, 14.12.2026') +
+    eintrag(292, 'Tanken', '58,20&nbsp;€') +
+    eintrag(364, 'Bäcker', '4,10&nbsp;€') +
+    `<div style="position:absolute;top:${P(672)};left:0;right:0;bottom:0;border-top:1px solid rgba(255,255,255,0.1)"></div>` +
+    `<p style="position:absolute;top:${P(684)};right:${P(18)};margin:0;font-size:${P(22)};line-height:${P(34)};font-weight:800;color:#FFFFFF">74,70&nbsp;€</p>` +
+    knopf(738, 'Flexkosten hinzufügen'),
+  'Die Liste der Flexkosten im Dezember: der neue Eintrag Rewe, 12,40 €, steht oben und ist markiert',
+);
+
 export const eintragen = [
   { html: plus, titel: 'Plus', text: 'Auf der Startseite aufs gelbe Plus unten in der Mitte.' },
   { html: betrag, titel: 'Betrag', text: 'Betrag eingeben, dann „Weiter“. Das Komma setzt die App selbst.' },
   { html: bezeichnung, titel: 'Bezeichnung', text: 'Einen Namen eingeben – oder einen Vorschlag antippen. Die App merkt sich, was du schon benutzt hast.' },
   { html: zusammenfassung, titel: 'Eintragen', text: 'Das Datum steht auf „Heute“ und lässt sich ändern. Auf „Eintragen“ – fertig.' },
 ];
+
+// Was nach dem vierten Schritt kommt (kein eigener Schritt).
+export const fertig = {
+  html: liste,
+  titel: 'Fertig',
+  text: 'Die App zeigt dir die Liste deiner Flexkosten – mit dem neuen Eintrag.',
+};

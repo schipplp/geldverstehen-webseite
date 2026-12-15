@@ -5,51 +5,33 @@
 //
 // „Erste Schritte“: für alle, die die GELD VERSTEHEN App gerade geladen haben
 // und noch nichts über sie wissen. Aufbau als Fahrplan: Heute (einrichten),
-// jeden Tag (eintragen), am 1. (Rückblick). Die Happy-Balance-Analyse ist
-// bewusst nicht dabei (Per, 15.12.2026: „führt zu weit“).
+// jeden Tag (eintragen), am 1. (Rückblick).
+// Bewusst schlank (Per, 15.12.2026): pro Schritt eine Überschrift, ein, zwei
+// Sätze und ein Bild. Keine Tipp-Kacheln, kein Zitat, keine
+// Happy-Balance-Analyse; Vertiefung steht auf den verlinkten Seiten. Keine
+// Premium-Farbe (dunkles Navy) außerhalb von Premium.
 //
 // Quellen der Aussagen (keine neuen Fakten):
 // - App-Seite und src/lib/app.ts: Schritte, Flexkosten-Definition, FAQ
 // - src/lib/monatsrueckblick.ts, src/lib/monatsbilanz.ts: Rückblick, Bilanz
-// - App-Code (swoo-digital/onepeek): Eintragen Screen für Screen
-//   (src/lib/eintragen.ts), Schnellaktion; tägliche Erinnerung aus src/lib/erinnerung.ts
-// - Ratgeber Fixkosten (Kontoauszüge), Flexkosten (gerundete Beträge, feste
-//   Rituale, erst nach einem vollen Monat auswerten), Monatsbilanz
-//   (Kontostand täuscht, Pers Satz zur Wahrheit)
-// Neu formuliert sind Überschriften, Überleitungen und die Tipps
-// „Nenn Gleiches gleich“ und „Einen Tag vergessen?“.
+// - App-Code (swoo-digital/onepeek): Eintragen Screen für Screen und die
+//   Liste danach (src/lib/eintragen.ts); tägliche Erinnerung aus
+//   src/lib/erinnerung.ts
+// - Ratgeber Monatsbilanz (Kontostand täuscht)
 import '@fontsource/manrope/600.css';
 import '@fontsource/manrope/800.css';
 import '../../styles/telefon.css';
 import Base from '../../layouts/Base.astro';
-import MonatsbilanzGrafik from '../../components/MonatsbilanzGrafik.astro';
 import { u } from '../../lib/url';
 import { img } from '../../lib/images';
 import { startseite } from '../../lib/startseite';
-import { bilanz } from '../../lib/bilanzblatt';
 import { karten } from '../../lib/rueckblick';
 import { faq } from '../../lib/app';
-import { eintragen } from '../../lib/eintragen';
-import { sperrbildschirm, benachrichtigungen } from '../../lib/erinnerung';
-import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ } from '../../lib/ratgeber';
+import { eintragen, fertig } from '../../lib/eintragen';
 import { organisation, app } from '../../lib/strukturdaten';
-import {
-  titel,
-  beschreibung,
-  fahrplan,
-  vorab,
-  tippsHeute,
-  tippsAlltag,
-  fragenAmAnfang,
-} from '../../lib/erste-schritte';
+import { titel, beschreibung, fahrplan, vorab, mehr, fragenAmAnfang } from '../../lib/erste-schritte';
 
 const seite = new URL('/app/erste-schritte/', Astro.site).href;
-
-const mehr = [
-  { titel: 'Gemeinsames Haushaltsbuch', text: 'Teil ein Buch per QR-Code mit Partner oder Familie. Ihr tragt beide ein und seht dieselben Zahlen.', link: '/app/gemeinsames-haushaltsbuch', label: 'So teilt ihr ein Buch' },
-  { titel: 'Mehrere Haushaltsbücher', text: 'Trenne „Persönlich“, „Familie“ und „Haushalt“ sauber voneinander. Jedes Buch hat seine eigene Bilanz.', link: '/app/gemeinsames-haushaltsbuch', label: 'Mehr dazu' },
-  { titel: 'Premium', text: 'Zukunft planen, Export als PDF, Excel oder CSV, keine Werbung. Freiwillig – der Kern bleibt kostenlos.', link: '/app#funktionen', label: 'Alle Funktionen' },
-];
 
 const fragen = fragenAmAnfang
   .map((f) => faq.find((x) => x.frage === f))
@@ -65,7 +47,7 @@ const fragen = fragenAmAnfang
 >
   <link slot="head" rel="alternate" type="text/markdown" href={u('/app/erste-schritte.md')} title="Diese Seite als Markdown" />
 
-  <!-- 1 KOPF -->
+  <!-- KOPF -->
   <section class="es-hero">
     <div class="gv-wrap es-hero-in">
       <div>
@@ -85,61 +67,47 @@ const fragen = fragenAmAnfang
     </div>
   </section>
 
-  <!-- 2 FAHRPLAN -->
-  <section class="es-fahrplan">
-    <div class="gv-wrap">
-      <p class="es-kicker">DEIN FAHRPLAN</p>
-      <ol class="es-plan">
-        {fahrplan.map((f, i) => (
-          <li>
-            <a href={`#${f.id}`}>
-              <span class="es-plan-nr">{i + 1}</span>
-              <span class="es-plan-wann">{f.wann}</span>
-              <span class="es-plan-was">{f.was}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+  <!-- FAHRPLAN -->
+  <nav class="es-fahrplan" aria-label="Dein Fahrplan">
+    <ol class="gv-wrap es-plan">
+      {fahrplan.map((f, i) => (
+        <li>
+          <a href={`#${f.id}`}>
+            <span class="es-plan-nr">{i + 1}</span>
+            <span><b>{f.wann}</b> {f.was}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
 
-  <!-- 3 DIE IDEE -->
-  <section class="gv-sec es-surface">
+  <!-- DIE IDEE: ein Satz und das Wort -->
+  <section class="es-sec es-surface">
     <div class="gv-wrap es-idee">
       <div>
-        <div class="gv-bar"></div>
         <p class="es-kicker">DIE IDEE DAHINTER</p>
-        <h2 class="gv-h2">Nicht der Kontostand zählt. Sondern was übrig bleibt.</h2>
-        <p class="gv-lead">Der Kontostand sagt dir nur, was heute auf dem Konto liegt. Nicht, was davon längst vergeben ist. Die GELD VERSTEHEN App rechnet anders: Einkommen minus Fixkosten minus Flexkosten. Was dann bleibt, ist dein echter Spielraum.</p>
-        <!-- Sticker von der App-Seite hierher umgezogen (Per, 15.12.2026) -->
-        <div class="es-sticker">
-          <p class="es-sticker-kicker">EIN WORT VON UNS ERFUNDEN</p>
-          <p class="es-sticker-wort">FLEXKOSTEN</p>
-          <p class="es-sticker-text">Alles, was jeden Monat anders ausfällt und in deiner Hand liegt. Fixkosten stehen fest. Flexkosten entscheidest du – jeden Tag neu.</p>
-        </div>
-        <a class="es-mehr" href={u(MONATSBILANZ.pfad)}>Mehr zur Monatsbilanz <span aria-hidden="true">→</span></a>
+        <h2 class="es-h2">Nicht der Kontostand zählt. Sondern was übrig bleibt.</h2>
+        <p class="es-text">Die GELD VERSTEHEN App rechnet: Einkommen minus Fixkosten minus Flexkosten. Was dann bleibt, ist dein echter Spielraum.</p>
       </div>
-      <MonatsbilanzGrafik />
+      <!-- Sticker von der App-Seite hierher umgezogen (Per, 15.12.2026) -->
+      <div class="es-sticker">
+        <p class="es-sticker-kicker">EIN WORT VON UNS ERFUNDEN</p>
+        <p class="es-sticker-wort">FLEXKOSTEN</p>
+        <p class="es-sticker-text">Alles, was jeden Monat anders ausfällt und in deiner Hand liegt. Fixkosten stehen fest. Flexkosten entscheidest du – jeden Tag neu.</p>
+      </div>
     </div>
   </section>
 
-  <!-- 4 HEUTE -->
-  <section id="heute" class="gv-sec es-weiss">
+  <!-- 1 HEUTE -->
+  <section id="heute" class="es-sec">
     <div class="gv-wrap es-schritt">
       <div>
-        <div class="es-num">1</div>
+        <p class="es-num">1</p>
         <p class="es-kicker">HEUTE · EINMAL</p>
         <h2 class="es-h2">Einkommen und Fixkosten eintragen</h2>
         <p class="es-text">Gehalt, Miete, Handy, Versicherung. Einmal eintragen – die App übernimmt sie jeden Monat.</p>
-        <div class="es-tipps">
-          {tippsHeute.map((t) => (
-            <div class="es-tipp">
-              <h3>{t.titel}</h3>
-              <p>{t.text}</p>
-            </div>
-          ))}
-        </div>
-        <a class="es-mehr" href={u(FIXKOSTEN.pfad)}>Was alles zu den Fixkosten gehört <span aria-hidden="true">→</span></a>
+        <p class="es-text"><b>Und schalt die tägliche Erinnerung ein:</b> Tipp auf der Startseite auf den Namen deines Haushaltsbuchs, dann „Benachrichtigungen“. Ab dann holt dich die App jeden Tag zu deiner Uhrzeit ins Haushaltsbuch.</p>
+        <a class="es-mehr" href={u('/app/taegliche-erinnerung')}>Mehr zur Erinnerung <span aria-hidden="true">→</span></a>
       </div>
       <div class="es-shots">
         <img src={img.appEinkommen} alt="Einkommen in der GELD VERSTEHEN App eintragen" width="660" height="1293" loading="lazy" decoding="async" />
@@ -148,98 +116,41 @@ const fragen = fragenAmAnfang
     </div>
   </section>
 
-  <!-- 4b ERINNERUNG: eigene Kachel (Per, 15.12.2026), Fakten in src/lib/erinnerung.ts -->
-  <section id="erinnerung" class="es-erinnerung">
-    <div class="gv-wrap es-er-in">
-      <div>
-        <p class="es-kicker es-kicker-gelb">HEUTE · NOCH EINS</p>
-        <h2 class="es-h2 es-hell">Schalt die Erinnerung ein.</h2>
-        <p class="es-text es-hell">Am Anfang fehlt die Routine – nicht der Wille. Die tägliche Erinnerung meldet sich jeden Tag zu deiner Uhrzeit und holt dich ins Haushaltsbuch. Ein Tipp, und du bist drin.</p>
-        <ol class="es-er-wege">
-          <li>Auf der Startseite auf den Namen deines Haushaltsbuchs tippen</li>
-          <li>„Benachrichtigungen“</li>
-          <li>Schalter bei „Tägliche Erinnerung“ an – voreingestellt ist 18:00 Uhr</li>
-        </ol>
-        <a class="es-mehr es-mehr-gelb" href={u('/app/taegliche-erinnerung')}>Alles zur täglichen Erinnerung <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="es-zwei">
-        <div set:html={sperrbildschirm} />
-        <div set:html={benachrichtigungen} />
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 JEDEN TAG -->
-  <section id="jeden-tag" class="gv-sec es-surface">
+  <!-- 2 JEDEN TAG: Screen für Screen, src/lib/eintragen.ts -->
+  <section id="jeden-tag" class="es-sec es-surface">
     <div class="gv-wrap">
-      <div class="es-num">2</div>
-      <p class="es-kicker">JEDEN TAG</p>
-      <h2 class="es-h2">Flexkosten eintragen</h2>
-      <p class="es-text">Kaffee, Einkauf, Tanken – alles, was jeden Monat anders ausfällt und in deiner Hand liegt. So kommt eine Ausgabe ins Haushaltsbuch:</p>
-
-      <!-- Screen für Screen: src/lib/eintragen.ts -->
-      <h3 class="es-h3 es-strecke-h">Eine Ausgabe, vier Schritte.</h3>
+      <div class="es-kopf">
+        <p class="es-num">2</p>
+        <p class="es-kicker">JEDEN TAG</p>
+        <h2 class="es-h2">Flexkosten eintragen</h2>
+        <p class="es-text">Kaffee, Einkauf, Tanken. So kommt eine Ausgabe ins Haushaltsbuch – in vier Schritten:</p>
+      </div>
       <ol class="es-strecke">
         {eintragen.map((e, i) => (
           <li>
             <Fragment set:html={e.html} />
-            <p class="es-strecke-nr">{String(i + 1).padStart(2, '0')} · {e.titel.toUpperCase()}</p>
+            <p class="es-strecke-nr">{i + 1} · {e.titel.toUpperCase()}</p>
             <p class="es-strecke-text">{e.text}</p>
           </li>
         ))}
+        <li class="es-strecke-fertig">
+          <Fragment set:html={fertig.html} />
+          <p class="es-strecke-nr">✓ · {fertig.titel.toUpperCase()}</p>
+          <p class="es-strecke-text">{fertig.text}</p>
+        </li>
       </ol>
-      <p class="es-strecke-fertig">Danach zeigt dir die App die Liste deiner Flexkosten – mit dem neuen Eintrag.</p>
-
-      <!-- Schnellaktion aus dem App-Code: src/Hooks/useAppStart.ts (iOS und Android) -->
-      <div class="es-abk">
-        <p class="es-kicker">ABKÜRZUNG</p>
-        <p class="es-abk-text"><b>Direkt vom Homescreen:</b> Drück lange aufs App-Icon und wähl „Flexkosten hinzufügen“. Du landest gleich beim Betrag.</p>
-      </div>
-
-      <h3 class="es-h3">Damit du dranbleibst.</h3>
-      <div class="es-tipps es-tipps-4">
-        {tippsAlltag.map((t) => (
-          <div class="es-tipp es-tipp-weiss">
-            <h4>{t.titel}</h4>
-            <p>{t.text}</p>
-          </div>
-        ))}
-      </div>
-      <a class="es-mehr" href={u(FLEXKOSTEN.pfad)}>Flexkosten erfassen, ohne aufzugeben <span aria-hidden="true">→</span></a>
-
-      <div class="es-blick">
-        <div>
-          <div class="gv-bar"></div>
-          <h3 class="es-h3">Ein Blick, und du weißt Bescheid.</h3>
-          <p class="es-text">Die Startseite zeigt dir, was in diesem Monat übrig bleibt. Jeden Tag aktuell, jährliche Kosten schon eingerechnet.</p>
-          <p class="es-text">Tipp auf die Summe des Monats – dann siehst du deine Monatsbilanz: jede Einnahme, jede Ausgabe und was am Ende übrig bleibt.</p>
-          <a class="es-mehr" href={u('/app/monatsbilanz')}>So liest du deine Bilanz <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="es-zwei">
-          <div set:html={startseite} />
-          <div set:html={bilanz.monat(false)} />
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- 6 AM 1. -->
-  <section id="am-ersten" class="gv-sec es-blau">
+  <!-- 3 AM 1. -->
+  <section id="am-ersten" class="es-sec es-blau">
     <div class="gv-wrap es-schritt">
       <div>
-        <div class="es-num">3</div>
+        <p class="es-num">3</p>
         <p class="es-kicker es-kicker-gelb">AM 1. DES MONATS</p>
         <h2 class="es-h2 es-hell">Dein erster Monatsrückblick</h2>
         <p class="es-text es-hell">Am 1. des Folgemonats wartet er in der Auswertung unter „Monat“: ein paar Karten, die zeigen, was übrig blieb, was neu war und was sich verändert hat. Du tippst dich durch wie durch eine Story.</p>
-        <div class="es-hinweis">
-          <h3>Gib dir einen vollen Monat.</h3>
-          <p>Nach drei Wochen große Schlüsse ziehen ist, als würdest du einen Marathon nach dem ersten Kilometer bewerten. Erst nach einem vollen Monat entsteht ein aussagekräftiges Bild.</p>
-        </div>
-        <figure class="es-zitat">
-          <blockquote>„Die Wahrheit ist so gut wie immer freundlicher als die Angst vor ihr.“</blockquote>
-          <figcaption>Per Schippl, Gründer von GELD VERSTEHEN</figcaption>
-        </figure>
-        <a class="es-mehr es-mehr-gelb" href={u('/app/monatsrueckblick')}>Alles zum Monatsrückblick <span aria-hidden="true">→</span></a>
+        <a class="es-mehr es-mehr-gelb" href={u('/app/monatsrueckblick')}>Mehr zum Monatsrückblick <span aria-hidden="true">→</span></a>
       </div>
       <div class="rb-fan">
         <div class="rb-fan-l" set:html={karten.bilanz()} />
@@ -249,30 +160,30 @@ const fragen = fragenAmAnfang
     </div>
   </section>
 
-  <!-- 7 WENN DU SO WEIT BIST -->
-  <section class="gv-sec es-surface">
+  <!-- WENN DU SO WEIT BIST: Ausblick, eine Zeile je Funktion -->
+  <section class="es-sec">
     <div class="gv-wrap">
-      <div class="gv-bar"></div>
       <p class="es-kicker">WENN DU SO WEIT BIST</p>
-      <h2 class="gv-h2">Was die App noch kann.</h2>
-      <div class="es-mehr-grid">
+      <h2 class="es-h2">Was die App noch kann.</h2>
+      <ul class="es-weiter">
         {mehr.map((m) => (
-          <a class="es-karte" href={u(m.link)}>
-            <h3>{m.titel}</h3>
-            <p>{m.text}</p>
-            <span>{m.label} <span aria-hidden="true">→</span></span>
-          </a>
+          <li>
+            <a href={u(m.link)}>
+              <b>{m.titel}</b>
+              <span>{m.text}</span>
+              <span class="es-pfeil" aria-hidden="true">→</span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
-  <!-- 8 FRAGEN -->
-  <section class="gv-sec es-weiss">
+  <!-- FRAGEN -->
+  <section class="es-sec es-surface">
     <div class="gv-wrap"><div class="es-schmal">
-      <div class="gv-bar"></div>
       <p class="es-kicker">FRAGEN AM ANFANG</p>
-      <h2 class="gv-h2">Kurz beantwortet.</h2>
+      <h2 class="es-h2">Kurz beantwortet.</h2>
       <div class="es-faq">
         {fragen.map((f) => (
           <details>
@@ -284,6 +195,7 @@ const fragen = fragenAmAnfang
       <p class="es-kontakt">Noch etwas offen? <a href={u('/kontakt')}>Schreib uns</a> – wir antworten.</p>
     </div></div>
   </section>
+
   <script
     type="application/ld+json"
     set:html={JSON.stringify({
@@ -336,9 +248,8 @@ const fragen = fragenAmAnfang
   .es-hero-in { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding-top: 56px; padding-bottom: 72px; }
   .es-crumbs { font-size: 14px; color: #fff; margin-bottom: 26px; display: flex; gap: 8px; }
   .es-crumbs a { color: #fff; }
-  .es-kicker { font-family: var(--font-display); font-size: 17px; letter-spacing: .12em; color: var(--gv-blue); margin: 18px 0 10px; }
+  .es-kicker { font-family: var(--font-display); font-size: 17px; letter-spacing: .12em; color: var(--gv-blue); margin: 0 0 10px; }
   .es-kicker-gelb { color: var(--gv-yellow); }
-  .es-hero .es-kicker { margin-top: 0; }
   .es-h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; line-height: .98; font-size: clamp(50px, 6vw, 88px); color: #fff; margin: 0; }
   .es-h1 span { color: var(--gv-yellow); display: block; }
   .es-lead { font-size: 19px; line-height: 1.6; color: #fff; max-width: 520px; margin: 24px 0 26px; }
@@ -347,80 +258,54 @@ const fragen = fragenAmAnfang
   .es-tick { flex: none; width: 26px; height: 26px; border-radius: 999px; background: var(--gv-yellow); color: var(--gv-ink); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
   .es-hero-phone { max-width: 280px; margin: 0 auto; width: 100%; }
 
-  .es-fahrplan { background: #fff; border-bottom: 1px solid var(--gv-border); padding: 40px 0 48px; }
-  .es-fahrplan .es-kicker { margin-top: 0; }
-  .es-plan { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: none; }
-  .es-plan a { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 2px; padding: 18px 18px 20px; border: 1px solid var(--gv-border); border-radius: 14px; text-decoration: none; height: 100%; box-sizing: border-box; transition: border-color .2s, box-shadow .2s; }
-  .es-plan a:hover { border-color: var(--gv-blue); box-shadow: 0 10px 26px rgba(20,40,70,.08); }
-  .es-plan-nr { grid-row: span 2; font-family: var(--font-display); font-size: 44px; line-height: .9; color: var(--gv-yellow); -webkit-text-stroke: 1px #E0B800; }
-  .es-plan-wann { font-family: var(--font-display); font-size: 24px; line-height: 1; color: var(--gv-ink); letter-spacing: .02em; }
-  .es-plan-was { font-size: 15px; line-height: 1.45; color: var(--gv-ink-soft); }
+  /* Fahrplan: eine ruhige Zeile statt Kacheln */
+  .es-fahrplan { background: #fff; border-bottom: 1px solid var(--gv-border); }
+  .es-plan { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .es-plan li + li { border-left: 1px solid var(--gv-border); }
+  .es-plan a { display: flex; align-items: center; gap: 14px; padding: 26px 24px; text-decoration: none; color: var(--gv-ink); font-size: 16px; line-height: 1.45; }
+  .es-plan li:first-child a { padding-left: 0; }
+  .es-plan a:hover b { color: var(--gv-blue); }
+  .es-plan b { font-family: var(--font-display); font-weight: 400; font-size: 22px; letter-spacing: .02em; margin-right: 4px; }
+  .es-plan-nr { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--gv-yellow); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 21px; color: var(--gv-ink); }
 
-  .es-surface { background: var(--gv-surface); border-bottom: 1px solid var(--gv-border); }
-  .es-weiss { background: #fff; }
+  .es-sec { padding: 104px 0; background: #fff; }
+  .es-surface { background: var(--gv-surface); border-top: 1px solid var(--gv-border); border-bottom: 1px solid var(--gv-border); }
   .es-blau { background: var(--gv-blue); overflow: hidden; }
 
-  .es-idee { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
-  .es-sticker { margin: 30px 0 18px; padding: 26px 28px 28px; border-radius: 14px; background: #000; max-width: 460px; transform: rotate(-1.8deg); box-shadow: 0 18px 44px rgba(0,0,0,.18); }
+  .es-num { font-family: var(--font-display); font-size: clamp(72px, 8vw, 112px); line-height: .8; color: var(--gv-yellow); margin: 0 0 20px; }
+  .es-h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 4.4vw, 56px); line-height: 1; color: var(--gv-ink); margin: 0 0 18px; }
+  .es-text { font-size: 18px; line-height: 1.65; color: var(--gv-ink); margin: 0 0 16px; max-width: 540px; }
+  .es-hell { color: #fff; }
+  .es-schmal { max-width: 720px; }
+  .es-mehr { display: inline-block; margin-top: 8px; font-family: var(--font-display); font-size: 17px; letter-spacing: .08em; color: var(--gv-blue); text-decoration: underline; text-underline-offset: 4px; }
+  .es-mehr-gelb { color: var(--gv-yellow); }
+
+  .es-idee { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .es-idee .es-text { margin-bottom: 0; }
+  .es-sticker { padding: 30px 32px 32px; border-radius: 14px; background: #000; max-width: 480px; transform: rotate(-1.8deg); box-shadow: 0 18px 44px rgba(0,0,0,.18); }
   .es-sticker-kicker { margin: 0; font-size: 12px; letter-spacing: .14em; font-weight: 700; color: var(--gv-yellow); }
-  .es-sticker-wort { margin: 8px 0 12px; font-family: var(--font-display); font-size: clamp(38px, 5vw, 56px); line-height: .92; color: var(--gv-yellow); }
+  .es-sticker-wort { margin: 8px 0 12px; font-family: var(--font-display); font-size: clamp(44px, 5.4vw, 64px); line-height: .92; color: var(--gv-yellow); }
   .es-sticker-text { margin: 0; font-size: 17px; line-height: 1.55; color: #fff; }
 
   .es-schritt { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
-  .es-num { font-family: var(--font-display); font-size: clamp(80px, 10vw, 140px); line-height: .8; color: var(--gv-yellow); }
-  .es-h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 4.4vw, 56px); line-height: 1; color: var(--gv-ink); margin: 0 0 16px; }
-  .es-h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.4vw, 42px); line-height: 1; color: var(--gv-ink); margin: 18px 0 14px; }
-  .es-text { font-size: 18px; line-height: 1.65; color: var(--gv-ink); margin: 0 0 14px; max-width: 560px; }
-  .es-hell { color: #fff; }
-  .es-schmal { max-width: 720px; }
-
-  .es-tipps { display: grid; gap: 12px; margin: 24px 0 24px; }
-  .es-tipps-4 { grid-template-columns: repeat(4, 1fr); margin-top: 0; }
-  .es-tipp h4 { font-size: 16px; font-weight: 800; color: var(--gv-ink); margin: 0 0 4px; }
-
-  .es-strecke-h { margin-top: 44px; }
-  .es-strecke { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-  .es-strecke li { position: relative; }
-  .es-strecke li:not(:last-child)::after { content: '→'; position: absolute; top: 34%; right: -24px; font-size: 22px; font-weight: 800; color: var(--gv-blue); }
-  .es-strecke-nr { font-family: var(--font-display); font-size: 17px; letter-spacing: .1em; color: var(--gv-blue); margin: 20px 0 6px; }
-  .es-strecke-text { font-size: 15px; line-height: 1.55; color: var(--gv-ink); margin: 0; }
-  .es-strecke-fertig { font-size: 17px; font-weight: 700; color: var(--gv-ink); margin: 28px 0 0; }
-
-  .es-abk { margin: 48px 0 64px; padding: 22px 28px 24px; background: #fff; border: 1px solid var(--gv-border); border-left: 5px solid var(--gv-blue); border-radius: 14px; max-width: 760px; }
-  .es-abk .es-kicker { margin-top: 0; margin-bottom: 6px; }
-  .es-abk-text { font-size: 17px; line-height: 1.6; color: var(--gv-ink); margin: 0; }
-
-  .es-erinnerung { background: #102741; overflow: hidden; }
-  .es-er-in { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: center; padding-top: 96px; padding-bottom: 96px; }
-  .es-er-wege { margin: 22px 0 26px; padding-left: 22px; color: #fff; font-size: 17px; line-height: 1.6; display: grid; gap: 6px; }
-  .es-er-wege li::marker { color: var(--gv-yellow); font-weight: 800; }
-  .es-tipp { border-left: 4px solid var(--gv-yellow); background: var(--gv-surface); border-radius: 0 12px 12px 0; padding: 14px 18px; }
-  .es-tipp-weiss { background: #fff; border: 1px solid var(--gv-border); border-left: 4px solid var(--gv-yellow); }
-  .es-tipp h3 { font-size: 16px; font-weight: 800; color: var(--gv-ink); margin: 0 0 4px; }
-  .es-tipp p { font-size: 15px; line-height: 1.55; color: var(--gv-ink-soft); margin: 0; }
-
   .es-shots { display: flex; justify-content: center; gap: 18px; }
   .es-shots img { flex: 1 1 0; min-width: 0; width: 100%; max-width: 230px; height: auto; display: block; }
 
-  .es-mehr { display: inline-block; font-family: var(--font-display); font-size: 17px; letter-spacing: .08em; color: var(--gv-blue); text-decoration: underline; text-underline-offset: 4px; }
-  .es-mehr-gelb { color: var(--gv-yellow); }
+  .es-kopf { max-width: 640px; }
+  .es-strecke { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px; }
+  .es-strecke li { position: relative; }
+  .es-strecke li:not(:last-child)::after { content: '→'; position: absolute; top: 30%; right: -21px; font-size: 18px; font-weight: 800; color: var(--gv-blue); }
+  .es-strecke-nr { font-family: var(--font-display); font-size: 17px; letter-spacing: .1em; color: var(--gv-blue); margin: 18px 0 6px; }
+  .es-strecke-text { font-size: 15px; line-height: 1.55; color: var(--gv-ink); margin: 0; }
+  .es-strecke-fertig .es-strecke-nr { color: var(--gv-ink); }
 
-  .es-blick { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 96px; padding-top: 72px; border-top: 1px solid var(--gv-border); }
-  .es-zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 470px; margin: 0 auto; width: 100%; }
-
-  .es-hinweis { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.28); border-radius: 14px; padding: 18px 22px; margin: 22px 0; max-width: 560px; }
-  .es-hinweis h3 { font-size: 17px; font-weight: 800; color: var(--gv-yellow); margin: 0 0 6px; }
-  .es-hinweis p { font-size: 16px; line-height: 1.6; color: #fff; margin: 0; }
-  .es-zitat { margin: 0 0 24px; max-width: 560px; }
-  .es-zitat blockquote { font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 34px); line-height: 1.08; color: #fff; margin: 0 0 8px; }
-  .es-zitat figcaption { font-size: 14px; color: #fff; }
-
-  .es-mehr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; }
-  .es-karte { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid var(--gv-border); border-radius: 16px; padding: 24px; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
-  .es-karte:hover { border-color: var(--gv-blue); box-shadow: 0 12px 30px rgba(20,40,70,.08); }
-  .es-karte h3 { font-size: 19px; font-weight: 800; color: var(--gv-ink); margin: 0; }
-  .es-karte p { font-size: 15px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0; flex: 1; }
-  .es-karte > span { font-family: var(--font-display); font-size: 16px; letter-spacing: .08em; color: var(--gv-blue); }
+  .es-weiter { list-style: none; padding: 0; margin: 28px 0 0; border-top: 1px solid var(--gv-border); }
+  .es-weiter li { border-bottom: 1px solid var(--gv-border); }
+  .es-weiter a { display: grid; grid-template-columns: 280px 1fr auto; gap: 24px; align-items: baseline; padding: 22px 0; text-decoration: none; color: var(--gv-ink-soft); font-size: 16px; line-height: 1.55; }
+  .es-weiter b { font-size: 18px; font-weight: 800; color: var(--gv-ink); }
+  .es-pfeil { font-size: 20px; font-weight: 800; color: var(--gv-blue); transition: transform .2s; }
+  .es-weiter a:hover b { color: var(--gv-blue); }
+  .es-weiter a:hover .es-pfeil { transform: translateX(4px); }
 
   .es-faq { margin-top: 28px; border-top: 1px solid var(--gv-border); }
   .es-faq details { border-bottom: 1px solid var(--gv-border); padding: 18px 0; }
@@ -430,17 +315,18 @@ const fragen = fragenAmAnfang
   .es-kontakt a { color: var(--gv-blue); }
 
   @media (max-width: 900px) {
-    .es-hero-in, .es-idee, .es-schritt, .es-blick { grid-template-columns: 1fr; gap: 36px; }
+    .es-hero-in, .es-idee, .es-schritt { grid-template-columns: 1fr; gap: 40px; }
     .es-hero-phone { max-width: 220px; }
-    .es-mehr-grid { grid-template-columns: 1fr; }
-    .es-er-in { grid-template-columns: 1fr; gap: 40px; padding-top: 64px; padding-bottom: 64px; }
-    .es-tipps-4 { grid-template-columns: 1fr 1fr; }
+    .es-sec { padding: 72px 0; }
+    .es-plan { grid-template-columns: 1fr; }
+    .es-plan li + li { border-left: 0; border-top: 1px solid var(--gv-border); }
+    .es-plan a, .es-plan li:first-child a { padding: 16px 0; }
     .es-strecke { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 20px; padding-bottom: 12px; margin-right: -22px; padding-right: 22px; }
     .es-strecke li { scroll-snap-align: start; }
     .es-strecke li::after { display: none; }
-    .es-blick { margin-top: 64px; padding-top: 56px; }
-  }
-  @media (max-width: 520px) {
-    .es-plan, .es-tipps-4 { grid-template-columns: 1fr; }
+    .es-weiter a { grid-template-columns: 1fr auto; gap: 4px 16px; }
+    .es-weiter b { grid-column: 1; }
+    .es-weiter span:not(.es-pfeil) { grid-column: 1; }
+    .es-pfeil { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
   }
 </style>
