@@ -3,6 +3,7 @@
 import type { APIRoute } from 'astro';
 import { APP_STORE, PLAY_STORE, BILD_ARTIKEL, kurz, schritte, vorteileText, premium, faq } from '../lib/app';
 import { funktionen } from '../lib/funktionen';
+import * as ersteSchritte from '../lib/erste-schritte';
 
 export const GET: APIRoute = ({ site }) => {
   const url = (p: string) => new URL(p, site).href;
@@ -24,6 +25,8 @@ export const GET: APIRoute = ({ site }) => {
     ...schritte.map((s, i) => `${i + 1}. **${s.titel}:** ${s.text}`),
     '',
     'Fixkosten stehen fest. Flexkosten entscheidest du — jeden Tag neu.',
+    '',
+    `Gerade geladen? Die ersten Schritte der Reihe nach: [${ersteSchritte.titel}](${url('/app/erste-schritte.md')}) (Seite: ${url('/app/erste-schritte/')})`,
     '',
     '## Weitere Vorteile',
     '',

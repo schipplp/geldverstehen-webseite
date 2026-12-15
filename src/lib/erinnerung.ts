@@ -28,7 +28,7 @@ export const beschreibung =
 export const kurz = [
   'Die tägliche Erinnerung ist eine Funktion der GELD VERSTEHEN App, der Haushaltsbuch-App für iPhone und Android.',
   'Sie meldet sich jeden Tag zu einer Uhrzeit, die du selbst wählst, als Mitteilung auf dem Handy. Ein Tipp darauf öffnet die App.',
-  'Für den Text wählt die App aus 50 verschiedenen Sätzen.',
+  'Der Text klingt nicht jeden Tag gleich: mal ein kurzer Anstoß, mal ein Augenzwinkern.',
   'Einschalten: auf der Startseite auf den Namen deines Haushaltsbuchs tippen, dann „Benachrichtigungen“ und den Schalter bei „Tägliche Erinnerung“. Voreingestellt ist 18:00 Uhr.',
   'Kostenlos, ohne Premium. Die App braucht dafür nur deine Erlaubnis für Mitteilungen.',
 ];
@@ -69,7 +69,7 @@ export const faq = [
   {
     frage: 'Was steht in der Erinnerung?',
     antwort:
-      'Oben steht „Tägliche Erinnerung“, darunter einer von 50 Sätzen – zum Beispiel „Heute schon was gekauft? Schreib’s kurz auf.“',
+      'Oben steht „Tägliche Erinnerung“, darunter ein kurzer Satz, der nicht jeden Tag gleich klingt – zum Beispiel „Heute schon was gekauft? Schreib’s kurz auf.“',
   },
   {
     frage: 'Kostet die Erinnerung etwas?',

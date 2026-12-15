@@ -8,6 +8,7 @@ import { alleFolgen, kurzbeschreibung } from '../lib/podcast';
 import { alternativen } from '../lib/alternativen';
 import { alleApps } from '../lib/apps-vergleich';
 import { funktionen } from '../lib/funktionen';
+import * as ersteSchritte from '../lib/erste-schritte';
 import { unterseiten } from '../lib/ratgeber';
 
 export const GET: APIRoute = async ({ site }) => {
@@ -31,9 +32,11 @@ export const GET: APIRoute = async ({ site }) => {
   const vergleichAbschnitt = `## App-Vergleiche\n\nVergleiche von GELD VERSTEHEN, ohne Noten und mit Quellen. Eine der Apps ist die eigene.\n\n${vergleiche}\n`;
   // Funktionsseiten der App direkt unter dem Eintrag zur App, jeweils mit
   // Markdown-Fassung. Neue Seiten aus lib/funktionen erscheinen automatisch.
-  const funktionsListe = funktionen
-    .map((f) => `  - [${f.name}](${url(`/app/${f.slug}.md`)}): ${f.text} ${f.fakten} Seite: ${url(`/app/${f.slug}/`)}`)
-    .join('\n');
+  // Davor die Onboarding-Seite „Erste Schritte“.
+  const funktionsListe = [
+    `  - [${ersteSchritte.titel}](${url('/app/erste-schritte.md')}): ${ersteSchritte.beschreibung} Fahrplan: ${ersteSchritte.fahrplan.map((f) => `${f.wann}: ${f.was}`).join(' ')} Seite: ${url('/app/erste-schritte/')}`,
+    ...funktionen.map((f) => `  - [${f.name}](${url(`/app/${f.slug}.md`)}): ${f.text} ${f.fakten} Seite: ${url(`/app/${f.slug}/`)}`),
+  ].join('\n');
   // Unterseiten des Ratgebers direkt unter dem Eintrag zum Hauptartikel,
   // jeweils mit Markdown-Fassung (entsteht beim Build, integrations/ratgeber-markdown.mjs).
   const ratgeberListe = unterseiten
