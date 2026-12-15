@@ -4,6 +4,7 @@
 import { karten } from './rueckblick';
 import { bilanz, auswertungNovember } from './bilanzblatt';
 import { teilen, hinzufuegen, familieStart } from './buecher';
+import { einstellungen, benachrichtigungen, sperrbildschirm } from './erinnerung';
 
 export interface Funktion {
   slug: string;
@@ -45,5 +46,14 @@ export const funktionen: Funktion[] = [
     fakten: 'Kostenlos, ohne Premium und ohne Registrierung, auch zwischen iPhone und Android. Einträge stehen sofort auf allen Handys, die das Buch haben. Der QR-Code gilt wenige Minuten.',
     vorschau: [teilen, hinzufuegen, familieStart],
     farbe: 'var(--gv-blue)',
+  },
+  {
+    slug: 'taegliche-erinnerung',
+    name: 'Tägliche Erinnerung',
+    titel: 'Bis es Routine ist, erinnern wir dich.',
+    text: 'Die App meldet sich jeden Tag zu deiner Uhrzeit und holt dich ins Haushaltsbuch – damit Eintragen zur Gewohnheit wird.',
+    fakten: 'Kostenlos, ohne Premium. Einschalten in den Einstellungen unter „Benachrichtigungen“, voreingestellt 18:00 Uhr. Der Text kommt aus 50 Sätzen, ein Tipp darauf öffnet die App.',
+    vorschau: [einstellungen, benachrichtigungen, sperrbildschirm],
+    farbe: '#102741',
   },
 ];

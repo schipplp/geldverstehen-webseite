@@ -24,7 +24,7 @@ export const kurz = [
 // „So funktioniert's“ — die drei Schritte von der Seite.
 export const schritte = [
   { titel: 'Einkommen und Fixkosten', text: 'Einmal eintragen — Gehalt, Miete, Handy, Versicherung. Die App übernimmt sie jeden Monat.' },
-  { titel: 'Deine Flexkosten', text: 'Kaffee, Einkauf, Tanken — in zwei Sekunden getippt. Alles, was jeden Monat anders ausfällt und in deiner Hand liegt.' },
+  { titel: 'Deine Flexkosten', text: 'Kaffee, Einkauf, Tanken — in zwei Sekunden eingetragen. Alles, was jeden Monat anders ausfällt und in deiner Hand liegt.' },
   { titel: 'Und du siehst, was übrig bleibt', text: 'Jeden Tag aktuell. Jährliche Kosten sind schon eingerechnet.' },
 ];
 

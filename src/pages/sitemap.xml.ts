@@ -21,6 +21,7 @@ const seiten = [
   '/app/monatsrueckblick/',
   '/app/monatsbilanz/',
   '/app/gemeinsames-haushaltsbuch/',
+  '/app/taegliche-erinnerung/',
   '/haushaltsbuch-apps-vergleich/',
   '/bild-testsieger/',
   '/stern-tv/',

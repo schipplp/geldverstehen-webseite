@@ -10,7 +10,7 @@
 // - App-Seite und src/lib/app.ts: Schritte, Flexkosten-Definition, FAQ
 // - src/lib/monatsrueckblick.ts, src/lib/monatsbilanz.ts: Rückblick, Bilanz
 // - App-Code (swoo-digital/onepeek): Eintragen Screen für Screen
-//   (src/lib/eintragen.ts), Schnellaktion und tägliche Erinnerung
+//   (src/lib/eintragen.ts), Schnellaktion; tägliche Erinnerung aus src/lib/erinnerung.ts
 // - Ratgeber Fixkosten (Kontoauszüge), Flexkosten (gerundete Beträge, feste
 //   Rituale, erst nach einem vollen Monat auswerten), Monatsbilanz
 //   (Kontostand täuscht, Pers Satz zur Wahrheit), Happy-Balance-Analyse
@@ -28,6 +28,7 @@ import { bilanz } from '../../lib/bilanzblatt';
 import { karten } from '../../lib/rueckblick';
 import { faq } from '../../lib/app';
 import { eintragen } from '../../lib/eintragen';
+import { sperrbildschirm, benachrichtigungen } from '../../lib/erinnerung';
 import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../../lib/ratgeber';
 
 const vorab = [
@@ -37,7 +38,7 @@ const vorab = [
 ];
 
 const fahrplan = [
-  { id: 'heute', wann: 'Heute', was: 'Einkommen und Fixkosten eintragen. Einmal.' },
+  { id: 'heute', wann: 'Heute', was: 'Einkommen, Fixkosten und Erinnerung. Einmal.' },
   { id: 'jeden-tag', wann: 'Jeden Tag', was: 'Flexkosten eintragen. In vier Schritten.' },
   { id: 'am-ersten', wann: 'Am 1.', was: 'Dein Monatsrückblick ist da.' },
   { id: 'danach', wann: 'Danach', was: 'Hinschauen, sortieren, entscheiden.' },
@@ -52,17 +53,10 @@ const tippsHeute = [
 const tippsAlltag = [
   { titel: 'Runde ruhig', text: 'Gerundete Beträge reichen. Wer centgenau sein will, gibt meistens nach zwei Wochen auf.' },
   { titel: 'Nenn Gleiches gleich', text: 'Einträge mit derselben Bezeichnung stehen in der Bilanz zusammen, mit ihrer Summe. Also lieber immer „Rewe“ als mal so, mal so.' },
-  { titel: 'Ein fester Moment', text: 'Zum Beispiel abends kurz alles nachtragen. Lass dir dafür den Kassenzettel geben.' },
+  { titel: 'Ein fester Moment', text: 'Zum Beispiel abends kurz alles nachtragen. Die tägliche Erinnerung sagt dir, wann.' },
   { titel: 'Einen Tag vergessen?', text: 'Passiert. Trag nach, was du noch weißt, und mach morgen weiter.' },
 ];
 
-// Beide aus dem App-Code: Schnellaktion „Flexkosten hinzufügen“
-// (src/Hooks/useAppStart.ts, iOS und Android) und „Tägliche Erinnerung“
-// unter Einstellungen → Benachrichtigungen (src/Screens/Settings/Notifications.tsx).
-const abkuerzungen = [
-  { titel: 'Direkt vom Homescreen', text: 'Drück lange aufs App-Icon und wähl „Flexkosten hinzufügen“. Du landest gleich beim Betrag.' },
-  { titel: 'Tägliche Erinnerung', text: 'In den Einstellungen unter „Benachrichtigungen“ wählst du eine Uhrzeit. Dann erinnert dich die App ans Eintragen.' },
-];
 
 const gruppen = [
   { name: 'Stammspieler', text: 'Brauchst du auf jeden Fall.' },
@@ -177,6 +171,27 @@ const fragen = fragenAmAnfang
     </div>
   </section>
 
+  <!-- 4b ERINNERUNG: eigene Kachel (Per, 15.12.2026), Fakten in src/lib/erinnerung.ts -->
+  <section id="erinnerung" class="es-erinnerung">
+    <div class="gv-wrap es-er-in">
+      <div>
+        <p class="es-kicker es-kicker-gelb">HEUTE · NOCH EINS</p>
+        <h2 class="es-h2 es-hell">Schalt die Erinnerung ein.</h2>
+        <p class="es-text es-hell">Am Anfang fehlt die Routine – nicht der Wille. Die tägliche Erinnerung meldet sich jeden Tag zu deiner Uhrzeit und holt dich ins Haushaltsbuch. Ein Tipp, und du bist drin.</p>
+        <ol class="es-er-wege">
+          <li>Auf der Startseite auf den Namen deines Haushaltsbuchs tippen</li>
+          <li>„Benachrichtigungen“</li>
+          <li>Schalter bei „Tägliche Erinnerung“ an – voreingestellt ist 18:00 Uhr</li>
+        </ol>
+        <a class="es-mehr es-mehr-gelb" href={u('/app/taegliche-erinnerung')}>Alles zur täglichen Erinnerung <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="es-zwei">
+        <div set:html={sperrbildschirm} />
+        <div set:html={benachrichtigungen} />
+      </div>
+    </div>
+  </section>
+
   <!-- 5 JEDEN TAG -->
   <section id="jeden-tag" class="gv-sec es-surface">
     <div class="gv-wrap">
@@ -198,16 +213,10 @@ const fragen = fragenAmAnfang
       </ol>
       <p class="es-strecke-fertig">Danach zeigt dir die App die Liste deiner Flexkosten – mit dem neuen Eintrag.</p>
 
+      <!-- Schnellaktion aus dem App-Code: src/Hooks/useAppStart.ts (iOS und Android) -->
       <div class="es-abk">
-        <p class="es-kicker">ZWEI ABKÜRZUNGEN</p>
-        <div class="es-abk-grid">
-          {abkuerzungen.map((a) => (
-            <div class="es-abk-karte">
-              <h4>{a.titel}</h4>
-              <p>{a.text}</p>
-            </div>
-          ))}
-        </div>
+        <p class="es-kicker">ABKÜRZUNG</p>
+        <p class="es-abk-text"><b>Direkt vom Homescreen:</b> Drück lange aufs App-Icon und wähl „Flexkosten hinzufügen“. Du landest gleich beim Betrag.</p>
       </div>
 
       <h3 class="es-h3">Damit du dranbleibst.</h3>
@@ -374,11 +383,14 @@ const fragen = fragenAmAnfang
   .es-strecke-text { font-size: 15px; line-height: 1.55; color: var(--gv-ink); margin: 0; }
   .es-strecke-fertig { font-size: 17px; font-weight: 700; color: var(--gv-ink); margin: 28px 0 0; }
 
-  .es-abk { margin: 56px 0 64px; padding: 28px 32px 32px; background: var(--gv-blue); border-radius: 16px; }
-  .es-abk .es-kicker { color: var(--gv-yellow); margin-top: 0; }
-  .es-abk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-  .es-abk-karte h4 { font-size: 18px; font-weight: 800; color: #fff; margin: 0 0 6px; }
-  .es-abk-karte p { font-size: 16px; line-height: 1.6; color: #fff; margin: 0; }
+  .es-abk { margin: 48px 0 64px; padding: 22px 28px 24px; background: #fff; border: 1px solid var(--gv-border); border-left: 5px solid var(--gv-blue); border-radius: 14px; max-width: 760px; }
+  .es-abk .es-kicker { margin-top: 0; margin-bottom: 6px; }
+  .es-abk-text { font-size: 17px; line-height: 1.6; color: var(--gv-ink); margin: 0; }
+
+  .es-erinnerung { background: #102741; overflow: hidden; }
+  .es-er-in { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: center; padding-top: 96px; padding-bottom: 96px; }
+  .es-er-wege { margin: 22px 0 26px; padding-left: 22px; color: #fff; font-size: 17px; line-height: 1.6; display: grid; gap: 6px; }
+  .es-er-wege li::marker { color: var(--gv-yellow); font-weight: 800; }
   .es-tipp { border-left: 4px solid var(--gv-yellow); background: var(--gv-surface); border-radius: 0 12px 12px 0; padding: 14px 18px; }
   .es-tipp-weiss { background: #fff; border: 1px solid var(--gv-border); border-left: 4px solid var(--gv-yellow); }
   .es-tipp h3 { font-size: 16px; font-weight: 800; color: var(--gv-ink); margin: 0 0 4px; }
@@ -427,7 +439,8 @@ const fragen = fragenAmAnfang
     .es-hero-phone { max-width: 220px; }
     .es-plan { grid-template-columns: 1fr 1fr; }
     .es-gruppen { grid-template-columns: 1fr 1fr; }
-    .es-mehr-grid, .es-abk-grid { grid-template-columns: 1fr; }
+    .es-mehr-grid { grid-template-columns: 1fr; }
+    .es-er-in { grid-template-columns: 1fr; gap: 40px; padding-top: 64px; padding-bottom: 64px; }
     .es-tipps-4 { grid-template-columns: 1fr 1fr; }
     .es-strecke { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 20px; padding-bottom: 12px; margin-right: -22px; padding-right: 22px; }
     .es-strecke li { scroll-snap-align: start; }
