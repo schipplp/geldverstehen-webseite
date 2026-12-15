@@ -22,7 +22,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     'Das Schwierigste am Haushaltsbuch sind die ersten Wochen: Die Gewohnheit ist noch nicht da. Feste Rituale helfen, etwa abends kurz alles eintragen oder einen Wecker stellen. Die tägliche Erinnerung ist dieser Wecker, schon in der App eingebaut.',
     '',
-    '## Ein paar der 50 Sätze',
+    '## Jeden Tag anders: ein paar der Sätze',
     '',
     ...saetze.map((s) => `- „${s}“`),
     '',

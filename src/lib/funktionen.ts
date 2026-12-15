@@ -52,7 +52,7 @@ export const funktionen: Funktion[] = [
     name: 'Tägliche Erinnerung',
     titel: 'Bis es Routine ist, erinnern wir dich.',
     text: 'Die App meldet sich jeden Tag zu deiner Uhrzeit und holt dich ins Haushaltsbuch – damit Eintragen zur Gewohnheit wird.',
-    fakten: 'Kostenlos, ohne Premium. Einschalten in den Einstellungen unter „Benachrichtigungen“, voreingestellt 18:00 Uhr. Der Text kommt aus 50 Sätzen, ein Tipp darauf öffnet die App.',
+    fakten: 'Kostenlos, ohne Premium. Einschalten in den Einstellungen unter „Benachrichtigungen“, voreingestellt 18:00 Uhr. Der Text klingt nicht jeden Tag gleich, ein Tipp darauf öffnet die App.',
     vorschau: [einstellungen, benachrichtigungen, sperrbildschirm],
     farbe: '#102741',
   },

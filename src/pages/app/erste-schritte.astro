@@ -1,10 +1,12 @@
 ---
 // Onboarding-Seite für die App (Per, 15.12.2026), freigegeben am
-// 15.12.2026. Verlinkt von /app („So funktioniert's“), in der Sitemap.
+// 15.12.2026. Verlinkt von /app (Einstieg unter „So funktioniert's“), in
+// Sitemap, llms.txt und app.md; Markdown-Fassung unter /app/erste-schritte.md.
 //
 // „Erste Schritte“: für alle, die die GELD VERSTEHEN App gerade geladen haben
 // und noch nichts über sie wissen. Aufbau als Fahrplan: Heute (einrichten),
-// jeden Tag (eintragen), am 1. (Rückblick), danach (Happy Balance).
+// jeden Tag (eintragen), am 1. (Rückblick). Die Happy-Balance-Analyse ist
+// bewusst nicht dabei (Per, 15.12.2026: „führt zu weit“).
 //
 // Quellen der Aussagen (keine neuen Fakten):
 // - App-Seite und src/lib/app.ts: Schritte, Flexkosten-Definition, FAQ
@@ -13,7 +15,7 @@
 //   (src/lib/eintragen.ts), Schnellaktion; tägliche Erinnerung aus src/lib/erinnerung.ts
 // - Ratgeber Fixkosten (Kontoauszüge), Flexkosten (gerundete Beträge, feste
 //   Rituale, erst nach einem vollen Monat auswerten), Monatsbilanz
-//   (Kontostand täuscht, Pers Satz zur Wahrheit), Happy-Balance-Analyse
+//   (Kontostand täuscht, Pers Satz zur Wahrheit)
 // Neu formuliert sind Überschriften, Überleitungen und die Tipps
 // „Nenn Gleiches gleich“ und „Einen Tag vergessen?“.
 import '@fontsource/manrope/600.css';
@@ -29,41 +31,19 @@ import { karten } from '../../lib/rueckblick';
 import { faq } from '../../lib/app';
 import { eintragen } from '../../lib/eintragen';
 import { sperrbildschirm, benachrichtigungen } from '../../lib/erinnerung';
-import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../../lib/ratgeber';
+import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ } from '../../lib/ratgeber';
+import { organisation, app } from '../../lib/strukturdaten';
+import {
+  titel,
+  beschreibung,
+  fahrplan,
+  vorab,
+  tippsHeute,
+  tippsAlltag,
+  fragenAmAnfang,
+} from '../../lib/erste-schritte';
 
-const vorab = [
-  'Ohne Registrierung: App auf und los.',
-  'Ohne Kontoanbindung: Du trägst selbst ein.',
-  'Kostenlos: Der Kern bleibt es auch.',
-];
-
-const fahrplan = [
-  { id: 'heute', wann: 'Heute', was: 'Einkommen, Fixkosten und Erinnerung. Einmal.' },
-  { id: 'jeden-tag', wann: 'Jeden Tag', was: 'Flexkosten eintragen. In vier Schritten.' },
-  { id: 'am-ersten', wann: 'Am 1.', was: 'Dein Monatsrückblick ist da.' },
-  { id: 'danach', wann: 'Danach', was: 'Hinschauen, sortieren, entscheiden.' },
-];
-
-const tippsHeute = [
-  { titel: 'Kontoauszüge daneben', text: 'Die meisten Fixkosten findest du in deinen Kontoauszügen der letzten Monate oder in deinen Verträgen.' },
-  { titel: 'Auch das Seltene', text: 'Jährliche Versicherung, Quartalsbeitrag? Trag sie einmal mit ihrem Zeitraum ein. Die App rechnet sie auf den Monat um.' },
-  { titel: 'Nicht perfekt, nur angefangen', text: 'Etwas vergessen? Trag es nach, sobald es dir einfällt.' },
-];
-
-const tippsAlltag = [
-  { titel: 'Runde ruhig', text: 'Gerundete Beträge reichen. Wer centgenau sein will, gibt meistens nach zwei Wochen auf.' },
-  { titel: 'Nenn Gleiches gleich', text: 'Einträge mit derselben Bezeichnung stehen in der Bilanz zusammen, mit ihrer Summe. Also lieber immer „Rewe“ als mal so, mal so.' },
-  { titel: 'Ein fester Moment', text: 'Zum Beispiel abends kurz alles nachtragen. Die tägliche Erinnerung sagt dir, wann.' },
-  { titel: 'Einen Tag vergessen?', text: 'Passiert. Trag nach, was du noch weißt, und mach morgen weiter.' },
-];
-
-
-const gruppen = [
-  { name: 'Stammspieler', text: 'Brauchst du auf jeden Fall.' },
-  { name: 'Happymacher', text: 'Könntest du drauf verzichten. Willst du aber nicht.' },
-  { name: 'Wackelkandidat', text: 'Da bist du dir nicht sicher.' },
-  { name: 'Geldfresser', text: 'Das muss raus.' },
-];
+const seite = new URL('/app/erste-schritte/', Astro.site).href;
 
 const mehr = [
   { titel: 'Gemeinsames Haushaltsbuch', text: 'Teil ein Buch per QR-Code mit Partner oder Familie. Ihr tragt beide ein und seht dieselben Zahlen.', link: '/app/gemeinsames-haushaltsbuch', label: 'So teilt ihr ein Buch' },
@@ -71,24 +51,20 @@ const mehr = [
   { titel: 'Premium', text: 'Zukunft planen, Export als PDF, Excel oder CSV, keine Werbung. Freiwillig – der Kern bleibt kostenlos.', link: '/app#funktionen', label: 'Alle Funktionen' },
 ];
 
-// Die Fragen, die am Anfang zählen — wörtlich aus src/lib/app.ts.
-const fragenAmAnfang = [
-  'Muss ich mich registrieren?',
-  'Muss ich mein Bankkonto verbinden?',
-  'Wie sicher sind meine Daten?',
-  'Was kostet die App?',
-  'Hieß die App nicht mal „OnePeek“?',
-];
 const fragen = fragenAmAnfang
   .map((f) => faq.find((x) => x.frage === f))
   .filter((x): x is (typeof faq)[number] => Boolean(x));
 ---
 <Base
-  title="Erste Schritte mit der GELD VERSTEHEN App"
-  description="Du hast die GELD VERSTEHEN App geladen? Hier steht, was du am Anfang wissen musst: einrichten, eintragen, auswerten – der Reihe nach."
+  title={titel}
+  description={beschreibung}
   active="app"
   crashkurs="app-erste-schritte"
+  bild="/og/erste-schritte.png"
+  bildAlt="Erste Schritte mit der GELD VERSTEHEN App: heute einrichten, jeden Tag eintragen, am 1. der Monatsrückblick"
 >
+  <link slot="head" rel="alternate" type="text/markdown" href={u('/app/erste-schritte.md')} title="Diese Seite als Markdown" />
+
   <!-- 1 KOPF -->
   <section class="es-hero">
     <div class="gv-wrap es-hero-in">
@@ -135,9 +111,11 @@ const fragen = fragenAmAnfang
         <p class="es-kicker">DIE IDEE DAHINTER</p>
         <h2 class="gv-h2">Nicht der Kontostand zählt. Sondern was übrig bleibt.</h2>
         <p class="gv-lead">Der Kontostand sagt dir nur, was heute auf dem Konto liegt. Nicht, was davon längst vergeben ist. Die GELD VERSTEHEN App rechnet anders: Einkommen minus Fixkosten minus Flexkosten. Was dann bleibt, ist dein echter Spielraum.</p>
+        <!-- Sticker von der App-Seite hierher umgezogen (Per, 15.12.2026) -->
         <div class="es-sticker">
-          <p class="es-sticker-paar"><b>Fixkosten</b> stehen fest.</p>
-          <p class="es-sticker-paar"><b>Flexkosten</b> entscheidest du – jeden Tag neu.</p>
+          <p class="es-sticker-kicker">EIN WORT VON UNS ERFUNDEN</p>
+          <p class="es-sticker-wort">FLEXKOSTEN</p>
+          <p class="es-sticker-text">Alles, was jeden Monat anders ausfällt und in deiner Hand liegt. Fixkosten stehen fest. Flexkosten entscheidest du – jeden Tag neu.</p>
         </div>
         <a class="es-mehr" href={u(MONATSBILANZ.pfad)}>Mehr zur Monatsbilanz <span aria-hidden="true">→</span></a>
       </div>
@@ -271,27 +249,7 @@ const fragen = fragenAmAnfang
     </div>
   </section>
 
-  <!-- 7 DANACH -->
-  <section id="danach" class="gv-sec es-weiss">
-    <div class="gv-wrap">
-      <div class="es-num">4</div>
-      <p class="es-kicker">DANACH</p>
-      <h2 class="es-h2">Sortieren statt verzichten.</h2>
-      <p class="es-text es-schmal">Die Zahlen liegen auf dem Tisch – und jetzt? Mit der Happy-Balance-Analyse sortierst du jede Ausgabe in eine von vier Gruppen. Und gehst nur eine davon an.</p>
-      <div class="es-gruppen">
-        {gruppen.map((g, i) => (
-          <div class:list={['es-gruppe', i === 3 && 'es-gruppe-ziel']}>
-            <h3>{g.name}</h3>
-            <p>{g.text}</p>
-          </div>
-        ))}
-      </div>
-      <p class="es-regel"><b>Die goldene Regel:</b> immer nur die Geldfresser angehen.</p>
-      <a class="es-mehr" href={u(HAPPY_BALANCE.pfad)}>Zur Happy-Balance-Analyse <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <!-- 8 WENN DU SO WEIT BIST -->
+  <!-- 7 WENN DU SO WEIT BIST -->
   <section class="gv-sec es-surface">
     <div class="gv-wrap">
       <div class="gv-bar"></div>
@@ -309,7 +267,7 @@ const fragen = fragenAmAnfang
     </div>
   </section>
 
-  <!-- 9 FRAGEN -->
+  <!-- 8 FRAGEN -->
   <section class="gv-sec es-weiss">
     <div class="gv-wrap"><div class="es-schmal">
       <div class="gv-bar"></div>
@@ -326,6 +284,51 @@ const fragen = fragenAmAnfang
       <p class="es-kontakt">Noch etwas offen? <a href={u('/kontakt')}>Schreib uns</a> – wir antworten.</p>
     </div></div>
   </section>
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': `${seite}#seite`,
+          url: seite,
+          name: titel,
+          description: beschreibung,
+          inLanguage: 'de',
+          image: new URL('/og/erste-schritte.png', Astro.site).href,
+          isPartOf: { '@id': new URL('/app/#seite', Astro.site).href },
+          about: { '@id': app['@id'] },
+          publisher: { '@id': organisation['@id'] },
+          breadcrumb: { '@id': `${seite}#brotkrumen` },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${seite}#brotkrumen`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'GELD VERSTEHEN', item: new URL('/', Astro.site).href },
+            { '@type': 'ListItem', position: 2, name: 'Die App', item: new URL('/app/', Astro.site).href },
+            { '@type': 'ListItem', position: 3, name: 'Erste Schritte', item: seite },
+          ],
+        },
+        {
+          '@type': 'HowTo',
+          name: 'So trägst du eine Ausgabe in der GELD VERSTEHEN App ein',
+          step: eintragen.map((e, i) => ({ '@type': 'HowToStep', position: i + 1, name: e.titel, text: e.text })),
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: fragen.map((q) => ({
+            '@type': 'Question',
+            name: q.frage,
+            acceptedAnswer: { '@type': 'Answer', text: q.antwort },
+          })),
+        },
+        app,
+        organisation,
+      ],
+    })}
+  />
 </Base>
 
 <style>
@@ -346,7 +349,7 @@ const fragen = fragenAmAnfang
 
   .es-fahrplan { background: #fff; border-bottom: 1px solid var(--gv-border); padding: 40px 0 48px; }
   .es-fahrplan .es-kicker { margin-top: 0; }
-  .es-plan { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: none; }
+  .es-plan { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: none; }
   .es-plan a { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 2px; padding: 18px 18px 20px; border: 1px solid var(--gv-border); border-radius: 14px; text-decoration: none; height: 100%; box-sizing: border-box; transition: border-color .2s, box-shadow .2s; }
   .es-plan a:hover { border-color: var(--gv-blue); box-shadow: 0 10px 26px rgba(20,40,70,.08); }
   .es-plan-nr { grid-row: span 2; font-family: var(--font-display); font-size: 44px; line-height: .9; color: var(--gv-yellow); -webkit-text-stroke: 1px #E0B800; }
@@ -358,9 +361,10 @@ const fragen = fragenAmAnfang
   .es-blau { background: var(--gv-blue); overflow: hidden; }
 
   .es-idee { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
-  .es-sticker { margin: 26px 0 6px; padding: 20px 24px; border-radius: 14px; background: var(--gv-blue); display: grid; gap: 4px; max-width: 460px; }
-  .es-sticker-paar { margin: 0; color: #fff; font-size: 17px; line-height: 1.5; }
-  .es-sticker-paar b { font-family: var(--font-display); font-weight: 400; font-size: 26px; letter-spacing: .02em; color: var(--gv-yellow); margin-right: 6px; }
+  .es-sticker { margin: 30px 0 18px; padding: 26px 28px 28px; border-radius: 14px; background: #000; max-width: 460px; transform: rotate(-1.8deg); box-shadow: 0 18px 44px rgba(0,0,0,.18); }
+  .es-sticker-kicker { margin: 0; font-size: 12px; letter-spacing: .14em; font-weight: 700; color: var(--gv-yellow); }
+  .es-sticker-wort { margin: 8px 0 12px; font-family: var(--font-display); font-size: clamp(38px, 5vw, 56px); line-height: .92; color: var(--gv-yellow); }
+  .es-sticker-text { margin: 0; font-size: 17px; line-height: 1.55; color: #fff; }
 
   .es-schritt { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
   .es-num { font-family: var(--font-display); font-size: clamp(80px, 10vw, 140px); line-height: .8; color: var(--gv-yellow); }
@@ -411,14 +415,6 @@ const fragen = fragenAmAnfang
   .es-zitat blockquote { font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 34px); line-height: 1.08; color: #fff; margin: 0 0 8px; }
   .es-zitat figcaption { font-size: 14px; color: #fff; }
 
-  .es-gruppen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 28px 0 20px; }
-  .es-gruppe { border: 1px solid var(--gv-border); border-radius: 14px; padding: 20px; background: #fff; }
-  .es-gruppe h3 { font-family: var(--font-display); font-weight: 400; font-size: 26px; letter-spacing: .02em; color: var(--gv-blue); margin: 0 0 6px; }
-  .es-gruppe p { font-size: 15px; line-height: 1.5; color: var(--gv-ink-soft); margin: 0; }
-  .es-gruppe-ziel { background: var(--gv-yellow); border-color: var(--gv-yellow); }
-  .es-gruppe-ziel h3, .es-gruppe-ziel p { color: var(--gv-ink); }
-  .es-regel { font-size: 18px; color: var(--gv-ink); margin: 0 0 18px; }
-
   .es-mehr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; }
   .es-karte { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid var(--gv-border); border-radius: 16px; padding: 24px; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
   .es-karte:hover { border-color: var(--gv-blue); box-shadow: 0 12px 30px rgba(20,40,70,.08); }
@@ -436,8 +432,6 @@ const fragen = fragenAmAnfang
   @media (max-width: 900px) {
     .es-hero-in, .es-idee, .es-schritt, .es-blick { grid-template-columns: 1fr; gap: 36px; }
     .es-hero-phone { max-width: 220px; }
-    .es-plan { grid-template-columns: 1fr 1fr; }
-    .es-gruppen { grid-template-columns: 1fr 1fr; }
     .es-mehr-grid { grid-template-columns: 1fr; }
     .es-er-in { grid-template-columns: 1fr; gap: 40px; padding-top: 64px; padding-bottom: 64px; }
     .es-tipps-4 { grid-template-columns: 1fr 1fr; }
@@ -447,6 +441,6 @@ const fragen = fragenAmAnfang
     .es-blick { margin-top: 64px; padding-top: 56px; }
   }
   @media (max-width: 520px) {
-    .es-plan, .es-gruppen, .es-tipps-4 { grid-template-columns: 1fr; }
+    .es-plan, .es-tipps-4 { grid-template-columns: 1fr; }
   }
 </style>
