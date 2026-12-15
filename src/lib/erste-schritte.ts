@@ -5,13 +5,13 @@
 // src/pages/app/erste-schritte.astro.
 export const titel = 'Erste Schritte mit der GELD VERSTEHEN App';
 export const beschreibung =
-  'Du hast die GELD VERSTEHEN App geladen? Hier steht, was du am Anfang wissen musst: einrichten, eintragen, auswerten – der Reihe nach.';
+  'Du hast die GELD VERSTEHEN App geladen? Hier steht, was du am Anfang wissen musst: einrichten, eintragen, sehen, was übrig bleibt – der Reihe nach.';
 
 // `id` ist der Anker auf der Seite.
 export const fahrplan = [
-  { id: 'heute', wann: 'Heute', was: 'Einkommen, Fixkosten und Erinnerung. Einmal.' },
+  { id: 'heute', wann: 'Heute', was: 'Einkommen und Fixkosten. Einmal.' },
   { id: 'jeden-tag', wann: 'Jeden Tag', was: 'Flexkosten eintragen. In vier Schritten.' },
-  { id: 'am-ersten', wann: 'Am 1.', was: 'Dein Monatsrückblick ist da.' },
+  { id: 'bilanz', wann: 'Am Monatsende', was: 'Deine Monatsbilanz: was übrig bleibt.' },
 ];
 
 // Die Fragen, die am Anfang zählen — wörtlich aus src/lib/app.ts.
