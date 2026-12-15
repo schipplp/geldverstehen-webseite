@@ -36,7 +36,7 @@ export const funktionen: Funktion[] = [
     text: 'Tipp auf die Summe des Monats und sieh deine Monats- und Jahresbilanz: jede Einnahme, jede Ausgabe und was am Ende übrig bleibt.',
     fakten: 'Kostenlos, ohne Premium. Einträge mit derselben Bezeichnung stehen zusammen, jährliche Kosten zählen mit ihrem Monatsanteil. Mit Premium: Suche in der Bilanz und Export als PDF, Excel oder CSV.',
     vorschau: [auswertungNovember, bilanz.jahr(), bilanz.monat(false)],
-    farbe: '#102741',
+    farbe: 'var(--gv-blue)',
   },
   {
     slug: 'gemeinsames-haushaltsbuch',
@@ -54,6 +54,6 @@ export const funktionen: Funktion[] = [
     text: 'Die App meldet sich jeden Tag zu deiner Uhrzeit und holt dich ins Haushaltsbuch – damit Eintragen zur Gewohnheit wird.',
     fakten: 'Kostenlos, ohne Premium. Einschalten in den Einstellungen unter „Benachrichtigungen“, voreingestellt 18:00 Uhr. Der Text klingt nicht jeden Tag gleich, ein Tipp darauf öffnet die App.',
     vorschau: [einstellungen, benachrichtigungen, sperrbildschirm],
-    farbe: '#102741',
+    farbe: 'var(--gv-blue)',
   },
 ];

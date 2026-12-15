@@ -19,17 +19,12 @@ export const vorab = [
   'Kostenlos: Der Kern bleibt es auch.',
 ];
 
-export const tippsHeute = [
-  { titel: 'Kontoauszüge daneben', text: 'Die meisten Fixkosten findest du in deinen Kontoauszügen der letzten Monate oder in deinen Verträgen.' },
-  { titel: 'Auch das Seltene', text: 'Jährliche Versicherung, Quartalsbeitrag? Trag sie einmal mit ihrem Zeitraum ein. Die App rechnet sie auf den Monat um.' },
-  { titel: 'Nicht perfekt, nur angefangen', text: 'Etwas vergessen? Trag es nach, sobald es dir einfällt.' },
-];
-
-export const tippsAlltag = [
-  { titel: 'Runde ruhig', text: 'Gerundete Beträge reichen. Wer centgenau sein will, gibt meistens nach zwei Wochen auf.' },
-  { titel: 'Nenn Gleiches gleich', text: 'Einträge mit derselben Bezeichnung stehen in der Bilanz zusammen, mit ihrer Summe. Also lieber immer „Rewe“ als mal so, mal so.' },
-  { titel: 'Ein fester Moment', text: 'Zum Beispiel abends kurz alles nachtragen. Die tägliche Erinnerung sagt dir, wann.' },
-  { titel: 'Einen Tag vergessen?', text: 'Passiert. Trag nach, was du noch weißt, und mach morgen weiter.' },
+// Ausblick „Wenn du so weit bist“: eine Zeile je Funktion. Aussagen von den
+// Funktionsseiten und der App-Seite (Premium).
+export const mehr = [
+  { titel: 'Monatsbilanz', text: 'Tipp auf die Summe des Monats – dann siehst du jede Einnahme, jede Ausgabe und was am Ende übrig bleibt.', link: '/app/monatsbilanz' },
+  { titel: 'Gemeinsames Haushaltsbuch', text: 'Teil ein Buch per QR-Code mit Partner oder Familie. Ihr tragt beide ein und seht dieselben Zahlen.', link: '/app/gemeinsames-haushaltsbuch' },
+  { titel: 'Premium', text: 'Zukunft planen, Export als PDF, Excel oder CSV, keine Werbung. Freiwillig – der Kern bleibt kostenlos.', link: '/app#premium' },
 ];
 
 // Die Fragen, die am Anfang zählen — wörtlich aus src/lib/app.ts.

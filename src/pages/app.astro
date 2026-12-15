@@ -246,7 +246,7 @@ const premiumStimme: Stimme = {
   </section>
 
   <!-- PREMIUM -->
-  <section style="background:#0C2138;">
+  <section id="premium" style="background:#0C2138;">
     <div class="gv-wrap" style="padding-top:104px; padding-bottom:104px;">
       <div style="display:inline-flex; align-items:center; gap:10px; border:1px solid rgba(232,199,122,.45); border-radius:999px; padding:7px 16px;">
         <span style="width:6px; height:6px; border-radius:50%; background:#E7C46E;"></span>
@@ -475,16 +475,16 @@ const premiumStimme: Stimme = {
   .ap-ablauf-liste p { font-size: 17px; line-height: 1.55; color: var(--gv-ink-soft); margin: 0; max-width: 340px; }
 
   /* Einstieg „Erste Schritte“ */
-  .ap-start { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 88px; padding: 56px; border-radius: 24px; background: #102741; color: #fff; text-decoration: none; box-shadow: 0 24px 60px rgba(16,32,56,.18); transition: transform .2s ease, box-shadow .2s ease; }
+  .ap-start { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 88px; padding: 56px; border-radius: 24px; background: var(--gv-blue); color: #fff; text-decoration: none; box-shadow: 0 24px 60px rgba(30,115,190,.22); transition: transform .2s ease, box-shadow .2s ease; }
   .ap-start:hover { transform: translateY(-3px); box-shadow: 0 30px 70px rgba(16,32,56,.24); }
   .ap-start:hover .ap-start-btn { box-shadow: 0 10px 26px rgba(255,208,0,.35); }
-  .ap-start:focus-visible { outline: 3px solid var(--gv-yellow); outline-offset: 4px; }
+  .ap-start:focus-visible { outline: 3px solid var(--gv-ink); outline-offset: 4px; }
   .ap-start-kicker { margin: 0; font-family: var(--font-display); font-size: 18px; letter-spacing: .14em; color: var(--gv-yellow); }
   .ap-start-h { margin: 10px 0 16px; font-family: var(--font-display); font-size: clamp(44px, 5.6vw, 76px); line-height: .95; color: #fff; }
   .ap-start-p { margin: 0 0 30px; font-size: 18px; line-height: 1.6; color: #fff; max-width: 460px; }
   .ap-start-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--gv-yellow); color: var(--gv-ink); font-weight: 800; font-size: 17px; padding: 16px 26px; border-radius: 12px; transition: box-shadow .2s ease; }
   .ap-start-plan { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-  .ap-start-plan li { display: grid; grid-template-columns: 44px 1fr; column-gap: 18px; align-items: center; padding: 18px 22px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+  .ap-start-plan li { display: grid; grid-template-columns: 44px 1fr; column-gap: 18px; align-items: center; padding: 18px 22px; border-radius: 16px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); }
   .ap-start-nr { grid-row: span 2; width: 44px; height: 44px; border-radius: 50%; background: var(--gv-yellow); color: var(--gv-ink); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 24px; }
   .ap-start-wann { font-family: var(--font-display); font-size: 26px; letter-spacing: .03em; line-height: 1; color: var(--gv-yellow); }
   .ap-start-was { font-size: 16px; line-height: 1.45; color: #fff; }
