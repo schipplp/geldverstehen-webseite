@@ -5,20 +5,20 @@
 //
 // „Erste Schritte“: für alle, die die GELD VERSTEHEN App gerade geladen haben
 // und noch nichts über sie wissen. Aufbau als Fahrplan: Heute (einrichten),
-// jeden Tag (eintragen), am 1. (Rückblick).
+// jeden Tag (eintragen), am Monatsende (Monatsbilanz).
 // Bewusst schlank (Per, 15.12.2026): pro Schritt eine Überschrift, ein, zwei
 // Sätze und ein Bild. Keine Tipp-Kacheln, kein Zitat, keine
 // Happy-Balance-Analyse; Vertiefung steht auf den verlinkten Seiten. Keine
 // Premium-Farbe (dunkles Navy) außerhalb von Premium. Ohne Kicker im Kopf,
 // ohne Fahrplan-Zeile und ohne Ausblick „Was die App noch kann“ (Per,
-// 15.12.2026: „zu viele Elemente“).
+// 15.12.2026: „zu viele Elemente“). Ohne Erinnerung und ohne Rückblick:
+// Ziel des ersten Monats ist die Monatsbilanz (Per, 15.12.2026).
 //
 // Quellen der Aussagen (keine neuen Fakten):
 // - App-Seite und src/lib/app.ts: Schritte, Flexkosten-Definition, FAQ
-// - src/lib/monatsrueckblick.ts, src/lib/monatsbilanz.ts: Rückblick, Bilanz
+// - src/lib/monatsbilanz.ts und Funktionsseite Monatsbilanz: Schritt 3
 // - App-Code (swoo-digital/onepeek): Eintragen Screen für Screen und die
-//   Liste danach (src/lib/eintragen.ts); tägliche Erinnerung aus
-//   src/lib/erinnerung.ts
+//   Liste danach (src/lib/eintragen.ts)
 // - Ratgeber Monatsbilanz (Kontostand täuscht)
 import '@fontsource/manrope/600.css';
 import '@fontsource/manrope/800.css';
@@ -27,10 +27,9 @@ import Base from '../../layouts/Base.astro';
 import { u } from '../../lib/url';
 import { img } from '../../lib/images';
 import { startseite } from '../../lib/startseite';
-import { karten } from '../../lib/rueckblick';
+import { bilanz, auswertungNovember } from '../../lib/bilanzblatt';
 import { faq } from '../../lib/app';
 import { eintragen, fertig } from '../../lib/eintragen';
-import { mitteilung, saetze } from '../../lib/erinnerung';
 import { organisation, app } from '../../lib/strukturdaten';
 import { titel, beschreibung, fragenAmAnfang } from '../../lib/erste-schritte';
 
@@ -46,7 +45,7 @@ const fragen = fragenAmAnfang
   active="app"
   crashkurs="app-erste-schritte"
   bild="/og/erste-schritte.png"
-  bildAlt="Erste Schritte mit der GELD VERSTEHEN App: heute einrichten, jeden Tag eintragen, am 1. der Monatsrückblick"
+  bildAlt="Erste Schritte mit der GELD VERSTEHEN App: heute einrichten, jeden Tag eintragen, am Monatsende die Monatsbilanz"
 >
   <link slot="head" rel="alternate" type="text/markdown" href={u('/app/erste-schritte.md')} title="Diese Seite als Markdown" />
 
@@ -89,18 +88,6 @@ const fragen = fragenAmAnfang
         <img src={img.appFixkosten} alt="Fixkosten in der GELD VERSTEHEN App eintragen" width="660" height="1293" loading="lazy" decoding="async" />
       </div>
     </div>
-    <!-- Eigene, leichte Einheit: Erinnerung (Fakten in src/lib/erinnerung.ts) -->
-    <div class="gv-wrap">
-      <div class="es-erinnern">
-        <div>
-          <p class="es-kicker">HEUTE · NOCH EINS</p>
-          <h3 class="es-h3">Erinnerung einschalten</h3>
-          <p class="es-text">Tipp auf der Startseite auf den Namen deines Haushaltsbuchs, dann „Benachrichtigungen“. Ab dann holt dich die App jeden Tag zu deiner Uhrzeit ins Haushaltsbuch.</p>
-          <a class="es-mehr" href={u('/app/taegliche-erinnerung')}>Mehr zur Erinnerung <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="es-mitteilung" set:html={mitteilung(saetze[0])} />
-      </div>
-    </div>
   </section>
 
   <!-- 2 JEDEN TAG: Screen für Screen, src/lib/eintragen.ts -->
@@ -137,20 +124,20 @@ const fragen = fragenAmAnfang
     </div>
   </section>
 
-  <!-- 3 AM 1. -->
-  <section id="am-ersten" class="es-sec es-blau">
+  <!-- 3 MONATSBILANZ: das Ziel des ersten Monats (Fakten: src/lib/monatsbilanz.ts) -->
+  <section id="bilanz" class="es-sec es-blau">
     <div class="gv-wrap es-schritt">
       <div>
         <p class="es-num">3</p>
-        <p class="es-kicker es-kicker-gelb">AM 1. DES MONATS</p>
-        <h2 class="es-h2 es-hell">Dein erster Monatsrückblick</h2>
-        <p class="es-text es-hell">Am 1. des Folgemonats wartet er in der Auswertung unter „Monat“: ein paar Karten, die zeigen, was übrig blieb, was neu war und was sich verändert hat. Du tippst dich durch wie durch eine Story.</p>
-        <a class="es-mehr es-mehr-gelb" href={u('/app/monatsrueckblick')}>Mehr zum Monatsrückblick <span aria-hidden="true">→</span></a>
+        <p class="es-kicker es-kicker-gelb">AM MONATSENDE</p>
+        <h2 class="es-h2 es-hell">Deine Monatsbilanz</h2>
+        <p class="es-text es-hell">Tipp auf der Startseite auf die Summe des Monats. Unter „Monat“ steht deine Monatsbilanz: jede Einnahme, jede Ausgabe – und unten, was übrig bleibt.</p>
+        <a class="es-mehr es-mehr-gelb" href={u('/app/monatsbilanz')}>Mehr zur Monatsbilanz <span aria-hidden="true">→</span></a>
       </div>
       <div class="rb-fan">
-        <div class="rb-fan-l" set:html={karten.bilanz()} />
-        <div class="rb-fan-r" set:html={karten.voll()} />
-        <div class="rb-fan-m" set:html={karten.cover()} />
+        <div class="rb-fan-l" set:html={startseite} />
+        <div class="rb-fan-r" set:html={auswertungNovember} />
+        <div class="rb-fan-m" set:html={bilanz.monat(false)} />
       </div>
     </div>
   </section>
@@ -250,10 +237,6 @@ const fragen = fragenAmAnfang
   .es-sticker-wort { margin: 8px 0 12px; font-family: var(--font-display); font-size: clamp(44px, 5.4vw, 64px); line-height: .92; color: var(--gv-yellow); }
   .es-sticker-text { margin: 0; font-size: 17px; line-height: 1.55; color: #fff; }
 
-  .es-h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.2vw, 40px); line-height: 1; color: var(--gv-ink); margin: 0 0 14px; }
-  .es-erinnern { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; margin-top: 88px; padding-top: 72px; border-top: 1px solid var(--gv-border); }
-  .es-mitteilung { container-type: inline-size; width: 100%; max-width: 420px; margin: 0 auto; }
-  .es-mitteilung :global(.gv-mitteilung) { background: #fff !important; border: 1px solid var(--gv-border); box-shadow: 0 14px 34px rgba(20,40,70,.10) !important; }
   .es-schritt { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
   .es-shots { display: flex; justify-content: center; gap: 18px; }
   .es-shots img { flex: 1 1 0; min-width: 0; width: 100%; max-width: 230px; height: auto; display: block; }
@@ -275,8 +258,7 @@ const fragen = fragenAmAnfang
   .es-kontakt a { color: var(--gv-blue); }
 
   @media (max-width: 900px) {
-    .es-hero-in, .es-kopf, .es-schritt, .es-erinnern { grid-template-columns: 1fr; gap: 40px; }
-    .es-erinnern { margin-top: 64px; padding-top: 56px; }
+    .es-hero-in, .es-kopf, .es-schritt { grid-template-columns: 1fr; gap: 40px; }
     .es-hero-phone { max-width: 220px; }
     .es-sec { padding: 72px 0; }
     .es-strecke { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 20px; padding-bottom: 12px; margin-right: -22px; padding-right: 22px; }
