@@ -9,6 +9,8 @@
 // Quellen der Aussagen (keine neuen Fakten):
 // - App-Seite und src/lib/app.ts: Schritte, Flexkosten-Definition, FAQ
 // - src/lib/monatsrueckblick.ts, src/lib/monatsbilanz.ts: Rückblick, Bilanz
+// - App-Code (swoo-digital/onepeek): Eintragen Screen für Screen
+//   (src/lib/eintragen.ts), Schnellaktion und tägliche Erinnerung
 // - Ratgeber Fixkosten (Kontoauszüge), Flexkosten (gerundete Beträge, feste
 //   Rituale, erst nach einem vollen Monat auswerten), Monatsbilanz
 //   (Kontostand täuscht, Pers Satz zur Wahrheit), Happy-Balance-Analyse
@@ -25,6 +27,7 @@ import { startseite } from '../../lib/startseite';
 import { bilanz } from '../../lib/bilanzblatt';
 import { karten } from '../../lib/rueckblick';
 import { faq } from '../../lib/app';
+import { eintragen } from '../../lib/eintragen';
 import { FIXKOSTEN, FLEXKOSTEN, MONATSBILANZ, HAPPY_BALANCE } from '../../lib/ratgeber';
 
 const vorab = [
@@ -35,7 +38,7 @@ const vorab = [
 
 const fahrplan = [
   { id: 'heute', wann: 'Heute', was: 'Einkommen und Fixkosten eintragen. Einmal.' },
-  { id: 'jeden-tag', wann: 'Jeden Tag', was: 'Flexkosten tippen. Zwei Sekunden.' },
+  { id: 'jeden-tag', wann: 'Jeden Tag', was: 'Flexkosten eintragen. In vier Schritten.' },
   { id: 'am-ersten', wann: 'Am 1.', was: 'Dein Monatsrückblick ist da.' },
   { id: 'danach', wann: 'Danach', was: 'Hinschauen, sortieren, entscheiden.' },
 ];
@@ -51,6 +54,14 @@ const tippsAlltag = [
   { titel: 'Nenn Gleiches gleich', text: 'Einträge mit derselben Bezeichnung stehen in der Bilanz zusammen, mit ihrer Summe. Also lieber immer „Rewe“ als mal so, mal so.' },
   { titel: 'Ein fester Moment', text: 'Zum Beispiel abends kurz alles nachtragen. Lass dir dafür den Kassenzettel geben.' },
   { titel: 'Einen Tag vergessen?', text: 'Passiert. Trag nach, was du noch weißt, und mach morgen weiter.' },
+];
+
+// Beide aus dem App-Code: Schnellaktion „Flexkosten hinzufügen“
+// (src/Hooks/useAppStart.ts, iOS und Android) und „Tägliche Erinnerung“
+// unter Einstellungen → Benachrichtigungen (src/Screens/Settings/Notifications.tsx).
+const abkuerzungen = [
+  { titel: 'Direkt vom Homescreen', text: 'Drück lange aufs App-Icon und wähl „Flexkosten hinzufügen“. Du landest gleich beim Betrag.' },
+  { titel: 'Tägliche Erinnerung', text: 'In den Einstellungen unter „Benachrichtigungen“ wählst du eine Uhrzeit. Dann erinnert dich die App ans Eintragen.' },
 ];
 
 const gruppen = [
@@ -169,26 +180,46 @@ const fragen = fragenAmAnfang
   <!-- 5 JEDEN TAG -->
   <section id="jeden-tag" class="gv-sec es-surface">
     <div class="gv-wrap">
-      <div class="es-schritt es-schritt-rev">
-        <div class="es-shots">
-          <img src={img.appFlexkosten} alt="Flexkosten in der GELD VERSTEHEN App eintragen: Betrag eingeben" width="660" height="1293" loading="lazy" decoding="async" />
-        </div>
-        <div>
-          <div class="es-num">2</div>
-          <p class="es-kicker">JEDEN TAG · ZWEI SEKUNDEN</p>
-          <h2 class="es-h2">Flexkosten tippen</h2>
-          <p class="es-text">Kaffee, Einkauf, Tanken – alles, was jeden Monat anders ausfällt und in deiner Hand liegt. Betrag rein, fertig.</p>
-          <div class="es-tipps es-tipps-2">
-            {tippsAlltag.map((t) => (
-              <div class="es-tipp es-tipp-weiss">
-                <h3>{t.titel}</h3>
-                <p>{t.text}</p>
-              </div>
-            ))}
-          </div>
-          <a class="es-mehr" href={u(FLEXKOSTEN.pfad)}>Flexkosten erfassen, ohne aufzugeben <span aria-hidden="true">→</span></a>
+      <div class="es-num">2</div>
+      <p class="es-kicker">JEDEN TAG</p>
+      <h2 class="es-h2">Flexkosten eintragen</h2>
+      <p class="es-text">Kaffee, Einkauf, Tanken – alles, was jeden Monat anders ausfällt und in deiner Hand liegt. So kommt eine Ausgabe ins Haushaltsbuch:</p>
+
+      <!-- Screen für Screen: src/lib/eintragen.ts -->
+      <h3 class="es-h3 es-strecke-h">Eine Ausgabe, vier Schritte.</h3>
+      <ol class="es-strecke">
+        {eintragen.map((e, i) => (
+          <li>
+            <Fragment set:html={e.html} />
+            <p class="es-strecke-nr">{String(i + 1).padStart(2, '0')} · {e.titel.toUpperCase()}</p>
+            <p class="es-strecke-text">{e.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="es-strecke-fertig">Danach zeigt dir die App die Liste deiner Flexkosten – mit dem neuen Eintrag.</p>
+
+      <div class="es-abk">
+        <p class="es-kicker">ZWEI ABKÜRZUNGEN</p>
+        <div class="es-abk-grid">
+          {abkuerzungen.map((a) => (
+            <div class="es-abk-karte">
+              <h4>{a.titel}</h4>
+              <p>{a.text}</p>
+            </div>
+          ))}
         </div>
       </div>
+
+      <h3 class="es-h3">Damit du dranbleibst.</h3>
+      <div class="es-tipps es-tipps-4">
+        {tippsAlltag.map((t) => (
+          <div class="es-tipp es-tipp-weiss">
+            <h4>{t.titel}</h4>
+            <p>{t.text}</p>
+          </div>
+        ))}
+      </div>
+      <a class="es-mehr" href={u(FLEXKOSTEN.pfad)}>Flexkosten erfassen, ohne aufzugeben <span aria-hidden="true">→</span></a>
 
       <div class="es-blick">
         <div>
@@ -324,7 +355,6 @@ const fragen = fragenAmAnfang
   .es-sticker-paar b { font-family: var(--font-display); font-weight: 400; font-size: 26px; letter-spacing: .02em; color: var(--gv-yellow); margin-right: 6px; }
 
   .es-schritt { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
-  .es-schritt-rev { grid-template-columns: .8fr 1.2fr; }
   .es-num { font-family: var(--font-display); font-size: clamp(80px, 10vw, 140px); line-height: .8; color: var(--gv-yellow); }
   .es-h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 4.4vw, 56px); line-height: 1; color: var(--gv-ink); margin: 0 0 16px; }
   .es-h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.4vw, 42px); line-height: 1; color: var(--gv-ink); margin: 18px 0 14px; }
@@ -333,7 +363,22 @@ const fragen = fragenAmAnfang
   .es-schmal { max-width: 720px; }
 
   .es-tipps { display: grid; gap: 12px; margin: 24px 0 24px; }
-  .es-tipps-2 { grid-template-columns: 1fr 1fr; }
+  .es-tipps-4 { grid-template-columns: repeat(4, 1fr); margin-top: 0; }
+  .es-tipp h4 { font-size: 16px; font-weight: 800; color: var(--gv-ink); margin: 0 0 4px; }
+
+  .es-strecke-h { margin-top: 44px; }
+  .es-strecke { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .es-strecke li { position: relative; }
+  .es-strecke li:not(:last-child)::after { content: '→'; position: absolute; top: 34%; right: -24px; font-size: 22px; font-weight: 800; color: var(--gv-blue); }
+  .es-strecke-nr { font-family: var(--font-display); font-size: 17px; letter-spacing: .1em; color: var(--gv-blue); margin: 20px 0 6px; }
+  .es-strecke-text { font-size: 15px; line-height: 1.55; color: var(--gv-ink); margin: 0; }
+  .es-strecke-fertig { font-size: 17px; font-weight: 700; color: var(--gv-ink); margin: 28px 0 0; }
+
+  .es-abk { margin: 56px 0 64px; padding: 28px 32px 32px; background: var(--gv-blue); border-radius: 16px; }
+  .es-abk .es-kicker { color: var(--gv-yellow); margin-top: 0; }
+  .es-abk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .es-abk-karte h4 { font-size: 18px; font-weight: 800; color: #fff; margin: 0 0 6px; }
+  .es-abk-karte p { font-size: 16px; line-height: 1.6; color: #fff; margin: 0; }
   .es-tipp { border-left: 4px solid var(--gv-yellow); background: var(--gv-surface); border-radius: 0 12px 12px 0; padding: 14px 18px; }
   .es-tipp-weiss { background: #fff; border: 1px solid var(--gv-border); border-left: 4px solid var(--gv-yellow); }
   .es-tipp h3 { font-size: 16px; font-weight: 800; color: var(--gv-ink); margin: 0 0 4px; }
@@ -341,7 +386,6 @@ const fragen = fragenAmAnfang
 
   .es-shots { display: flex; justify-content: center; gap: 18px; }
   .es-shots img { flex: 1 1 0; min-width: 0; width: 100%; max-width: 230px; height: auto; display: block; }
-  .es-schritt-rev .es-shots img { max-width: 300px; }
 
   .es-mehr { display: inline-block; font-family: var(--font-display); font-size: 17px; letter-spacing: .08em; color: var(--gv-blue); text-decoration: underline; text-underline-offset: 4px; }
   .es-mehr-gelb { color: var(--gv-yellow); }
@@ -379,15 +423,18 @@ const fragen = fragenAmAnfang
   .es-kontakt a { color: var(--gv-blue); }
 
   @media (max-width: 900px) {
-    .es-hero-in, .es-idee, .es-schritt, .es-schritt-rev, .es-blick { grid-template-columns: 1fr; gap: 36px; }
-    .es-schritt-rev .es-shots { order: 2; }
+    .es-hero-in, .es-idee, .es-schritt, .es-blick { grid-template-columns: 1fr; gap: 36px; }
     .es-hero-phone { max-width: 220px; }
     .es-plan { grid-template-columns: 1fr 1fr; }
     .es-gruppen { grid-template-columns: 1fr 1fr; }
-    .es-mehr-grid, .es-tipps-2 { grid-template-columns: 1fr; }
+    .es-mehr-grid, .es-abk-grid { grid-template-columns: 1fr; }
+    .es-tipps-4 { grid-template-columns: 1fr 1fr; }
+    .es-strecke { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 20px; padding-bottom: 12px; margin-right: -22px; padding-right: 22px; }
+    .es-strecke li { scroll-snap-align: start; }
+    .es-strecke li::after { display: none; }
     .es-blick { margin-top: 64px; padding-top: 56px; }
   }
   @media (max-width: 520px) {
-    .es-plan, .es-gruppen { grid-template-columns: 1fr; }
+    .es-plan, .es-gruppen, .es-tipps-4 { grid-template-columns: 1fr; }
   }
 </style>
