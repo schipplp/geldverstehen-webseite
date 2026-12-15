@@ -18,6 +18,7 @@ const seiten = [
   '/haushaltsbuch-fuehren/',
   ...unterseiten.map((s) => s.pfad),
   '/app/',
+  '/app/erste-schritte/',
   '/app/monatsrueckblick/',
   '/app/monatsbilanz/',
   '/app/gemeinsames-haushaltsbuch/',
