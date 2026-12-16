@@ -1,7 +1,7 @@
 // Markdown-Fassung der Seite /app/premium/ für KI-Systeme (llmstxt.org:
 // „.md“ neben der HTML-Seite). Gleiche Fakten wie die Seite.
 import type { APIRoute } from 'astro';
-import { kurz, premium, schritte, faq } from '../../lib/premium';
+import { kurz, premium, details, schritte, faq } from '../../lib/premium';
 import { APP_STORE, PLAY_STORE } from '../../lib/app';
 
 export const GET: APIRoute = ({ site }) => {
@@ -21,6 +21,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     ...premium.map((p) => `- **${p.titel}:** ${p.text}`),
     '',
+    ...details.flatMap((d) => [`### ${d.name}: ${d.titel}`, '', d.text, '', ...d.punkte.map((x) => `- ${x}`), ...(d.punkte.length ? [''] : [])]),
     '## So geht es',
     '',
     ...schritte.map((s, i) => `${i + 1}. **${s.titel}:** ${s.text}`),

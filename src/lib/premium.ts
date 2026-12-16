@@ -69,3 +69,77 @@ export const faq = [
     antwort: 'Ja, jederzeit. Der kostenlose Kern bleibt dir erhalten.',
   },
 ];
+
+// Jede Funktion im Detail, für die großen Abschnitte auf der Seite und die
+// Markdown-Fassung. Texte aus der App (de.json: GeneralSettings, PremiumTeaser,
+// Export, EntryList.adHeader) und von den Seiten /app und /app/monatsbilanz.
+export const details = [
+  {
+    id: 'zukunft',
+    name: 'Zukunft planen',
+    titel: 'Dein Geld von morgen. Schon heute.',
+    text: 'Sieh voraus, wie sich dein Geld in den kommenden Monaten entwickelt.',
+    punkte: [
+      'Auf der Startseite blätterst du in die kommenden Monate.',
+      'Einnahmen und Ausgaben trägst du auch mit einem Datum in der Zukunft ein.',
+      'Einschalten in den Einstellungen unter „Allgemein“: Zukunfts-Ansicht.',
+    ],
+  },
+  {
+    id: 'export',
+    name: 'Export',
+    titel: 'Deine Zahlen, wie du sie brauchst.',
+    text: 'Deine Monats- oder Jahresbilanz als Datei, direkt aus der Auswertung – mit denselben Zahlen wie in der App.',
+    punkte: ['PDF zum Ablegen und Teilen.', 'Excel zum Weiterrechnen.', 'CSV für jede Tabellen-App.'],
+  },
+  {
+    id: 'suche',
+    name: 'Suche',
+    titel: 'Wie viel ging an Rewe? Tipp es ein.',
+    text: 'In der Monats- und Jahresbilanz findest du jeden Eintrag und siehst sofort die Summe der Treffer.',
+    punkte: [
+      'Gesucht wird in Bezeichnung und Betrag. Groß- und Kleinschreibung spielen keine Rolle.',
+      'Über der Summe steht „Summe der Treffer“: die Summe aller Zeilen, die du siehst.',
+      'Das „x“ leert das Feld, und die Gesamtsumme ist zurück.',
+    ],
+  },
+  {
+    id: 'belege',
+    name: 'Belege hinterlegen',
+    titel: 'Der Kassenzettel hängt an der Ausgabe.',
+    text: 'Mach Bilder von deinen Kassenzetteln und häng sie an deine Flexkosten.',
+    punkte: [
+      'Aus der Kamera, deinen Fotos oder Dateien.',
+      'Ein Tipp zeigt dir den Kassenzettel groß.',
+      'Einschalten in den Einstellungen unter „Allgemein“: Kassenzettel hinzufügen.',
+    ],
+  },
+  {
+    id: 'notizen',
+    name: 'Notizen an Ausgaben',
+    titel: 'Halt fest, worum es ging.',
+    text: 'Schreib eine Notiz an deine Flexkosten – direkt beim Eintragen.',
+    punkte: [
+      'In der Zusammenfassung unter „Notiz“.',
+      'Ein Haken zeigt dir: Die Notiz ist drin.',
+      'Einschalten in den Einstellungen unter „Allgemein“: Notizen.',
+    ],
+  },
+  {
+    id: 'app-sperre',
+    name: 'App-Sperre',
+    titel: 'Deine Finanzen bleiben hinter Code oder Face ID.',
+    text: 'Ist die App-Sperre an, musst du GELD VERSTEHEN beim Öffnen entsperren.',
+    punkte: [
+      'Einschalten in den Einstellungen unter „Allgemein“.',
+      'Die App nutzt dafür die Entsperrung deines Handys.',
+    ],
+  },
+  {
+    id: 'werbefrei',
+    name: 'Werbefreie App',
+    titel: 'Keine Werbung, nur deine Zahlen.',
+    text: 'Ohne Premium kann in deinen Listen eine Anzeige stehen. Mit Premium siehst du nur deine Einträge.',
+    punkte: [],
+  },
+];

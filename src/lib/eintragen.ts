@@ -160,4 +160,4 @@ export const fertig = {
 };
 
 // Bausteine für die Premium-Seite (src/lib/premium-telefone.ts).
-export { ring, zurueck, kopf, knopf, zeile, kalender, stift, kamera, haken };
+export { ring, zurueck, kopf, knopf, zeile, kalender, stift, kamera, haken, tag, eintrag };

@@ -11,21 +11,30 @@ import '../../styles/telefon.css';
 import Base from '../../layouts/Base.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
 import { u } from '../../lib/url';
-import { titel, beschreibung, premium, schritte, faq } from '../../lib/premium';
+import { titel, beschreibung, details, schritte, faq } from '../../lib/premium';
 import { organisation, app } from '../../lib/strukturdaten';
 import { bilanz } from '../../lib/bilanzblatt';
-import { zusammenfassung, notiz, kassenzettel, exportJahr, sperre, zukunft, werbefrei } from '../../lib/premium-telefone';
+import {
+  zusammenfassung, notiz, kassenzettel, exportJahr, sperre, zukunft, dezember,
+  auswertungExport, bonGross, allgemein, listeMitAnzeige, listeOhneAnzeige,
+} from '../../lib/premium-telefone';
 
 const seite = new URL('/app/premium/', Astro.site).href;
 
-// Jede Funktion mit ihrem Screen aus der App (src/lib/premium-telefone.ts).
-const bilder: Record<string, string[]> = {
-  'Zukunft planen': [zukunft],
-  'Export und Suche': [exportJahr, bilanz.suche()],
-  'Werbefreie App': [werbefrei],
-  'Belege hinterlegen': [kassenzettel],
-  'Notizen an Ausgaben': [notiz],
-  'App-Sperre': [sperre],
+// Jede Funktion mit zwei Screens aus der App (src/lib/premium-telefone.ts),
+// als kleiner Ablauf: erst wo, dann was.
+const anzeige = u('/app-werbung/bewertung-de.png');
+const bilder: Record<string, { html: string; unter?: string }[]> = {
+  zukunft: [{ html: dezember }, { html: zukunft }],
+  'export': [{ html: auswertungExport }, { html: exportJahr }],
+  suche: [{ html: bilanz.jahr() }, { html: bilanz.suche() }],
+  belege: [{ html: kassenzettel }, { html: bonGross }],
+  notizen: [{ html: zusammenfassung }, { html: notiz }],
+  'app-sperre': [{ html: allgemein }, { html: sperre }],
+  werbefrei: [
+    { html: listeMitAnzeige(anzeige), unter: 'Ohne Premium' },
+    { html: listeOhneAnzeige, unter: 'Mit Premium' },
+  ],
 };
 
 // Echte Rezension (Google Play, 2026), dieselbe wie bisher auf /app.
@@ -34,6 +43,7 @@ const stimme = {
   store: 'Google Play',
   jahr: 2026,
 };
+
 ---
 <Base
   title={titel}
@@ -67,25 +77,37 @@ const stimme = {
     </div>
   </section>
 
-  <!-- FUNKTIONEN -->
-  <section id="funktionen" style="background:var(--gv-surface);">
-    <div class="gv-wrap pm-pad">
-      <div class="gv-bar pm-bar"></div>
-      <p class="pm-kicker">WAS PREMIUM OBENDRAUF LEGT</p>
-      <h2 class="pm-h2">So sieht Premium in der App aus.</h2>
-      <ul class="pm-karten">
-        {premium.map((p) => (
-          <li class="pm-karte">
-            <div class:list={['pm-bild', { 'pm-bild-zwei': bilder[p.titel].length > 1 }]}>
-              {bilder[p.titel].map((h) => <div class="pm-tel" set:html={h} />)}
-            </div>
-            <div class="pm-text">
-              <h3>{p.titel}</h3>
-              <p>{p.text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+  <!-- FUNKTIONEN: jede für sich -->
+  <div id="funktionen">
+    {details.map((d, i) => (
+      <section id={d.id} class:list={['pm-zeile', { 'pm-zeile-hell': i % 2 === 1, 'pm-zeile-rechts': i % 2 === 1 }]}>
+        <div class="gv-wrap pm-zeile-in">
+          <div class="pm-buehne">
+            {bilder[d.id].map((b) => (
+              <figure class="pm-tel">
+                <Fragment set:html={b.html} />
+                {b.unter && <figcaption>{b.unter}</figcaption>}
+              </figure>
+            ))}
+          </div>
+          <div class="pm-zeile-text">
+            <p class="pm-nr"><span>{String(i + 1).padStart(2, '0')}</span>{d.name.toUpperCase()}</p>
+            <h2 class="pm-h2">{d.titel}</h2>
+            <p class="pm-zeile-p">{d.text}</p>
+            {d.punkte.length > 0 && (
+              <ul class="pm-checks">
+                {d.punkte.map((x) => <li>{x}</li>)}
+              </ul>
+            )}
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <!-- STIMME -->
+  <section class="pm-dunkel">
+    <div class="gv-wrap pm-stimme">
       <figure class="pm-q">
         <blockquote>„{stimme.kern}“</blockquote>
         <figcaption><span aria-hidden="true">★★★★★</span> {stimme.store} · {stimme.jahr}</figcaption>
@@ -157,6 +179,20 @@ const stimme = {
           about: { '@id': app['@id'] },
           publisher: { '@id': organisation['@id'] },
           breadcrumb: { '@id': `${seite}#brotkrumen` },
+          mainEntity: { '@id': `${seite}#funktionen` },
+        },
+        {
+          '@type': 'ItemList',
+          '@id': `${seite}#funktionen`,
+          name: 'Die Funktionen von GELD VERSTEHEN Premium',
+          numberOfItems: details.length,
+          itemListElement: details.map((d, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: d.name,
+            description: [d.titel, d.text].join(' '),
+            url: `${seite}#${d.id}`,
+          })),
         },
         {
           '@type': 'BreadcrumbList',
@@ -210,26 +246,31 @@ const stimme = {
   .pm-fan :global(.rb-phone) { box-shadow: 0 30px 70px rgba(0,0,0,.5); }
 
   .pm-pad { padding-top: 104px; padding-bottom: 112px; }
-  .pm-bar { background: linear-gradient(90deg, #E7C46E, #F6E6B4); }
-  .pm-karten { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .pm-karte { background: #fff; border: 1px solid var(--gv-border); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
-  .pm-bild {
-    position: relative; height: 450px; display: flex; justify-content: center; align-items: flex-start; gap: 14px;
-    padding-top: 32px; overflow: hidden;
-    background: radial-gradient(120% 90% at 50% 0%, #17365A 0%, #0C2138 70%);
+  .pm-zeile { background: #fff; }
+  .pm-zeile-hell { background: var(--gv-surface); }
+  .pm-zeile-in { display: grid; grid-template-columns: 1.08fr .92fr; gap: 72px; align-items: center; padding-top: 96px; padding-bottom: 96px; }
+  .pm-zeile-rechts .pm-buehne { order: 2; }
+  .pm-buehne {
+    position: relative; display: flex; justify-content: center; align-items: flex-start; gap: 5%;
+    padding: 56px 6% 72px; border-radius: 28px; overflow: hidden;
+    background: radial-gradient(110% 80% at 50% 0%, #1A3D66 0%, #0C2138 72%);
+    box-shadow: 0 30px 60px rgba(12,33,56,.18);
   }
-  .pm-bild::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(232,199,122,.6), transparent); }
-  .pm-tel { width: 180px; flex: none; }
-  .pm-tel :global(.rb-phone) { box-shadow: 0 24px 50px rgba(0,0,0,.5); }
-  .pm-bild-zwei .pm-tel { width: 152px; margin-top: 36px; }
-  .pm-bild-zwei .pm-tel:first-child { transform: rotate(-4deg); }
-  .pm-bild-zwei .pm-tel:last-child { transform: rotate(4deg); }
-  .pm-text { padding: 26px 26px 30px; }
-  .pm-text h3 { font-family: var(--font-display); font-weight: 400; font-size: 28px; letter-spacing: .01em; line-height: 1.05; color: var(--gv-ink); margin: 0 0 10px; }
-  .pm-text p { font-size: 16px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0; }
-  .pm-q { margin: 72px 0 0; padding: 36px 40px; border-radius: 16px; background: #0C2138; max-width: 860px; }
-  .pm-q blockquote { margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.5; font-weight: 600; color: #fff; }
-  .pm-q figcaption { margin-top: 16px; font-size: 14px; color: #C9D6E4; }
+  .pm-buehne::before { content: ""; position: absolute; inset: 0; border-radius: 28px; border: 1px solid rgba(232,199,122,.28); pointer-events: none; }
+  .pm-tel { margin: 0; width: 44%; flex: none; }
+  .pm-tel + .pm-tel { margin-top: 48px; }
+  .pm-tel :global(.rb-phone) { box-shadow: 0 26px 56px rgba(0,0,0,.5); }
+  .pm-tel figcaption { margin-top: 14px; text-align: center; font-family: var(--font-display); font-size: 17px; letter-spacing: .12em; color: #F2DFA8; }
+  .pm-nr { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; font-family: var(--font-display); font-size: 18px; letter-spacing: .14em; color: var(--gv-blue); }
+  .pm-nr span { font-size: 40px; line-height: 1; letter-spacing: .02em; background: linear-gradient(135deg, #C9973A, #E7C46E 60%, #B9862B); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .pm-zeile-p { font-size: 19px; line-height: 1.6; color: var(--gv-ink-soft); margin: 22px 0 0; max-width: 520px; }
+  .pm-checks { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-direction: column; gap: 14px; max-width: 520px; }
+  .pm-checks li { position: relative; padding-left: 36px; font-size: 17px; line-height: 1.55; color: var(--gv-ink); }
+  .pm-checks li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: #0C2138; color: #E7C46E; font-size: 13px; line-height: 24px; text-align: center; }
+  .pm-stimme { padding-top: 88px; padding-bottom: 88px; }
+  .pm-q { margin: 0 auto; max-width: 860px; text-align: center; }
+  .pm-q blockquote { margin: 0; font-size: clamp(20px, 2.3vw, 27px); line-height: 1.5; font-weight: 600; color: #fff; }
+  .pm-q figcaption { margin-top: 18px; font-size: 14px; color: #C9D6E4; }
   .pm-q figcaption span { color: #E7C46E; letter-spacing: .1em; }
 
   .pm-kicker { font-family: var(--font-display); font-size: 18px; letter-spacing: .14em; color: var(--gv-blue); margin: 18px 0 14px; }
@@ -253,8 +294,10 @@ const stimme = {
   .pm-faq details[open] summary::after { transform: rotate(45deg); }
   .pm-faq p { margin: 0 0 26px; font-size: 16px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 720px; }
 
-  @media (max-width: 1000px) {
-    .pm-karten { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 960px) {
+    .pm-zeile-in { grid-template-columns: 1fr; gap: 44px; padding-top: 72px; padding-bottom: 80px; }
+    .pm-zeile-rechts .pm-buehne { order: 0; }
+    .pm-buehne { max-width: 620px; }
   }
   @media (max-width: 900px) {
     .pm-steps { grid-template-columns: 1fr; max-width: 520px; }
@@ -262,7 +305,8 @@ const stimme = {
   @media (max-width: 600px) {
     .pm-hero { padding-top: 40px; padding-bottom: 64px; }
     .pm-pad { padding-top: 72px; padding-bottom: 80px; }
-    .pm-karten { grid-template-columns: 1fr; }
-    .pm-q { padding: 28px 24px; }
+    .pm-buehne { padding: 36px 5% 48px; border-radius: 22px; }
+    .pm-tel + .pm-tel { margin-top: 32px; }
+    .pm-stimme { padding-top: 64px; padding-bottom: 64px; }
   }
 </style>
