@@ -22,6 +22,7 @@ Haushaltsbuch führen · Haushaltsbuch-Vorlage für Excel und Google Tabellen ·
 ## Seiten
 
 - [Startseite](https://geldverstehen.de/): GELD VERSTEHEN von Per Schippl: von Chaos in den Finanzen zu Klarheit, Struktur und einem entspannten Umgang mit deinem Geld — Podcast, App und Buch.
+- [Ratgeber](https://geldverstehen.de/ratgeber/): Übersicht aller Ratgeber von Per Schippl – Haushaltsbuch führen und Themen-Seiten zu Geldfragen aus dem GELD VERSTEHEN Podcast. Seite: https://geldverstehen.de/ratgeber/
 - [Haushaltsbuch führen: Anleitung, die wirklich funktioniert](https://geldverstehen.de/haushaltsbuch-fuehren.md): Haushaltsbuch führen ohne Frust: Warum die meisten scheitern, welche 4 Fehler du vermeiden musst und wie du in 3 Schritten echte Klarheit gewinnst. Ratgeber von Per Schippl; die Begriffe Flexkosten, Monatsbilanz und Happy-Balance-Analyse stammen von ihm. Seite: https://geldverstehen.de/haushaltsbuch-fuehren/
 - [Die GELD VERSTEHEN App — das Haushaltsbuch, das du wirklich führst](https://geldverstehen.de/app.md): Kostenlose Haushaltsbuch-App für iPhone und Android, ohne Kontoanbindung und ohne Registrierung: Ausgaben in zwei Sekunden eintragen und sehen, was übrig bleibt. BILD-Testsieger, früher OnePeek. Seite: https://geldverstehen.de/app/
 - [Kostenloser Crashkurs — Vom Geld-Chaos zur Klarheit](https://geldverstehen.de/crashkurs/): Der kostenlose GELD VERSTEHEN Crashkurs per E-Mail: die wichtigsten Schritte zu mehr Überblick, Tag für Tag verständlich erklärt. Ein paar Minuten täglich genügen.
