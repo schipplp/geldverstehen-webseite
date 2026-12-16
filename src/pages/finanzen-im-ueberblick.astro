@@ -1,0 +1,143 @@
+---
+// Themen-Seite „Finanzen im Überblick behalten“. Alle Aussagen stammen aus
+// Pers Podcast-Folgen (Transkripte 009, 022, 051, 056, 057, 080, 084, 093).
+// Die Folgen stehen in lib/themen.ts und werden am Ende verlinkt; sie
+// verlinken zurück.
+import RatgeberArtikel from '../layouts/RatgeberArtikel.astro';
+import ArtikelInhalt from '../components/ArtikelInhalt.astro';
+import MehrDazu from '../components/MehrDazu.astro';
+import { HAUPTARTIKEL, MONATSBILANZ, FIXKOSTEN, FLEXKOSTEN, VORLAGE } from '../lib/ratgeber';
+import { UEBERBLICK, PARTNERSCHAFT } from '../lib/themen';
+import { u } from '../lib/url';
+
+const kapitel = [
+  { id: 'kontostand', titel: 'Warum ein Blick aufs Konto nicht reicht' },
+  { id: 'ordnung-halten', titel: 'Aufräumen oder Ordnung halten?' },
+  { id: 'geldfluesse', titel: 'Die größte Hürde: alle Geldflüsse einfangen' },
+  { id: 'system', titel: 'Das System in drei Schritten' },
+  { id: 'einfach', titel: 'So einfach wie möglich' },
+  { id: 'weiterhoeren', titel: 'Zum Weiterhören' },
+  { id: 'faq', titel: 'Häufige Fragen' },
+];
+
+const faq = [
+  {
+    frage: 'Wie behalte ich den Überblick über meine Finanzen?',
+    antwort: 'Indem du nicht auf deinen Kontostand schaust, sondern auf deine Geldflüsse: was reinkommt, was rausgeht und was noch ansteht. Rechne alles auf den Monat, auch die jährlichen Kosten, dann hast du deine Monatsbilanz. Dazu kommen eine klare Kontoaufteilung, bei der jedes Konto eine Aufgabe hat, und Daueraufträge für Rücklagen und Vermögensaufbau.',
+  },
+  {
+    frage: 'Reicht es nicht, regelmäßig aufs Konto zu schauen?',
+    antwort: 'Nein. Der Kontostand ist nur eine Momentaufnahme. Er zeigt dir nicht die Abbuchung nächste Woche, die offene Rechnung, die jährliche Versicherung oder den geplanten Urlaub. Auf dem Konto kann eine gute Zahl stehen, obwohl ein großer Teil des Geldes längst verplant ist. Deshalb fährt der Kontostand Achterbahn.',
+  },
+  {
+    frage: 'Wie viele Konten brauche ich?',
+    antwort: 'Ich empfehle drei Funktionen: ein Konto für deinen Alltag, eins für Rücklagen und eins für deinen Vermögensaufbau. Wichtig ist, dass jedes Konto genau eine Aufgabe hat. Alles über ein Konto laufen zu lassen, macht es unübersichtlich. Viele Konten ohne klares Konzept aber auch: Dann verteilt sich das Chaos nur.',
+  },
+  {
+    frage: 'Wie viel Zeit kostet es, die Finanzen im Blick zu behalten?',
+    antwort: 'Weniger, als die meisten denken. Einmal etwa 15 Minuten, vielleicht auch 30, um deine Einnahmen und Fixkosten aufzuschreiben. Danach brauchst du für deine alltäglichen Ausgaben höchstens zwei Minuten am Tag.',
+  },
+  {
+    frage: 'Ich bin kein Zahlenmensch. Schaffe ich das trotzdem?',
+    antwort: 'Ja. Du musst nichts berechnen und nichts bewerten. Was du brauchst, ist eine gut lesbare Liste deiner Ausgaben: aufschreiben, was du ausgibst, mehr nicht. Ob du dafür eine App, eine Tabelle oder Stift und Papier nimmst, ist egal. Es muss nur zu dir passen.',
+  },
+  {
+    frage: 'Wie viele Kategorien brauche ich im Haushaltsbuch?',
+    antwort: 'Drei reichen: Einnahmen, Fixkosten und Flexkosten. Damit beantwortest du die eine Frage, um die es geht: Wo geht mein Geld hin? Lebensmittel, Getränke, Drogerie und Tierfutter getrennt zu erfassen, kostet vor allem Zeit und bringt dir in der Regel keine neuen Erkenntnisse.',
+  },
+];
+---
+<RatgeberArtikel
+  seite={UEBERBLICK}
+  thema
+  themen={['haushaltsbuch', 'fixkosten', 'flexkosten', 'monatsbilanz', 'ruecklage']}
+  stichworte={['Finanzen im Überblick', 'Überblick über Finanzen', 'Finanzen verwalten', 'Ausgaben verwalten', 'Finanzen im Griff', 'Kontoaufteilung', 'Kontenmodell', 'Ordnung halten', 'Haushaltsbuch']}
+  kapitel={kapitel}
+  faq={faq}
+  bild="/og/ratgeber/finanzen-im-ueberblick.png"
+  bildAlt="Finanzen im Überblick behalten: Ordnung halten statt aufräumen – das System in drei Schritten"
+  datePublished="2026-12-16"
+  dateModified="2026-12-16"
+>
+  <p>Du hättest gern einen klaren Überblick über deine Finanzen. Du willst wissen, wohin dein Geld fließt, und das Gefühl haben, es unter Kontrolle zu haben. Vielleicht hast du dich auch schon mal einen ganzen Sonntag hingesetzt und alles sortiert. Danach war es kurz klar. Und ein paar Wochen später wieder genauso unübersichtlich wie vorher.</p>
+  <p>Das liegt nicht an dir. Ein einmaliger Überblick ist immer nur eine Momentaufnahme, denn Finanzen sind in Bewegung: Morgen entstehen neue Ausgaben. Was du eigentlich willst, ist dauerhafte Klarheit. Und die bekommst du nicht durch mehr Aufwand, sondern durch ein einfaches System.</p>
+
+  <aside class="gv-kurz" aria-label="Kurz gesagt">
+    <p class="gv-kurz-kopf">Kurz gesagt</p>
+    <ul>
+      <li>Dein <strong>Kontostand ist nur eine Momentaufnahme</strong>. Den echten Überblick geben dir deine Geldflüsse: was reinkommt, was rausgeht und was noch ansteht.</li>
+      <li><strong>Ordnung halten statt aufräumen</strong>: Große Sortieraktionen kosten viel Kraft und liefern nur einen kurzen Überblick. Kleine Routinen sind viel weniger Aufwand.</li>
+      <li>Das System in drei Schritten: <strong>sehen, wohin dein Geld fließt</strong>, <strong>jedem Konto eine Aufgabe geben</strong> und <strong>Rücklagen und Vermögensaufbau automatisieren</strong>.</li>
+    </ul>
+  </aside>
+
+  <ArtikelInhalt kapitel={kapitel} />
+
+  <h2 id="kontostand">Warum ein Blick aufs Konto nicht reicht</h2>
+  <p>„Ein Haushaltsbuch brauche ich nicht. Ich schaue einfach aufs Konto, dann weiß ich, wo ich stehe.“ Den Satz höre ich häufig, und ich verstehe den Gedanken. Aber wenn du finanziell nicht vorankommst, ist genau das oft das Problem.</p>
+  <p>Dein Kontostand zeigt dir genau eine Sache: so viel Geld liegt jetzt gerade auf deinem Konto. Mehr nicht. Was er dir nicht zeigt, ist alles, was mit dem Geld noch passiert: die Abbuchung nächste Woche, die offene Rechnung, die Versicherung, die einmal im Jahr fällig ist, der Urlaub, den du vorhast. <strong>Auf dem Konto kann eine richtig gute Zahl stehen, und trotzdem ist ein großer Teil davon längst vergeben.</strong></p>
+  <p>So fährt der Kontostand Achterbahn. Mal sieht alles entspannt aus. Dann kommt ein Monat, in dem es eng wird, obwohl du dich ganz normal verhalten hast. Es fühlt sich an, als gäbe es gute und schlechte Monate. Dabei schaust du einfach auf eine Zahl, die dir nicht die ganze Geschichte erzählt.</p>
+  <p>Viel wertvoller ist es, deine <strong>Geldflüsse</strong> zu kennen. Dein Kontostand zeigt dir einen Zustand. Deine Geldflüsse zeigen dir, was wirklich mit deinem Geld passiert.</p>
+
+  <h2 id="ordnung-halten">Aufräumen oder Ordnung halten?</h2>
+  <p>Stell dir eine Küche vor, in der überall Teller, Töpfe und Pfannen herumstehen. Wie viel Lust hast du, dort zu kochen? Wahrscheinlich keine, denn erst müsstest du aufräumen. In einer sauberen Küche mit gefülltem Kühlschrank kochst du dagegen gern.</p>
+  <p>Mit den Finanzen machen es die meisten wie mit der chaotischen Küche: Sie lassen es laufen, solange das Konto gefüllt ist. Irgendwann kommt eine größere Rechnung, das Konto ist leer, oder die Bank braucht eine Aufstellung. Dann heißt es: hinsetzen und alles zusammensuchen. Das fühlt sich an wie eine Steuererklärung. Ich habe riesige Excel-Tabellen gesehen und von halben Sonntagen gehört, an denen jemand versucht hat, Ordnung in die Familienfinanzen zu bringen.</p>
+  <p>Solche Aufräumaktionen haben zwei Probleme. <strong>Sie sind anstrengend</strong>, und danach ist man vor allem froh, dass es vorbei ist. Und <strong>sie liefern nur eine Momentaufnahme</strong>, bei der leicht Ausgaben vergessen werden. Ich kenne niemanden, der damit richtig gute Ergebnisse bekommen hat.</p>
+  <p>Deshalb rate ich dir: Wechsel beim Geld ins Team Ordnung halten. Das ist viel weniger Aufwand, als immer wieder aufzuräumen. Und wer Ordnung hält, lernt ganz beiläufig, besser mit seinem Geld auszukommen. Ich bin übrigens selbst von Natur aus ein ziemlich bequemer Mensch. Aber gerade wer richtig faul ist und keine Lust aufs Aufräumen hat, sollte Ordnung halten.</p>
+
+  <h2 id="geldfluesse">Die größte Hürde: alle Geldflüsse einfangen</h2>
+  <p>Ordnung halten klingt einfach. Die eigentliche Hürde ist, überhaupt alle Geldflüsse einzufangen. Denn sie laufen nicht einheitlich: Manche kommen monatlich, andere vierteljährlich oder einmal im Jahr. Manche kannst du fest einplanen, andere kommen unregelmäßig, wie Reparaturen oder der Urlaub. Je mehr Geldflüsse, zum Beispiel in einer Familie, desto schwieriger wird es.</p>
+  <p>Noch schwerer ist es, diese Geldflüsse miteinander zu vergleichen. Nur wenn du sie nebeneinanderlegen kannst, siehst du, ob vielleicht dein Urlaub zu teuer ist oder deine Miete im Verhältnis zu hoch. Und nur dann kannst du deine eigenen Zahlen selbst bewerten, statt dich daran zu orientieren, was andere machen.</p>
+  <p>Die Lösung: <strong>Bring alles auf einen gemeinsamen Nenner.</strong> Sammle alle Ausgaben ein, egal in welchem Rhythmus sie kommen, und rechne jede auf den Monat herunter. Der Monat bietet sich an, weil dein Gehalt und die meisten Kosten wie Miete, Strom und Telefon ohnehin monatlich laufen. So entsteht deine Monatsbilanz. Sie zeigt dir, wie sich dein Geld wirklich verteilt und wie viel Spielraum du hast. Für alles, was nicht monatlich kommt, planst du Rücklagen ein. So kommt Ruhe in deine Finanzen.</p>
+  <MehrDazu seite={MONATSBILANZ} />
+
+  <h2 id="system">Das System in drei Schritten</h2>
+  <p>Mein Ziel ist nicht nur, dass du einmal den Überblick hast. Es geht um ein Fundament: Du kannst von deinem Einkommen entspannt leben, bist gegen größere Ausgaben abgesichert und kannst langfristig Vermögen aufbauen. Oder kurz gesagt: Du lebst entspannt, und dein Kontostand wächst. Dafür gibt es drei Schritte.</p>
+
+  <h3>1. Sieh, wohin dein Geld fließt</h3>
+  <p>Wenn du nicht weißt, wohin dein Geld fließt, kannst du nicht handeln. Der klassische Weg, das herauszufinden, ist ein Haushaltsbuch. Es muss nicht kompliziert sein, mehr dazu weiter unten. Am einfachsten geht es mit der kostenlosen <a href={u('/app')}>GELD VERSTEHEN App</a>: Du trägst ein, sie rechnet jährliche und vierteljährliche Kosten automatisch auf den Monat um. Lieber mit Tabelle? Dann nimm die <a href={u(VORLAGE.pfad)}>Haushaltsbuch-Vorlage</a>.</p>
+  <MehrDazu seite={HAUPTARTIKEL} />
+
+  <h3>2. Gib jedem Konto eine Aufgabe</h3>
+  <p>Es gibt kaum etwas Unübersichtlicheres, als alle Finanzen über ein einziges Konto laufen zu lassen. Dann weißt du nie, welche Ausgaben noch anstehen und wann die nächste größere Abbuchung dein Konto leer macht. Fast genauso schwierig: viele Konten ohne klares Konzept. Dann verteilt sich das Chaos nur.</p>
+  <p>Meine Empfehlung ist ein einfaches Kontenmodell, in dem <strong>jedes Konto genau eine Funktion</strong> hat:</p>
+  <ul>
+    <li><strong>ein Konto für deinen Alltag</strong>,</li>
+    <li><strong>ein Konto für Rücklagen</strong>,</li>
+    <li><strong>ein Konto für deinen Vermögensaufbau</strong>.</li>
+  </ul>
+  <p>Unterkonten gehen auch, ganz getrennte Konten sind besser. Wichtig ist, dass du kein Geld nach Belieben hin- und herschiebst. Dann vermischen sich Alltag, Rücklagen und Vermögensaufbau nicht, und dein Alltag frisst nicht deine Rücklagen auf. Kombinierst du diese Aufteilung mit deiner Monatsbilanz, passiert etwas Spannendes: <strong>Das Geld auf deinem Alltagskonto steht dir dann wirklich zur Verfügung.</strong></p>
+  <p>Lebst du mit jemandem zusammen, gehört noch eine Trennung dazu: zwischen gemeinsamen und persönlichen Ausgaben, bei den Konten und im Haushaltsbuch. Wie das geht, steht unter <a href={u(PARTNERSCHAFT.pfad)}>Finanzen in der Partnerschaft</a>.</p>
+
+  <h3>3. Automatisiere</h3>
+  <p>Wenn du deine Geldflüsse kennst und deine Konten klar aufgeteilt sind, richte Daueraufträge ein: einen für deine Rücklagen und einen für deinen Vermögensaufbau. Dann ist an alles gedacht, beides läuft von allein, und du kannst dich entspannen.</p>
+  <p>Das klingt im ersten Moment vielleicht nach viel. Aber wenn du es nach und nach aufsetzt, ist es kein Hexenwerk.</p>
+
+  <h2 id="einfach">So einfach wie möglich</h2>
+  <p>Wer bei den Finanzen die Kontrolle gewinnen will, macht oft erst einmal sehr viel: riesige Tabellen mit Kategorien, mehrere Apps parallel, Wochenauswertungen mit Diagrammen. Das fühlt sich gut an, weil man etwas tut. Meine Erfahrung ist eine andere: <strong>Je einfacher dein System ist, desto höher ist die Erfolgsquote.</strong> Und zwar deutlich. Wer zu viel aufbaut, hält es meistens nicht durch.</p>
+  <p>Im Grunde musst du nur eine Frage beantworten: <strong>Wo geht mein Geld hin?</strong> Dafür brauchst du keine 30 Kategorien, sondern drei:</p>
+  <ul>
+    <li><strong>Einnahmen</strong>: was reinkommt,</li>
+    <li><strong><a href={u(FIXKOSTEN.pfad)}>Fixkosten</a></strong>: was fest rausgeht, wie Miete, Strom, Gas oder Versicherungen,</li>
+    <li><strong><a href={u(FLEXKOSTEN.pfad)}>Flexkosten</a></strong>: was im Alltag flexibel rausgeht.</li>
+  </ul>
+  <p>Einnahmen und Fixkosten schreibst du einmal auf, mit einem Blick in deine Kontoauszüge. Das dauert vielleicht 15 Minuten, vielleicht 30. Für deine Flexkosten brauchst du danach höchstens zwei Minuten am Tag: direkt beim Einkaufen oder abends gesammelt. Eine Routine, die irgendwann so normal ist wie Zähneputzen. Hilfreich sind dabei kleine Gewohnheiten: immer dasselbe Zahlungsmittel, Kassenbons sammeln, eine <a href={u('/app/taegliche-erinnerung')}>tägliche Erinnerung</a> im Handy.</p>
+  <p>Und falls du denkst, du bist kein Zahlenmensch: musst du auch nicht sein. Du musst nichts berechnen und nichts bewerten. Was du brauchst, ist eine gut lesbare Liste deiner Ausgaben. 5,99 € hier, 3,50 € da. Einfach aufschreiben. Mit welchem Werkzeug, ist egal. Wenn du dir nach einem Monat deine Liste ansiehst, wirst du wertvolle Erkenntnisse haben. Und genau dann fängt das Thema an, Spaß zu machen: nicht weil du plötzlich ein Zahlenmensch bist, sondern weil du zum ersten Mal verstehst, was mit deinem Geld passiert.</p>
+  <p>Wenn dein bisheriges System dich anstrengt, liegt es also meistens nicht an deinem Willen oder deiner Disziplin. Wahrscheinlich ist es einfach zu groß. Du bist nicht gescheitert, weil du zu wenig getan hast, sondern vielleicht, weil du zu viel aufgebaut hast. Mach es kleiner.</p>
+
+  <h2 id="weiterhoeren">Zum Weiterhören</h2>
+  <p>Alle Gedanken auf dieser Seite stammen aus meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Wenn du tiefer einsteigen willst, findest du sie hier in voller Länge, jeweils mit Transkript:</p>
+  <ul>
+    {UEBERBLICK.folgen.map((f) => <li><a href={u(`/podcast/${f.slug}`)}>{f.titel}</a></li>)}
+  </ul>
+
+  <h2 id="faq">Häufige Fragen zum Überblick über deine Finanzen</h2>
+  <div class="gv-faq">
+    {faq.map((f) => (
+      <details class="gv-faq-item">
+        <summary>{f.frage}</summary>
+        <div class="gv-faq-body"><p>{f.antwort}</p></div>
+      </details>
+    ))}
+  </div>
+</RatgeberArtikel>
