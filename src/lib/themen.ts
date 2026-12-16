@@ -35,7 +35,24 @@ export const GELDPROBLEME: ThemenSeite = {
   ],
 };
 
-export const themenseiten: ThemenSeite[] = [GELDPROBLEME];
+export const PARTNERSCHAFT: ThemenSeite = {
+  pfad: '/finanzen-in-der-partnerschaft/',
+  name: 'Finanzen in der Partnerschaft',
+  h1: 'Finanzen in der Partnerschaft: gemeinsames Konto oder getrennte Kassen?',
+  titel: 'Finanzen in der Partnerschaft: gemeinsam oder getrennt?',
+  beschreibung:
+    'Streit ums Geld liegt selten am Geld, sondern an fehlender Klarheit. Zwei Spielregeln für Paare – und warum gemeinsames Konto oder getrennte Kassen „beides“ heißt.',
+  teaser: 'Zwei Spielregeln für Paare – und warum die Antwort auf gemeinsames Konto oder getrennte Kassen „beides“ lautet.',
+  folgen: [
+    { slug: 'gemeinsames-konto-oder-getrennte-kassen-eine-klare-antwort', titel: 'Gemeinsames Konto oder getrennte Kassen? Eine klare Antwort' },
+    { slug: 'warum-geld-in-beziehungen-so-oft-fuer-streit-sorgt-und-wie-ihr-das-loest', titel: 'Warum Geld in Beziehungen so oft für Streit sorgt – und wie ihr das löst' },
+    { slug: 'nie-wieder-streit-ums-geld-mit-diesen-zwei-spielregeln', titel: 'Nie wieder Streit ums Geld – mit diesen zwei Spielregeln' },
+    { slug: 'gemeinsame-finanzen-6-tipps-fuer-paare-und-familien', titel: 'Gemeinsame Finanzen – 6 Tipps für Paare und Familien' },
+    { slug: '10-finanzielle-red-flags-und-wie-du-sie-endlich-aufloest', titel: '10 finanzielle Red Flags – und wie du sie endlich auflöst' },
+  ],
+};
+
+export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT];
 
 /** Die Themen-Seite, die auf einer Folge beruht (für „Passend zur Folge“). */
 export const themaZurFolge = (slug: string) => themenseiten.find((t) => t.folgen.some((f) => f.slug === slug));
