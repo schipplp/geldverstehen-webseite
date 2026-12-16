@@ -87,6 +87,8 @@ export const app = {
     'Mehrere Haushaltsbücher, z. B. „Persönlich“, „Familie“ und „Haushalt“',
     'Haushaltsbuch per QR-Code mit Partner oder Familie teilen',
     'Monatsrückblick: am 1. jedes Monats der Vormonat in ein paar Karten',
+    'Jahresrückblick: ab dem 1. Januar das vergangene Jahr in ein paar Seiten',
+    'Tägliche Erinnerung zu deiner Uhrzeit, damit Eintragen zur Gewohnheit wird',
     'Monats- und Jahresbilanz: alle Einnahmen und Ausgaben, zusammengefasst nach Bezeichnung',
     'Premium: Zukunft planen, Export als PDF, Excel oder CSV, Suche in der Bilanz, werbefrei, Belege, Notizen, App-Sperre',
   ],

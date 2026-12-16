@@ -10,9 +10,9 @@
 // - Zukunfts-Ansicht: src/Containers/Dashboard (mit ihr geht der Pfeil auf der
 //   Startseite auch in künftige Monate)
 // Beispiel wie auf /app/erste-schritte: 12,40 € bei Rewe.
-import { P, T, telefon } from './rueckblick';
+import { P, T, telefon, kachel, pdf, rueckIcon, abschnitt, liste } from './rueckblick';
 import { startseiteInhalt } from './startseite';
-import { ring, kopf, knopf, zeile, kalender, stift, kamera, haken } from './eintragen';
+import { ring, zurueck, kopf, knopf, zeile, kalender, stift, kamera, haken, tag, eintrag } from './eintragen';
 
 const weiss = (svg: string) => svg.replaceAll('rgba(255,255,255,0.2)', '#FFFFFF');
 
@@ -108,8 +108,8 @@ export const zukunft = telefon(
     summe: '1.946,00&nbsp;€',
     premium: true,
     weiter: true,
-  }) + ring(295, 313, 38, 38, 10),
-  'Startseite im Januar 2027: Einkommen, Fixkosten und schon geplante Flexkosten, der Pfeil führt weiter in die Zukunft',
+  }),
+  'Startseite im Januar 2027: Einkommen, Fixkosten und schon geplante Flexkosten',
 );
 
 // Werbefrei: nur deine Zahlen
@@ -125,4 +125,117 @@ export const werbefrei = telefon(
     premium: true,
   }),
   'Startseite mit Premium: keine Werbung, nur Einkommen, Fixkosten, Flexkosten und was übrig bleibt',
+);
+
+// Dezember 2026 (Flexkosten wie in der Liste auf /app/erste-schritte), der
+// Pfeil nach vorn führt mit der Zukunfts-Ansicht in den Januar.
+export const dezember = telefon(
+  T.blue,
+  startseiteInhalt({
+    buch: 'Mein Haushaltsbuch',
+    monat: 'Dezember 2026',
+    ein: '3.676,00&nbsp;€',
+    fix: '1.480,00&nbsp;€',
+    flex: '74,70&nbsp;€',
+    summe: '2.121,30&nbsp;€',
+    premium: true,
+    weiter: true,
+  }) + ring(295, 313, 38, 38, 10),
+  'Startseite im Dezember 2026, der Pfeil zum nächsten Monat ist markiert',
+);
+
+// Auswertung mit Premium: Export ohne Plakette, der Export des Jahres markiert
+const monIcon = `<span style="font-size:${P(16)}">12</span><span style="font-size:${P(10)};margin-top:${P(2)}">/26</span>`;
+export const auswertungExport = telefon(
+  T.blue,
+  `<div style="position:absolute;top:${P(75)};left:${P(18)};width:${P(48)};height:${P(48)};border-radius:${P(14)};background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:${P(22)};height:${P(22)}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></div>
+<div style="position:absolute;top:${P(70)};left:0;right:0;text-align:center"><p style="margin:0;font-size:${P(17)};line-height:${P(22)};color:#C3DDF4">Auswertung</p><p style="margin:${P(4)} 0 0;font-size:${P(23)};line-height:${P(30)};font-weight:800;color:#FFFFFF">Dezember 2026</p></div>
+${abschnitt('MONAT', 155)}
+${liste(181, kachel(monIcon, 'Monatsbilanz', '+ 2.121,30 €') + kachel(rueckIcon, 'Rückblick', 'Dein Dezember in ein paar Seiten') + kachel(pdf, 'Export', 'Als PDF, Excel oder CSV'))}
+${abschnitt('JAHR', 445)}
+${liste(471, kachel(`<span style="font-size:${P(13)}">2026</span>`, 'Jahresbilanz 2026', '+ 9.870,00 €') + kachel(rueckIcon, 'Jahresrückblick', 'Dein 2026 in ein paar Seiten') + kachel(pdf, 'Export', 'Als PDF, Excel oder CSV'))}` +
+    ring(635, 20, 350, 72, 18),
+  'Auswertung Dezember 2026 mit Premium: der Export der Jahresbilanz ist markiert',
+);
+
+// Ein Kassenzettel groß (src/Screens/Receipt.tsx: dunkler Grund, oben
+// Papierkorb und Schließen)
+const zeilenBon = [
+  ['Bio Bananen', '1,99'],
+  ['Vollmilch 1 l', '1,19'],
+  ['Brot', '2,49'],
+  ['Tomaten', '2,29'],
+  ['Käse', '2,79'],
+  ['Joghurt', '1,65'],
+]
+  .map(([a, b]) => `<div style="display:flex;justify-content:space-between"><span>${a}</span><span>${b}</span></div>`)
+  .join('');
+export const bonGross = telefon(
+  { bg: '#333333', fg: '#FFFFFF', sub: '#FFFFFF', acc: '#FFFFFF', mut: '#555', hi: '#F19F00' },
+  `<div style="position:absolute;top:${P(150)};left:${P(48)};right:${P(48)};padding:${P(26)} ${P(22)} ${P(30)};background:#FFFFFF;box-shadow:0 ${P(8)} ${P(24)} rgba(0,0,0,.4);font-family:'Courier New',monospace;font-size:${P(14)};line-height:${P(22)};color:#2B2F36;transform:rotate(-1.5deg)">` +
+    `<p style="margin:0 0 ${P(14)};text-align:center;font-weight:700;font-size:${P(18)};letter-spacing:.12em">KASSENBON</p>` +
+    `<div style="border-top:1px dashed #9AA1AC;padding-top:${P(10)}">${zeilenBon}</div>` +
+    `<div style="display:flex;justify-content:space-between;margin-top:${P(10)};padding-top:${P(10)};border-top:1px dashed #9AA1AC;font-weight:700;font-size:${P(17)}"><span>SUMME</span><span>12,40</span></div>` +
+    `<p style="margin:${P(16)} 0 0;text-align:center;font-size:${P(12)};color:#6B7280">15.12.2026 · Danke für Ihren Einkauf</p></div>` +
+    `<div style="position:absolute;top:0;left:0;right:0;height:${P(120)};background:rgba(51,51,51,0.88)"></div>` +
+    `<svg viewBox="0 0 24 24" style="position:absolute;top:${P(72)};left:${P(18)};width:${P(24)};height:${P(24)}" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"></path></svg>` +
+    `<svg viewBox="0 0 24 24" style="position:absolute;top:${P(72)};right:${P(18)};width:${P(24)};height:${P(24)}" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>`,
+  'Ein Kassenzettel über 12,40 €, groß angezeigt',
+);
+
+// Einstellungen › Allgemein (src/Screens/Settings/General.tsx) mit Premium:
+// alles verfügbar, App-Sperre eingeschaltet
+const schalter = (an: boolean) =>
+  `<span style="flex:none;position:relative;width:${P(51)};height:${P(31)};border-radius:${P(16)};background:${an ? '#F19F00' : 'rgba(255,255,255,0.25)'}"><span style="position:absolute;top:${P(2)};${an ? 'right' : 'left'}:${P(2)};width:${P(27)};height:${P(27)};border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25)"></span></span>`;
+const option = (titel: string, text: string, an: boolean) =>
+  `<div style="display:flex;gap:${P(16)};align-items:flex-start"><div style="flex:1"><p style="margin:0;font-size:${P(16)};line-height:${P(24)};font-weight:800;color:#E4EEFA">${titel}</p><p style="margin:${P(4)} 0 0;font-size:${P(16)};line-height:${P(22)};color:#C3DDF4">${text}</p></div>${schalter(an)}</div>`;
+export const allgemein = telefon(
+  T.blue,
+  kopf('Allgemein') +
+    `<div style="position:absolute;top:${P(150)};left:${P(16)};right:${P(16)};display:flex;flex-direction:column;gap:${P(32)}">` +
+    option('Tageszusammenfassung', 'Dadurch wird eine Zusammenfassung deiner täglichen Flexkosten angezeigt.', false) +
+    option('Zukunfts-Ansicht', 'Bearbeite bereits heute deine Einnahmen und Ausgaben von morgen.', true) +
+    option('Notizen', 'Dadurch kannst du deinen Flexkosten Notizen hinzufügen.', true) +
+    option('Kassenzettel hinzufügen', 'Mache Bilder von deinen Kassenzetteln und füge sie Flexkosten hinzu.', true) +
+    `<div style="position:relative">${option('App-Sperre', 'Wenn diese Option aktiviert ist, musst du GELD VERSTEHEN beim Öffnen entsperren.', true)}<span aria-hidden="true" style="position:absolute;top:${P(-14)};left:${P(-10)};right:${P(-10)};bottom:${P(-14)};border-radius:${P(16)};border:${P(4)} solid #FFD000;box-shadow:0 0 0 ${P(6)} rgba(255,208,0,.28)"></span></div>` +
+    '</div>',
+  'Einstellungen, Allgemein: Zukunfts-Ansicht, Notizen, Kassenzettel und App-Sperre eingeschaltet; die App-Sperre ist markiert',
+);
+
+// Flexkosten-Liste ohne und mit Premium. Ohne Premium steht nach dem ersten
+// Tag eine Anzeige (src/Containers/CashFlowList/Once.tsx, Screens/CashFlowList/Ad.tsx:
+// Überschrift „Anzeige“, darunter das Bild); hier das Bild, das gerade läuft
+// (public/app-werbung/bewertung-de.png).
+const flexKopf =
+  zurueck +
+  `<p style="position:absolute;top:${P(70)};left:0;right:0;margin:0;text-align:center;font-size:${P(16)};line-height:${P(22)};font-weight:600;color:#C3DDF4">Flexkosten</p>` +
+  `<p style="position:absolute;top:${P(92)};left:0;right:0;margin:0;text-align:center;font-size:${P(22)};line-height:${P(34)};font-weight:800;color:#FFFFFF">Dezember 2026</p>`;
+const flexFuss =
+  `<div style="position:absolute;top:${P(672)};left:0;right:0;bottom:0;border-top:1px solid rgba(255,255,255,0.1)"></div>` +
+  `<p style="position:absolute;top:${P(684)};right:${P(18)};margin:0;font-size:${P(22)};line-height:${P(34)};font-weight:800;color:#FFFFFF">74,70&nbsp;€</p>` +
+  knopf(738, 'Flexkosten hinzufügen');
+export const listeMitAnzeige = (bild: string) =>
+  telefon(
+    T.blue,
+    flexKopf +
+      tag(160, 'Dienstag, 15.12.2026') +
+      eintrag(184, 'Rewe', '12,40&nbsp;€') +
+      `<p style="position:absolute;top:${P(260)};left:${P(24)};margin:0;font-size:${P(12)};line-height:${P(16)};font-weight:600;color:#C3DDF4">Anzeige</p>` +
+      `<img src="${bild}" alt="" style="position:absolute;top:${P(280)};left:${P(18)};width:${P(354)};border-radius:${P(12)}">` +
+      tag(490, 'Montag, 14.12.2026') +
+      eintrag(514, 'Tanken', '58,20&nbsp;€') +
+      eintrag(586, 'Bäcker', '4,10&nbsp;€') +
+      flexFuss,
+    'Flexkosten-Liste ohne Premium: zwischen den Einträgen steht eine Anzeige',
+  );
+export const listeOhneAnzeige = telefon(
+  T.blue,
+  flexKopf +
+    tag(160, 'Dienstag, 15.12.2026') +
+    eintrag(184, 'Rewe', '12,40&nbsp;€') +
+    tag(268, 'Montag, 14.12.2026') +
+    eintrag(292, 'Tanken', '58,20&nbsp;€') +
+    eintrag(364, 'Bäcker', '4,10&nbsp;€') +
+    flexFuss,
+  'Flexkosten-Liste mit Premium: nur deine Einträge, keine Anzeige',
 );

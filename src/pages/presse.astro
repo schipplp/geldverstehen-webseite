@@ -56,7 +56,8 @@ const fotos = [
 const weitere = [
   { datei: 'geld-verstehen-buchcover.jpg', alt: 'Cover des Buchs „GELD VERSTEHEN – Struktur und Ordnung in deinen Finanzen“', titel: 'Buchcover', format: '800 × 1200 px' },
   { datei: 'geld-verstehen-podcast-cover.jpg', alt: 'Cover des GELD VERSTEHEN Podcasts', titel: 'Podcast-Cover', format: '800 × 800 px' },
-].map((f) => ({ ...f, url: u(`/presse/${f.datei}`), vorschau: u(`/presse/vorschau/${f.datei.replace(/\.jpg$/, '.webp')}`) }));
+  { datei: 'geld-verstehen-app-icon.png', alt: 'App-Icon der GELD VERSTEHEN App: eine grüne Pflanze wächst aus einer goldenen Münze auf blauem Grund', titel: 'App-Icon', format: 'PNG · 1024 × 1024 px' },
+].map((f) => ({ ...f, url: u(`/presse/${f.datei}`), vorschau: u(`/presse/vorschau/${f.datei.replace(/\.(jpg|png)$/, '.webp')}`) }));
 
 const ZIP = u('/presse/geld-verstehen-pressefotos.zip');
 const abs = (p: string) => new URL(p, Astro.site).href;

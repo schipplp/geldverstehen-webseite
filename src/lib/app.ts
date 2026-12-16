@@ -80,6 +80,11 @@ export const faq = [
       'Ja. Am 1. jedes Monats kommt dein Monatsrückblick: In ein paar Karten zeigt dir die App, was übrig blieb, was neu war und was sich verändert hat. Er ist kostenlos und steht in der Auswertung unter „Monat“.',
   },
   {
+    frage: 'Gibt es auch einen Rückblick auf das ganze Jahr?',
+    antwort:
+      'Ja. Ab dem 1. Januar feiert die Auswertung dein Jahr mit dem Haushaltsbuch: was du geschafft hast, was übrig blieb und was sich verändert hat. Der Jahresrückblick ist kostenlos und steht in der Auswertung unter „Jahr“.',
+  },
+  {
     frage: 'Kann ich die App mit meiner Familie oder meinem Partner teilen?',
     antwort:
       'Ja. Du kannst ein Haushaltsbuch per QR-Code teilen, sodass ihr eure gemeinsamen Finanzen zusammen verwaltet — parallel zu eigenen, persönlichen Haushaltsbüchern.',
