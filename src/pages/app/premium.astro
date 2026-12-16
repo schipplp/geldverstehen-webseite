@@ -7,13 +7,26 @@
 // und src/lib/app.ts; keine Preise, die stehen in der App.
 import '@fontsource/manrope/600.css';
 import '@fontsource/manrope/800.css';
+import '../../styles/telefon.css';
 import Base from '../../layouts/Base.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
 import { u } from '../../lib/url';
 import { titel, beschreibung, premium, schritte, faq } from '../../lib/premium';
 import { organisation, app } from '../../lib/strukturdaten';
+import { bilanz } from '../../lib/bilanzblatt';
+import { zusammenfassung, notiz, kassenzettel, exportJahr, sperre, zukunft, werbefrei } from '../../lib/premium-telefone';
 
 const seite = new URL('/app/premium/', Astro.site).href;
+
+// Jede Funktion mit ihrem Screen aus der App (src/lib/premium-telefone.ts).
+const bilder: Record<string, string[]> = {
+  'Zukunft planen': [zukunft],
+  'Export und Suche': [exportJahr, bilanz.suche()],
+  'Werbefreie App': [werbefrei],
+  'Belege hinterlegen': [kassenzettel],
+  'Notizen an Ausgaben': [notiz],
+  'App-Sperre': [sperre],
+};
 
 // Echte Rezension (Google Play, 2026), dieselbe wie bisher auf /app.
 const stimme = {
@@ -32,22 +45,44 @@ const stimme = {
 >
   <link slot="head" rel="alternate" type="text/markdown" href={u('/app/premium.md')} title="Diese Seite als Markdown" />
 
-  <!-- KOPF: Überschrift und was Premium obendrauf legt -->
+  <!-- KOPF -->
   <section class="pm-dunkel">
     <div class="gv-wrap pm-hero">
-      <nav aria-label="Brotkrumen" class="pm-crumbs">
-        <a href={u('/app')}>App</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Premium</span>
-      </nav>
-      <div class="pm-pill"><span></span>PREMIUM</div>
-      <h1 class="pm-h1">Für alle, die noch mehr aus ihrem Geld holen wollen.</h1>
-      <p class="pm-lead">Der Kern der GELD VERSTEHEN App bleibt kostenlos. Premium legt obendrauf:</p>
-      <ul class="pm-liste">
+      <div class="pm-hero-text">
+        <nav aria-label="Brotkrumen" class="pm-crumbs">
+          <a href={u('/app')}>App</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Premium</span>
+        </nav>
+        <div class="pm-pill"><span></span>PREMIUM</div>
+        <h1 class="pm-h1">Für alle, die noch mehr aus ihrem Geld <span>holen wollen.</span></h1>
+        <p class="pm-lead">Der Kern der GELD VERSTEHEN App bleibt kostenlos. Premium legt obendrauf: Zukunft planen, Export und Suche, Belege, Notizen, App-Sperre und keine Werbung.</p>
+        <a class="pm-cta" href="#funktionen">Sieh dir an, was drin ist <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="rb-fan pm-fan">
+        <div class="rb-fan-l" set:html={exportJahr} />
+        <div class="rb-fan-r" set:html={sperre} />
+        <div class="rb-fan-m" set:html={zusammenfassung} />
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNKTIONEN -->
+  <section id="funktionen" style="background:var(--gv-surface);">
+    <div class="gv-wrap pm-pad">
+      <div class="gv-bar pm-bar"></div>
+      <p class="pm-kicker">WAS PREMIUM OBENDRAUF LEGT</p>
+      <h2 class="pm-h2">So sieht Premium in der App aus.</h2>
+      <ul class="pm-karten">
         {premium.map((p) => (
-          <li>
-            <h2>{p.titel}</h2>
-            <p>{p.text}</p>
+          <li class="pm-karte">
+            <div class:list={['pm-bild', { 'pm-bild-zwei': bilder[p.titel].length > 1 }]}>
+              {bilder[p.titel].map((h) => <div class="pm-tel" set:html={h} />)}
+            </div>
+            <div class="pm-text">
+              <h3>{p.titel}</h3>
+              <p>{p.text}</p>
+            </div>
           </li>
         ))}
       </ul>
@@ -154,20 +189,46 @@ const stimme = {
 
 <style>
   .pm-dunkel { background: #0C2138; overflow: hidden; }
-  .pm-hero { padding-top: 72px; padding-bottom: 112px; }
+  .pm-hero { display: flex; flex-wrap: wrap; gap: 56px 48px; align-items: center; padding-top: 72px; padding-bottom: 88px; }
+  .pm-hero-text { flex: 1 1 380px; min-width: 0; }
   .pm-crumbs { font-size: 14px; color: #fff; margin-bottom: 26px; display: flex; gap: 8px; }
   .pm-crumbs a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
   .pm-pill { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(232,199,122,.45); border-radius: 999px; padding: 7px 16px; font-family: var(--font-display); font-size: 16px; letter-spacing: .14em; color: #E7C46E; }
   .pm-pill span { width: 6px; height: 6px; border-radius: 50%; background: #E7C46E; }
-  .pm-h1 { font-family: var(--font-display); font-weight: 400; line-height: .98; letter-spacing: .01em; color: #fff; margin: 26px 0 0; font-size: clamp(48px, 6.4vw, 84px); max-width: 820px; }
-  .pm-lead { font-size: 20px; line-height: 1.6; color: #fff; max-width: 520px; margin: 26px 0 0; }
+  .pm-h1 { font-family: var(--font-display); font-weight: 400; line-height: .96; letter-spacing: .01em; color: #fff; margin: 26px 0 0; font-size: clamp(52px, 6.6vw, 92px); }
+  .pm-h1 span { color: #F2DFA8; }
+  .pm-lead { font-size: 20px; line-height: 1.6; color: #fff; max-width: 480px; margin: 26px 0 34px; }
+  .pm-cta {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: linear-gradient(135deg, #E7C46E 0%, #F6E6B4 55%, #E9CA7C 100%);
+    color: #4A3714; font-weight: 700; font-size: 17px;
+    padding: 17px 28px; border-radius: 14px; text-decoration: none;
+    box-shadow: 0 14px 34px rgba(231,196,110,.26);
+  }
+  .pm-cta:hover { color: #4A3714; box-shadow: 0 18px 40px rgba(231,196,110,.34); }
+  .pm-fan { flex: 1 1 360px; min-width: 0; }
+  .pm-fan :global(.rb-phone) { box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+
   .pm-pad { padding-top: 104px; padding-bottom: 112px; }
-  .pm-liste { list-style: none; padding: 0; margin: 64px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 40px; }
-  .pm-liste li::before { content: ""; display: block; width: 30px; height: 2px; background: linear-gradient(90deg, #E7C46E, #F6E6B4); margin-bottom: 18px; }
-  .pm-liste h2 { font-family: var(--font-display); font-weight: 400; font-size: 28px; letter-spacing: .01em; line-height: 1.05; color: #F2DFA8; margin: 0 0 10px; }
-  .pm-liste p { font-size: 17px; line-height: 1.6; color: #FFFFFF; margin: 0; max-width: 320px; }
-  .pm-q { margin: 88px 0 0; padding-top: 40px; border-top: 1px solid rgba(232,199,122,.28); max-width: 760px; }
-  .pm-q blockquote { margin: 0; font-size: clamp(19px, 2vw, 23px); line-height: 1.5; font-weight: 600; color: #fff; }
+  .pm-bar { background: linear-gradient(90deg, #E7C46E, #F6E6B4); }
+  .pm-karten { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .pm-karte { background: #fff; border: 1px solid var(--gv-border); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+  .pm-bild {
+    position: relative; height: 450px; display: flex; justify-content: center; align-items: flex-start; gap: 14px;
+    padding-top: 32px; overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 0%, #17365A 0%, #0C2138 70%);
+  }
+  .pm-bild::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(232,199,122,.6), transparent); }
+  .pm-tel { width: 180px; flex: none; }
+  .pm-tel :global(.rb-phone) { box-shadow: 0 24px 50px rgba(0,0,0,.5); }
+  .pm-bild-zwei .pm-tel { width: 152px; margin-top: 36px; }
+  .pm-bild-zwei .pm-tel:first-child { transform: rotate(-4deg); }
+  .pm-bild-zwei .pm-tel:last-child { transform: rotate(4deg); }
+  .pm-text { padding: 26px 26px 30px; }
+  .pm-text h3 { font-family: var(--font-display); font-weight: 400; font-size: 28px; letter-spacing: .01em; line-height: 1.05; color: var(--gv-ink); margin: 0 0 10px; }
+  .pm-text p { font-size: 16px; line-height: 1.6; color: var(--gv-ink-soft); margin: 0; }
+  .pm-q { margin: 72px 0 0; padding: 36px 40px; border-radius: 16px; background: #0C2138; max-width: 860px; }
+  .pm-q blockquote { margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.5; font-weight: 600; color: #fff; }
   .pm-q figcaption { margin-top: 16px; font-size: 14px; color: #C9D6E4; }
   .pm-q figcaption span { color: #E7C46E; letter-spacing: .1em; }
 
@@ -192,13 +253,16 @@ const stimme = {
   .pm-faq details[open] summary::after { transform: rotate(45deg); }
   .pm-faq p { margin: 0 0 26px; font-size: 16px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 720px; }
 
+  @media (max-width: 1000px) {
+    .pm-karten { grid-template-columns: repeat(2, 1fr); }
+  }
   @media (max-width: 900px) {
-    .pm-liste { grid-template-columns: repeat(2, 1fr); }
     .pm-steps { grid-template-columns: 1fr; max-width: 520px; }
   }
   @media (max-width: 600px) {
-    .pm-hero { padding-top: 40px; padding-bottom: 80px; }
+    .pm-hero { padding-top: 40px; padding-bottom: 64px; }
     .pm-pad { padding-top: 72px; padding-bottom: 80px; }
-    .pm-liste { grid-template-columns: 1fr; gap: 40px; }
+    .pm-karten { grid-template-columns: 1fr; }
+    .pm-q { padding: 28px 24px; }
   }
 </style>
