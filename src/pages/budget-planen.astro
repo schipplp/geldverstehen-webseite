@@ -1,0 +1,146 @@
+---
+// Themen-Seite „Budget planen“. Alle Aussagen stammen aus Pers
+// Podcast-Folgen (Transkripte 015, 072, 076, 081). Die Folgen stehen in
+// lib/themen.ts und werden am Ende verlinkt; sie verlinken zurück.
+// Kein Titel mit „App“: Die Budget-App-Suchen sollen weiter auf /app landen.
+import RatgeberArtikel from '../layouts/RatgeberArtikel.astro';
+import ArtikelInhalt from '../components/ArtikelInhalt.astro';
+import MehrDazu from '../components/MehrDazu.astro';
+import { HAUPTARTIKEL, MONATSBILANZ } from '../lib/ratgeber';
+import { BUDGET, GELDFRESSER, SPAREN } from '../lib/themen';
+import { u } from '../lib/url';
+
+const kapitel = [
+  { id: 'was-ist-ein-budget', titel: 'Was mit einem Budget gemeint ist' },
+  { id: 'was-gut-ist', titel: 'Was an Budgets gut ist' },
+  { id: 'warum-nicht', titel: 'Warum ich trotzdem keine festen Budgets empfehle' },
+  { id: 'verbote', titel: 'Was du dir verbietest, bleibt im Kopf' },
+  { id: 'stattdessen', titel: 'So gehst du stattdessen vor' },
+  { id: 'worum-es-geht', titel: 'Worum es eigentlich geht' },
+  { id: 'weiterhoeren', titel: 'Zum Weiterhören' },
+  { id: 'faq', titel: 'Häufige Fragen' },
+];
+
+const faq = [
+  {
+    frage: 'Was ist ein Budget?',
+    antwort: 'Mit einem Budget legst du vorher fest, wie viel du in einem Zeitraum für einen Bereich ausgeben willst, zum Beispiel für Lebensmittel im Monat. Dann versuchst du, in diesem Rahmen zu bleiben. Das gibt Orientierung und eine gewisse Kontrolle in jedem Bereich, für den du ein Budget gesetzt hast.',
+  },
+  {
+    frage: 'Sind Budgets sinnvoll, um die Finanzen in den Griff zu bekommen?',
+    antwort: 'Sie können helfen, eine Grundordnung zu schaffen. Wenn sie für dich funktionieren, bleib dabei. Langfristig ist es aber meistens smarter, dich beim Geldausgeben zu beobachten, also Haushaltsbuch zu führen und dein Verhalten nach und nach anzupassen. Mit einem Budget bleibst du zwar im Rahmen, lernst aber wenig darüber, wohin dein Geld eigentlich fließt.',
+  },
+  {
+    frage: 'Was ist Cash Stuffing?',
+    antwort: 'Beim Cash Stuffing hebst du Bargeld ab und verteilst es auf beschriftete Umschläge, einen für jeden Bereich, etwa Lebensmittel, Tanken oder Freizeit. Bezahlt wird aus dem passenden Umschlag. Ist er leer, ist das Geld für diesen Bereich aufgebraucht. Im Grunde ist es eine Form des Budgetierens.',
+  },
+  {
+    frage: 'Was spricht gegen Cash Stuffing?',
+    antwort: 'Gut daran ist, dass du dich überhaupt mit deinem Geld beschäftigst und Bargeld das Thema greifbar macht. Es kostet aber laufend Zeit und Energie. Und vor allem lernst du nicht, wie du dein Geld intuitiv ausgeben würdest, sondern trainierst dir einen ständigen kleinen Mangelmodus an.',
+  },
+  {
+    frage: 'Wann ist ein festes Budget trotzdem sinnvoll?',
+    antwort: 'Gezielt und auf Zeit, zum Beispiel wenn du dein Geld für eine bestimmte Phase etwas mehr zusammenhalten willst, oder für einen Urlaub. Als Dauerzustand in jedem Lebensbereich bringt es dich aber nicht dahin, wo du eigentlich hinwillst.',
+  },
+  {
+    frage: 'Ist Bargeld oder Kartenzahlung besser fürs Haushaltsbuch?',
+    antwort: 'Das ist fast egal. Wichtig ist, dass du dich für ein Zahlungsmittel entscheidest und eine feste Routine hast, deine Ausgaben zu erfassen. Bei Karte oder Smartphone hilft die Pushnachricht nach jeder Zahlung, bei Bargeld das konsequente Sammeln der Kassenbons.',
+  },
+];
+---
+<RatgeberArtikel
+  seite={BUDGET}
+  thema
+  themen={['haushaltsbuch', 'monatsbilanz']}
+  stichworte={['Budget planen', 'Budgetplanung', 'Budget', 'Haushaltsbudget', 'Cash Stuffing', 'Umschlagmethode', 'Budget oder Haushaltsbuch', 'Ausgaben limitieren', 'Bargeld oder Kartenzahlung']}
+  kapitel={kapitel}
+  faq={faq}
+  bild="/og/ratgeber/budget-planen.png"
+  bildAlt="Budget planen? Beobachten statt limitieren"
+  datePublished="2026-12-16"
+  dateModified="2026-12-16"
+>
+  <p>Wer besser mit seinem Geld auskommen will, bekommt fast immer denselben Tipp: Setz dir Budgets. So viel für Lebensmittel, so viel für Freizeit, und dann bleib im Rahmen. Viele Ratgeber und auch viele Apps sind genau nach diesem Prinzip aufgebaut. Und auf Social Media teilen Menschen Bargeld Schein für Schein auf Umschläge auf.</p>
+  <p>Ich sehe das kritisch. Nicht, weil Budgets nichts bringen. Sondern weil es einen Weg gibt, der dich langfristig weiter bringt und sich dabei besser anfühlt.</p>
+
+  <aside class="gv-kurz" aria-label="Kurz gesagt">
+    <p class="gv-kurz-kopf">Kurz gesagt</p>
+    <ul>
+      <li>Budgets geben Orientierung und eine Grundordnung. <strong>Wenn sie für dich funktionieren, bleib dabei.</strong></li>
+      <li>Der Haken: Du bleibst im Rahmen, aber <strong>du lernst wenig darüber, wohin dein Geld fließt</strong>. Und ein leerer Topf fühlt sich nach Mangel an.</li>
+      <li>Besser auf Dauer: erst mal so weiterleben wie bisher, <strong>jede Ausgabe aufschreiben</strong> und dein Verhalten dann nach und nach an deine Prioritäten anpassen.</li>
+    </ul>
+  </aside>
+
+  <ArtikelInhalt kapitel={kapitel} />
+
+  <h2 id="was-ist-ein-budget">Was mit einem Budget gemeint ist</h2>
+  <p>Mit einem Budget machst du dir vorher einen Plan, wie viel du in einem bestimmten Zeitraum für welche Dinge ausgeben willst. Zum Beispiel: Wie viel möchte ich im Monat höchstens für Lebensmittel ausgeben? Dann versuchst du, genau in diesem Rahmen zu bleiben.</p>
+  <p>Eine besonders anschauliche Form davon ist <strong>Cash Stuffing</strong>, die Umschlagmethode. Du hebst Bargeld ab und teilst es auf beschriftete Umschläge auf, einen für jeden Bereich: Lebensmittel, Tanken, Freizeit. Im Alltag bezahlst du aus dem passenden Umschlag. Ist er leer, ist das Geld für diesen Bereich aufgebraucht. Die Idee ist nicht neu, sie ist nur gerade wieder ein Trend.</p>
+
+  <h2 id="was-gut-ist">Was an Budgets gut ist</h2>
+  <p>Zuerst das Wichtigste: <strong>Wenn etwas für dich funktioniert, ist es erst mal das Richtige.</strong> Wenn du mit Budgets gut mit deinem Geld auskommst, lass dich von meiner Meinung nicht von deinem Kurs abbringen.</p>
+  <p>Budgets haben echte Vorteile. Sie geben dir eine klare Orientierung, wie viel du in einem Bereich ausgeben darfst, und schaffen eine Grundordnung. Gerade wenn man anfängt, sich mit Finanzen zu beschäftigen, liegt das nahe.</p>
+  <p>Auch an Cash Stuffing mag ich einiges. Vor allem, dass sich da jemand überhaupt Gedanken über sein Geld macht. Das ist schon mehr, als viele tun. Bargeld macht das Thema außerdem greifbar: Du siehst, was da ist, und bekommst einen direkten Bezug zu deinem Geld.</p>
+  <p>Und kurzfristig kann ein festes Budget sinnvoll sein. Wenn du dein Geld für eine bestimmte Zeit etwas mehr zusammenhalten willst, oder für einen Urlaub. <strong>Gezielt eingesetzt</strong> ist das völlig in Ordnung.</p>
+
+  <h2 id="warum-nicht">Warum ich trotzdem keine festen Budgets empfehle</h2>
+  <p>Als Dauerzustand, in jedem Bereich und jeden Monat, sehe ich drei Probleme.</p>
+
+  <h3>1. Ein leerer Topf fühlt sich nach Mangel an</h3>
+  <p>Budgets setzen auf Schmerzvermeidung: Hier ist das Limit, darüber gehe ich nicht. Damit kommst du immer wieder in die Situation, dass der Topf leer ist und du nicht mehr darfst. Das bringt dich nicht in eine positive Stimmung, was Geld angeht.</p>
+  <p>Beim Cash Stuffing wird das besonders deutlich. In jedem Bereich fragst du dich: Darf ich hier noch etwas ausgeben? Ist im Umschlag noch etwas drin? Du trainierst dir damit an, ständig in einem kleinen <strong>Mangelmodus</strong> zu sein.</p>
+
+  <h3>2. Das Budget wird zum Ziel</h3>
+  <p>Es gibt das sogenannte Parkinsonsche Gesetz der Verschwendung: Ausgaben steigen bis an die Grenze dessen, was zur Verfügung steht. Das kennt fast jeder, der schon mal eine Gehaltserhöhung hatte. Der Lebensstandard zieht schnell nach.</p>
+  <p>Mit einem Budget passiert leicht dasselbe. Der Betrag ist als Anker gesetzt, und du neigst ganz unbewusst dazu, ihn auch auszugeben, ob es nötig ist oder nicht.</p>
+
+  <h3>3. Du lernst nicht, wohin dein Geld fließt</h3>
+  <p>Das ist für mich der wichtigste Punkt. Wenn du diszipliniert bist, bleibst du mit einem Budget wahrscheinlich im Rahmen. Aber das Geld ist hinterher weg, und du weißt nicht wirklich mehr über dich als vorher. Du hast nur das Budget ausgegeben.</p>
+  <p>Ein Budget presst dein Leben in eine Schablone, die du dir in der Theorie ausgedacht hast, oft auch noch nach Vorlagen von anderen. Das sind Kopfentscheidungen. Dein Gespür dafür, was dir wirklich etwas bedeutet, geht dabei verloren. Und beim Cash Stuffing kommt dazu: Abheben, verteilen, sortieren kostet laufend Zeit und Energie.</p>
+
+  <h2 id="verbote">Was du dir verbietest, bleibt im Kopf</h2>
+  <p>Du kennst das Beispiel mit dem rosa Elefanten: Wenn du nicht an ihn denken sollst, denkst du die ganze Zeit an ihn. Mit Geld ist es ähnlich. Sobald du dir etwas verbietest, wird es oft schwerer, darauf zu verzichten, weil es dir ständig im Kopf herumgeht.</p>
+  <p>Was ich in Coachings immer wieder erlebe: Wenn Menschen sich am Anfang bewusst erlauben, ihr Geld so intuitiv wie möglich auszugeben, geben sie in den allermeisten Fällen <strong>nicht mehr aus, teilweise sogar weniger</strong>. Aus „Ich darf nicht“ wird „Ich darf“. Und daraus wird oft: „Ich könnte es mir leisten, aber eigentlich brauche ich es gar nicht.“</p>
+  <p>Gerade wenn du ohnehin eher im Mangelmodus unterwegs bist, kann das ungemein befreien. Ohne Limit heißt dabei natürlich nicht, sofort alles auszugeben. Es heißt nur, dich nicht von Anfang an in jedem Bereich einzuschränken.</p>
+
+  <h2 id="stattdessen">So gehst du stattdessen vor</h2>
+
+  <h3>1. Leb erst mal weiter wie bisher</h3>
+  <p>Setz dir am Anfang nicht das Ziel, sofort Geld einzusparen. Kein Budget, kein Rahmen. Leb einfach so, wie du gerade lebst. Wer sich gleich feste Budgets setzt, macht so etwas wie eine Crashdiät nach Zahlen. Viel wertvoller ist es, dein echtes Verhalten kennenzulernen.</p>
+
+  <h3>2. Schreib jede Ausgabe auf</h3>
+  <p>Deine Energie steckst du in eine einzige Routine: aufschreiben, wohin dein Geld geht. Nur so findest du deine wahren Verhaltensmuster heraus. Ein Haushaltsbuch ist für mich auch eine der besten Achtsamkeitsübungen: Du siehst, wie du tickst.</p>
+  <p>Ob du dabei bar oder mit Karte zahlst, ist fast egal. Ich habe beides gemacht, und beides hat funktioniert. Wichtig ist, dass du dich <strong>für ein Zahlungsmittel entscheidest</strong>. Wenn Geld kreuz und quer über Bargeld, Karte, Smartphone und PayPal läuft, gehen schnell Ausgaben verloren, und dann hört man auf.</p>
+  <ul>
+    <li><strong>Mit Karte oder Smartphone:</strong> Die Pushnachricht nach jeder Zahlung ist dein Anker. Die arbeitest du hinterher ab.</li>
+    <li><strong>Mit Bargeld:</strong> Nimm jeden Kassenbon mit. Dann hast du ein Backup, falls du mal etwas vergisst.</li>
+  </ul>
+  <p>Gerade am Anfang hilft ein fester Moment am Tag, zum Beispiel abends ein, zwei Minuten. Wenn du dazu eine Erinnerung brauchst: Die kostenlose <a href={u('/app')}>GELD VERSTEHEN App</a> hat eine <a href={u('/app/taegliche-erinnerung')}>tägliche Erinnerung</a> zu deiner Uhrzeit.</p>
+  <MehrDazu seite={HAUPTARTIKEL} />
+
+  <h3>3. Schau regelmäßig drauf und pass bewusst an</h3>
+  <p>Schau von Zeit zu Zeit auf deine Ausgaben, am besten auf den Monat gerechnet. Du erkennst schnell, was dir wirklich etwas bedeutet und wo du Geld ausgibst, das dir eigentlich nichts bringt. Meistens kommen Dinge ans Licht, die du sofort ändern möchtest. Wie du solche <a href={u(GELDFRESSER.pfad)}>Geldfresser findest</a>, steht in einem eigenen Ratgeber.</p>
+  <MehrDazu seite={MONATSBILANZ} />
+  <p>Erst wenn du einen guten Überblick hast, entscheidest du, wo du etwas verändern willst. So gehst du von deinem echten Verhalten aus, nicht von einem Idealbild. Und wenn dabei etwas zu kurz kommt, das dir wichtig ist, zum Beispiel Geld zur Seite zu legen, bring genau dafür ein festes System rein. Wie viel für dich passt, steht unter <a href={u(SPAREN.pfad)}>Wie viel Geld sparen?</a></p>
+
+  <h2 id="worum-es-geht">Worum es eigentlich geht</h2>
+  <p>Das Ziel ist für mich nicht nur, mit deinem Geld auszukommen. Es ist, <strong>zufrieden zu sein</strong>, mit deinem Leben und deinem Lebensstandard. Dass dein Ausgabeverhalten so nah wie möglich an deinen eigenen Prioritäten ist, die sich im Laufe des Lebens immer wieder verändern.</p>
+  <p>Deshalb heißt das hier auch GELD VERSTEHEN: Ich möchte, dass du verstehst, wohin dein Geld fließt, und es so in eine Balance bringst, die zu dir passt. Das kostet am Anfang etwas Zeit und ein bisschen Vertrauen. Aber du lenkst deine Finanzen damit fast beiläufig in die richtige Richtung, und zwar in eine, die zu dir passt.</p>
+
+  <h2 id="weiterhoeren">Zum Weiterhören</h2>
+  <p>Mehr zu diesem Thema hörst du in meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Diese Folgen passen dazu, jeweils mit Transkript zum Nachlesen:</p>
+  <ul>
+    {BUDGET.folgen.map((f) => <li><a href={u(`/podcast/${f.slug}`)}>{f.titel}</a></li>)}
+  </ul>
+
+  <h2 id="faq">Häufige Fragen</h2>
+  <div class="gv-faq">
+    {faq.map((f) => (
+      <details class="gv-faq-item">
+        <summary>{f.frage}</summary>
+        <div class="gv-faq-body"><p>{f.antwort}</p></div>
+      </details>
+    ))}
+  </div>
+</RatgeberArtikel>
