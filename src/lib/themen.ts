@@ -234,7 +234,7 @@ export const SCHWANKEND: ThemenSeite = {
   pfad: '/schwankendes-einkommen/',
   name: 'Schwankendes Einkommen',
   h1: 'Schwankendes Einkommen: So bringst du trotzdem Ruhe in deine Finanzen',
-  titel: 'Schwankendes Einkommen planen: Zahl dir ein festes Gehalt',
+  titel: 'Schwankendes Einkommen: Zahl dir ein festes Gehalt',
   beschreibung:
     'Schwankende Einnahmen machen Planung schwer. Warum du Geschäft und Privat trennen und dir selbst ein festes Gehalt zahlen solltest – und wie viel.',
   teaser: 'Warum schwankende Einnahmen die Planung so schwer machen – und wie dir ein festes Gehalt an dich selbst Ruhe bringt.',
