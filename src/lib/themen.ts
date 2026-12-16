@@ -212,7 +212,25 @@ export const IM_GRIFF: ThemenSeite = {
   ],
 };
 
-export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN, RUECKLAGEN, SPONTANKAEUFE, KEINE_LUST, GELDFRESSER, BUDGET, UMGANG, IM_GRIFF];
+export const ZIELE: ThemenSeite = {
+  pfad: '/finanzielle-ziele-erreichen/',
+  name: 'Finanzielle Ziele erreichen',
+  h1: 'Finanzielle Ziele erreichen: Warum Härte selten hilft – und was stattdessen wirkt',
+  titel: 'Finanzielle Ziele erreichen: Gewohnheiten statt Härte',
+  beschreibung:
+    'Finanzielle Ziele scheitern selten am Willen, sondern am Fokus. Warum neue Gewohnheiten mehr bringen als Härte – und wie du aus dem Mangelmodus kommst.',
+  teaser: 'Warum der Fokus aufs Ergebnis oft scheitert, wie du aus dem Mangelmodus kommst – und in welcher Reihenfolge es klappt.',
+  folgen: [
+    { slug: 'du-erreichst-deine-finanziellen-ziele-nicht-dann-mach-das', titel: 'Du erreichst deine finanziellen Ziele nicht? Dann mach das!' },
+    { slug: 'kein-finanzieller-fortschritt-trotz-gutem-einkommens', titel: 'Kein finanzieller Fortschritt, trotz gutem Einkommens?' },
+    { slug: '3-schritte-zur-finanziellen-aufwaertsspirale', titel: '3 Schritte zur finanziellen Aufwärtsspirale' },
+    { slug: 'raus-aus-dem-mangelmodus-3-schritte-zu-finanziellem-rueckenwind', titel: 'Raus aus dem Mangelmodus – 3 Schritte zu finanziellem Rückenwind' },
+    { slug: 'aufs-gehalt-warten-der-fehler-der-dich-arm-haelt', titel: 'Aufs Gehalt warten – der Fehler, der dich arm hält' },
+    { slug: 'neujahrsvorsatz-finanzen-fang-hier-an', titel: 'Neujahrsvorsatz Finanzen? Fang hier an.' },
+  ],
+};
+
+export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN, RUECKLAGEN, SPONTANKAEUFE, KEINE_LUST, GELDFRESSER, BUDGET, UMGANG, IM_GRIFF, ZIELE];
 
 /** Die Themen-Seite, die auf einer Folge beruht (für „Passend zur Folge“). */
 export const themaZurFolge = (slug: string) => themenseiten.find((t) => t.folgen.some((f) => f.slug === slug));

@@ -8,6 +8,7 @@ import ArtikelInhalt from '../components/ArtikelInhalt.astro';
 import MehrDazu from '../components/MehrDazu.astro';
 import { HAUPTARTIKEL, MONATSBILANZ, FIXKOSTEN, FLEXKOSTEN, VORLAGE } from '../lib/ratgeber';
 import { UEBERBLICK, PARTNERSCHAFT } from '../lib/themen';
+import Weiterhoeren from '../components/Weiterhoeren.astro';
 import { u } from '../lib/url';
 
 const kapitel = [
@@ -125,11 +126,7 @@ const faq = [
   <p>Und falls du denkst, du bist kein Zahlenmensch: musst du auch nicht sein. Du musst nichts berechnen und nichts bewerten. Was du brauchst, ist eine gut lesbare Liste deiner Ausgaben. 5,99 € hier, 3,50 € da. Einfach aufschreiben. Mit welchem Werkzeug, ist egal. Wenn du dir nach einem Monat deine Liste ansiehst, wirst du wertvolle Erkenntnisse haben. Und genau dann fängt das Thema an, Spaß zu machen: nicht weil du plötzlich ein Zahlenmensch bist, sondern weil du zum ersten Mal verstehst, was mit deinem Geld passiert.</p>
   <p>Wenn dein bisheriges System dich anstrengt, liegt es also meistens nicht an deinem Willen oder deiner Disziplin. Wahrscheinlich ist es einfach zu groß. Du bist nicht gescheitert, weil du zu wenig getan hast, sondern vielleicht, weil du zu viel aufgebaut hast. Mach es kleiner.</p>
 
-  <h2 id="weiterhoeren">Zum Weiterhören</h2>
-  <p>Mehr zu diesem Thema hörst du in meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Diese Folgen passen dazu, jeweils mit Transkript zum Nachlesen:</p>
-  <ul>
-    {UEBERBLICK.folgen.map((f) => <li><a href={u(`/podcast/${f.slug}`)}>{f.titel}</a></li>)}
-  </ul>
+  <Weiterhoeren folgen={UEBERBLICK.folgen} />
 
   <h2 id="faq">Häufige Fragen zum Überblick über deine Finanzen</h2>
   <div class="gv-faq">

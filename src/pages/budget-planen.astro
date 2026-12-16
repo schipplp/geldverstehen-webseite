@@ -8,6 +8,7 @@ import ArtikelInhalt from '../components/ArtikelInhalt.astro';
 import MehrDazu from '../components/MehrDazu.astro';
 import { HAUPTARTIKEL, MONATSBILANZ } from '../lib/ratgeber';
 import { BUDGET, GELDFRESSER, SPAREN } from '../lib/themen';
+import Weiterhoeren from '../components/Weiterhoeren.astro';
 import { u } from '../lib/url';
 
 const kapitel = [
@@ -128,11 +129,7 @@ const faq = [
   <p>Das Ziel ist für mich nicht nur, mit deinem Geld auszukommen. Es ist, <strong>zufrieden zu sein</strong>, mit deinem Leben und deinem Lebensstandard. Dass dein Ausgabeverhalten so nah wie möglich an deinen eigenen Prioritäten ist, die sich im Laufe des Lebens immer wieder verändern.</p>
   <p>Deshalb heißt das hier auch GELD VERSTEHEN: Ich möchte, dass du verstehst, wohin dein Geld fließt, und es so in eine Balance bringst, die zu dir passt. Das kostet am Anfang etwas Zeit und ein bisschen Vertrauen. Aber du lenkst deine Finanzen damit fast beiläufig in die richtige Richtung, und zwar in eine, die zu dir passt.</p>
 
-  <h2 id="weiterhoeren">Zum Weiterhören</h2>
-  <p>Mehr zu diesem Thema hörst du in meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Diese Folgen passen dazu, jeweils mit Transkript zum Nachlesen:</p>
-  <ul>
-    {BUDGET.folgen.map((f) => <li><a href={u(`/podcast/${f.slug}`)}>{f.titel}</a></li>)}
-  </ul>
+  <Weiterhoeren folgen={BUDGET.folgen} />
 
   <h2 id="faq">Häufige Fragen</h2>
   <div class="gv-faq">

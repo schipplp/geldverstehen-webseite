@@ -1,0 +1,34 @@
+---
+// „Zum Weiterhören“ am Ende der Ratgeber- und Themen-Seiten: passende
+// Podcast-Folgen als eigene, blaue Karte, damit sie sich von FAQ und
+// Übersicht abhebt. Die Stile stehen im globalen Block von
+// RatgeberArtikel.astro (wie die übrigen Elemente der Lesespalte).
+import { img } from '../lib/images';
+import { u } from '../lib/url';
+
+interface Props {
+  folgen: { slug: string; titel: string }[];
+}
+const { folgen } = Astro.props;
+---
+<section class="gv-hoeren" aria-labelledby="weiterhoeren">
+  <div class="gv-hoeren-kopf">
+    <img class="gv-hoeren-cover" src={img.podcastCover} alt="Cover des GELD VERSTEHEN Podcasts" width="96" height="96" loading="lazy" />
+    <div>
+      <p class="gv-hoeren-eyebrow">Podcast</p>
+      <h2 id="weiterhoeren">Zum Weiterhören</h2>
+      <p class="gv-hoeren-intro">Mehr zu diesem Thema hörst du in meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Jede Folge mit Transkript zum Nachlesen.</p>
+    </div>
+  </div>
+  <ol class="gv-hoeren-liste">
+    {folgen.map((f) => (
+      <li>
+        <a href={u(`/podcast/${f.slug}`)}>
+          <span class="gv-hoeren-play" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor" /></svg></span>
+          <span class="gv-hoeren-titel">{f.titel}</span>
+          <span class="gv-hoeren-pfeil" aria-hidden="true">→</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</section>

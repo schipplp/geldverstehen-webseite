@@ -8,6 +8,7 @@ import ArtikelInhalt from '../components/ArtikelInhalt.astro';
 import MehrDazu from '../components/MehrDazu.astro';
 import { HAUPTARTIKEL, MONATSBILANZ, HAPPY_BALANCE, VORLAGE } from '../lib/ratgeber';
 import { GELDPROBLEME } from '../lib/themen';
+import Weiterhoeren from '../components/Weiterhoeren.astro';
 import { u } from '../lib/url';
 
 const kapitel = [
@@ -121,11 +122,7 @@ const faq = [
   <p>Ob du zu viel Geld ausgibst, kann dir übrigens niemand von außen beantworten. Der Vergleich mit Nachbarn, Freunden oder dem Internet hilft selten, denn jeder hat andere Prioritäten.</p>
   <p>Und wenn ein Monat mal teurer war: Hak es ab und lern daraus. Schreib auf, wofür das Geld weg ist, und bewerte, was es dir wert war. Für das, was es dir wert ist, planst du in Zukunft Geld ein.</p>
 
-  <h2 id="weiterhoeren">Zum Weiterhören</h2>
-  <p>Mehr zu diesem Thema hörst du in meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Diese Folgen passen dazu, jeweils mit Transkript zum Nachlesen:</p>
-  <ul>
-    {GELDPROBLEME.folgen.map((f) => <li><a href={u(`/podcast/${f.slug}`)}>{f.titel}</a></li>)}
-  </ul>
+  <Weiterhoeren folgen={GELDPROBLEME.folgen} />
 
   <h2 id="faq">Häufige Fragen zu Geldproblemen</h2>
   <div class="gv-faq">

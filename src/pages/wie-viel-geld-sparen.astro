@@ -8,6 +8,7 @@ import ArtikelInhalt from '../components/ArtikelInhalt.astro';
 import MehrDazu from '../components/MehrDazu.astro';
 import { HAUPTARTIKEL, MONATSBILANZ, HAPPY_BALANCE } from '../lib/ratgeber';
 import { SPAREN, UEBERBLICK, GELDPROBLEME } from '../lib/themen';
+import Weiterhoeren from '../components/Weiterhoeren.astro';
 import { u } from '../lib/url';
 
 const kapitel = [
@@ -119,11 +120,7 @@ const faq = [
   <p>Am Anfang ist die größte Herausforderung, überhaupt konstant Geld zur Seite zu legen. Wenn das klappt, ist es meiner Erfahrung nach kein Problem mehr, den Betrag zu steigern. Das Schlimmste, was du machen kannst, ist, auf Krampf zu sparen.</p>
   <p>Es ist wie mit einem Baum, den du pflanzt. Am Anfang passiert nicht viel, und die Summe wirkt in den ersten Monaten vielleicht fast lächerlich. Aber sobald du siehst, dass etwas wächst, macht es Spaß, und du willst, dass es weiter wächst. Dann drehst du den Betrag in deinem Tempo höher.</p>
 
-  <h2 id="weiterhoeren">Zum Weiterhören</h2>
-  <p>Mehr zu diesem Thema hörst du in meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Diese Folgen passen dazu, jeweils mit Transkript zum Nachlesen:</p>
-  <ul>
-    {SPAREN.folgen.map((f) => <li><a href={u(`/podcast/${f.slug}`)}>{f.titel}</a></li>)}
-  </ul>
+  <Weiterhoeren folgen={SPAREN.folgen} />
 
   <h2 id="faq">Häufige Fragen zum Sparen</h2>
   <div class="gv-faq">

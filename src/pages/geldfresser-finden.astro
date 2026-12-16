@@ -9,6 +9,7 @@ import ArtikelInhalt from '../components/ArtikelInhalt.astro';
 import MehrDazu from '../components/MehrDazu.astro';
 import { MONATSBILANZ, HAPPY_BALANCE } from '../lib/ratgeber';
 import { GELDFRESSER, RUECKLAGEN, SPONTANKAEUFE } from '../lib/themen';
+import Weiterhoeren from '../components/Weiterhoeren.astro';
 import { u } from '../lib/url';
 
 const kapitel = [
@@ -131,11 +132,7 @@ const faq = [
   <p>Mehr musst du eigentlich nicht machen: deine Ausgaben im Blick behalten, wachsam sein und Geldfresser aussortieren, sobald du sie erkennst. Damit hast du ein System geschaffen, das sich laufend selbst verbessert. Und das Schöne daran: <strong>Es tut nicht weh.</strong> Sonst wären es ja keine Geldfresser.</p>
   <p>Und wenn du merkst, dass du oft spontan mehr ausgibst als geplant: Was dagegen hilft, steht unter <a href={u(SPONTANKAEUFE.pfad)}>Spontankäufe vermeiden</a>.</p>
 
-  <h2 id="weiterhoeren">Zum Weiterhören</h2>
-  <p>Mehr zu diesem Thema hörst du in meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Diese Folgen passen dazu, jeweils mit Transkript zum Nachlesen:</p>
-  <ul>
-    {GELDFRESSER.folgen.map((f) => <li><a href={u(`/podcast/${f.slug}`)}>{f.titel}</a></li>)}
-  </ul>
+  <Weiterhoeren folgen={GELDFRESSER.folgen} />
 
   <h2 id="faq">Häufige Fragen</h2>
   <div class="gv-faq">

@@ -9,6 +9,7 @@ import ArtikelInhalt from '../components/ArtikelInhalt.astro';
 import MehrDazu from '../components/MehrDazu.astro';
 import { MONATSBILANZ } from '../lib/ratgeber';
 import { IM_GRIFF, UEBERBLICK, RUECKLAGEN, KEINE_LUST } from '../lib/themen';
+import Weiterhoeren from '../components/Weiterhoeren.astro';
 import { u } from '../lib/url';
 
 const kapitel = [
@@ -133,11 +134,7 @@ const faq = [
   </ol>
   <p>Egal, wo du gerade stehst: Wenn du dran bist, machst du schon sehr viel richtig. Gib dem Ganzen Zeit. Bleib dran. Es lohnt sich.</p>
 
-  <h2 id="weiterhoeren">Zum Weiterhören</h2>
-  <p>Mehr zu diesem Thema hörst du in meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Diese Folgen passen dazu, jeweils mit Transkript zum Nachlesen:</p>
-  <ul>
-    {IM_GRIFF.folgen.map((f) => <li><a href={u(`/podcast/${f.slug}`)}>{f.titel}</a></li>)}
-  </ul>
+  <Weiterhoeren folgen={IM_GRIFF.folgen} />
 
   <h2 id="faq">Häufige Fragen</h2>
   <div class="gv-faq">
