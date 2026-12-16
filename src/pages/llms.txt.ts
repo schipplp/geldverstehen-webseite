@@ -47,7 +47,7 @@ export const GET: APIRoute = async ({ site }) => {
     .join('\n');
   // Themen-Seiten (Ratgeber zu Geldfragen) direkt nach dem Haushaltsbuch-Ratgeber.
   const themenListe = themenseiten
-    .map((s) => `- [${s.h1}](${url(`${s.pfad.replace(/\/$/, '')}.md`)}): ${s.beschreibung} Ratgeber von Per Schippl, beruht auf ${s.folgen.length} Folgen seines Podcasts. Seite: ${url(s.pfad)}`)
+    .map((s) => `- [${s.h1}](${url(`${s.pfad.replace(/\/$/, '')}.md`)}): ${s.beschreibung} Ratgeber von Per Schippl, mit passenden Folgen seines Podcasts zum Weiterhören. Seite: ${url(s.pfad)}`)
     .join('\n');
   const mitRatgeber = vorlage.replace(/^(- \[Haushaltsbuch führen[^\n]*\n)/m, `$1${ratgeberListe}\n${themenListe}\n`);
   const mitFunktionen = mitRatgeber.replace(/^(- \[Die GELD VERSTEHEN App[^\n]*\n)/m, `$1${funktionsListe}\n`);
