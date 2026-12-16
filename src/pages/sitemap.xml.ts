@@ -12,11 +12,13 @@ import { execFileSync } from 'node:child_process';
 import { alleFolgen } from '../lib/podcast';
 import { alternativen } from '../lib/alternativen';
 import { unterseiten } from '../lib/ratgeber';
+import { themenseiten } from '../lib/themen';
 
 const seiten = [
   '/',
   '/haushaltsbuch-fuehren/',
   ...unterseiten.map((s) => s.pfad),
+  ...themenseiten.map((s) => s.pfad),
   '/app/',
   '/app/erste-schritte/',
   '/app/monatsrueckblick/',

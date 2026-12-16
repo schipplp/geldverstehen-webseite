@@ -18,6 +18,7 @@ const RATGEBER = [
   'haushaltsbuch-fuehren/monatsbilanz',
   'haushaltsbuch-fuehren/happy-balance-analyse',
   'haushaltsbuch-vorlage',
+  'geldprobleme',
 ];
 
 // Elemente, die im Markdown nichts zu suchen haben

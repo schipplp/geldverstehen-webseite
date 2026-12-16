@@ -1,0 +1,139 @@
+---
+// Themen-Seite „Geldprobleme“. Alle Aussagen stammen aus Pers Podcast-Folgen
+// (Transkripte 003, 006, 010, 011, 019, 020, 026, 028, 041, 050, 055, 063,
+// 064, 085, 092). Die Folgen stehen in lib/themen.ts und werden am Ende
+// verlinkt; sie verlinken zurück.
+import RatgeberArtikel from '../layouts/RatgeberArtikel.astro';
+import ArtikelInhalt from '../components/ArtikelInhalt.astro';
+import MehrDazu from '../components/MehrDazu.astro';
+import { HAUPTARTIKEL, MONATSBILANZ, HAPPY_BALANCE, VORLAGE } from '../lib/ratgeber';
+import { GELDPROBLEME } from '../lib/themen';
+import { u } from '../lib/url';
+
+const kapitel = [
+  { id: 'nicht-das-einkommen', titel: 'Liegt es am Einkommen?' },
+  { id: 'gesetz-der-verschwendung', titel: 'Das Gesetz der Verschwendung' },
+  { id: 'von-gehalt-zu-gehalt', titel: 'Von Gehalt zu Gehalt geplant' },
+  { id: 'versteckte-kosten', titel: 'Versteckte Kosten sprengen den Rahmen' },
+  { id: 'drei-schritte', titel: 'In drei Schritten raus aus der Schleife' },
+  { id: 'ohne-verzicht', titel: 'Und der Spaß? Bleibt.' },
+  { id: 'weiterhoeren', titel: 'Zum Weiterhören' },
+  { id: 'faq', titel: 'Häufige Fragen' },
+];
+
+const faq = [
+  {
+    frage: 'Warum bleibt am Ende des Monats kein Geld übrig?',
+    antwort: 'Meistens nicht wegen eines zu geringen Einkommens. Dahinter steckt das Gesetz der Verschwendung: Deine Ausgaben steigen automatisch bis an den Rand deines Einkommens. Weil das größtenteils unbewusst passiert, siehst du nicht, wo dein Geld landet – und kannst es nicht ändern. Erst wenn du es schwarz auf weiß siehst, kannst du gegensteuern.',
+  },
+  {
+    frage: 'Was ist die häufigste Ursache für Geldprobleme?',
+    antwort: 'Nicht zu wenig Geld, sondern ein fehlender Überblick über die eigenen Ausgaben und eine fehlende Planung. Die Einnahmen kennen die meisten genau, die Ausgaben nicht. Dazu kommen versteckte Kosten wie der jährliche Urlaub oder eine Autoreparatur, die nicht eingeplant sind und dann den Rahmen sprengen.',
+  },
+  {
+    frage: 'Hilft mehr Gehalt gegen Geldprobleme?',
+    antwort: 'Allein meistens nicht. Mit mehr Geld steigt erst einmal der Lebensstandard, und die Situation bleibt dieselbe, weil wir unsere Gewohnheiten mitnehmen. Eine Gehaltserhöhung ist trotzdem eine Riesenchance: Leg einen Teil, vielleicht die Hälfte, per Dauerauftrag zur Seite, bevor du dich an das neue Geld gewöhnt hast.',
+  },
+  {
+    frage: 'Was ist das Gesetz der Verschwendung?',
+    antwort: 'Es besagt, dass deine Ausgaben immer bis an den Rand deines Einkommens steigen – und zwar automatisch. Hast du mehr Geld zur Verfügung, gehst du an allen Fronten ein bisschen lockerer damit um, bis am Monatsende wieder nichts übrig ist. Das ist kein Disziplinproblem, es passiert fast allen.',
+  },
+  {
+    frage: 'Was tun, wenn das Konto immer wieder leer ist?',
+    antwort: 'Erstens verstehen, wo dein Geld hinfließt – am besten mit einem Haushaltsbuch. Zweitens alle Kosten, auch die jährlichen, auf den Monat rechnen und dafür Rücklagen bilden. Drittens eine klare Kontoaufteilung, bei der jedes Konto eine Rolle hat: Alltag, Rücklagen und Vermögensaufbau.',
+  },
+  {
+    frage: 'Woher weiß ich, ob ich zu viel Geld ausgebe?',
+    antwort: 'Das kann dir niemand von außen beantworten, nur du selbst nach deinen eigenen Prioritäten. Der Vergleich mit Nachbarn, Freunden oder dem Internet hilft selten. Als Erstes musst du wissen, wie viel Geld du wofür ausgibst – nicht ungefähr, sondern so genau wie möglich.',
+  },
+];
+---
+<RatgeberArtikel
+  seite={GELDPROBLEME}
+  thema
+  themen={['haushaltsbuch', 'monatsbilanz', 'ruecklage', 'geldfresser']}
+  stichworte={['Geldprobleme', 'kein Geld am Monatsende', 'Konto immer leer', 'Gesetz der Verschwendung', 'Geld übrig behalten', 'Umgang mit Geld', 'Rücklagen', 'Haushaltsbuch']}
+  kapitel={kapitel}
+  faq={faq}
+  bild="/og/ratgeber/geldprobleme.png"
+  bildAlt="Geldprobleme: Warum am Ende des Geldes noch so viel Monat übrig ist – drei Ursachen"
+  datePublished="2026-12-16"
+  dateModified="2026-12-16"
+>
+  <p>„Am Ende des Geldes ist noch so viel Monat übrig.“ Mit einem Augenzwinkern ist der Spruch ganz witzig. Wenn es dein Normalzustand ist, ist er es nicht: Du hangelst dich von Monat zu Monat, und das kostet Kraft.</p>
+  <p>Die gute Nachricht vorweg: In den allermeisten Fällen liegt es nicht daran, dass du zu wenig verdienst. Und auch nicht an fehlender Disziplin. Es liegt an ein paar Mechanismen, die fast jeden treffen. Wenn du sie verstehst, kannst du sie bändigen.</p>
+
+  <aside class="gv-kurz" aria-label="Kurz gesagt">
+    <p class="gv-kurz-kopf">Kurz gesagt</p>
+    <ul>
+      <li>Geldprobleme entstehen selten durch zu wenig Geld, sondern durch einen <strong>fehlenden Überblick über die eigenen Ausgaben</strong>.</li>
+      <li>Nach dem <strong>Gesetz der Verschwendung</strong> steigen deine Ausgaben automatisch bis an den Rand deines Einkommens. Deshalb löst mehr Geld allein das Problem nicht.</li>
+      <li>Was hilft: sehen, wohin dein Geld fließt, <strong>alle Kosten auf den Monat rechnen</strong> – auch die jährlichen – und dich zuerst bezahlen.</li>
+    </ul>
+  </aside>
+
+  <ArtikelInhalt kapitel={kapitel} />
+
+  <h2 id="nicht-das-einkommen">Liegt es am Einkommen?</h2>
+  <p>Wenn am Monatsende wieder zu wenig übrig ist, liegt der Gedanke nahe: Ich verdiene einfach zu wenig. Das kann sein. Aber ich erlebe vor allem Menschen, die eigentlich genug verdienen – teilweise sehr gut – und bei denen trotzdem nichts übrig bleibt.</p>
+  <p>Es gibt Menschen mit wenig Geld, die Geldprobleme haben. Und es gibt sehr viele Menschen mit viel Geld, die trotzdem nicht auskommen. Einen direkten Zusammenhang zwischen der Höhe des Einkommens und Geldproblemen sehe ich deshalb nicht.</p>
+  <p>Mit mehr Geld steigt meistens erst einmal der Lebensstandard, und die Situation bleibt dieselbe, weil wir unsere Gewohnheiten mitnehmen. <strong>Wer es mit kleinen Summen nicht schafft, Geld übrig zu behalten, schafft es mit großen Summen meist auch nicht.</strong></p>
+  <p>Jeder hat seinen Rahmen: der eine einen kleineren, der andere einen größeren. Geldprobleme entstehen erst, wenn du diesen Rahmen verlässt. Die eigentliche Frage ist also: Warum ist es so schwer, darin zu bleiben?</p>
+
+  <h2 id="gesetz-der-verschwendung">Das Gesetz der Verschwendung</h2>
+  <p>Dahinter steckt ein Phänomen, das sich Gesetz der Verschwendung nennt. Es besagt: <strong>Deine Ausgaben steigen immer bis an den Rand deines Einkommens.</strong> Und das passiert komplett automatisch.</p>
+  <p>Im Alltag sieht das so aus: Das Geld sitzt ein bisschen lockerer, und du gehst an allen Fronten ein bisschen lockerer damit um. Im Supermarkt greifst du ins Fach mit den etwas höheren Preisen. Du kaufst jedes Mal ein, zwei Sachen mehr, als du brauchst. Du gehst öfter auswärts essen, bestellst ein bisschen mehr dazu, kaufst hier und da ein technisches Gadget mehr. Jede einzelne Entscheidung ist völlig normal. Zusammen sorgen sie dafür, dass dein Geld am Monatsende weg ist.</p>
+  <p>Das Tückische: Dein Ausgabeverhalten ist größtenteils unbewusst. Es ist für dich so normal, dass du kaum wahrnimmst, was du da tust. Und solange du nicht siehst, wo dein Geld landet, kannst du daran auch nichts ändern.</p>
+  <p>Besonders deutlich wird das bei einer Gehaltserhöhung. Ohne bewusste Entscheidung verpufft sie schnell, weil wir uns automatisch an das neue Einkommen anpassen. Das ist kein Disziplinproblem – das passiert fast allen.</p>
+
+  <h2 id="von-gehalt-zu-gehalt">Von Gehalt zu Gehalt geplant</h2>
+  <p>Der zweite Grund ist ein Denkfehler, den viele schon früh gelernt haben: mit dem Taschengeld. Das konnten wir ausgeben, wie wir wollten. Es gab keine größeren Ausgaben, für die wir verantwortlich waren, und keine Rücklagen. Wenn es weg war, war es weg.</p>
+  <p>Dieses Verhalten nehmen viele unbewusst mit ins Erwachsenenleben und planen von Gehalt zu Gehalt – immer im Rhythmus des nächsten Geldeingangs. Das ist viel zu kurzfristig gedacht. Du fängst jeden Monat von vorn an und kommst nicht auf einen grünen Zweig.</p>
+  <p>Dazu passt der Blick aufs Konto. Dein Kontostand fährt Achterbahn, weil nicht jeder Monat gleich läuft und größere Ausgaben zwischendurch deine Planung sprengen. <strong>Er ist immer nur eine Momentaufnahme</strong> – und kein guter Maßstab dafür, wie du finanziell dastehst.</p>
+
+  <h2 id="versteckte-kosten">Versteckte Kosten sprengen den Rahmen</h2>
+  <p>Vielleicht achtest du schon sehr auf dein Geld, und trotzdem ist es immer wieder weg. Dann sind meistens versteckte Kosten die Ursache: Ausgaben, die mit Sicherheit irgendwann kommen, die du aber nicht eingeplant hast.</p>
+  <p>Das sind Kosten, die nicht monatlich laufen und deshalb durchs Raster fallen. Der Urlaub, den du wahrscheinlich jedes Jahr machst. Reparaturen am Auto oder am Haus. Anschaffungen, mit denen du nicht gerechnet hast. Sie sind zu groß, um einfach im Monat mitzulaufen. Und wenn sie kommen, reißen sie ein Loch in dein Budget.</p>
+  <p>Wer ohnehin jeden Monat an seine Grenze geht, hat für diese Ausgaben keinen Spielraum. So landest du immer wieder in derselben Schleife.</p>
+
+  <h2 id="drei-schritte">In drei Schritten raus aus der Schleife</h2>
+  <p>Die Lösung ist nicht, im ersten Moment mehr Geld zu haben. Und auch nicht, alles zusammenzustreichen: Verzichten ist anstrengend und hält selten lange. Der smarte Weg besteht aus drei Schritten.</p>
+
+  <h3>1. Schau hin, wohin dein Geld wirklich fließt</h3>
+  <p>Ich würde behaupten: <strong>Mindestens 80 Prozent der Geldprobleme liegen daran, dass wir unsere Ausgaben nicht gut im Blick haben.</strong> Die Einnahmen kennen die meisten ziemlich genau – die Ausgaben nicht.</p>
+  <p>Deshalb ist mein wichtigster Rat: Fang an, ein Haushaltsbuch zu führen. Wenn du schwarz auf weiß siehst, wo dein Geld landet, deckst du deine blinden Flecken auf. Und meistens passt du dein Ausgabeverhalten dann wie automatisch an.</p>
+  <p>Dabei begegnen dir auch deine Geldfresser. Gemeint sind nicht die Dinge, die viel Geld kosten, sondern die, auf die du ohne mit der Wimper zu zucken verzichten könntest. Ein Auto, das du brauchst, oder ein Hobby, das dir viel bedeutet, gehört nicht dazu. Wie du sie findest, zeigt die <a href={u(HAPPY_BALANCE.pfad)}>Happy-Balance-Analyse</a>.</p>
+  <MehrDazu seite={HAUPTARTIKEL} />
+
+  <h3>2. Rechne alle Kosten auf den Monat – auch die jährlichen</h3>
+  <p>Erfasse alle Kosten in deinem Leben, auch die, die nur alle paar Monate oder einmal im Jahr kommen, und rechne sie auf den Monat. So entsteht deine wahre Monatsbilanz. Sie zeigt dir, wie viel Geld du wirklich zur Verfügung hast, und wird dein neuer Gradmesser. <strong>Nicht mehr dein Kontostand.</strong></p>
+  <p>Für die Ausgaben, die deinen Rahmen sprengen könnten, legst du jeden Monat einen Betrag auf ein eigenes Rücklagenkonto. Dann erwischen dich Urlaub oder Autoreparatur nicht mehr kalt.</p>
+  <p>Am einfachsten geht das mit der kostenlosen <a href={u('/app')}>GELD VERSTEHEN App</a>: Sie rechnet jährliche und vierteljährliche Kosten automatisch auf den Monat um. Lieber mit Tabelle? Dann nimm die <a href={u(VORLAGE.pfad)}>Haushaltsbuch-Vorlage</a>.</p>
+  <MehrDazu seite={MONATSBILANZ} />
+
+  <h3>3. Bezahl dich zuerst</h3>
+  <p>Leg direkt beim Gehaltseingang einen Teil zur Seite, am besten per Dauerauftrag. Was weg ist, kann dem Gesetz der Verschwendung nicht mehr zum Opfer fallen. Über die Monate drehst du die Sparrate ein kleines bisschen höher.</p>
+  <p>Bekommst du mehr Gehalt, ist das eine Riesenchance: Bevor du dich an das neue Geld gewöhnt hast, kannst du einen Teil zur Seite legen, vielleicht die Hälfte, ohne dich einzuschränken. Mit dem Rest gestaltest du dein Leben.</p>
+  <p>Hilfreich ist dabei eine klare Kontoaufteilung, bei der jedes Konto eine Rolle hat: eins für den Alltag, eins für Rücklagen und eins für den langfristigen Vermögensaufbau.</p>
+
+  <h2 id="ohne-verzicht">Und der Spaß? Bleibt.</h2>
+  <p>Es geht nicht darum, dir den Spaß am Konsum zu nehmen. Es ist normal, dass dein Lebensstandard steigt, und es ist völlig in Ordnung, dir Dinge zu gönnen. Mir geht es genauso. Der Unterschied: Wenn du siehst, was passiert, gönnst du dir viel gezielter – genau das, was dir wirklich etwas bedeutet.</p>
+  <p>Ob du zu viel Geld ausgibst, kann dir übrigens niemand von außen beantworten. Der Vergleich mit Nachbarn, Freunden oder dem Internet hilft selten, denn jeder hat andere Prioritäten.</p>
+  <p>Und wenn ein Monat mal teurer war: Hak es ab und lern daraus. Schreib auf, wofür das Geld weg ist, und bewerte, was es dir wert war. Für das, was es dir wert ist, planst du in Zukunft Geld ein.</p>
+
+  <h2 id="weiterhoeren">Zum Weiterhören</h2>
+  <p>Alle Gedanken auf dieser Seite stammen aus meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Wenn du tiefer einsteigen willst, findest du sie hier in voller Länge, jeweils mit Transkript:</p>
+  <ul>
+    {GELDPROBLEME.folgen.map((f) => <li><a href={u(`/podcast/${f.slug}`)}>{f.titel}</a></li>)}
+  </ul>
+
+  <h2 id="faq">Häufige Fragen zu Geldproblemen</h2>
+  <div class="gv-faq">
+    {faq.map((f) => (
+      <details class="gv-faq-item">
+        <summary>{f.frage}</summary>
+        <div class="gv-faq-body"><p>{f.antwort}</p></div>
+      </details>
+    ))}
+  </div>
+</RatgeberArtikel>

@@ -11,6 +11,7 @@ import { funktionen } from '../lib/funktionen';
 import * as ersteSchritte from '../lib/erste-schritte';
 import * as premiumSeite from '../lib/premium';
 import { unterseiten } from '../lib/ratgeber';
+import { themenseiten } from '../lib/themen';
 
 export const GET: APIRoute = async ({ site }) => {
   const folgen = await alleFolgen();
@@ -44,7 +45,11 @@ export const GET: APIRoute = async ({ site }) => {
   const ratgeberListe = unterseiten
     .map((s) => `  - [${s.h1}](${url(`${s.pfad.replace(/\/$/, '')}.md`)}): ${s.beschreibung} Seite: ${url(s.pfad)}`)
     .join('\n');
-  const mitRatgeber = vorlage.replace(/^(- \[Haushaltsbuch führen[^\n]*\n)/m, `$1${ratgeberListe}\n`);
+  // Themen-Seiten (Ratgeber zu Geldfragen) direkt nach dem Haushaltsbuch-Ratgeber.
+  const themenListe = themenseiten
+    .map((s) => `- [${s.h1}](${url(`${s.pfad.replace(/\/$/, '')}.md`)}): ${s.beschreibung} Ratgeber von Per Schippl, beruht auf ${s.folgen.length} Folgen seines Podcasts. Seite: ${url(s.pfad)}`)
+    .join('\n');
+  const mitRatgeber = vorlage.replace(/^(- \[Haushaltsbuch führen[^\n]*\n)/m, `$1${ratgeberListe}\n${themenListe}\n`);
   const mitFunktionen = mitRatgeber.replace(/^(- \[Die GELD VERSTEHEN App[^\n]*\n)/m, `$1${funktionsListe}\n`);
   // Folgen-Abschnitt vor „## Optional" einfügen (Optional gehört laut Format ans Ende).
   const basis = mitFunktionen.includes('## In den Medien')
