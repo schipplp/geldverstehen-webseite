@@ -23,6 +23,7 @@ const RATGEBER = [
   'finanzen-im-ueberblick',
   'wie-viel-geld-sparen',
   'ruecklagen-bilden',
+  'spontankaeufe-vermeiden',
 ];
 
 // Elemente, die im Markdown nichts zu suchen haben

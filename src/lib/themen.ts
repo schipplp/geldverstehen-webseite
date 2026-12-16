@@ -109,7 +109,24 @@ export const RUECKLAGEN: ThemenSeite = {
   ],
 };
 
-export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN, RUECKLAGEN];
+export const SPONTANKAEUFE: ThemenSeite = {
+  pfad: '/spontankaeufe-vermeiden/',
+  name: 'Spontankäufe vermeiden',
+  h1: 'Spontankäufe vermeiden: Warum du mehr ausgibst als geplant – und was wirklich hilft',
+  titel: 'Spontankäufe vermeiden: 3 Fragen vor jedem Kauf',
+  beschreibung:
+    'Zu viele Spontankäufe? Meist fehlt keine Willenskraft, sondern ein kurzer Abstand. Drei Fragen vor jedem Kauf und was bei Sale und Ratenkauf hilft.',
+  teaser: 'Warum so schnell gekauft ist – drei Fragen vor jedem Kauf, und was bei Sale und Ratenkauf hilft.',
+  folgen: [
+    { slug: 'ein-simpler-trick-gegen-unnoetige-spontankaeufe', titel: 'Ein simpler Trick gegen unnötige Spontankäufe' },
+    { slug: 'das-konsum-hamsterrad-wie-du-dich-befreist-und-neu-ausrichtest', titel: 'Das Konsum-Hamsterrad: Wie du dich befreist und neu ausrichtest' },
+    { slug: 'mein-impuls-damit-du-am-black-friday-als-gewinner-rausgehst', titel: 'Mein Impuls, damit du am Black Friday als Gewinner rausgehst' },
+    { slug: 'ist-eine-0-prozent-finanzierung-wirklich-kostenlos-was-sie-dich-stattdessen-kostet', titel: 'Ist eine 0-Prozent-Finanzierung wirklich kostenlos? – Was sie dich stattdessen kostet' },
+    { slug: 'du-kennst-deine-geldfresser-und-aenderst-trotzdem-nichts-warum', titel: 'Du kennst deine Geldfresser – und änderst trotzdem nichts. Warum?' },
+  ],
+};
+
+export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN, RUECKLAGEN, SPONTANKAEUFE];
 
 /** Die Themen-Seite, die auf einer Folge beruht (für „Passend zur Folge“). */
 export const themaZurFolge = (slug: string) => themenseiten.find((t) => t.folgen.some((f) => f.slug === slug));
