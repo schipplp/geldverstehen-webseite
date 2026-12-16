@@ -230,7 +230,21 @@ export const ZIELE: ThemenSeite = {
   ],
 };
 
-export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN, RUECKLAGEN, SPONTANKAEUFE, KEINE_LUST, GELDFRESSER, BUDGET, UMGANG, IM_GRIFF, ZIELE];
+export const SCHWANKEND: ThemenSeite = {
+  pfad: '/schwankendes-einkommen/',
+  name: 'Schwankendes Einkommen',
+  h1: 'Schwankendes Einkommen: So bringst du trotzdem Ruhe in deine Finanzen',
+  titel: 'Schwankendes Einkommen: Zahl dir ein festes Gehalt',
+  beschreibung:
+    'Schwankende Einnahmen machen Planung schwer. Warum du Geschäft und Privat trennen und dir selbst ein festes Gehalt zahlen solltest – und wie viel.',
+  teaser: 'Warum schwankende Einnahmen die Planung so schwer machen – und wie dir ein festes Gehalt an dich selbst Ruhe bringt.',
+  folgen: [
+    { slug: 'wie-mit-schwankenden-einnahmen-umgehen', titel: 'Wie mit schwankenden Einnahmen umgehen?' },
+    { slug: 'aufs-gehalt-warten-der-fehler-der-dich-arm-haelt', titel: 'Aufs Gehalt warten – der Fehler, der dich arm hält' },
+  ],
+};
+
+export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN, RUECKLAGEN, SPONTANKAEUFE, KEINE_LUST, GELDFRESSER, BUDGET, UMGANG, IM_GRIFF, ZIELE, SCHWANKEND];
 
 /** Die Themen-Seite, die auf einer Folge beruht (für „Passend zur Folge“). */
 export const themaZurFolge = (slug: string) => themenseiten.find((t) => t.folgen.some((f) => f.slug === slug));
