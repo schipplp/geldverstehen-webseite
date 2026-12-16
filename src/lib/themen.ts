@@ -161,7 +161,23 @@ export const GELDFRESSER: ThemenSeite = {
   ],
 };
 
-export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN, RUECKLAGEN, SPONTANKAEUFE, KEINE_LUST, GELDFRESSER];
+export const BUDGET: ThemenSeite = {
+  pfad: '/budget-planen/',
+  name: 'Budget planen',
+  h1: 'Budget planen: Warum Beobachten dich weiter bringt als feste Limits',
+  titel: 'Budget planen? Warum Beobachten besser funktioniert',
+  beschreibung:
+    'Feste Budgets und Cash Stuffing geben Halt – aber du lernst wenig über dein Geld. Warum Beobachten statt Limitieren langfristig besser funktioniert.',
+  teaser: 'Was Budgets und Cash Stuffing bringen, wo sie dich ausbremsen – und was langfristig besser funktioniert.',
+  folgen: [
+    { slug: 'warum-ich-keine-budgetplanung-empfehle', titel: 'Warum ich keine Budgetplanung empfehle' },
+    { slug: 'sind-budgets-der-schluessel-zu-finanzieller-kontrolle', titel: 'Sind Budgets der Schlüssel zu finanzieller Kontrolle?' },
+    { slug: 'cash-stuffing-hype-oder-hilfe', titel: 'Cash Stuffing – Hype oder Hilfe?' },
+    { slug: 'bargeld-oder-kartenzahlung-was-ist-besser-fuers-haushaltsbuch', titel: 'Bargeld oder Kartenzahlung – was ist besser fürs Haushaltsbuch?' },
+  ],
+};
+
+export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN, RUECKLAGEN, SPONTANKAEUFE, KEINE_LUST, GELDFRESSER, BUDGET];
 
 /** Die Themen-Seite, die auf einer Folge beruht (für „Passend zur Folge“). */
 export const themaZurFolge = (slug: string) => themenseiten.find((t) => t.folgen.some((f) => f.slug === slug));
