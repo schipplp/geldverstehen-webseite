@@ -12,8 +12,9 @@ export const STAND = 'Dezember 2026';
 // Für <time> und dateModified in den strukturierten Daten.
 export const STAND_ISO = '2026-12-04';
 
-// Status je Feld: ja | nein | teils | offen (= noch nicht belegt, vor Livegang prüfen)
-export type Status = 'ja' | 'nein' | 'teils' | 'offen';
+// Status je Feld: ja | nein | teils | offen (= keine belastbare Angabe)
+import { zeichen, wort, type Status, type Situation } from './vergleich';
+export { zeichen, wort, type Status };
 export type Feld = { s: Status; t?: string };
 export type Ansatz = 'Selbst eintragen' | 'Bankanbindung' | 'Budget-Methode';
 export type App = {
@@ -25,6 +26,17 @@ export type App = {
   bank: Feld; // ohne Bankzugang nutzbar?
   kostenlos: Feld; // dauerhaft kostenlos nutzbar?
   preis: string; // Kosten der Vollversion
+  // Preismodell der Vollversion, abgeleitet aus „preis“ und der Quelle;
+  // „offen“, wenn die Quelle es nicht eindeutig sagt.
+  modell: 'kostenlos' | 'einmal' | 'abo' | 'offen';
+  // Liest die App Kontoumsätze automatisch ein? „inklusive“ = Kern der App,
+  // „aufpreis“ = nur in einer Bezahlstufe (laut „bank“-Text der Quelle).
+  // Fehlt, wenn die Quelle keine Bankanbindung nennt.
+  anbindung?: 'inklusive' | 'aufpreis';
+  // Lässt sich die App zu zweit oder mit der Familie führen? Nur gesetzt, wenn
+  // „wissen“ es belegt. „aufpreis“ = laut Quelle nur in einer Bezahlstufe;
+  // t = eigener Wortlaut fürs Etikett.
+  gemeinsam?: { s: 'ja' | 'aufpreis'; t?: string };
   passt: string; // „Passt, wenn …“
   wissen: string[]; // „Gut zu wissen“
   quelle?: { titel: string; url: string };
@@ -40,6 +52,7 @@ export const alleApps: App[] = [
     bank: { s: 'ja', t: 'Kein Bankzugang' },
     kostenlos: { s: 'ja', t: 'Mit Werbung' },
     preis: 'Premium: Einmalkauf, kein Abo',
+    modell: 'einmal',
     passt: 'du viele Auswertungen und Berichte willst und Werbung in der Gratisversion hinnimmst.',
     wissen: [
       'Kann Benachrichtigungen deiner Bank auslesen und daraus Buchungen anlegen — ohne Bankzugang.',
@@ -55,6 +68,8 @@ export const alleApps: App[] = [
     bank: { s: 'offen' },
     kostenlos: { s: 'ja', t: 'Basisversion' },
     preis: 'Abo: 5,49 € bis 59,99 € (App Store)',
+    modell: 'abo',
+    gemeinsam: { s: 'ja' },
     passt: 'du gemeinsam mit Partner oder Familie ein Budget planen willst.',
     wissen: ['Budgetieren allein oder mit anderen zusammen.', 'Anbieter aus Stockholm.'],
     quelle: { titel: 'App Store', url: 'https://apps.apple.com/de/app/id936422955' },
@@ -68,6 +83,8 @@ export const alleApps: App[] = [
     bank: { s: 'ja', t: 'Keine PIN, keine TAN' },
     kostenlos: { s: 'ja', t: 'Kern bleibt kostenlos' },
     preis: 'Premium optional',
+    modell: 'abo',
+    gemeinsam: { s: 'ja' },
     passt: 'du dein Geld bewusst im Griff haben willst — ohne Konto, ohne Bankzugang.',
     wissen: [
       'Ausgaben in zwei Sekunden eingetragen.',
@@ -84,6 +101,7 @@ export const alleApps: App[] = [
     bank: { s: 'ja', t: 'Keine Bankanbindung' },
     kostenlos: { s: 'offen' },
     preis: 'Pro: Preisangaben veraltet',
+    modell: 'offen',
     passt: 'du viele Funktionen willst, aber keine Bankdaten teilen möchtest.',
     wissen: [
       'Budgets, Sparziele, Daueraufträge und Splitbuchungen.',
@@ -99,6 +117,8 @@ export const alleApps: App[] = [
     bank: { s: 'ja', t: 'Keine Bankanbindung' },
     kostenlos: { s: 'ja', t: 'Ohne Werbung' },
     preis: 'Freiwillige Unterstützung per In-App-Kauf',
+    modell: 'kostenlos',
+    gemeinsam: { s: 'ja' },
     passt: 'du eine schlichte, kostenlose App suchst — auch für Familie oder WG.',
     wissen: [
       'Ohne Werbung und ohne Tracking.',
@@ -115,6 +135,7 @@ export const alleApps: App[] = [
     bank: { s: 'ja', t: 'Keine Bankanbindung' },
     kostenlos: { s: 'ja', t: 'Basisfunktionen' },
     preis: 'Pro/Premium: Angaben uneinheitlich',
+    modell: 'offen',
     passt: 'du nur schnell Ausgaben notieren willst.',
     wissen: ['Verzichtet komplett auf Kontoanbindung.', 'Daten lassen sich zwischen Geräten synchronisieren.'],
     quelle: { titel: 'App Store', url: 'https://apps.apple.com/de/app/id1212024409' },
@@ -127,6 +148,9 @@ export const alleApps: App[] = [
     bank: { s: 'ja', t: 'Bankverknüpfung nur in höherer Stufe' },
     kostenlos: { s: 'ja', t: 'Basisversion' },
     preis: 'Abo, Preise je Store unterschiedlich',
+    modell: 'abo',
+    anbindung: 'aufpreis',
+    gemeinsam: { s: 'aufpreis', t: 'Zu zweit in der Familien-Stufe' },
     passt: 'du vor allem Apple-Geräte nutzt und später mehr dazubuchen möchtest.',
     wissen: ['Familien-Stufe zum gemeinsamen Nutzen.', 'Preise unterscheiden sich je nach Land.'],
     quelle: { titel: 'App Store', url: 'https://apps.apple.com/de/app/haushaltsbuch-money-coach/id989642198' },
@@ -139,6 +163,7 @@ export const alleApps: App[] = [
     bank: { s: 'ja', t: 'Keine Bankanbindung' },
     kostenlos: { s: 'ja', t: 'Mit Werbung' },
     preis: 'Ohne Werbung: 6,99 € (App Store)',
+    modell: 'offen',
     passt: 'du selbst eintragen willst und dich Werbung in der kostenlosen Version nicht stört.',
     wissen: ['Für den Zugriff von mehreren Geräten ist die Bezahlversion nötig.'],
     quelle: { titel: 'App Store', url: 'https://apps.apple.com/de/app/id564730202' },
@@ -151,6 +176,8 @@ export const alleApps: App[] = [
     bank: { s: 'ja', t: 'Du trägst selbst ein' },
     kostenlos: { s: 'teils', t: 'Bis 20 Buchungen im Monat' },
     preis: 'Premium Update: 11,99 € einmalig (App Store)',
+    modell: 'einmal',
+    gemeinsam: { s: 'aufpreis', t: 'Zu zweit über die kostenpflichtige Web-App' },
     passt: 'du selbst eintragen und zusätzlich am Rechner im Browser arbeiten willst.',
     wissen: ['Synchronisation und gemeinsames Nutzen laufen über die kostenpflichtige Web-App.'],
     quelle: { titel: 'App Store', url: 'https://apps.apple.com/de/app/haushaltsbuch-moneycontrol/id465909912' },
@@ -163,6 +190,9 @@ export const alleApps: App[] = [
     bank: { s: 'ja', t: 'Bankanbindung optional als Abo' },
     kostenlos: { s: 'teils', t: 'Unbegrenzte Buchungen nur in Pro' },
     preis: 'Pro: Einmalkauf, rund 5 € (App Store)',
+    modell: 'einmal',
+    anbindung: 'aufpreis',
+    gemeinsam: { s: 'ja', t: 'Mit der Familie teilen per iCloud' },
     passt: 'du Apple-Geräte nutzt und lieber einmal zahlst als ein Abo abzuschließen.',
     wissen: ['Daten lassen sich über iCloud mit Familie teilen.', 'Einzelne Funktionen kosten extra.'],
     quelle: { titel: 'App Store', url: 'https://apps.apple.com/de/app/id1333174950' },
@@ -175,6 +205,9 @@ export const alleApps: App[] = [
     bank: { s: 'ja', t: 'Bankanbindung nur in Bezahlstufen' },
     kostenlos: { s: 'teils', t: 'Ein Wallet, ein Budget' },
     preis: 'Abo, Preise je Store unterschiedlich',
+    modell: 'abo',
+    anbindung: 'aufpreis',
+    gemeinsam: { s: 'aufpreis', t: 'Zu zweit nur in Bezahlstufen' },
     passt: 'du mehrere Geldtöpfe führen und sie mit anderen teilen willst — gegen Aufpreis.',
     wissen: ['Geteilte Wallets gehören zu den Bezahlstufen.'],
     quelle: { titel: 'spendee.com', url: 'https://www.spendee.com/premium' },
@@ -187,6 +220,8 @@ export const alleApps: App[] = [
     bank: { s: 'ja', t: 'Bankverbindung nur in der höchsten Stufe' },
     kostenlos: { s: 'ja', t: 'Basisversion' },
     preis: 'Pro: ab 2,99 $ / Monat (US-Preis)',
+    modell: 'abo',
+    anbindung: 'aufpreis',
     passt: 'du App und Browser abwechselnd nutzen willst.',
     wissen: ['Web-App im Browser, Geräte werden synchronisiert.'],
     quelle: { titel: 'toshl.com', url: 'https://toshl.com/de' },
@@ -199,6 +234,9 @@ export const alleApps: App[] = [
     bank: { s: 'ja', t: 'Bank-Sync nur in Premium' },
     kostenlos: { s: 'ja', t: 'Basisversion' },
     preis: 'Premium: Preise je Store unterschiedlich',
+    modell: 'offen',
+    anbindung: 'aufpreis',
+    gemeinsam: { s: 'ja' },
     passt: 'du viele Auswertungen willst und später optional eine Bankanbindung dazubuchen möchtest.',
     wissen: ['Budgets lassen sich mit anderen gemeinsam verwalten.'],
     quelle: { titel: 'App Store', url: 'https://apps.apple.com/de/app/id1032467659' },
@@ -213,6 +251,8 @@ export const alleApps: App[] = [
     bank: { s: 'teils', t: 'Über Offlinekonten; voller Umfang nur mit verknüpftem Konto' },
     kostenlos: { s: 'ja', t: 'Laut Anbieter dauerhaft' },
     preis: 'Keine In-App-Käufe (laut Anbieter)',
+    modell: 'kostenlos',
+    anbindung: 'inklusive',
     passt: 'du Online-Banking und Haushaltsbuch in einer kostenlosen App willst.',
     wissen: [
       'Vom Anbieter der WISO-Steuersoftware.',
@@ -228,6 +268,8 @@ export const alleApps: App[] = [
     bank: { s: 'nein', t: 'Girokonto mit Online-Banking ist Pflicht' },
     kostenlos: { s: 'ja', t: 'Basisversion' },
     preis: 'Plus: regulär 0,99 € / Woche (laut Anbieter)',
+    modell: 'abo',
+    anbindung: 'inklusive',
     passt: 'du deine Konten anbinden und Umsätze sowie Verträge automatisch erkennen lassen willst.',
     wissen: ['Bündelt mehrere Bankkonten in einer App.', 'Erkennt laufende Verträge automatisch.'],
     quelle: { titel: 'Finanzguru-Hilfe', url: 'https://hilfe.finanzguru.de/de/articles/1332610' },
@@ -240,6 +282,8 @@ export const alleApps: App[] = [
     bank: { s: 'ja', t: 'Offline-Konten für Barausgaben' },
     kostenlos: { s: 'nein', t: '14 Tage testen, dann Abo' },
     preis: 'Abo: 3,99 € / Monat oder 39,99 € / Jahr (laut Anbieter)',
+    modell: 'abo',
+    anbindung: 'inklusive',
     passt: 'du vor allem eine Banking-App für mehrere Konten suchst.',
     wissen: ['Laut Anbieter bleiben die Finanzdaten auf deinem Gerät.', 'Überweisungen, Daueraufträge und Lastschriften direkt aus der App.'],
     quelle: { titel: 'outbankapp.com', url: 'https://outbankapp.com/preise/' },
@@ -252,6 +296,8 @@ export const alleApps: App[] = [
     bank: { s: 'offen', t: 'Laut Store-Eintrag optional' },
     kostenlos: { s: 'ja', t: 'Finanziert über Händler-Partnerschaften' },
     preis: 'Keine Bezahlversion bekannt',
+    modell: 'kostenlos',
+    anbindung: 'inklusive',
     passt: 'du Cashback sammeln und nebenbei deine Ausgaben sortiert sehen willst.',
     wissen: ['Cashback über Gutscheine, Online-Käufe und Kassenbons.'],
     quelle: { titel: 'financer.de', url: 'https://financer.de/persoenliche-finanzen/haushaltsbuch-app/' },
@@ -266,6 +312,8 @@ export const alleApps: App[] = [
     bank: { s: 'ja', t: 'Bankabgleich nur in Premium' },
     kostenlos: { s: 'teils', t: 'Begrenzte Zahl an Umschlägen' },
     preis: 'Premium: rund 80 $ / Jahr (US-Preis)',
+    modell: 'abo',
+    anbindung: 'aufpreis',
     passt: 'du mit der Umschlagmethode arbeiten willst.',
     wissen: ['Digitale Umschläge für jede Ausgabenart.', 'Der Store-Eintrag nennt nur Englisch als Sprache.'],
     quelle: { titel: 'App Store', url: 'https://apps.apple.com/de/app/id471112395' },
@@ -278,14 +326,13 @@ export const alleApps: App[] = [
     bank: { s: 'ja', t: 'Buchungen lassen sich selbst eintragen' },
     kostenlos: { s: 'nein', t: '34 Tage testen, dann Abo' },
     preis: 'Abo: 15,49 € / Monat oder 119 € / Jahr (App Store)',
+    modell: 'abo',
     passt: 'du eine feste Budget-Methode lernen willst und dich Englisch nicht stört.',
     wissen: ['Jeder Euro bekommt vorab eine Aufgabe.', 'Der Store-Eintrag nennt nur Englisch als Sprache.'],
     quelle: { titel: 'App Store', url: 'https://apps.apple.com/de/app/ynab/id1010865877' },
   },
 ];
 
-export const zeichen: Record<Status, string> = { ja: '✓', nein: '✕', teils: '~', offen: '–' };
-export const wort: Record<Status, string> = { ja: 'Ja', nein: 'Nein', teils: 'Teilweise', offen: 'Keine Angabe' };
 export const slug = (a: Ansatz) => a.toLowerCase().replace(/[^a-z]+/g, '-');
 
 export const ansaetze: { name: Ansatz; icon: string; weg: string[]; kurz: string; text: string; plus: string[]; minus: string[] }[] = [
@@ -318,6 +365,48 @@ export const ansaetze: { name: Ansatz; icon: string; weg: string[]; kurz: string
   },
 ];
 export const gruppen = ansaetze.map((a) => ({ ...a, apps: alleApps.filter((x) => x.ansatz === a.name) }));
+
+// Wegweiser: Lebenslagen, wie Leute nach einer App suchen. Welche Apps
+// dazu passen, folgt nur aus den belegten Feldern (Regeln in lagenVon).
+// Die Abwägungen stammen aus den drei Ansätzen (ansaetze, plus/minus).
+export const situationen: Situation[] = [
+  {
+    id: 'gratis-ohne-bank',
+    titel: 'Ich will nichts mit meinem Konto verbinden und nichts bezahlen.',
+    text: 'Du trägst selbst ein und nimmst jede Ausgabe bewusst wahr. Dafür musst du dranbleiben.',
+  },
+  {
+    id: 'bank',
+    titel: 'Meine Kontoumsätze sollen automatisch drin sein.',
+    text: 'Kaum Aufwand im Alltag. Dafür sieht die App deine Kontodaten, und Bargeld trägst du trotzdem selbst ein.',
+  },
+  {
+    id: 'zu-zweit',
+    titel: 'Wir führen das Haushaltsbuch zu zweit oder als Familie.',
+    text: 'Ein Haushaltsbuch, das ihr gemeinsam führt. Bei einigen Apps kostet das extra.',
+  },
+  {
+    id: 'einmalkauf',
+    titel: 'Ich zahle lieber einmal als jeden Monat.',
+    text: 'Kostenlos starten, für die Vollversion einmal zahlen statt ein Abo abschließen.',
+  },
+  {
+    id: 'budget',
+    titel: 'Ich will eine feste Budget-Methode lernen.',
+    text: 'Klare Regeln, klare Grenzen. Braucht Einarbeitung, ist häufig nur auf Englisch und die Vollversion gibt es im Abo.',
+  },
+];
+
+// Zu welchen Lebenslagen passt eine App? Nur aus belegten Feldern.
+export const lagenVon = (a: App): string[] => {
+  const lagen: string[] = [];
+  if (a.ansatz === 'Selbst eintragen' && a.bank.s === 'ja' && a.kostenlos.s === 'ja') lagen.push('gratis-ohne-bank');
+  if (a.anbindung === 'inklusive') lagen.push('bank');
+  if (a.gemeinsam) lagen.push('zu-zweit');
+  if (a.modell === 'einmal') lagen.push('einmalkauf');
+  if (a.ansatz === 'Budget-Methode') lagen.push('budget');
+  return lagen;
+};
 
 export const allesJa = alleApps.filter((a) => [a.registrierung, a.bank, a.kostenlos].every((f) => f.s === 'ja')).map((a) => a.name);
 

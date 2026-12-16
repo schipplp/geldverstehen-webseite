@@ -1,0 +1,299 @@
+---
+// Liste einer Vergleichsseite: Wegweiser nach Lebenslage, kompakte Liste,
+// Tabelle mit allen Angaben. Baukasten für alle Vergleiche (Typen in
+// src/lib/vergleich.ts).
+//
+// Der Wegweiser beantwortet die Frage „Welche passt zu mir?“ schon ohne
+// Klick: Jede Lebenslage zeigt die passenden Einträge mit Namen. Ein Klick
+// blendet die Liste darunter auf diese Einträge ein. Ohne JavaScript springt
+// der Klick nur zur Liste, alle Einträge bleiben sichtbar.
+//
+// Messung (nur nach Einwilligung, wenn gtag geladen ist):
+//   vergleich_lebenslage { lage }   Klick auf eine Lebenslage
+//   vergleich_details    { eintrag } Zeile aufgeklappt
+//   vergleich_link       { eintrag, art: quelle | direkt }
+import { u } from '../lib/url';
+import { zeichen, wort, type Eintrag, type Situation } from '../lib/vergleich';
+
+interface Props {
+  id: string; // Präfix für IDs, falls mehrere Listen auf einer Seite stehen
+  eintraege: Eintrag[];
+  situationen: Situation[];
+  spalten: string[]; // Kopf der Tabelle; erste Spalte ist der Name
+  einheit: { eins: string; viele: string }; // z. B. App / Apps
+  tabelleTitel: string;
+}
+const { id, eintraege, situationen, spalten, einheit, tabelleTitel } = Astro.props;
+const alle = eintraege.length;
+const zu = (s: Situation) => eintraege.filter((e) => e.situationen.includes(s.id));
+const listeId = `${id}-liste`;
+---
+<div class="vl" data-vl={id} data-eins={einheit.eins} data-viele={einheit.viele}>
+  <ul class="vl-lagen" role="list">
+    {situationen.map((s) => {
+      const treffer = zu(s);
+      return (
+        <li>
+          <a class="vl-lage" href={`#${listeId}`} data-lage={s.id} data-titel={s.titel} aria-controls={listeId}>
+            <span class="vl-lage-titel">{s.titel}</span>
+            <span class="vl-lage-text">{s.text}</span>
+            <span class="vl-lage-icons" aria-hidden="true">
+              {treffer.map((e) => <img src={u(e.icon)} alt="" width="30" height="30" loading="lazy" decoding="async" />)}
+            </span>
+            <span class="vl-lage-namen">{treffer.map((e) => e.name).join(' · ')}</span>
+            <span class="vl-lage-los">{treffer.length} {treffer.length === 1 ? einheit.eins : einheit.viele} ansehen</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+
+  <div class="vl-listenkopf" id={listeId}>
+    <p class="vl-zahl" aria-live="polite"><b>Alle {alle} {einheit.viele}</b> im Überblick</p>
+    <button type="button" class="vl-alle" hidden>Alle {alle} {einheit.viele} zeigen</button>
+  </div>
+
+  <ul class="vl-zeilen" role="list">
+    {eintraege.map((e) => (
+      <li class:list={['vl-zeile', e.hervorheben && 'vl-zeile-wir']} data-lagen={e.situationen.join(' ')}>
+        <details data-eintrag={e.name}>
+          <summary class="vl-sum">
+            <img class="vl-icon" src={u(e.icon)} alt="" width="48" height="48" loading="lazy" decoding="async" />
+            <span class="vl-sum-text">
+              <span class="vl-sum-kopf"><span class="vl-name">{e.name}</span><span class="vl-art">{e.art}</span></span>
+              <span class="vl-passt"><b>Passt, wenn</b> {e.passt}</span>
+              {e.etiketten.length > 0 && (
+                <span class="vl-etiketten">{e.etiketten.map((t) => <span>{t}</span>)}</span>
+              )}
+            </span>
+            <span class="vl-auf" aria-hidden="true"></span>
+          </summary>
+          <div class="vl-detail">
+            <dl class="vl-fakten">
+              {e.fakten.map((f) => (
+                <div class="vl-fakt">
+                  {f.s ? <span class:list={['vl-chip', `vl-${f.s}`]} aria-hidden="true">{zeichen[f.s]}</span> : <span class="vl-chip vl-leer" aria-hidden="true"></span>}
+                  <dt>{f.label}</dt>
+                  <dd><b>{f.text}</b>{f.zusatz && <span> · {f.zusatz}</span>}</dd>
+                </div>
+              ))}
+            </dl>
+            {e.mehr.length > 0 && (
+              <div class="vl-mehr">
+                <p>Gut zu wissen</p>
+                <ul>{e.mehr.map((m) => <li>{m}</li>)}</ul>
+              </div>
+            )}
+            {(e.direkt || e.quelle) && (
+              <div class="vl-links">
+                {e.direkt && <a class="vl-direkt" href={u(e.direkt.href)} data-link="direkt">{e.direkt.text}</a>}
+                {e.quelle && (e.quelle.extern
+                  ? <a class="vl-quelle" href={e.quelle.href} target="_blank" rel="noopener nofollow" data-link="quelle">{e.quelle.text}</a>
+                  : <a class="vl-direkt" href={u(e.quelle.href)} data-link="quelle">{e.quelle.text}</a>)}
+              </div>
+            )}
+          </div>
+        </details>
+      </li>
+    ))}
+  </ul>
+
+  <details class="vl-tabelle-d">
+    <summary>{tabelleTitel}</summary>
+    <div class="vl-tabelle-scroll" tabindex="0" role="region" aria-label={tabelleTitel}>
+      <table class="vl-tabelle">
+        <thead><tr>{spalten.map((s) => <th scope="col">{s}</th>)}</tr></thead>
+        <tbody>
+          {eintraege.map((e) => (
+            <tr class:list={[e.hervorheben && 'vl-tr-wir']}>
+              <th scope="row">{e.name}</th>
+              {e.zellen.map((z) => (
+                <td>
+                  <span class="vl-zelle">
+                    {z.s && <span class:list={['vl-chip', `vl-${z.s}`]} aria-hidden="true">{zeichen[z.s]}</span>}
+                    <span><b>{z.text}</b>{z.zusatz && <small>{z.zusatz}</small>}</span>
+                  </span>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="vl-legende">
+      <span><i class="vl-chip vl-ja">{zeichen.ja}</i> {wort.ja}</span>
+      <span><i class="vl-chip vl-teils">{zeichen.teils}</i> {wort.teils}</span>
+      <span><i class="vl-chip vl-nein">{zeichen.nein}</i> {wort.nein}</span>
+      <span><i class="vl-chip vl-offen">{zeichen.offen}</i> {wort.offen}</span>
+    </p>
+  </details>
+</div>
+
+<script>
+  const messen = (name: string, daten: Record<string, string>) => {
+    const g = (window as any).gtag;
+    if (typeof g === 'function') g('event', name, daten);
+  };
+  document.querySelectorAll<HTMLElement>('[data-vl]').forEach((vl) => {
+    const lagen = [...vl.querySelectorAll<HTMLAnchorElement>('.vl-lage')];
+    const zeilen = [...vl.querySelectorAll<HTMLElement>('.vl-zeile')];
+    const zahl = vl.querySelector<HTMLElement>('.vl-zahl');
+    const alleBtn = vl.querySelector<HTMLButtonElement>('.vl-alle');
+    const kopf = vl.querySelector<HTMLElement>('.vl-listenkopf');
+    if (!zahl || !alleBtn || !kopf) return;
+    const eins = vl.dataset.eins ?? '';
+    const viele = vl.dataset.viele ?? '';
+    const startText = zahl.innerHTML;
+    const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const zeigen = (lage: HTMLAnchorElement | null) => {
+      lagen.forEach((l) => l.setAttribute('aria-current', String(l === lage)));
+      let n = 0;
+      zeilen.forEach((z) => {
+        const passt = !lage || (z.dataset.lagen ?? '').split(' ').includes(lage.dataset.lage!);
+        z.hidden = !passt;
+        if (passt) n++;
+      });
+      alleBtn.hidden = !lage;
+      zahl.textContent = '';
+      if (lage) {
+        const b = document.createElement('b');
+        b.textContent = `${n} ${n === 1 ? eins : viele}`;
+        zahl.append(b, ` passen zu: ${lage.dataset.titel}`);
+      } else {
+        zahl.innerHTML = startText;
+      }
+    };
+
+    lagen.forEach((l) =>
+      l.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        const aktiv = l.getAttribute('aria-current') === 'true';
+        zeigen(aktiv ? null : l);
+        kopf.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' });
+        if (!aktiv) messen('vergleich_lebenslage', { lage: l.dataset.lage! });
+      }),
+    );
+    alleBtn.addEventListener('click', () => zeigen(null));
+    vl.querySelectorAll<HTMLDetailsElement>('.vl-zeile details').forEach((d) =>
+      d.addEventListener('toggle', () => {
+        if (d.open) messen('vergleich_details', { eintrag: d.dataset.eintrag! });
+      }),
+    );
+    vl.querySelectorAll<HTMLAnchorElement>('[data-link]').forEach((a) =>
+      a.addEventListener('click', () =>
+        messen('vergleich_link', { eintrag: a.closest('details')?.dataset.eintrag ?? '', art: a.dataset.link! }),
+      ),
+    );
+  });
+</script>
+
+<style>
+  /* Wegweiser */
+  .vl-lagen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .vl-lage { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid var(--gv-border); border-radius: 18px; padding: 22px 24px; text-decoration: none; color: var(--gv-ink); transition: border-color .15s ease, box-shadow .15s ease; }
+  .vl-lage:hover { border-color: var(--gv-blue); box-shadow: 0 10px 28px rgba(8,30,56,.08); }
+  .vl-lage:focus-visible { outline: 3px solid var(--gv-blue); outline-offset: 2px; }
+  .vl-lage[aria-current="true"] { border-color: var(--gv-blue); box-shadow: inset 0 0 0 1px var(--gv-blue); background: #F4F8FC; }
+  .vl-lage-titel { font-size: 18px; font-weight: 700; line-height: 1.3; }
+  .vl-lage-text { font-size: 15px; line-height: 1.5; color: var(--gv-ink-soft); }
+  .vl-lage-icons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .vl-lage-icons img { width: 30px; height: 30px; border-radius: 22.5%; box-shadow: 0 0 0 1px rgba(16,24,32,.1); background: #fff; }
+  .vl-lage-namen { font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--gv-ink); }
+  .vl-lage-los { margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 700; color: var(--gv-blue); }
+  .vl-lage-los::after { content: " ↓"; }
+
+  /* Liste */
+  .vl-listenkopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; margin: 48px 0 14px; scroll-margin-top: 90px; }
+  .vl-zahl { margin: 0; font-size: 16px; color: var(--gv-ink-soft); }
+  .vl-zahl b { color: var(--gv-ink); }
+  .vl-alle { font-family: var(--font-body); font-size: 15px; font-weight: 700; color: var(--gv-blue); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+  .vl-alle[hidden] { display: none; }
+
+  .vl-zeilen { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--gv-border); border-radius: 18px; overflow: hidden; }
+  .vl-zeile[hidden] { display: none; }
+  .vl-zeile:not([hidden]) ~ .vl-zeile:not([hidden]) { border-top: 1px solid var(--gv-border); }
+  .vl-zeile-wir { box-shadow: inset 5px 0 0 var(--gv-blue); background: #F4F8FC; }
+  .vl-sum { display: grid; grid-template-columns: 48px 1fr 20px; gap: 18px; align-items: start; padding: 20px 24px; cursor: pointer; list-style: none; }
+  .vl-sum::-webkit-details-marker { display: none; }
+  .vl-sum:hover { background: rgba(30,115,190,.04); }
+  .vl-sum:focus-visible { outline: 3px solid var(--gv-blue); outline-offset: -3px; }
+  .vl-icon { width: 48px; height: 48px; border-radius: 22.5%; box-shadow: 0 0 0 1px rgba(16,24,32,.1); background: #fff; }
+  .vl-sum-text { display: grid; gap: 6px; min-width: 0; }
+  .vl-sum-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .vl-name { font-family: var(--font-display); font-size: 26px; line-height: 1; color: var(--gv-ink); }
+  .vl-art { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gv-blue); background: rgba(30,115,190,.08); border-radius: 999px; padding: 4px 9px; }
+  .vl-passt { font-size: 16px; line-height: 1.5; color: var(--gv-ink); }
+  .vl-passt b { font-weight: 700; }
+  .vl-etiketten { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .vl-etiketten span { font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--gv-ink); background: var(--gv-surface); border: 1px solid var(--gv-border); border-radius: 999px; padding: 4px 10px; }
+  .vl-auf { width: 10px; height: 10px; border-right: 2px solid var(--gv-blue); border-bottom: 2px solid var(--gv-blue); transform: rotate(45deg); justify-self: center; margin-top: 14px; transition: transform .15s ease; }
+  details[open] > .vl-sum .vl-auf { transform: rotate(-135deg); margin-top: 20px; }
+
+  .vl-detail { padding: 0 24px 24px 90px; display: grid; gap: 16px; }
+  .vl-fakten { margin: 0; display: grid; gap: 8px; border-top: 1px solid var(--gv-border); padding-top: 16px; }
+  .vl-fakt { display: grid; grid-template-columns: 22px 110px 1fr; column-gap: 10px; align-items: start; font-size: 15px; line-height: 1.4; }
+  .vl-fakt dt { color: var(--gv-ink-soft); font-weight: 600; }
+  .vl-fakt dd { margin: 0; color: var(--gv-ink); }
+  .vl-fakt dd span { color: var(--gv-ink-soft); }
+  .vl-mehr p { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--gv-ink); }
+  .vl-mehr ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; line-height: 1.5; color: var(--gv-ink-soft); }
+  .vl-links { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; }
+  .vl-direkt { font-size: 15px; font-weight: 700; color: var(--gv-blue); text-decoration: none; }
+  .vl-direkt::after { content: " →"; }
+  .vl-direkt:hover { text-decoration: underline; }
+  .vl-quelle { font-size: 13px; color: var(--gv-ink-soft); text-decoration: underline; }
+
+  .vl-chip { flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; line-height: 1; font-style: normal; box-sizing: border-box; }
+  .vl-ja { background: var(--gv-blue); color: #fff; }
+  .vl-nein { background: #fff; color: var(--gv-ink-soft); border: 2px solid var(--gv-border); }
+  .vl-teils { background: #fff; color: var(--gv-ink); border: 2px solid var(--gv-ink); }
+  .vl-offen { background: #fff; color: var(--gv-ink-soft); border: 1px solid var(--gv-border); }
+  .vl-leer { visibility: hidden; }
+
+  /* Tabelle */
+  .vl-tabelle-d { margin-top: 24px; background: #fff; border: 1px solid var(--gv-border); border-radius: 18px; }
+  .vl-tabelle-d > summary { cursor: pointer; list-style: none; padding: 20px 26px; font-family: var(--font-display); font-size: 24px; line-height: 1; color: var(--gv-ink); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .vl-tabelle-d > summary::-webkit-details-marker { display: none; }
+  .vl-tabelle-d > summary::after { content: "+"; font-family: var(--font-body); font-size: 26px; color: var(--gv-blue); transition: transform .15s ease; }
+  .vl-tabelle-d[open] > summary::after { transform: rotate(45deg); }
+  .vl-tabelle-scroll { overflow-x: auto; border-top: 1px solid var(--gv-border); }
+  .vl-tabelle-scroll:focus-visible { outline: 3px solid var(--gv-blue); outline-offset: -3px; }
+  .vl-tabelle { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px; line-height: 1.35; }
+  .vl-tabelle th, .vl-tabelle td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--gv-border); }
+  .vl-tabelle thead th { background: var(--gv-surface); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gv-ink-soft); }
+  .vl-tabelle tbody th { font-family: var(--font-display); font-weight: 400; font-size: 19px; color: var(--gv-ink); white-space: nowrap; }
+  .vl-tr-wir > * { background: #F4F8FC; }
+  .vl-zelle { display: flex; gap: 8px; align-items: flex-start; }
+  .vl-zelle > span:last-child { display: grid; gap: 2px; }
+  .vl-zelle b { font-weight: 600; color: var(--gv-ink); }
+  .vl-zelle small { font-size: 13px; color: var(--gv-ink-soft); }
+  .vl-legende { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 16px 26px 20px; font-size: 13px; color: var(--gv-ink-soft); }
+  .vl-legende span { display: inline-flex; align-items: center; gap: 8px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vl-lage, .vl-auf, .vl-tabelle-d > summary::after { transition: none; }
+  }
+  @media (max-width: 860px) {
+    .vl-lagen { grid-template-columns: 1fr; gap: 12px; }
+    .vl-lage { padding: 18px 20px; }
+    .vl-lage-titel { font-size: 17px; }
+    .vl-lage-icons img { width: 26px; height: 26px; }
+    .vl-lage-namen { font-size: 13px; }
+    .vl-listenkopf { margin-top: 36px; }
+    .vl-sum { grid-template-columns: 40px 1fr 16px; gap: 8px 12px; padding: 16px 18px; align-items: center; }
+    .vl-sum-text { display: contents; }
+    .vl-sum-kopf { grid-column: 2; grid-row: 1; }
+    .vl-auf { grid-column: 3; grid-row: 1; }
+    .vl-passt, .vl-etiketten { grid-column: 1 / -1; }
+    .vl-icon { width: 40px; height: 40px; }
+    .vl-name { font-size: 23px; }
+    .vl-passt { font-size: 15px; }
+    .vl-etiketten span { font-size: 12px; padding: 3px 9px; }
+    .vl-auf { margin-top: -4px; }
+    details[open] > .vl-sum .vl-auf { margin-top: 4px; }
+    .vl-detail { padding: 0 18px 20px; }
+    .vl-fakt { grid-template-columns: 20px 92px 1fr; column-gap: 8px; font-size: 14px; }
+    .vl-tabelle-d > summary { padding: 18px 20px; font-size: 21px; }
+  }
+</style>
