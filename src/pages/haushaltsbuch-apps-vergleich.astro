@@ -17,8 +17,8 @@ import { img } from '../lib/images';
 import { u } from '../lib/url';
 import { alternativen } from '../lib/alternativen';
 import VergleichListe from '../components/VergleichListe.astro';
-import { STAND, STAND_ISO, alleApps, wort, faq, quellen, kurz, type App } from '../lib/apps-vergleich';
-import type { Eintrag, Filter, Status } from '../lib/vergleich';
+import { STAND, STAND_ISO, alleApps, wort, faq, quellen, kurz, situationen, lagenVon, type App } from '../lib/apps-vergleich';
+import type { Eintrag, Status } from '../lib/vergleich';
 import { organisation } from '../lib/strukturdaten';
 
 // Direkte Vergleiche: nur veröffentlichte Einträge.
@@ -33,41 +33,24 @@ const WIR = 'GELD VERSTEHEN';
 const liste = [...alleApps].sort((a, b) => Number(!!b.wir) - Number(!!a.wir) || a.name.localeCompare(b.name, 'de'));
 const seite = new URL('/haushaltsbuch-apps-vergleich/', Astro.site).href;
 
-// Filter über der Liste. Werte je App leiten sich nur aus den belegten Feldern ab.
-const filter: Filter[] = [
-  {
-    id: 'weg',
-    frage: 'Wie sollen deine Ausgaben in die App kommen?',
-    optionen: [
-      { wert: 'egal', label: 'Egal' },
-      { wert: 'selbst', label: 'Ich trage selbst ein' },
-      { wert: 'bank', label: 'Automatisch vom Bankkonto' },
-      { wert: 'budget', label: 'Mit fester Budget-Methode' },
-    ],
-  },
-  {
-    id: 'kosten',
-    frage: 'Was darf die App kosten?',
-    optionen: [
-      { wert: 'egal', label: 'Egal' },
-      { wert: 'kostenlos', label: 'Kostenlos nutzbar' },
-      { wert: 'ohne-abo', label: 'Vollversion ohne Abo' },
-    ],
-  },
-];
 const noetig: Record<Status, string> = { ja: 'Nicht nötig', nein: 'Nötig', teils: 'Teilweise nötig', offen: 'Keine Angabe' };
 const eintrag = (a: App): Eintrag => {
-  // Wege ohne Aufpreis teilen sich die Kosten-Werte der App. Eine
-  // Bankanbindung nur gegen Aufpreis passt zu keiner Kosten-Auswahl.
-  const kosten: string[] = [];
-  if (a.kostenlos.s === 'ja' || a.kostenlos.s === 'teils') kosten.push('kostenlos');
-  if (a.modell === 'kostenlos' || a.modell === 'einmal') kosten.push('ohne-abo');
-  const weg: string[] = [];
-  if (a.ansatz !== 'Bankanbindung' && a.bank.s === 'ja') weg.push('selbst');
-  if (a.anbindung === 'inklusive') weg.push('bank');
-  if (a.ansatz === 'Budget-Methode') weg.push('budget');
-  const kombis: Record<string, string[]>[] = [{ weg, kosten }];
-  if (a.anbindung === 'aufpreis') kombis.push({ weg: ['bank'], kosten: [] });
+  const lagen = lagenVon(a);
+
+  // Etiketten: nur, was belegt ist, in fester Reihenfolge.
+  const etiketten: string[] = [];
+  if (a.bank.s === 'ja') etiketten.push('Ohne Bankzugang nutzbar');
+  if (a.bank.s === 'nein') etiketten.push('Bankzugang nötig');
+  if (a.anbindung === 'inklusive') etiketten.push('Liest Kontoumsätze ein');
+  if (a.anbindung === 'aufpreis') etiketten.push('Kontoanbindung gegen Aufpreis');
+  if (a.kostenlos.s === 'ja') etiketten.push('Kostenlos nutzbar');
+  if (a.kostenlos.s === 'teils') etiketten.push('Kostenlos mit Grenzen');
+  if (a.kostenlos.s === 'nein') etiketten.push('Nur zum Testen kostenlos');
+  if (a.modell === 'einmal') etiketten.push('Vollversion als Einmalkauf');
+  if (a.modell === 'abo') etiketten.push(a.kostenlos.s === 'nein' ? 'Abo' : 'Vollversion im Abo');
+  if (a.registrierung.s === 'ja') etiketten.push('Ohne Nutzerkonto');
+  if (a.gemeinsam) etiketten.push(a.gemeinsam.t ?? (a.gemeinsam.s === 'ja' ? 'Zu zweit nutzbar' : 'Zu zweit gegen Aufpreis'));
+
   const direkt = direktZu(a.name);
   return {
     name: a.name,
@@ -75,12 +58,11 @@ const eintrag = (a: App): Eintrag => {
     hervorheben: a.wir,
     art: a.ansatz,
     passt: a.passt,
+    etiketten,
     fakten: [
       { label: 'Bankkonto', s: a.bank.s, text: noetig[a.bank.s], zusatz: a.bank.t },
       { label: 'Kostenlos', s: a.kostenlos.s, text: wort[a.kostenlos.s], zusatz: a.kostenlos.t },
-      ...(a.registrierung.s !== 'offen'
-        ? [{ label: 'Nutzerkonto', s: a.registrierung.s, text: noetig[a.registrierung.s], zusatz: a.registrierung.t }]
-        : []),
+      { label: 'Nutzerkonto', s: a.registrierung.s, text: noetig[a.registrierung.s], zusatz: a.registrierung.t },
       { label: 'Vollversion', text: a.preis },
     ],
     mehr: a.wissen,
@@ -90,7 +72,7 @@ const eintrag = (a: App): Eintrag => {
         ? { text: `Mehr auf der ${a.quelle.titel}`, href: a.quelle.url }
         : { text: `Quelle: ${a.quelle.titel}`, href: a.quelle.url, extern: true }
       : undefined,
-    filter: kombis,
+    situationen: lagen,
     zellen: [
       { text: a.ansatz },
       { s: a.registrierung.s, text: wort[a.registrierung.s], zusatz: a.registrierung.t },
@@ -126,12 +108,12 @@ const eintraege = liste.map(eintrag);
   <section id="tabelle" style="background:var(--gv-surface);">
     <div class="gv-wrap" style="padding-top:64px; padding-bottom:88px;">
       <h2 class="gv-h2 vg-h2" style="margin-bottom:12px;">Welche App passt zu dir?</h2>
-      <p class="vg-lead" style="margin:0 0 28px;">Wähl aus, was dir wichtig ist. Die Liste zeigt dir dann nur die Apps, die dazu passen.</p>
+      <p class="vg-lead" style="margin:0 0 28px;">Such dir die Lage aus, die zu dir passt. Darunter findest du alle Apps mit den Punkten, die sie unterscheiden.</p>
 
       <VergleichListe
         id="apps"
         eintraege={eintraege}
-        filter={filter}
+        situationen={situationen}
         spalten={['App', 'Art', 'Ohne Registrierung', 'Ohne Bankzugang', 'Kostenlos nutzbar', 'Vollversion']}
         einheit={{ eins: 'App', viele: 'Apps' }}
         tabelleTitel={`Alle Angaben als Tabelle (${alleApps.length} Apps)`}

@@ -2,7 +2,7 @@
 // (/haushaltsbuch-apps-vergleich.md). Gleiche Daten wie die Seite
 // (src/lib/apps-vergleich.ts), aber als schlichter Text mit echten Tabellen.
 import type { APIRoute } from 'astro';
-import { STAND, alleApps, gruppen, wort, faq, quellen, kurz, type Feld } from '../lib/apps-vergleich';
+import { STAND, alleApps, gruppen, wort, faq, quellen, kurz, situationen, lagenVon, type Feld } from '../lib/apps-vergleich';
 import { alternativen } from '../lib/alternativen';
 
 const feld = (f: Feld) => `${wort[f.s]}${f.t ? ` — ${f.t}` : ''}`;
@@ -21,6 +21,12 @@ export const GET: APIRoute = ({ site }) => {
     '',
     ...kurz.map((k) => `- ${k}`),
     '',
+    '## Welche App passt zu wem?',
+    '',
+    ...situationen.flatMap((s) => {
+      const apps = alleApps.filter((a) => lagenVon(a).includes(s.id)).map((a) => a.name);
+      return [`### ${s.titel}`, '', s.text, '', `Passende Apps: ${apps.join(', ')}`, ''];
+    }),
     '## Die drei Arten von Haushaltsbuch-Apps',
     '',
     ...gruppen.flatMap((g) => [
