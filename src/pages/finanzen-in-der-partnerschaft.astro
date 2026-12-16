@@ -1,0 +1,141 @@
+---
+// Themen-Seite „Finanzen in der Partnerschaft“. Alle Aussagen stammen aus
+// Pers Podcast-Folgen (Transkripte 014, 036, 038, 074, 091). Die Folgen
+// stehen in lib/themen.ts und werden am Ende verlinkt; sie verlinken zurück.
+import RatgeberArtikel from '../layouts/RatgeberArtikel.astro';
+import ArtikelInhalt from '../components/ArtikelInhalt.astro';
+import MehrDazu from '../components/MehrDazu.astro';
+import { MONATSBILANZ, FIXKOSTEN, FLEXKOSTEN } from '../lib/ratgeber';
+import { PARTNERSCHAFT } from '../lib/themen';
+import { u } from '../lib/url';
+
+const kapitel = [
+  { id: 'warum-streit', titel: 'Warum Paare über Geld streiten' },
+  { id: 'ein-topf', titel: 'Der größte Fehler: alles in einen Topf' },
+  { id: 'spielraum', titel: 'Spielregel 1: Jeder hat seinen Spielraum' },
+  { id: 'klarer-plan', titel: 'Spielregel 2: Für Gemeinsames ein klarer Plan' },
+  { id: 'konto', titel: 'Gemeinsames Konto oder getrennte Kassen?' },
+  { id: 'erster-schritt', titel: 'Euer erster Schritt' },
+  { id: 'weiterhoeren', titel: 'Zum Weiterhören' },
+  { id: 'faq', titel: 'Häufige Fragen' },
+];
+
+const faq = [
+  {
+    frage: 'Gemeinsames Konto oder getrennte Kassen – was ist besser?',
+    antwort: 'Beides. Ein gemeinsames Konto für die gemeinsamen Kosten, auf das jeder von euch einen festen Betrag im Monat einzahlt. Und für jeden ein eigenes Konto für die persönlichen Ausgaben, mit dem Geld, das nach der Einzahlung in den gemeinsamen Topf übrig bleibt. So bekommt ihr Klarheit bei den gemeinsamen Ausgaben und Freiheit für jeden Einzelnen.',
+  },
+  {
+    frage: 'Warum streiten Paare so oft über Geld?',
+    antwort: 'Meistens nicht, weil zu wenig Geld da ist, sondern weil nie klar geregelt wurde, wie es laufen soll. Dann wird ständig improvisiert: Wer zahlt den Einkauf, wie teilt ihr den Urlaub auf, wer bezahlt das Essen auswärts? Jede dieser Fragen öffnet Raum für Diskussionen. Dazu kommt, dass ohne klaren Überblick jeder schnell das Gefühl hat, selbst zu viel beizutragen.',
+  },
+  {
+    frage: 'Was zählt zu den gemeinsamen Ausgaben?',
+    antwort: 'Das legt ihr gemeinsam fest. Typisch sind Miete, Strom, Gas und Telefon, wenn ihr zusammenlebt, die gemeinsamen Einkäufe, Ausgaben für eure Kinder und ein gemeinsamer Urlaub. Neue Hausschuhe für einen von euch oder ein Cafébesuch allein sind dagegen keine gemeinsamen Ausgaben. Wichtig ist, dass ihr die Liste einmal schwarz auf weiß aufschreibt.',
+  },
+  {
+    frage: 'Wer zahlt wie viel, wenn einer mehr verdient?',
+    antwort: 'Das ist sehr individuell, und das müsst ihr unter euch klären. Verdient einer mehr, ist es vielleicht logisch, dass er auch mehr zahlt. Entscheidend ist, dass beide mit der Lösung zufrieden sind und dass ihr sie einmal klar festlegt. Merkt ihr später, dass es nicht passt, justiert ihr nach.',
+  },
+  {
+    frage: 'Darf mein Partner mitreden, wofür ich mein Geld ausgebe?',
+    antwort: 'Bei den gemeinsamen Ausgaben ja, die plant und entscheidet ihr zusammen. Bei deinem persönlichen Geld nein: Da redet keiner dem anderen rein, in beide Richtungen. Keine Rechtfertigung, kein schlechtes Gewissen. Genau dieser Spielraum sorgt dafür, dass gar nicht erst Reibereien entstehen.',
+  },
+  {
+    frage: 'Wie behalten wir unsere gemeinsamen Ausgaben im Blick?',
+    antwort: 'Mit einem gemeinsamen Haushaltsbuch nur für eure gemeinsamen Ausgaben. In der kostenlosen GELD VERSTEHEN App legt einer von euch ein Haushaltsbuch an und teilt es mit dem anderen. Dann tragt ihr beide ein und seht beide dieselben Zahlen.',
+  },
+];
+---
+<RatgeberArtikel
+  seite={PARTNERSCHAFT}
+  thema
+  themen={['haushaltsbuch', 'fixkosten', 'flexkosten', 'monatsbilanz']}
+  stichworte={['Finanzen in der Partnerschaft', 'gemeinsames Konto', 'getrennte Kassen', 'Gemeinschaftskonto', 'Streit ums Geld', 'Geld in der Beziehung', 'gemeinsame Finanzen', 'gemeinsames Haushaltsbuch']}
+  kapitel={kapitel}
+  faq={faq}
+  bild="/og/ratgeber/finanzen-in-der-partnerschaft.png"
+  bildAlt="Finanzen in der Partnerschaft: gemeinsames Konto oder getrennte Kassen – zwei Spielregeln für Paare"
+  datePublished="2026-12-16"
+  dateModified="2026-12-16"
+>
+  <p>Sobald ihr zusammenlebt, kommt eine ganz neue Dynamik in eure Finanzen. Es gibt gemeinsame Ausgaben: Miete, Einkäufe, Strom, vielleicht Kinder. Und mit ihnen kommen die Fragen: Wer zahlt den Einkauf? Wie teilt ihr den Urlaub auf? Wer bezahlt das Essen auswärts?</p>
+  <p>Wenn diese Fragen immer wieder neu verhandelt werden, wird Geld schnell zum Dauerthema. Das muss nicht so sein. Mit zwei Spielregeln und einer klaren Aufteilung eurer Konten wird es plötzlich ziemlich klein.</p>
+
+  <aside class="gv-kurz" aria-label="Kurz gesagt">
+    <p class="gv-kurz-kopf">Kurz gesagt</p>
+    <ul>
+      <li>Streit ums Geld liegt meistens nicht an zu wenig Geld, sondern an <strong>fehlender Klarheit</strong>: Es wurde nie geregelt, wie es laufen soll.</li>
+      <li>Zwei Spielregeln: <strong>Jeder hat seinen persönlichen Spielraum</strong>, in den der andere nicht reinredet. Und <strong>für Gemeinsames gibt es einen klaren Plan</strong>.</li>
+      <li>Gemeinsames Konto oder getrennte Kassen? <strong>Beides</strong>: ein gemeinsames Konto für die gemeinsamen Kosten und für jeden ein eigenes.</li>
+    </ul>
+  </aside>
+
+  <ArtikelInhalt kapitel={kapitel} />
+
+  <h2 id="warum-streit">Warum Paare über Geld streiten</h2>
+  <p>Geld gehört zu den häufigsten Streitthemen in Partnerschaften. Der erste Gedanke ist dann oft: Es ist einfach zu wenig Geld da. Meiner Erfahrung nach ist das in den allerwenigsten Fällen der Grund.</p>
+  <p>Der eigentliche Grund: <strong>Es wurde nie klar geregelt, wie es laufen soll.</strong> Ihr habt euch nie abgestimmt, wie ihr euch organisiert. Also improvisiert ihr. Und Improvisieren lässt immer Raum für Diskussionen. Das macht müde, kostet Energie und nimmt den Spaß an der Sache.</p>
+  <p>Dazu kommt: Ohne klaren Überblick hat jeder seine eigene, ein bisschen verzerrte Wahrnehmung davon, wer was beiträgt. Schnell fühlt man sich benachteiligt, und jeder denkt, er zahlt zu viel. Wenn beide das denken, sind Reibereien vorprogrammiert. Nicht weil das Geld fehlt, sondern weil Klarheit fehlt.</p>
+  <p>Dabei sind Finanzen ein sehr nüchternes Thema. Sie beruhen auf Zahlen, nicht auf Bauchgefühl. Genau deshalb lassen sie sich auch klar organisieren.</p>
+
+  <h2 id="ein-topf">Der größte Fehler: alles in einen Topf</h2>
+  <p>Viele Paare werfen alle Ausgaben in einen Topf. Aus meiner Sicht ist das der größte Fehler, den man machen kann. Er bringt drei Probleme mit sich:</p>
+  <ul>
+    <li><strong>Es wird unübersichtlich.</strong> Jeder hat schon allein viele Geldflüsse. Kommen die einer zweiten Person dazu, vielleicht noch Kinder, wird es immer schwerer, den Überblick zu behalten.</li>
+    <li><strong>Ihr müsst euch über alles abstimmen.</strong> Wenn alles gemeinsam ist, braucht jede Ausgabe eine gemeinsame Entscheidung. Das schafft automatisch viel Diskussionspotenzial.</li>
+    <li><strong>Ihr könnt nichts mehr vergleichen.</strong> Wie wollt ihr eine Ausgabe für die Familie gegen eine Ausgabe bewerten, die nur einem von euch wichtig ist? Das funktioniert nicht. So lässt sich auch kaum erkennen, wo eure Geldfresser stecken.</li>
+  </ul>
+  <p>Deshalb ist die Grundlage für alles Weitere eine <strong>klare Trennung</strong>: Es gibt Ausgaben, die euch beide oder die ganze Familie betreffen, wie Miete, Strom, Gas, Lebensmittel oder Ausgaben für die Kinder. Und es gibt Ausgaben, die nur einen von euch betreffen, wie Kleidung, der Friseurbesuch, Hobbys oder Gadgets.</p>
+
+  <h2 id="spielraum">Spielregel 1: Jeder hat seinen persönlichen Spielraum</h2>
+  <p>Jeder hat seine eigenen Prioritäten, Wünsche und Ziele. Der eine legt gern Geld zur Seite, der andere gibt es lieber aus. Der eine geht gern öfter ins Kino, der andere kauft sich Schuhe. Jeder macht seins.</p>
+  <p>Damit das funktioniert, braucht jeder einen Bereich, in dem er mit seinem Geld machen kann, was er will. <strong>Da redet keiner dem anderen rein, in beide Richtungen nicht.</strong> Keine Rechtfertigung, kein schlechtes Gewissen. Wenn du dir davon Schuhe kaufen willst, ist das deine Sache. Wenn du den anderen mal zum Essen einladen willst, auch.</p>
+  <p>Diese Regel ist mir fast am wichtigsten. Denn mit seinen eigenen Finanzen sollte man im Einklang sein. Nur wenn du nach deinen eigenen Prioritäten leben kannst, bist du zufrieden und erreichst deine Ziele. Fehlt dieser Rahmen, entsteht Unzufriedenheit, und Streit ist vorprogrammiert.</p>
+
+  <h2 id="klarer-plan">Spielregel 2: Für Gemeinsames gibt es einen klaren Plan</h2>
+  <p>Für eure gemeinsamen Finanzen braucht ihr einen Plan, den ihr einmal gemeinsam macht. Das ist wahrscheinlich die eigentliche Hürde, weil ihr dafür miteinander sprechen müsst. Aber es ist weder groß noch kompliziert. Ich empfehle drei Schritte.</p>
+
+  <h3>1. Euren gemeinsamen Bedarf ermitteln</h3>
+  <p>Setzt euch hin und macht eine Liste: Was sind eure gemeinsamen Ausgaben? Meistens ist das eigentlich klar, aber in den allermeisten Fällen nie aufgeschrieben. Legt es einmal schwarz auf weiß fest.</p>
+  <p>Ein paar Beispiele: Ein gemeinsamer Urlaub ist eine gemeinsame Ausgabe. Neue Hausschuhe für einen von euch nicht. Miete, Strom, Gas und Telefon, weil ihr zusammenlebt: gemeinsam. Ein Cafébesuch von einem von euch: nicht gemeinsam.</p>
+  <p>Ich trenne dabei gern zwischen <a href={u(FIXKOSTEN.pfad)}>Fixkosten</a>, also allem, was vertraglich geregelt ist, und <a href={u(FLEXKOSTEN.pfad)}>Flexkosten</a>: Ihr füllt gemeinsam den Kühlschrank, und wenn ihr Kinder habt, entstehen auch dadurch viele flexible Ausgaben. Rechnet alles auf den Monat, dann kennt ihr am Ende eine Summe: so viel kosten euch eure gemeinsamen Ausgaben im Monat.</p>
+  <p>Am besten führt ihr dafür ein gemeinsames Haushaltsbuch, nur für eure gemeinsamen Ausgaben. In der kostenlosen GELD VERSTEHEN App legt einer von euch ein Haushaltsbuch an und teilt es mit dem anderen. Dann pflegt ihr es zusammen, und beide sehen dieselben Zahlen. Wie das geht, zeigt die Seite <a href={u('/app/gemeinsames-haushaltsbuch')}>Gemeinsames Haushaltsbuch</a>.</p>
+  <MehrDazu seite={MONATSBILANZ} />
+
+  <h3>2. Festlegen, wer wie viel trägt</h3>
+  <p>Wenn ihr die Summe kennt, kommt die nächste Frage: Wie deckt ihr sie? Wer von euch steuert wie viel bei?</p>
+  <p>Das ist sehr individuell. Häufig verdient einer mehr, oder einer arbeitet mehr, weil Kinder da sind. Dann ist es vielleicht logisch, dass einer mehr zahlt. Wie auch immer eure Lage ist: <strong>Entscheidend ist, dass ihr es gemeinsam festlegt und beide damit zufrieden sind.</strong></p>
+  <p>Wenn das einmal geklärt ist, fällt viel Streitpotenzial einfach weg. Ihr habt euch auf eine Lösung geeinigt und müsst nicht jedes Mal neu verhandeln. Merkt ihr, dass es für einen von euch doch nicht passt, justiert ihr nach.</p>
+
+  <h3>3. Automatisieren</h3>
+  <p>Legt euch ein gemeinsames Konto zu und richtet Daueraufträge ein. Beide überweisen ihren monatlichen Anteil automatisch, die Fixkosten gehen davon ab, alles läuft von allein. Kein Hin-und-her-Rechnen mehr. So habt ihr ein laufendes System, das euch die meiste Arbeit abnimmt, statt ständig zu improvisieren.</p>
+
+  <h2 id="konto">Gemeinsames Konto oder getrennte Kassen?</h2>
+  <p>Damit ist auch die Frage beantwortet, die sich viele Paare stellen. Meine Antwort ist ganz klar: <strong>beides.</strong></p>
+  <ul>
+    <li><strong>Ein gemeinsames Konto</strong> für alles, was euch beide oder die Familie betrifft. Jeder zahlt einen festen Betrag im Monat ein, so viel, wie ihr vorher vereinbart habt. Gemeinschaftskonten bieten heute viele Banken an, und beide haben Zugriff darauf.</li>
+    <li><strong>Für jeden ein eigenes Konto</strong> für die persönlichen Ausgaben, mit dem Geld, das nach der Einzahlung in den gemeinsamen Topf übrig bleibt.</li>
+  </ul>
+  <p>Diese Trennung schafft zwei Dinge: <strong>Klarheit</strong>, weil jeder weiß, was gemeinsam ist und was nicht. Und <strong>Freiheit</strong>, weil jeder mit seinem Geld machen kann, was er möchte.</p>
+
+  <h2 id="erster-schritt">Euer erster Schritt</h2>
+  <p>Das Paradoxe daran: Wenn ihr einmal vernünftig über Geld gesprochen und es sauber aufgesetzt habt, müsst ihr im Alltag kaum noch darüber reden. Vielleicht ab und zu über eure Organisation, aber das war es. Meiner Erfahrung nach sind damit 90 Prozent der möglichen Diskussionen schon im Keim erstickt.</p>
+  <p>Fangt klein an. Setzt euch zusammen und beantwortet erst mal nur eine Frage: <strong>Was sind unsere gemeinsamen Kosten?</strong> Schreibt sie auf. Alles andere baut darauf auf.</p>
+
+  <h2 id="weiterhoeren">Zum Weiterhören</h2>
+  <p>Alle Gedanken auf dieser Seite stammen aus meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Wenn du tiefer einsteigen willst, findest du sie hier in voller Länge, jeweils mit Transkript:</p>
+  <ul>
+    {PARTNERSCHAFT.folgen.map((f) => <li><a href={u(`/podcast/${f.slug}`)}>{f.titel}</a></li>)}
+  </ul>
+
+  <h2 id="faq">Häufige Fragen zu Finanzen in der Partnerschaft</h2>
+  <div class="gv-faq">
+    {faq.map((f) => (
+      <details class="gv-faq-item">
+        <summary>{f.frage}</summary>
+        <div class="gv-faq-body"><p>{f.antwort}</p></div>
+      </details>
+    ))}
+  </div>
+</RatgeberArtikel>
