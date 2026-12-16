@@ -92,7 +92,24 @@ export const SPAREN: ThemenSeite = {
   ],
 };
 
-export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN];
+export const RUECKLAGEN: ThemenSeite = {
+  pfad: '/ruecklagen-bilden/',
+  name: 'Rücklagen bilden',
+  h1: 'Rücklagen bilden: So planst du große Ausgaben, bevor sie dich überraschen',
+  titel: 'Rücklagen bilden: große Ausgaben richtig planen',
+  beschreibung:
+    'Urlaub, Autoreparatur, jährliche Versicherung: Große Ausgaben sprengen nur ungeplant den Monat. So baust du Rücklagen auf – in drei einfachen Schritten.',
+  teaser: 'Warum große Ausgaben den Monat sprengen – und wie du in drei Schritten Rücklagen dafür aufbaust.',
+  folgen: [
+    { slug: 'grosse-ausgaben-meistern-der-masterplan', titel: 'Große Ausgaben meistern - Der Masterplan' },
+    { slug: 'ruecklagen-planung-fuer-extra-faule-tue-diese-eine-sache', titel: 'Rücklagen Planung für extra Faule: Tue diese EINE Sache' },
+    { slug: 'der-showstopper-1-beim-sparen-vermoegensaufbau', titel: 'Der Showstopper #1 beim Sparen (& Vermögensaufbau)' },
+    { slug: 'der-puffer-trick-so-waechst-dein-kontostand-von-allein', titel: 'Der Puffer-Trick – so wächst dein Kontostand von allein' },
+    { slug: 'meine-10-minuten-finanzroutine-zum-jahreswechsel', titel: 'Meine 10-Minuten-Finanzroutine zum Jahreswechsel' },
+  ],
+};
+
+export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN, RUECKLAGEN];
 
 /** Die Themen-Seite, die auf einer Folge beruht (für „Passend zur Folge“). */
 export const themaZurFolge = (slug: string) => themenseiten.find((t) => t.folgen.some((f) => f.slug === slug));
