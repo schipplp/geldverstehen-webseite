@@ -1,0 +1,244 @@
+---
+// Liste einer Vergleichsseite: Filter, Karten, Tabelle mit allen Angaben.
+// Baukasten für alle Vergleiche (Typen in src/lib/vergleich.ts).
+//
+// Ohne JavaScript sind alle Karten sichtbar und die Filter ausgeblendet.
+// Mit JavaScript blendet die Auswahl Karten aus, die nicht passen.
+import { u } from '../lib/url';
+import { zeichen, wort, type Eintrag, type Filter } from '../lib/vergleich';
+
+interface Props {
+  id: string; // Präfix für IDs, falls mehrere Listen auf einer Seite stehen
+  eintraege: Eintrag[];
+  filter: Filter[];
+  spalten: string[]; // Kopf der Tabelle; erste Spalte ist der Name
+  einheit: { eins: string; viele: string }; // z. B. App / Apps
+  tabelleTitel: string;
+}
+const { id, eintraege, filter, spalten, einheit, tabelleTitel } = Astro.props;
+const alle = eintraege.length;
+// Kombinationen als JSON am Element, z. B. [{"weg":["selbst"],"kosten":["kostenlos"]}]
+const filterAttr = (e: Eintrag) => ({ 'data-passt': JSON.stringify(e.filter) });
+---
+<div class="vl" data-vl={id} data-eins={einheit.eins} data-viele={einheit.viele}>
+  <form class="vl-filter" hidden aria-label="Liste filtern">
+    {filter.map((f) => (
+      <fieldset class="vl-frage">
+        <legend>{f.frage}</legend>
+        <div class="vl-optionen">
+          {f.optionen.map((o, i) => (
+            <label class="vl-option">
+              <input type="radio" name={`${id}-${f.id}`} value={o.wert} checked={i === 0} data-filter={f.id} />
+              <span>{o.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+  </form>
+  <p class="vl-zahl" aria-live="polite"><b>{alle} {einheit.viele}</b> im Vergleich</p>
+
+  <ul class="vl-karten" role="list">
+    {eintraege.map((e) => (
+      <li class:list={['vl-karte', e.hervorheben && 'vl-karte-wir']} {...filterAttr(e)}>
+        <div class="vl-kopf">
+          <img class="vl-icon" src={u(e.icon)} alt="" width="52" height="52" loading="lazy" decoding="async" />
+          <div>
+            <h3 class="vl-name">{e.name}</h3>
+            <span class="vl-art">{e.art}</span>
+          </div>
+        </div>
+        <p class="vl-passt"><b>Passt, wenn</b> {e.passt}</p>
+        <dl class="vl-fakten">
+          {e.fakten.map((f) => (
+            <div class="vl-fakt">
+              {f.s ? <span class:list={['vl-chip', `vl-${f.s}`]} aria-hidden="true">{zeichen[f.s]}</span> : <span class="vl-chip vl-leer" aria-hidden="true"></span>}
+              <dt>{f.label}</dt>
+              <dd><b>{f.text}</b>{f.zusatz && <span> · {f.zusatz}</span>}</dd>
+            </div>
+          ))}
+        </dl>
+        {e.direkt && <a class="vl-direkt" href={u(e.direkt.href)}>{e.direkt.text}</a>}
+        <div class="vl-fuss">
+          {e.mehr.length > 0 && (
+            <details class="vl-mehr">
+              <summary>Gut zu wissen</summary>
+              <ul>{e.mehr.map((m) => <li>{m}</li>)}</ul>
+            </details>
+          )}
+          {e.quelle && (e.quelle.extern
+            ? <a class="vl-quelle" href={e.quelle.href} target="_blank" rel="noopener nofollow">{e.quelle.text}</a>
+            : <a class="vl-quelle vl-quelle-intern" href={u(e.quelle.href)}>{e.quelle.text}</a>)}
+        </div>
+      </li>
+    ))}
+  </ul>
+  <div class="vl-leer-hinweis" hidden>
+    <p>Zu dieser Auswahl passt keine {einheit.eins}.</p>
+    <button type="button" class="vl-zuruck">Auswahl zurücksetzen</button>
+  </div>
+
+  <details class="vl-tabelle-d">
+    <summary>{tabelleTitel}</summary>
+    <div class="vl-tabelle-scroll" tabindex="0" role="region" aria-label={tabelleTitel}>
+      <table class="vl-tabelle">
+        <thead><tr>{spalten.map((s) => <th scope="col">{s}</th>)}</tr></thead>
+        <tbody>
+          {eintraege.map((e) => (
+            <tr class:list={[e.hervorheben && 'vl-zeile-wir']}>
+              <th scope="row">{e.name}</th>
+              {e.zellen.map((z) => (
+                <td>
+                  <span class="vl-zelle">
+                    {z.s && <span class:list={['vl-chip', `vl-${z.s}`]} aria-hidden="true">{zeichen[z.s]}</span>}
+                    <span><b>{z.text}</b>{z.zusatz && <small>{z.zusatz}</small>}</span>
+                  </span>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <p class="vl-legende">
+    <span><i class="vl-chip vl-ja">{zeichen.ja}</i> {wort.ja}</span>
+    <span><i class="vl-chip vl-teils">{zeichen.teils}</i> {wort.teils}</span>
+    <span><i class="vl-chip vl-nein">{zeichen.nein}</i> {wort.nein}</span>
+    <span><i class="vl-chip vl-offen">{zeichen.offen}</i> {wort.offen}</span>
+  </p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-vl]').forEach((vl) => {
+    const form = vl.querySelector<HTMLFormElement>('.vl-filter');
+    const karten = [...vl.querySelectorAll<HTMLElement>('.vl-karte')];
+    const zahl = vl.querySelector<HTMLElement>('.vl-zahl');
+    const leer = vl.querySelector<HTMLElement>('.vl-leer-hinweis');
+    if (!form || !zahl || !leer) return;
+    const eins = vl.dataset.eins ?? '';
+    const viele = vl.dataset.viele ?? '';
+    const alle = karten.length;
+    form.hidden = false;
+
+    const anwenden = () => {
+      const wahl = [...form.querySelectorAll<HTMLInputElement>('input:checked')]
+        .filter((i) => i.value !== 'egal')
+        .map((i) => [i.dataset.filter!, i.value] as const);
+      let sichtbar = 0;
+      karten.forEach((k) => {
+        const kombis: Record<string, string[]>[] = JSON.parse(k.dataset.passt || '[]');
+        const passt = !wahl.length || kombis.some((ko) => wahl.every(([f, w]) => (ko[f] ?? []).includes(w)));
+        k.hidden = !passt;
+        if (passt) sichtbar++;
+      });
+      zahl.innerHTML = wahl.length
+        ? `<b>${sichtbar} von ${alle} ${alle === 1 ? eins : viele}</b> ${sichtbar === 1 ? 'passt' : 'passen'} zu deiner Auswahl`
+        : `<b>${alle} ${viele}</b> im Vergleich`;
+      leer.hidden = sichtbar > 0;
+    };
+    form.addEventListener('change', anwenden);
+    vl.querySelector('.vl-zuruck')?.addEventListener('click', () => {
+      form.reset();
+      anwenden();
+    });
+  });
+</script>
+
+<style>
+  .vl-filter { display: grid; gap: 20px; background: #fff; border: 1px solid var(--gv-border); border-radius: 18px; padding: 24px 26px; }
+  .vl-frage { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .vl-frage legend { padding: 0; margin: 0 0 10px; font-size: 15px; font-weight: 700; color: var(--gv-ink); }
+  .vl-optionen { display: flex; flex-wrap: wrap; gap: 8px; }
+  .vl-option { position: relative; }
+  .vl-option input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .vl-option span { display: inline-block; font-size: 15px; font-weight: 600; line-height: 1.2; color: var(--gv-ink); background: var(--gv-surface); border: 1px solid var(--gv-border); border-radius: 999px; padding: 10px 16px; transition: background .15s ease, border-color .15s ease; }
+  .vl-option:hover span { border-color: var(--gv-blue); }
+  .vl-option input:checked + span { background: var(--gv-blue); border-color: var(--gv-blue); color: #fff; }
+  .vl-option input:focus-visible + span { outline: 3px solid var(--gv-blue); outline-offset: 2px; }
+
+  .vl-zahl { margin: 28px 0 16px; font-size: 16px; color: var(--gv-ink-soft); }
+  .vl-zahl b { color: var(--gv-ink); }
+
+  .vl-karten { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .vl-karte { display: flex; flex-direction: column; gap: 16px; background: #fff; border: 1px solid var(--gv-border); border-radius: 18px; padding: 24px 26px; }
+  .vl-karte[hidden] { display: none; }
+  .vl-karte-wir { border-color: var(--gv-blue); box-shadow: inset 5px 0 0 var(--gv-blue); background: #F4F8FC; }
+  .vl-kopf { display: flex; align-items: center; gap: 16px; }
+  .vl-icon { width: 52px; height: 52px; border-radius: 22.5%; box-shadow: 0 0 0 1px rgba(16,24,32,.1); background: #fff; flex: none; }
+  .vl-name { font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1; color: var(--gv-ink); margin: 0 0 6px; }
+  .vl-art { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gv-blue); background: rgba(30,115,190,.08); border-radius: 999px; padding: 4px 10px; }
+  .vl-passt { margin: 0; font-size: 17px; line-height: 1.5; color: var(--gv-ink); }
+  .vl-passt b { font-weight: 700; }
+  .vl-fakten { margin: 0; display: grid; gap: 10px; border-top: 1px solid var(--gv-border); padding-top: 16px; }
+  .vl-fakt { display: grid; grid-template-columns: 22px 104px 1fr; column-gap: 10px; align-items: start; font-size: 15px; line-height: 1.4; }
+  .vl-fakt dt { color: var(--gv-ink-soft); font-weight: 600; }
+  .vl-fakt dd { margin: 0; color: var(--gv-ink); }
+  .vl-fakt dd span { color: var(--gv-ink-soft); }
+  .vl-direkt { font-size: 15px; font-weight: 700; color: var(--gv-blue); text-decoration: none; margin-top: auto; }
+  .vl-direkt::after { content: " →"; }
+  .vl-direkt:hover { text-decoration: underline; }
+  .vl-fuss { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; margin-top: auto; }
+  .vl-direkt + .vl-fuss { margin-top: 0; }
+  .vl-mehr { flex: 1 1 100%; order: 2; }
+  .vl-mehr:not([open]) { flex: 0 1 auto; order: 0; }
+  .vl-mehr summary { cursor: pointer; font-size: 15px; font-weight: 700; color: var(--gv-blue); list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+  .vl-mehr summary::-webkit-details-marker { display: none; }
+  .vl-mehr summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-top: -4px; transition: transform .15s ease; }
+  .vl-mehr[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
+  .vl-mehr ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 5px; font-size: 15px; line-height: 1.5; color: var(--gv-ink-soft); }
+  .vl-quelle { font-size: 13px; color: var(--gv-ink-soft); text-decoration: underline; }
+  .vl-quelle-intern { font-size: 15px; font-weight: 700; color: var(--gv-blue); text-decoration: none; }
+  .vl-quelle-intern::after { content: " →"; }
+
+  .vl-chip { flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; line-height: 1; font-style: normal; box-sizing: border-box; }
+  .vl-ja { background: var(--gv-blue); color: #fff; }
+  .vl-nein { background: #fff; color: var(--gv-ink-soft); border: 2px solid var(--gv-border); }
+  .vl-teils { background: #fff; color: var(--gv-ink); border: 2px solid var(--gv-ink); }
+  .vl-offen { background: #fff; color: var(--gv-ink-soft); border: 1px solid var(--gv-border); }
+  .vl-leer { visibility: hidden; }
+
+  .vl-leer-hinweis { background: #fff; border: 1px dashed var(--gv-border); border-radius: 18px; padding: 28px; text-align: center; }
+  .vl-leer-hinweis[hidden] { display: none; }
+  .vl-leer-hinweis p { margin: 0 0 14px; font-size: 17px; color: var(--gv-ink); }
+  .vl-zuruck { font-family: var(--font-body); font-size: 15px; font-weight: 700; color: var(--gv-blue); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+
+  .vl-tabelle-d { margin-top: 32px; background: #fff; border: 1px solid var(--gv-border); border-radius: 18px; }
+  .vl-tabelle-d > summary { cursor: pointer; list-style: none; padding: 20px 26px; font-family: var(--font-display); font-size: 24px; line-height: 1; color: var(--gv-ink); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .vl-tabelle-d > summary::-webkit-details-marker { display: none; }
+  .vl-tabelle-d > summary::after { content: "+"; font-family: var(--font-body); font-size: 26px; color: var(--gv-blue); transition: transform .15s ease; }
+  .vl-tabelle-d[open] > summary::after { transform: rotate(45deg); }
+  .vl-tabelle-scroll { overflow-x: auto; border-top: 1px solid var(--gv-border); }
+  .vl-tabelle-scroll:focus-visible { outline: 3px solid var(--gv-blue); outline-offset: -3px; }
+  .vl-tabelle { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px; line-height: 1.35; }
+  .vl-tabelle th, .vl-tabelle td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--gv-border); }
+  .vl-tabelle thead th { background: var(--gv-surface); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gv-ink-soft); }
+  .vl-tabelle tbody th { font-family: var(--font-display); font-weight: 400; font-size: 19px; color: var(--gv-ink); white-space: nowrap; }
+  .vl-tabelle tbody tr:last-child > * { border-bottom: 0; }
+  .vl-zeile-wir > * { background: #F4F8FC; }
+  .vl-zelle { display: flex; gap: 8px; align-items: flex-start; }
+  .vl-zelle > span:last-child { display: grid; gap: 2px; }
+  .vl-zelle b { font-weight: 600; color: var(--gv-ink); }
+  .vl-zelle small { font-size: 13px; color: var(--gv-ink-soft); }
+
+  .vl-legende { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 20px 0 0; font-size: 13px; color: var(--gv-ink-soft); }
+  .vl-legende span { display: inline-flex; align-items: center; gap: 8px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vl-option span, .vl-mehr summary::after, .vl-tabelle-d > summary::after { transition: none; }
+  }
+  @media (max-width: 860px) {
+    .vl-karten { grid-template-columns: 1fr; gap: 16px; }
+    .vl-filter { padding: 20px; }
+    .vl-karte { padding: 18px 18px 20px; gap: 14px; }
+    .vl-icon { width: 44px; height: 44px; }
+    .vl-kopf { gap: 14px; }
+    .vl-name { font-size: 24px; margin-bottom: 5px; }
+    .vl-art { font-size: 11px; padding: 3px 9px; }
+    .vl-passt { font-size: 16px; }
+    .vl-fakten { gap: 8px; padding-top: 14px; }
+    .vl-fakt { grid-template-columns: 20px 86px 1fr; column-gap: 8px; font-size: 14px; }
+    .vl-fakt .vl-chip { width: 20px; height: 20px; font-size: 11px; }
+    .vl-tabelle-d > summary { padding: 18px 20px; font-size: 21px; }
+  }
+</style>
