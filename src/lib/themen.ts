@@ -126,7 +126,25 @@ export const SPONTANKAEUFE: ThemenSeite = {
   ],
 };
 
-export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN, RUECKLAGEN, SPONTANKAEUFE];
+export const KEINE_LUST: ThemenSeite = {
+  pfad: '/keine-lust-auf-finanzen/',
+  name: 'Keine Lust auf Finanzen',
+  h1: 'Keine Lust auf Finanzen? Warum der Anfang wehtut – und wie es trotzdem leicht wird',
+  titel: 'Keine Lust auf Finanzen? So fängst du trotzdem an',
+  beschreibung:
+    'Frust, Scham oder keine Motivation beim Thema Geld? Ganz normal. Warum der Anfang erst mal wehtut und wie du mit kleinen Schritten in Bewegung kommst.',
+  teaser: 'Frust, Scham, keine Motivation: warum der Anfang wehtut – und wie du mit kleinen Schritten trotzdem startest.',
+  folgen: [
+    { slug: 'kein-bock-auf-finanzen-hoer-diese-folge', titel: 'Kein Bock auf Finanzen? Hör diese Folge!' },
+    { slug: 'schaemst-du-dich-fuer-deine-finanzen-dann-hoer-das-hier', titel: 'Schämst du dich für deine Finanzen? Dann hör das hier.' },
+    { slug: 'hinschauen-tut-weh-ueberwinde-den-finanz-frust', titel: 'Hinschauen tut weh? Überwinde den Finanz-Frust' },
+    { slug: 'keine-motivation-fuer-geld-das-ist-der-wahre-grund', titel: 'Keine Motivation für Geld? Das ist der wahre Grund.' },
+    { slug: 'der-stolperstein-beim-start-warum-finanzen-erstmal-weh-tun', titel: 'Der Stolperstein beim Start: Warum Finanzen erstmal weh tun' },
+    { slug: 'finanzen-fuer-extra-faule-3-hebel-die-dir-kontrolle-ueber-dein-geld-geben', titel: 'Finanzen für extra Faule: 3 Hebel, die dir Kontrolle über dein Geld geben' },
+  ],
+};
+
+export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN, RUECKLAGEN, SPONTANKAEUFE, KEINE_LUST];
 
 /** Die Themen-Seite, die auf einer Folge beruht (für „Passend zur Folge“). */
 export const themaZurFolge = (slug: string) => themenseiten.find((t) => t.folgen.some((f) => f.slug === slug));
