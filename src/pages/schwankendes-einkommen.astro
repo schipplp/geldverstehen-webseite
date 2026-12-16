@@ -1,0 +1,119 @@
+---
+// Themen-Seite „Schwankendes Einkommen“. Alle Aussagen stammen aus Pers
+// Podcast-Folgen (Transkript 021, dazu 023 zum Mittelwert beim Einkommen
+// und 090 zum Gehaltstag). Die Folgen stehen in lib/themen.ts und werden
+// am Ende verlinkt. Keine Steuer- oder Rechtsfragen, nur die Planung.
+import RatgeberArtikel from '../layouts/RatgeberArtikel.astro';
+import ArtikelInhalt from '../components/ArtikelInhalt.astro';
+import MehrDazu from '../components/MehrDazu.astro';
+import { HAUPTARTIKEL, MONATSBILANZ } from '../lib/ratgeber';
+import { SCHWANKEND, ZIELE, RUECKLAGEN } from '../lib/themen';
+import Weiterhoeren from '../components/Weiterhoeren.astro';
+import { u } from '../lib/url';
+
+const kapitel = [
+  { id: 'warum-schwierig', titel: 'Warum schwankende Einnahmen die Planung so schwer machen' },
+  { id: 'trennen', titel: 'Trenn Geschäft und Privat' },
+  { id: 'gehalt', titel: 'Zahl dir selbst ein festes Gehalt' },
+  { id: 'haushaltsbuch', titel: 'Was du in dein Haushaltsbuch einträgst' },
+  { id: 'weiterhoeren', titel: 'Zum Weiterhören' },
+  { id: 'faq', titel: 'Häufige Fragen' },
+];
+
+const faq = [
+  {
+    frage: 'Wie plane ich meine Finanzen mit schwankendem Einkommen?',
+    antwort: 'Trenn deine geschäftlichen und deine privaten Finanzen mit zwei Konten. Vom Geschäftskonto überweist du dir jeden Monat eine feste Summe auf dein privates Konto – wie ein Gehalt. Damit weißt du jeden Monat, wie viel dir zur Verfügung steht, und kannst entspannt planen.',
+  },
+  {
+    frage: 'Wie viel Gehalt sollte ich mir als Selbstständiger zahlen?',
+    antwort: 'Ein guter Orientierungspunkt ist dein Durchschnittseinkommen, zum Beispiel über die letzten zwölf Monate. Überleg auch, wie viel du brauchst, um gut auszukommen, und nimm nicht zu viel heraus. Im besten Fall wächst auf dem Geschäftskonto zusätzlich ein kleiner Puffer.',
+  },
+  {
+    frage: 'Brauche ich ein eigenes Konto, wenn ich nur nebenbei selbstständig bin?',
+    antwort: 'Ich würde es sehr empfehlen. Auch wenn dein Geschäft klein ist oder nebenher läuft und nur wenige Geldeingänge hat: Mit einer klaren Trennung kommst du zu dem Modell, dir jeden Monat eine feste Summe zu zahlen.',
+  },
+  {
+    frage: 'Was trage ich bei schwankendem Einkommen ins Haushaltsbuch ein?',
+    antwort: 'Eine Summe, mit der du jeden Monat sicher rechnen kannst. Wenn du dir selbst ein festes Gehalt zahlst, ist es genau dieser Betrag. Sonst nimm einen Mittelwert, mit dem du wirklich rechnen kannst. Er ist der Fixpunkt deiner Monatsbilanz.',
+  },
+  {
+    frage: 'Betrifft schwankendes Einkommen nur Selbstständige?',
+    antwort: 'Nein. Selbstständige kennen es besonders gut, weil nicht jeder Monat gleich läuft. Aber auch in vielen Angestelltenverhältnissen bekommst du nicht jeden Monat dasselbe Gehalt ausgezahlt.',
+  },
+];
+---
+<RatgeberArtikel
+  seite={SCHWANKEND}
+  thema
+  themen={['haushaltsbuch', 'monatsbilanz']}
+  stichworte={['schwankendes Einkommen', 'schwankende Einnahmen', 'unregelmäßiges Einkommen', 'Selbstständige Finanzen planen', 'Geschäftskonto und Privatkonto trennen', 'sich selbst ein Gehalt zahlen', 'Unternehmerlohn', 'Haushaltsbuch Selbstständige']}
+  kapitel={kapitel}
+  faq={faq}
+  bild="/og/ratgeber/schwankendes-einkommen.png"
+  bildAlt="Schwankendes Einkommen? Zahl dir ein festes Gehalt"
+  datePublished="2026-12-16"
+  dateModified="2026-12-16"
+>
+  <p>Jeder Selbstständige kennt das: Nicht jeder Monat läuft gleich. Mal schreibst du mehr Rechnungen, mal weniger, und dazwischen liegt vielleicht ein Urlaub. Aber auch viele Angestellte bekommen nicht jeden Monat dasselbe Gehalt ausgezahlt.</p>
+  <p>Schwankende Einnahmen sind ganz normal. Für deine privaten Finanzen sind sie trotzdem eine echte Herausforderung, wenn du dort Ordnung und Struktur halten willst. Die gute Nachricht: Mit einem einfachen Prinzip bekommst du wieder Ruhe hinein.</p>
+
+  <aside class="gv-kurz" aria-label="Kurz gesagt">
+    <p class="gv-kurz-kopf">Kurz gesagt</p>
+    <ul>
+      <li><strong>Trenn Geschäft und Privat</strong> mit zwei Konten, auch wenn dein Geschäft nur nebenher läuft.</li>
+      <li><strong>Zahl dir selbst ein festes Gehalt</strong>: jeden Monat dieselbe Summe vom Geschäftskonto aufs private Konto.</li>
+      <li>Orientiere dich dabei an deinem <strong>Durchschnittseinkommen</strong>, etwa der letzten zwölf Monate, und bau auf dem Geschäftskonto einen kleinen <strong>Puffer</strong> auf.</li>
+    </ul>
+  </aside>
+
+  <ArtikelInhalt kapitel={kapitel} />
+
+  <h2 id="warum-schwierig">Warum schwankende Einnahmen die Planung so schwer machen</h2>
+  <p>Wenn du mit deinen Finanzen entspannt aufgestellt sein willst, brauchst du zuerst Ruhe und Kontrolle. Starke Schwankungen bei den Einnahmen machen genau das fast unmöglich. Du weißt nie so richtig, wo du stehst und mit welchem Geld du planen kannst.</p>
+  <p>Ohne Planung gibt es keine Konstanz und keine Ruhe. Das Chaos ist fast vorprogrammiert. Deine wichtigste Orientierung ist die Monatsbilanz: Was kommt im Monat rein, was geht raus? Wenn sie jeden Monat anders aussieht, lebst du schnell von der Hand in den Mund.</p>
+  <p>Dazu kommt ein zweiter Effekt: Läuft ein Monat besser und landet alles auf deinem privaten Konto, gibst du das Geld wahrscheinlich auch aus. Im nächsten, schwächeren Monat hast du dann viel weniger zur Verfügung. Genau dieses Auf und Ab willst du vermeiden.</p>
+
+  <h2 id="trennen">Trenn Geschäft und Privat</h2>
+  <p>Meine ganz klare Empfehlung: eine glasklare Trennung zwischen deinem schwankenden Einkommen und deinem privaten Finanzhaushalt. Arbeite dafür mit zwei Konten:</p>
+  <ul>
+    <li><strong>Ein Geschäftskonto</strong>, über das du alles Geschäftliche laufen lässt. Hier kommen die schwankenden Einnahmen an.</li>
+    <li><strong>Ein privates Konto</strong>, über das du deinen Alltag managst: deine täglichen Ausgaben, dein Leben.</li>
+  </ul>
+  <p>Das gilt auch, wenn du nur ein kleines Geschäft hast, es nebenher läuft oder dort nur wenige Geldeingänge ankommen. Erst mit dieser Trennung kommst du zum entscheidenden Schritt.</p>
+
+  <h2 id="gehalt">Zahl dir selbst ein festes Gehalt</h2>
+  <p>Sieh dich als Angestellten deines eigenen Geschäfts und zahl dir ein festes Gehalt. Jeden Monat überweist du dieselbe Summe vom Geschäftskonto auf dein privates Konto. So hast du in deinem privaten Haushalt eine klare Konstanz. Du weißt jederzeit, wie viel Geld du zur Verfügung hast, und kannst fest damit planen.</p>
+
+  <h3>Wie viel Gehalt ist sinnvoll?</h3>
+  <p>Dafür gibt es unterschiedliche Wege. Mach dir in Ruhe Gedanken darüber, was für dich eine sinnvolle Summe ist:</p>
+  <ul>
+    <li>Wie viel Geld brauchst du, um gut auszukommen?</li>
+    <li>Was ist dein Durchschnittseinkommen? Schau dafür zum Beispiel zwölf Monate zurück und rechne aus, mit welcher Summe du im Schnitt gut rechnen kannst. Das ist ein guter Orientierungspunkt.</li>
+    <li>Nimm dir nicht zu viel aus deinem Geschäft heraus.</li>
+  </ul>
+
+  <h3>Ein Puffer auf dem Geschäftskonto</h3>
+  <p>Im besten Fall baust du auf dem Geschäftskonto zusätzlich einen kleinen Puffer auf, der jeden Monat ein bisschen wächst. Dann kannst du dir auch in den nächsten Monaten entspannt dein Gehalt zahlen. Du bist nicht davon abhängig, dass im nächsten Monat die passenden Rechnungen reinkommen oder Kunden sofort zahlen.</p>
+  <p>Das Geld auf dem Geschäftskonto bleibt ja deins. Wenn es nötig ist, kannst du dir jederzeit eine Gehaltserhöhung geben. Das Wichtigste ist erst mal die klare Trennung.</p>
+  <p>Und für große private Ausgaben wie Urlaub, Auto oder Reparaturen gilt dasselbe wie bei festem Gehalt: Plan sie mit monatlichen Rücklagen ein. Wie das geht, steht unter <a href={u(RUECKLAGEN.pfad)}>Rücklagen bilden</a>.</p>
+
+  <h2 id="haushaltsbuch">Was du in dein Haushaltsbuch einträgst</h2>
+  <p>Eine Frage, die immer wieder kommt: Was trage ich als Einkommen ein, wenn es jeden Monat anders ist? Die Antwort: eine Summe, mit der du wirklich sicher rechnen kannst. Wenn du dir selbst ein festes Gehalt zahlst, ist es genau dieser Betrag. Sonst bildest du einen Mittelwert. Er ist der Fixpunkt in deinem Haushaltsbuch: So viel Geld hast du im Monat zur Verfügung.</p>
+  <p>Wann im Monat das Geld kommt, ist dabei übrigens egal. Ob am Ersten, am 15. oder am 25. – das sind nur Zeitpunkte. Entscheidend ist, wie viel im Monat reinkommt und wie viel rausgeht, alles auf den Monat gerechnet. Warum es sogar schadet, den eigenen Monat am Geldeingang auszurichten, steht unter <a href={u(ZIELE.pfad)}>Finanzielle Ziele erreichen</a>.</p>
+  <MehrDazu seite={MONATSBILANZ} />
+  <p>Mit einem festen Gehalt an dich selbst wird aus dem Chaos schnell wieder ein planbarer Monat. Und genau dann kannst du ganz normal dein Haushaltsbuch führen und lernen, besser mit deinem Geld auszukommen.</p>
+  <MehrDazu seite={HAUPTARTIKEL} />
+
+  <Weiterhoeren folgen={SCHWANKEND.folgen} />
+
+  <h2 id="faq">Häufige Fragen</h2>
+  <div class="gv-faq">
+    {faq.map((f) => (
+      <details class="gv-faq-item">
+        <summary>{f.frage}</summary>
+        <div class="gv-faq-body"><p>{f.antwort}</p></div>
+      </details>
+    ))}
+  </div>
+</RatgeberArtikel>
