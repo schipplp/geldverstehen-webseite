@@ -24,7 +24,7 @@ import type { Theme } from './rueckblick';
 
 export const titel = 'Jahresrückblick: dein Jahr in der Haushaltsbuch-App';
 export const beschreibung =
-  'Der Jahresrückblick der GELD VERSTEHEN App: Ab dem 1. Januar feiert die Auswertung dein Jahr mit dem Haushaltsbuch – was du geschafft hast, was übrig blieb und was sich verändert hat.';
+  'Der Jahresrückblick der GELD VERSTEHEN App: Ab dem 1. Januar feiert er dein Jahr mit dem Haushaltsbuch – was du geschafft hast und was übrig blieb.';
 
 export const kurz = [
   'Der Jahresrückblick ist eine Auswertung in der GELD VERSTEHEN App, der Haushaltsbuch-App für iPhone und Android.',
