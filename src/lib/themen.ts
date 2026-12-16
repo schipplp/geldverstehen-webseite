@@ -194,7 +194,25 @@ export const UMGANG: ThemenSeite = {
   ],
 };
 
-export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN, RUECKLAGEN, SPONTANKAEUFE, KEINE_LUST, GELDFRESSER, BUDGET, UMGANG];
+export const IM_GRIFF: ThemenSeite = {
+  pfad: '/finanzen-in-den-griff-bekommen/',
+  name: 'Finanzen in den Griff bekommen',
+  h1: 'Finanzen in den Griff bekommen: Wie lange es dauert – und woran du merkst, dass es wirkt',
+  titel: 'Finanzen in den Griff bekommen: Wie lange dauert es?',
+  beschreibung:
+    'Finanzen in den Griff bekommen geht nicht über Nacht. Wie lange es realistisch dauert, woran du merkst, dass es wirkt – und warum viele zu früh aufhören.',
+  teaser: 'Warum es schwerer ist, als es klingt, wie lange es realistisch dauert – und woran du merkst, dass du auf dem richtigen Weg bist.',
+  folgen: [
+    { slug: 'warum-es-so-schwer-ist-seine-finanzen-in-den-griff-zu-bekommen', titel: 'Warum es so schwer ist, seine Finanzen in den Griff zu bekommen' },
+    { slug: 'wie-lange-dauert-es-bis-finanzen-spass-machen', titel: 'Wie lange dauert es, bis Finanzen Spaß machen?' },
+    { slug: '7-zeichen-dass-du-finanziell-auf-dem-richtigen-weg-bist-obwohl-es-sich-nicht-so-anfuehlt', titel: '7 Zeichen, dass du finanziell auf dem richtigen Weg bist, obwohl es sich nicht so anfühlt' },
+    { slug: '3-klare-anzeichen-dass-du-finanziell-auf-dem-richtigen-weg-bist', titel: '3 klare Anzeichen, dass du finanziell auf dem richtigen Weg bist' },
+    { slug: 'du-machst-vieles-richtig-und-gibst-trotzdem-immer-wieder-auf', titel: 'Du machst vieles richtig – und gibst trotzdem immer wieder auf?' },
+    { slug: 'wenn-du-gerade-zweifelst-5-gruende-deine-finanzen-zu-meistern', titel: 'Wenn du gerade zweifelst, 5 Gründe deine Finanzen zu meistern' },
+  ],
+};
+
+export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN, RUECKLAGEN, SPONTANKAEUFE, KEINE_LUST, GELDFRESSER, BUDGET, UMGANG, IM_GRIFF];
 
 /** Die Themen-Seite, die auf einer Folge beruht (für „Passend zur Folge“). */
 export const themaZurFolge = (slug: string) => themenseiten.find((t) => t.folgen.some((f) => f.slug === slug));
