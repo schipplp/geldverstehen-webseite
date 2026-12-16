@@ -338,6 +338,33 @@ const graph: Record<string, unknown>[] = [
   .gv-faq-body { padding: 0 22px 20px; }
   .gv-faq-body p { margin: 0; }
 
+  /* Zum Weiterhören: Podcast-Folgen als eigene blaue Karte */
+  .gv-article .gv-hoeren { margin: 72px 0 8px; padding: 32px 34px 20px; background: var(--gv-blue); border-radius: 18px; color: #FFFFFF; }
+  .gv-hoeren-kopf { display: flex; gap: 22px; align-items: center; margin-bottom: 20px; }
+  .gv-hoeren-cover { flex: none; width: 96px; height: 96px; border-radius: 12px; object-fit: cover; box-shadow: 0 10px 24px rgba(0,0,0,.22); }
+  .gv-article .gv-hoeren-eyebrow { font-family: var(--font-display); font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: var(--gv-yellow); margin: 0 0 4px; line-height: 1.2; }
+  .gv-article .gv-hoeren h2 { color: #FFFFFF; margin: 0 0 8px; }
+  .gv-article .gv-hoeren-intro { color: #FFFFFF; font-size: 16px; line-height: 1.6; margin: 0; }
+  .gv-article .gv-hoeren-intro a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+  .gv-article .gv-hoeren-intro a:hover { color: var(--gv-yellow); }
+  .gv-article .gv-hoeren-liste { list-style: none; padding: 0; margin: 0; display: block; }
+  .gv-article .gv-hoeren-liste li { padding: 0; border-top: 1px solid rgba(255,255,255,.2); }
+  .gv-article .gv-hoeren-liste a { display: flex; align-items: center; gap: 14px; padding: 13px 4px; color: #FFFFFF; text-decoration: none; font-size: 17px; line-height: 1.4; font-weight: 600; }
+  .gv-article .gv-hoeren-liste a:hover { color: #FFFFFF; }
+  .gv-article .gv-hoeren-liste a:hover .gv-hoeren-titel { text-decoration: underline; text-underline-offset: 3px; }
+  .gv-hoeren-play { flex: none; width: 32px; height: 32px; border-radius: 999px; background: var(--gv-yellow); color: var(--gv-ink); display: grid; place-items: center; transition: transform .15s ease; }
+  .gv-hoeren-play svg { margin-left: 2px; }
+  .gv-hoeren-pfeil { margin-left: auto; padding-left: 8px; color: rgba(255,255,255,.75); transition: transform .15s ease, color .15s ease; }
+  .gv-article .gv-hoeren-liste a:hover .gv-hoeren-play { transform: scale(1.08); }
+  .gv-article .gv-hoeren-liste a:hover .gv-hoeren-pfeil { color: var(--gv-yellow); transform: translateX(3px); }
+  .gv-article .gv-hoeren-liste a:focus-visible { outline: 2px solid var(--gv-yellow); outline-offset: 2px; border-radius: 6px; }
+  @media (max-width: 640px) {
+    .gv-article .gv-hoeren { padding: 24px 20px 12px; border-radius: 14px; }
+    .gv-hoeren-kopf { align-items: flex-start; gap: 16px; }
+    .gv-hoeren-cover { width: 64px; height: 64px; border-radius: 10px; }
+    .gv-article .gv-hoeren-liste a { font-size: 16px; }
+  }
+
   /* Hinweis aufs Buch */
   .ra-buch { margin: 48px 0 0; padding: 20px 24px; border: 1px solid var(--gv-border); border-radius: 14px; background: var(--gv-surface); }
   .ra-buch-kopf { font-family: var(--font-display); font-size: 16px !important; letter-spacing: .14em; color: var(--gv-muted) !important; margin: 0 0 6px !important; }

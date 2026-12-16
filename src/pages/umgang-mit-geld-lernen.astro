@@ -9,6 +9,7 @@ import ArtikelInhalt from '../components/ArtikelInhalt.astro';
 import MehrDazu from '../components/MehrDazu.astro';
 import { HAUPTARTIKEL, MONATSBILANZ } from '../lib/ratgeber';
 import { UMGANG, RUECKLAGEN, SPAREN, GELDFRESSER, SPONTANKAEUFE } from '../lib/themen';
+import Weiterhoeren from '../components/Weiterhoeren.astro';
 import { u } from '../lib/url';
 
 const kapitel = [
@@ -121,11 +122,7 @@ const faq = [
   <p>Und wenn der Überblick der Flaschenhals ist, liegt der nächste oft direkt dahinter: Wie bekomme ich einen Überblick, den ich nie wieder verliere? Dann konzentrierst du dich erst mal nur darauf, eine einfache Routine zum Aufschreiben zu finden. Am einfachsten geht das mit der kostenlosen <a href={u('/app')}>GELD VERSTEHEN App</a>, die deine Ausgaben auf den Monat gerechnet vergleichbar macht.</p>
   <p>Die größte Gefahr beim Einstieg ist, sich zu verzetteln: zu viel auf einmal wollen, schauen, was andere machen, und sich davon anstecken lassen. Stell dir lieber nur eine Frage: <strong>Was ist mein wirklicher Flaschenhals?</strong> Dann kümmerst du dich nur darum. Nicht alles auf einmal, sondern Schritt für Schritt.</p>
 
-  <h2 id="weiterhoeren">Zum Weiterhören</h2>
-  <p>Mehr zu diesem Thema hörst du in meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Diese Folgen passen dazu, jeweils mit Transkript zum Nachlesen:</p>
-  <ul>
-    {UMGANG.folgen.map((f) => <li><a href={u(`/podcast/${f.slug}`)}>{f.titel}</a></li>)}
-  </ul>
+  <Weiterhoeren folgen={UMGANG.folgen} />
 
   <h2 id="faq">Häufige Fragen</h2>
   <div class="gv-faq">

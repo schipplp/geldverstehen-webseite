@@ -7,6 +7,7 @@ import ArtikelInhalt from '../components/ArtikelInhalt.astro';
 import MehrDazu from '../components/MehrDazu.astro';
 import { MONATSBILANZ, FIXKOSTEN } from '../lib/ratgeber';
 import { RUECKLAGEN, SPAREN, UEBERBLICK, GELDPROBLEME } from '../lib/themen';
+import Weiterhoeren from '../components/Weiterhoeren.astro';
 import { u } from '../lib/url';
 
 const kapitel = [
@@ -126,11 +127,7 @@ const faq = [
   </ul>
   <p>Dabei schaue ich auch in mein Haushaltsbuch: Wo gab es Engpässe, und warum? Die wichtigste Frage ist am Ende aber eine andere: <strong>Konnte ich mit dieser Planung entspannt leben?</strong> Denn darum geht es. Um eine Strategie, mit der du deinen Vermögensaufbau und deine Rücklagen gut einkalkuliert hast und trotzdem in deinem Alltag nicht eingeschränkt bist.</p>
 
-  <h2 id="weiterhoeren">Zum Weiterhören</h2>
-  <p>Mehr zu diesem Thema hörst du in meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Diese Folgen passen dazu, jeweils mit Transkript zum Nachlesen:</p>
-  <ul>
-    {RUECKLAGEN.folgen.map((f) => <li><a href={u(`/podcast/${f.slug}`)}>{f.titel}</a></li>)}
-  </ul>
+  <Weiterhoeren folgen={RUECKLAGEN.folgen} />
 
   <h2 id="faq">Häufige Fragen zu Rücklagen</h2>
   <div class="gv-faq">

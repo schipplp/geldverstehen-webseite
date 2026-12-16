@@ -7,6 +7,7 @@ import ArtikelInhalt from '../components/ArtikelInhalt.astro';
 import MehrDazu from '../components/MehrDazu.astro';
 import { MONATSBILANZ, FIXKOSTEN, FLEXKOSTEN } from '../lib/ratgeber';
 import { PARTNERSCHAFT } from '../lib/themen';
+import Weiterhoeren from '../components/Weiterhoeren.astro';
 import { u } from '../lib/url';
 
 const kapitel = [
@@ -123,11 +124,7 @@ const faq = [
   <p>Das Paradoxe daran: Wenn ihr einmal vernünftig über Geld gesprochen und es sauber aufgesetzt habt, müsst ihr im Alltag kaum noch darüber reden. Vielleicht ab und zu über eure Organisation, aber das war es. Meiner Erfahrung nach sind damit 90 Prozent der möglichen Diskussionen schon im Keim erstickt.</p>
   <p>Fangt klein an. Setzt euch zusammen und beantwortet erst mal nur eine Frage: <strong>Was sind unsere gemeinsamen Kosten?</strong> Schreibt sie auf. Alles andere baut darauf auf.</p>
 
-  <h2 id="weiterhoeren">Zum Weiterhören</h2>
-  <p>Mehr zu diesem Thema hörst du in meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Diese Folgen passen dazu, jeweils mit Transkript zum Nachlesen:</p>
-  <ul>
-    {PARTNERSCHAFT.folgen.map((f) => <li><a href={u(`/podcast/${f.slug}`)}>{f.titel}</a></li>)}
-  </ul>
+  <Weiterhoeren folgen={PARTNERSCHAFT.folgen} />
 
   <h2 id="faq">Häufige Fragen zu Finanzen in der Partnerschaft</h2>
   <div class="gv-faq">

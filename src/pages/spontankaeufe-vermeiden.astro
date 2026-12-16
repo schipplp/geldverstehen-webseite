@@ -7,6 +7,7 @@ import ArtikelInhalt from '../components/ArtikelInhalt.astro';
 import MehrDazu from '../components/MehrDazu.astro';
 import { HAUPTARTIKEL, HAPPY_BALANCE } from '../lib/ratgeber';
 import { SPONTANKAEUFE, RUECKLAGEN, GELDPROBLEME } from '../lib/themen';
+import Weiterhoeren from '../components/Weiterhoeren.astro';
 import { u } from '../lib/url';
 
 const kapitel = [
@@ -120,11 +121,7 @@ const faq = [
   <p>Mir selbst ging es so: Je mehr ich mich mit meinem Haushaltsbuch auf die Dinge konzentriert habe, die mir wichtig sind, und dafür gesorgt habe, dass ich sie mir entspannt leisten kann, desto weniger war das Bedürfnis da, anderes zu kaufen. Das ist kein Schalter, den du umlegst, sondern ein Weg. Und wer seine Prioritäten kennt, ist auch für den nächsten Sale gar nicht mehr so empfänglich.</p>
   <MehrDazu seite={HAUPTARTIKEL} />
 
-  <h2 id="weiterhoeren">Zum Weiterhören</h2>
-  <p>Mehr zu diesem Thema hörst du in meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Diese Folgen passen dazu, jeweils mit Transkript zum Nachlesen:</p>
-  <ul>
-    {SPONTANKAEUFE.folgen.map((f) => <li><a href={u(`/podcast/${f.slug}`)}>{f.titel}</a></li>)}
-  </ul>
+  <Weiterhoeren folgen={SPONTANKAEUFE.folgen} />
 
   <h2 id="faq">Häufige Fragen zu Spontankäufen</h2>
   <div class="gv-faq">
