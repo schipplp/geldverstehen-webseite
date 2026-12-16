@@ -22,24 +22,6 @@ export interface Funktion {
 
 export const funktionen: Funktion[] = [
   {
-    slug: 'monatsrueckblick',
-    name: 'Monatsrückblick',
-    titel: 'Dein Monat in ein paar Seiten.',
-    text: 'Nach jedem Monat zeigt dir die Auswertung in ein paar Karten, was übrig blieb, was neu war und was sich verändert hat.',
-    fakten: 'Kommt am 1. des Folgemonats in der Auswertung, kostenlos, ohne Premium. Wenig eingetragen? Dann wird er kürzer.',
-    vorschau: [karten.bilanz(), karten.voll(), karten.cover()],
-    farbe: 'var(--gv-blue)',
-  },
-  {
-    slug: 'jahresrueckblick',
-    name: 'Jahresrückblick',
-    titel: 'Dein Jahr in ein paar Seiten.',
-    text: 'Ab dem 1. Januar feiert die Auswertung dein Jahr mit dem Haushaltsbuch – was du geschafft hast, was übrig blieb und was sich verändert hat.',
-    fakten: 'Kommt am 1. Januar für das vergangene Jahr, in der Auswertung unter „Jahr“, kostenlos, ohne Premium. Es kommen nur die Karten, die zu deinem Jahr passen.',
-    vorschau: [jahr.bilanz(), jahr.serie(), jahr.cover()],
-    farbe: 'var(--gv-blue)',
-  },
-  {
     slug: 'monatsbilanz',
     name: 'Monats- und Jahresbilanz',
     titel: 'Dein Monat auf einen Blick.',
@@ -58,12 +40,30 @@ export const funktionen: Funktion[] = [
     farbe: 'var(--gv-blue)',
   },
   {
+    slug: 'monatsrueckblick',
+    name: 'Monatsrückblick',
+    titel: 'Dein Monat in ein paar Seiten.',
+    text: 'Nach jedem Monat zeigt dir die Auswertung in ein paar Karten, was übrig blieb, was neu war und was sich verändert hat.',
+    fakten: 'Kommt am 1. des Folgemonats in der Auswertung, kostenlos, ohne Premium. Wenig eingetragen? Dann wird er kürzer.',
+    vorschau: [karten.bilanz(), karten.voll(), karten.cover()],
+    farbe: 'var(--gv-blue)',
+  },
+  {
     slug: 'taegliche-erinnerung',
     name: 'Tägliche Erinnerung',
     titel: 'Bis es Routine ist, erinnern wir dich.',
     text: 'Die App meldet sich jeden Tag zu deiner Uhrzeit und holt dich ins Haushaltsbuch – damit Eintragen zur Gewohnheit wird.',
     fakten: 'Kostenlos, ohne Premium. Einschalten in den Einstellungen unter „Benachrichtigungen“, voreingestellt 18:00 Uhr. Der Text klingt nicht jeden Tag gleich, ein Tipp darauf öffnet die App.',
     vorschau: [einstellungen, benachrichtigungen, sperrbildschirm],
+    farbe: 'var(--gv-blue)',
+  },
+  {
+    slug: 'jahresrueckblick',
+    name: 'Jahresrückblick',
+    titel: 'Dein Jahr in ein paar Seiten.',
+    text: 'Ab dem 1. Januar feiert die Auswertung dein Jahr mit dem Haushaltsbuch – was du geschafft hast, was übrig blieb und was sich verändert hat.',
+    fakten: 'Kommt am 1. Januar für das vergangene Jahr, in der Auswertung unter „Jahr“, kostenlos, ohne Premium. Es kommen nur die Karten, die zu deinem Jahr passen.',
+    vorschau: [jahr.bilanz(), jahr.serie(), jahr.cover()],
     farbe: 'var(--gv-blue)',
   },
 ];
