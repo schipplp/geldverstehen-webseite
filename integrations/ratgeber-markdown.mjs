@@ -20,6 +20,7 @@ const RATGEBER = [
   'haushaltsbuch-vorlage',
   'geldprobleme',
   'finanzen-in-der-partnerschaft',
+  'finanzen-im-ueberblick',
 ];
 
 // Elemente, die im Markdown nichts zu suchen haben

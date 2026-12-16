@@ -52,7 +52,27 @@ export const PARTNERSCHAFT: ThemenSeite = {
   ],
 };
 
-export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT];
+export const UEBERBLICK: ThemenSeite = {
+  pfad: '/finanzen-im-ueberblick/',
+  name: 'Finanzen im Überblick',
+  h1: 'Finanzen im Überblick behalten: Ordnung halten statt aufräumen',
+  titel: 'Finanzen im Überblick: Ordnung halten statt aufräumen',
+  beschreibung:
+    'Ein Blick aufs Konto reicht nicht. Wie du deine Finanzen verwaltest, ohne ständig aufzuräumen – mit einem einfachen System und zwei Minuten am Tag.',
+  teaser: 'Warum ein Blick aufs Konto nicht reicht – und ein einfaches System, mit dem du den Überblick dauerhaft behältst.',
+  folgen: [
+    { slug: 'dauerhaft-ueberblick-ueber-deine-finanzen-so-geht-s', titel: 'Dauerhaft Überblick über deine Finanzen – So geht’s!' },
+    { slug: 'haushaltsbuch-fuehren-reicht-nicht-einfach-ein-blick-aufs-konto', titel: 'Haushaltsbuch führen: Reicht nicht einfach ein Blick aufs Konto?' },
+    { slug: 'team-aufraeumen-vs-team-ordnung-halten', titel: 'Team Aufräumen vs. Team Ordnung halten' },
+    { slug: '98-machen-diesen-fehler-mit-ihren-privaten-finanzen', titel: '98% machen diesen Fehler mit ihren privaten Finanzen' },
+    { slug: 'die-1-huerde-beim-ueberblick-ueber-dein-geld', titel: 'Die #1 Hürde beim Überblick über dein Geld' },
+    { slug: '3-quick-wins-fuer-mehr-klarheit-in-deinen-finanzen', titel: '3 Quick Wins für mehr Klarheit in deinen Finanzen' },
+    { slug: '2-minuten-am-tag-reichen-du-machst-dir-deine-finanzen-zu-kompliziert', titel: '2 Minuten am Tag reichen – du machst dir deine Finanzen zu kompliziert' },
+    { slug: 'zahlen-ueberfordern-dich-der-einfache-weg-zum-ueberblick', titel: 'Zahlen überfordern dich? Der einfache Weg zum Überblick' },
+  ],
+};
+
+export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK];
 
 /** Die Themen-Seite, die auf einer Folge beruht (für „Passend zur Folge“). */
 export const themaZurFolge = (slug: string) => themenseiten.find((t) => t.folgen.some((f) => f.slug === slug));
