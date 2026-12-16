@@ -1,0 +1,149 @@
+---
+// Themen-Seite „Geldfresser finden“. Alle Aussagen stammen aus Pers
+// Podcast-Folgen (Transkripte 011, 042, 065, 089, 096). Die Folgen stehen in
+// lib/themen.ts und werden am Ende verlinkt; sie verlinken zurück.
+// Die Vier-Gruppen-Methode steht ausführlich auf der Happy-Balance-Seite,
+// hier nur verlinkt.
+import RatgeberArtikel from '../layouts/RatgeberArtikel.astro';
+import ArtikelInhalt from '../components/ArtikelInhalt.astro';
+import MehrDazu from '../components/MehrDazu.astro';
+import { MONATSBILANZ, HAPPY_BALANCE } from '../lib/ratgeber';
+import { GELDFRESSER, RUECKLAGEN, SPONTANKAEUFE } from '../lib/themen';
+import { u } from '../lib/url';
+
+const kapitel = [
+  { id: 'was-ist-ein-geldfresser', titel: 'Was ein Geldfresser ist – und was nicht' },
+  { id: 'denkfehler', titel: 'Der Denkfehler, den fast alle machen' },
+  { id: 'indikator', titel: 'Der eine Indikator: dein Gefühl' },
+  { id: 'so-findest-du-sie', titel: 'So findest du deine Geldfresser' },
+  { id: 'goldene-regel', titel: 'Die goldene Regel: Es muss sich lohnen' },
+  { id: 'weniger-geld', titel: 'Wenn plötzlich weniger Geld da ist' },
+  { id: 'dranbleiben', titel: 'Geldfresser kommen wieder – und das ist okay' },
+  { id: 'weiterhoeren', titel: 'Zum Weiterhören' },
+  { id: 'faq', titel: 'Häufige Fragen' },
+];
+
+const faq = [
+  {
+    frage: 'Was ist ein Geldfresser?',
+    antwort: 'Ein Geldfresser ist eine Ausgabe, die dir weniger bedeutet als das Geld an sich. Also etwas, auf das du ohne mit der Wimper zu zucken verzichten könntest und bei dem du selbst sagst: Das Geld behalte ich lieber. Nicht gemeint sind Dinge, die einfach viel kosten, aber dir wichtig sind.',
+  },
+  {
+    frage: 'Ist mein Auto ein Geldfresser?',
+    antwort: 'Nicht unbedingt. Wenn du dein Auto brauchst, zum Beispiel um zur Arbeit zu kommen, hat es für dich einen hohen Wert und ist kein Geldfresser. Für jemand anderen, bei dem das Auto meistens nur herumsteht, kann es einer sein. Ob etwas ein Geldfresser ist, ist sehr individuell.',
+  },
+  {
+    frage: 'Wie finde ich meine Geldfresser?',
+    antwort: 'Schreib auf, wofür du Geld ausgibst, und rechne alle Ausgaben auf den Monat. Mit dieser Monatsbilanz kannst du deine Ausgaben miteinander vergleichen. Geh dann zum Beispiel deine Ausgaben vom letzten Monat durch und markiere nur die, bei denen du spürst: Das ist es nicht mehr.',
+  },
+  {
+    frage: 'Warum erkenne ich meine Geldfresser nicht?',
+    antwort: 'Meistens, weil der Abstand fehlt. Das Gefühl „Dafür will ich eigentlich kein Geld ausgeben“ hast du selten beim Bezahlen, sondern erst, wenn du deine Ausgaben schwarz auf weiß vor dir siehst. Dazu kommt: Wer bei Geldfressern zuerst an Liebgewonnenes denkt, schaut oft gar nicht erst hin.',
+  },
+  {
+    frage: 'Soll ich alle Geldfresser sofort streichen?',
+    antwort: 'Gib dir Zeit. Beim ersten Hinschauen ist es oft schwer zu entscheiden, was dir wirklich etwas wert ist. Schau eine Weile fortlaufend hin. Was du dann klar als Geldfresser erkennst, streichst du. Das tut nicht weh, sonst wäre es kein Geldfresser.',
+  },
+  {
+    frage: 'Wo spare ich zuerst, wenn ich plötzlich weniger Geld habe?',
+    antwort: 'Verschaff dir zuerst einen Überblick über deine Ausgaben im Monat. Legst du regelmäßig Geld zur Seite, kannst du das vorübergehend aussetzen, und vorhandene Rücklagen sind genau für solche Phasen da. Reicht das nicht, streichst du zuerst die Geldfresser und gehst erst danach an Dinge, die dir wichtig sind.',
+  },
+];
+---
+<RatgeberArtikel
+  seite={GELDFRESSER}
+  thema
+  themen={['geldfresser', 'monatsbilanz', 'happy-balance-analyse', 'haushaltsbuch']}
+  stichworte={['Geldfresser', 'Geldfresser finden', 'versteckte Geldfresser', 'Geldfresser im Haushalt', 'Ausgaben reduzieren', 'Geld sparen ohne Verzicht', 'unnötige Ausgaben', 'Ausgaben überprüfen', 'weniger Geld zur Verfügung']}
+  kapitel={kapitel}
+  faq={faq}
+  bild="/og/ratgeber/geldfresser-finden.png"
+  bildAlt="Geldfresser finden: nur das, was dir weniger bedeutet als das Geld"
+  datePublished="2026-12-16"
+  dateModified="2026-12-16"
+>
+  <p>Jeder hat sie: Ausgaben, die Monat für Monat Geld kosten, ohne dass wir sie richtig bemerken. Wer sie kennt und laufend aussortiert, hat einen der größten Hebel überhaupt, um mehr Spielraum zu bekommen.</p>
+  <p>Das Thema ist allerdings tückisch. Denn beim Wort Geldfresser denken die meisten an genau die falschen Dinge. Und das sorgt oft dafür, dass sie gar nicht erst anfangen, genauer hinzuschauen.</p>
+
+  <aside class="gv-kurz" aria-label="Kurz gesagt">
+    <p class="gv-kurz-kopf">Kurz gesagt</p>
+    <ul>
+      <li>Ein Geldfresser ist eine Ausgabe, die dir <strong>weniger bedeutet als das Geld an sich</strong>. Nicht das, was viel kostet, sondern das, worauf du sofort verzichten könntest.</li>
+      <li>Was ein Geldfresser ist, ist <strong>sehr individuell</strong>. Der einzige verlässliche Indikator ist dein eigenes klares Gefühl: Dafür will ich kein Geld ausgeben.</li>
+      <li>Dieses Gefühl kommt meist erst mit Abstand. Darum hilft eine <strong>Monatsbilanz</strong>: alle Ausgaben auf den Monat gerechnet und nebeneinandergestellt.</li>
+    </ul>
+  </aside>
+
+  <ArtikelInhalt kapitel={kapitel} />
+
+  <h2 id="was-ist-ein-geldfresser">Was ein Geldfresser ist – und was nicht</h2>
+  <p>Oft hört man: Das Auto ist ein Geldfresser. Oder die Wohnung. Oder teure Hobbys. Mit dieser Sicht lässt sich aber kaum arbeiten.</p>
+  <p>Nimm das Auto. Wenn du es brauchst, um zur Arbeit zu kommen, hat es für dich einen hohen Wert. Es kann sein, dass es dir zu teuer ist. Das ist aber eine andere Frage. Ein Geldfresser ist es deshalb noch nicht. Genauso ist es mit Dingen, die du nicht unbedingt brauchst, die dir aber viel bedeuten, etwa ein teures Hobby oder ein Haustier. Darauf willst du höchstwahrscheinlich nicht verzichten.</p>
+  <p>Ich habe oft erlebt, dass Menschen mir ihre vermeintlichen Geldfresser genannt haben, und ich wusste sofort: Das sind nicht die Dinge, die wir ändern sollten. Sonst müsstest du dein Leben auf den Kopf stellen. Und das funktioniert nicht auf Dauer.</p>
+  <p>Meine Definition ist deshalb eine andere: <strong>Geldfresser sind Dinge, die dir weniger bedeuten als das Geld an sich.</strong> Dinge, auf die du ohne mit der Wimper zu zucken verzichten könntest und bei denen du selbst sagst: Das Geld behalte ich lieber. Solche Ausgaben haben wir fast alle, wenn wir nicht genau hinschauen. Und je mehr Geld zur Verfügung steht, desto mehr schleichen sich in der Regel ein.</p>
+
+  <h2 id="denkfehler">Der Denkfehler, den fast alle machen</h2>
+  <p>Wenn ich dich frage, was dein Geldfresser ist, fällt dir wahrscheinlich sofort etwas ein. Und ich wette, es ist etwas, das du dir gerne gönnst. Etwas, das du liebgewonnen hast und eigentlich behalten möchtest.</p>
+  <p>Genau das ist das Problem. Wer bei Geldfressern zuerst an Liebgewonnenes denkt, schiebt das Thema lieber von sich. Keiner will auf Dinge verzichten, die ihm wichtig sind. Also schaut man lieber gar nicht erst hin. Das ist für viele ein echter Showstopper.</p>
+  <p>Der zweite Teil des Denkfehlers: Wir schauen, was andere machen. Was ist normal, was empfehlen die Ratgeber da draußen? Aber Geldfresser sind <strong>super individuell</strong>. So unterschiedlich, wie wir Menschen sind, ist auch unser Ausgabeverhalten. Für den einen ist das Auto wichtig, weil er damit zur Arbeit fährt. Für den anderen ist es ein Geldfresser, weil es meistens nur herumsteht und ihm wenig bringt. Was deine Geldfresser sind, kann dir deshalb niemand sagen außer dir selbst.</p>
+
+  <h2 id="indikator">Der eine Indikator: dein Gefühl</h2>
+  <p>Für mich gibt es einen einzigen Indikator, ob etwas ein Geldfresser ist: <strong>dein eigenes, klares Gefühl.</strong> Das Gefühl: Für diese eine Sache möchte ich eigentlich kein Geld ausgeben. Das ist mir zu viel. Das nimmt mir den Spielraum für Dinge, die mir wichtiger sind. Das ist es nicht. Dafür nicht.</p>
+  <p>Dieses Gefühl ist nichts Weiches oder Unreales. Es hängt an deinen eigenen Prioritäten und taucht genau dann auf, wenn eine Ausgabe gegen das läuft, was dir eigentlich wichtig ist.</p>
+  <p>Der entscheidende Punkt: Du hast es meistens <strong>nicht in dem Moment, in dem du bezahlst</strong>. Mittendrin im Kaufen fällt es kaum auf. Du merkst es erst mit Abstand, wenn du deine Ausgaben schwarz auf weiß vor dir hast. Deshalb ist eine klare Draufsicht auf deine Finanzen so wichtig.</p>
+
+  <h2 id="so-findest-du-sie">So findest du deine Geldfresser</h2>
+
+  <h3>1. Schreib auf, wohin dein Geld fließt</h3>
+  <p>Du brauchst eine vollständige Liste deiner Ausgaben, also eine Art Haushaltsbuch. Mach daraus keine kurze Aktion, sondern pflege die Liste dauerhaft. Wenn du immer im Bilde bist, wohin dein Geld geht, hast du auch deine Geldfresser immer parat.</p>
+
+  <h3>2. Rechne alles auf den Monat</h3>
+  <p>Wenn deine Ausgaben einfach nur irgendwo durcheinanderstehen, kannst du sie kaum gegeneinander abwägen. Der Trick ist eine <strong>Monatsbilanz</strong>: alle Ausgaben auf den Monat gerechnet, auch die jährlichen. Erst dann kannst du wirklich vergleichen.</p>
+  <p>Vielleicht stellst du dann fest, dass du im Monat mehr für Coffee to go ausgibst, als dich dein Auto kostet. Oder dass eine bestimmte Versicherung so viel kostet wie der Spielraum, den du dir für ein Hobby wünschst. Mit so einem Vergleich kannst du neu entscheiden, was dir wichtiger ist.</p>
+  <MehrDazu seite={MONATSBILANZ} />
+
+  <h3>3. Markier nur, was es nicht mehr ist</h3>
+  <p>Geh zum Beispiel deine Ausgaben vom letzten Monat durch. Markiere nur die, bei denen du das klare Gefühl hast: Die sind es nicht mehr. Alles andere lässt du in Ruhe. Das bringt dich schon enorm weiter, denn dann weißt du, wo deine Geldfresser sitzen.</p>
+  <p>Eine Methode, wie du deine Ausgaben so auswertest, ohne in die Verzichtsfalle zu tappen, ist die Happy-Balance-Analyse.</p>
+  <MehrDazu seite={HAPPY_BALANCE} />
+
+  <h3>4. Gib dir Zeit</h3>
+  <p>Fang nicht sofort an, alles Mögliche zu streichen. Beim ersten Hinschauen ist es oft schwer zu entscheiden, was dir wirklich etwas wert ist. Schau eine Weile fortlaufend hin. Manchmal hilft es auch, etwas Zeit vergehen zu lassen, bevor du entscheidest, ob du auf eine Sache verzichten möchtest. Du bekommst schnell ein gutes Gefühl dafür, was du wirklich brauchst und was nicht.</p>
+  <p>Am einfachsten geht das mit der kostenlosen <a href={u('/app')}>GELD VERSTEHEN App</a>. Sie erstellt mit dir als Erstes deine Monatsbilanz, damit du siehst, wo dein Geld hingeht.</p>
+
+  <h2 id="goldene-regel">Die goldene Regel: Es muss sich lohnen</h2>
+  <p>Viele suchen beim Geldausgeben nach Orientierung: Was darf mein Auto kosten? Wie viel Miete ist bei meinem Gehalt okay? Solche Empfehlungen können eine gute Leitplanke sein, gerade wenn du zum ersten Mal selbst mit deinem Geld auskommen musst.</p>
+  <p>Wer sich aber immer nur an der Norm und an anderen orientiert, wird mit seinen Finanzen nicht zufriedener. Meine goldene Regel fürs Geldausgeben ist deshalb eine andere: <strong>Es muss sich lohnen. Und zwar für dich persönlich.</strong></p>
+  <p>Grundsätzlich ist jede Ausgabe erlaubt, solange sie in deinem Rahmen bleibt. Aber wenn eine Ausgabe für dich keinen echten Sinn hat und du eigentlich sagst, das Geld könnte ich besser behalten, dann ist sie ein Geldfresser. Wer eine Weile Haushaltsbuch führt, merkt meistens, dass er immer klarer darin wird, was ihm wirklich wichtig ist. Dann wird es leicht, das Geld genau dorthin zu lenken.</p>
+
+  <h2 id="weniger-geld">Wenn plötzlich weniger Geld da ist</h2>
+  <p>Manchmal hast du von einem Monat auf den anderen deutlich weniger Geld zur Verfügung, die Ausgaben bleiben aber erst mal gleich. Dann ist klar, dass sich etwas ändern muss. Die eigentliche Frage ist, wie du rangehst. Meine Reihenfolge:</p>
+  <ul>
+    <li><strong>Verschaff dir einen Überblick.</strong> Was geht im Monat wirklich raus? Erst die Fixkosten, dann die flexiblen Ausgaben, alles auf den Monat gerechnet. Sonst drehst du an Stellen, von denen du nicht weißt, ob sie etwas bringen.</li>
+    <li><strong>Setz das Sparen vorübergehend aus.</strong> Wenn du jeden Monat Geld zur Seite legst, ist das der erste Hebel. Und wenn du schon <a href={u(RUECKLAGEN.pfad)}>Rücklagen</a> hast: Genau für solche Phasen sind sie da.</li>
+    <li><strong>Streich zuerst die Geldfresser.</strong> Abos und Verträge, die du eigentlich nicht mehr willst, und alles andere, wofür du dein Geld eigentlich nicht ausgeben möchtest.</li>
+    <li><strong>Erst danach</strong> gehst du an Dinge, die dir eigentlich wichtig sind. Das ist der letzte Schritt.</li>
+  </ul>
+  <p>Schau dabei auch, wie lange die Phase dauert. Ist sie vorübergehend, ist vieles einfacher. Hast du dauerhaft weniger Geld zur Verfügung, führt kein Weg daran vorbei, dein Ausgabeverhalten wirklich anzupassen.</p>
+
+  <h2 id="dranbleiben">Geldfresser kommen wieder – und das ist okay</h2>
+  <p>Wir alle haben Geldfresser, und das ist ganz normal. Unser Leben verändert sich. Entscheidungen, die du irgendwann getroffen hast, würdest du heute vielleicht anders treffen. Deshalb schleichen sich immer wieder neue ein.</p>
+  <p>Mehr musst du eigentlich nicht machen: deine Ausgaben im Blick behalten, wachsam sein und Geldfresser aussortieren, sobald du sie erkennst. Damit hast du ein System geschaffen, das sich laufend selbst verbessert. Und das Schöne daran: <strong>Es tut nicht weh.</strong> Sonst wären es ja keine Geldfresser.</p>
+  <p>Und wenn du merkst, dass du oft spontan mehr ausgibst als geplant: Was dagegen hilft, steht unter <a href={u(SPONTANKAEUFE.pfad)}>Spontankäufe vermeiden</a>.</p>
+
+  <h2 id="weiterhoeren">Zum Weiterhören</h2>
+  <p>Mehr zu diesem Thema hörst du in meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Diese Folgen passen dazu, jeweils mit Transkript zum Nachlesen:</p>
+  <ul>
+    {GELDFRESSER.folgen.map((f) => <li><a href={u(`/podcast/${f.slug}`)}>{f.titel}</a></li>)}
+  </ul>
+
+  <h2 id="faq">Häufige Fragen</h2>
+  <div class="gv-faq">
+    {faq.map((f) => (
+      <details class="gv-faq-item">
+        <summary>{f.frage}</summary>
+        <div class="gv-faq-body"><p>{f.antwort}</p></div>
+      </details>
+    ))}
+  </div>
+</RatgeberArtikel>

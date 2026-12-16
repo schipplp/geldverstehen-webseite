@@ -25,6 +25,7 @@ const RATGEBER = [
   'ruecklagen-bilden',
   'spontankaeufe-vermeiden',
   'keine-lust-auf-finanzen',
+  'geldfresser-finden',
 ];
 
 // Elemente, die im Markdown nichts zu suchen haben
