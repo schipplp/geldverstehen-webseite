@@ -9,6 +9,7 @@ import { alternativen } from '../lib/alternativen';
 import { alleApps } from '../lib/apps-vergleich';
 import { funktionen } from '../lib/funktionen';
 import * as ersteSchritte from '../lib/erste-schritte';
+import * as premiumSeite from '../lib/premium';
 import { unterseiten } from '../lib/ratgeber';
 
 export const GET: APIRoute = async ({ site }) => {
@@ -36,6 +37,7 @@ export const GET: APIRoute = async ({ site }) => {
   const funktionsListe = [
     `  - [${ersteSchritte.titel}](${url('/app/erste-schritte.md')}): ${ersteSchritte.beschreibung} Fahrplan: ${ersteSchritte.fahrplan.map((f) => `${f.wann}: ${f.was}`).join(' ')} Seite: ${url('/app/erste-schritte/')}`,
     ...funktionen.map((f) => `  - [${f.name}](${url(`/app/${f.slug}.md`)}): ${f.text} ${f.fakten} Seite: ${url(`/app/${f.slug}/`)}`),
+    `  - [${premiumSeite.titel}](${url('/app/premium.md')}): ${premiumSeite.beschreibung} Seite: ${url('/app/premium/')}`,
   ].join('\n');
   // Unterseiten des Ratgebers direkt unter dem Eintrag zum Hauptartikel,
   // jeweils mit Markdown-Fassung (entsteht beim Build, integrations/ratgeber-markdown.mjs).

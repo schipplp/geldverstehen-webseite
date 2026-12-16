@@ -42,6 +42,8 @@ export const GET: APIRoute = ({ site }) => {
     '',
     ...premium.map((p) => `- **${p.titel}:** ${p.text}`),
     '',
+    `Alles zu Premium: ${url('/app/premium/')} (Markdown: ${url('/app/premium.md')})`,
+    '',
     '## Bekannt aus',
     '',
     `- BILD-Testsieger als beste Haushaltsbuch-App (04/2023). BILD: „Sehr aufgeräumt und durchdacht.“ Mehr dazu: ${url('/bild-testsieger/')} · Artikel: ${BILD_ARTIKEL}`,

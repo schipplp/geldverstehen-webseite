@@ -1,0 +1,204 @@
+---
+// Seite „Premium“: alles, was Premium obendrauf legt, an einer Stelle. Der
+// Abschnitt auf /app ist nur noch ein kurzer Hinweis hierher.
+//
+// Premium-Farben (Nachtblau #0C2138, Gold) gehören nur zu Premium – hier
+// dürfen sie die Seite tragen (Per, 15.12.2026). Texte aus src/lib/premium.ts
+// und src/lib/app.ts; keine Preise, die stehen in der App.
+import '@fontsource/manrope/600.css';
+import '@fontsource/manrope/800.css';
+import Base from '../../layouts/Base.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import { u } from '../../lib/url';
+import { titel, beschreibung, premium, schritte, faq } from '../../lib/premium';
+import { organisation, app } from '../../lib/strukturdaten';
+
+const seite = new URL('/app/premium/', Astro.site).href;
+
+// Echte Rezension (Google Play, 2026), dieselbe wie bisher auf /app.
+const stimme = {
+  kern: 'Nach 2 Monaten kostenloser Version habe mich für ein Jahresabo entschieden, weil ich dann die monatliche Ausgabenliste ausdrucken und Notizen machen kann. Außerdem habe ich dann keine Werbung!',
+  store: 'Google Play',
+  jahr: 2026,
+};
+---
+<Base
+  title={titel}
+  description={beschreibung}
+  active="app"
+  crashkurs="app-premium"
+  bild="/og/premium.png"
+  bildAlt="GELD VERSTEHEN Premium: Zukunft planen, Export und Suche, Belege, Notizen, App-Sperre, werbefrei"
+>
+  <link slot="head" rel="alternate" type="text/markdown" href={u('/app/premium.md')} title="Diese Seite als Markdown" />
+
+  <!-- KOPF: Überschrift und was Premium obendrauf legt -->
+  <section class="pm-dunkel">
+    <div class="gv-wrap pm-hero">
+      <nav aria-label="Brotkrumen" class="pm-crumbs">
+        <a href={u('/app')}>App</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Premium</span>
+      </nav>
+      <div class="pm-pill"><span></span>PREMIUM</div>
+      <h1 class="pm-h1">Für alle, die noch mehr aus ihrem Geld holen wollen.</h1>
+      <p class="pm-lead">Der Kern der GELD VERSTEHEN App bleibt kostenlos. Premium legt obendrauf:</p>
+      <ul class="pm-liste">
+        {premium.map((p) => (
+          <li>
+            <h2>{p.titel}</h2>
+            <p>{p.text}</p>
+          </li>
+        ))}
+      </ul>
+      <figure class="pm-q">
+        <blockquote>„{stimme.kern}“</blockquote>
+        <figcaption><span aria-hidden="true">★★★★★</span> {stimme.store} · {stimme.jahr}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SO SCHALTEST DU ES EIN -->
+  <section style="background:#fff;">
+    <div class="gv-wrap pm-pad">
+      <div class="gv-bar"></div>
+      <p class="pm-kicker">SO GEHT'S</p>
+      <h2 class="pm-h2">In der App, unter Einstellungen.</h2>
+      <ol class="pm-steps">
+        {schritte.map((s, i) => (
+          <li>
+            <span class="pm-num">{i + 1}</span>
+            <span><b>{s.titel}</b><span>{s.text}</span></span>
+          </li>
+        ))}
+      </ol>
+      <p class="pm-facts">Jederzeit kündbar · Der kostenlose Kern bleibt dir erhalten</p>
+    </div>
+  </section>
+
+  <!-- FRAGEN -->
+  <section id="faq" style="background:var(--gv-surface);">
+    <div class="gv-wrap pm-pad pm-faq-wrap">
+      <div class="gv-bar"></div>
+      <p class="pm-kicker">HÄUFIGE FRAGEN</p>
+      <h2 class="pm-h2" style="margin-bottom:32px;">Fragen zu Premium</h2>
+      <div class="pm-faq">
+        {faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.frage}</summary>
+            <p>{f.antwort}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="pm-dunkel">
+    <div class="gv-wrap" style="padding-top:96px; padding-bottom:96px; text-align:center;">
+      <h2 class="pm-h2" style="color:#fff; margin:0 auto 18px; max-width:none;">Premium holst du dir in der App.</h2>
+      <p style="font-size:19px; line-height:1.6; color:#FFFFFF; margin:0 auto 34px; max-width:480px;">Lade die GELD VERSTEHEN App und tipp in den Einstellungen auf „Hol dir Premium“.</p>
+      <div style="display:flex; justify-content:center;">
+        <StoreButtons />
+      </div>
+      <p style="margin:28px 0 0;"><a href={u('/app')} style="color:#fff; text-decoration:underline; text-underline-offset:3px;">Alles über die GELD VERSTEHEN App</a></p>
+    </div>
+  </section>
+
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': `${seite}#seite`,
+          url: seite,
+          name: titel,
+          description: beschreibung,
+          inLanguage: 'de',
+          image: new URL('/og/premium.png', Astro.site).href,
+          isPartOf: { '@id': new URL('/app/#seite', Astro.site).href },
+          about: { '@id': app['@id'] },
+          publisher: { '@id': organisation['@id'] },
+          breadcrumb: { '@id': `${seite}#brotkrumen` },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${seite}#brotkrumen`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'GELD VERSTEHEN', item: new URL('/', Astro.site).href },
+            { '@type': 'ListItem', position: 2, name: 'Die App', item: new URL('/app/', Astro.site).href },
+            { '@type': 'ListItem', position: 3, name: 'Premium', item: seite },
+          ],
+        },
+        {
+          '@type': 'HowTo',
+          name: 'So holst du dir Premium in der GELD VERSTEHEN App',
+          step: schritte.map((st, i) => ({ '@type': 'HowToStep', position: i + 1, name: st.titel, text: st.text })),
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faq.map((q) => ({
+            '@type': 'Question',
+            name: q.frage,
+            acceptedAnswer: { '@type': 'Answer', text: q.antwort },
+          })),
+        },
+        app,
+        organisation,
+      ],
+    })}
+  />
+</Base>
+
+<style>
+  .pm-dunkel { background: #0C2138; overflow: hidden; }
+  .pm-hero { padding-top: 72px; padding-bottom: 112px; }
+  .pm-crumbs { font-size: 14px; color: #fff; margin-bottom: 26px; display: flex; gap: 8px; }
+  .pm-crumbs a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .pm-pill { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(232,199,122,.45); border-radius: 999px; padding: 7px 16px; font-family: var(--font-display); font-size: 16px; letter-spacing: .14em; color: #E7C46E; }
+  .pm-pill span { width: 6px; height: 6px; border-radius: 50%; background: #E7C46E; }
+  .pm-h1 { font-family: var(--font-display); font-weight: 400; line-height: .98; letter-spacing: .01em; color: #fff; margin: 26px 0 0; font-size: clamp(48px, 6.4vw, 84px); max-width: 820px; }
+  .pm-lead { font-size: 20px; line-height: 1.6; color: #fff; max-width: 520px; margin: 26px 0 0; }
+  .pm-pad { padding-top: 104px; padding-bottom: 112px; }
+  .pm-liste { list-style: none; padding: 0; margin: 64px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 40px; }
+  .pm-liste li::before { content: ""; display: block; width: 30px; height: 2px; background: linear-gradient(90deg, #E7C46E, #F6E6B4); margin-bottom: 18px; }
+  .pm-liste h2 { font-family: var(--font-display); font-weight: 400; font-size: 28px; letter-spacing: .01em; line-height: 1.05; color: #F2DFA8; margin: 0 0 10px; }
+  .pm-liste p { font-size: 17px; line-height: 1.6; color: #FFFFFF; margin: 0; max-width: 320px; }
+  .pm-q { margin: 88px 0 0; padding-top: 40px; border-top: 1px solid rgba(232,199,122,.28); max-width: 760px; }
+  .pm-q blockquote { margin: 0; font-size: clamp(19px, 2vw, 23px); line-height: 1.5; font-weight: 600; color: #fff; }
+  .pm-q figcaption { margin-top: 16px; font-size: 14px; color: #C9D6E4; }
+  .pm-q figcaption span { color: #E7C46E; letter-spacing: .1em; }
+
+  .pm-kicker { font-family: var(--font-display); font-size: 18px; letter-spacing: .14em; color: var(--gv-blue); margin: 18px 0 14px; }
+  .pm-h2 { font-family: var(--font-display); font-weight: 400; line-height: 1; color: var(--gv-ink); margin: 0; font-size: clamp(40px, 5.2vw, 64px); max-width: 720px; }
+  .pm-steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; }
+  .pm-steps li { display: flex; gap: 20px; align-items: flex-start; }
+  .pm-num { flex: none; width: 34px; font-family: var(--font-display); font-size: 56px; line-height: .8; color: var(--gv-yellow); }
+  .pm-steps b { display: block; font-size: 19px; color: var(--gv-ink); }
+  .pm-steps b + span { display: block; margin-top: 4px; font-size: 17px; line-height: 1.55; color: var(--gv-ink-soft); }
+  .pm-facts { margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--gv-border); font-size: 15px; line-height: 1.7; color: var(--gv-ink-soft); }
+
+  .pm-faq-wrap { max-width: 880px; }
+  .pm-faq details { border-bottom: 1px solid var(--gv-border); }
+  .pm-faq summary {
+    cursor: pointer; font-family: var(--font-display); font-weight: 400; font-size: 21px; letter-spacing: .01em; line-height: 1.15;
+    color: var(--gv-ink); padding: 22px 0; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .pm-faq summary::-webkit-details-marker { display: none; }
+  .pm-faq summary::after { content: "+"; flex: none; font-size: 26px; color: var(--gv-blue); transition: transform .15s ease; }
+  .pm-faq details[open] summary::after { transform: rotate(45deg); }
+  .pm-faq p { margin: 0 0 26px; font-size: 16px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 720px; }
+
+  @media (max-width: 900px) {
+    .pm-liste { grid-template-columns: repeat(2, 1fr); }
+    .pm-steps { grid-template-columns: 1fr; max-width: 520px; }
+  }
+  @media (max-width: 600px) {
+    .pm-hero { padding-top: 40px; padding-bottom: 80px; }
+    .pm-pad { padding-top: 72px; padding-bottom: 80px; }
+    .pm-liste { grid-template-columns: 1fr; gap: 40px; }
+  }
+</style>

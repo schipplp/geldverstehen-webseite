@@ -2,6 +2,7 @@
 // dazu und erscheint damit automatisch im Abschnitt „Funktionen im Detail“
 // auf /app. Reihenfolge = Reihenfolge auf der Seite.
 import { karten } from './rueckblick';
+import { jahr } from './jahresrueckblick';
 import { bilanz, auswertungNovember } from './bilanzblatt';
 import { teilen, hinzufuegen, familieStart } from './buecher';
 import { einstellungen, benachrichtigungen, sperrbildschirm } from './erinnerung';
@@ -27,6 +28,15 @@ export const funktionen: Funktion[] = [
     text: 'Nach jedem Monat zeigt dir die Auswertung in ein paar Karten, was übrig blieb, was neu war und was sich verändert hat.',
     fakten: 'Kommt am 1. des Folgemonats in der Auswertung, kostenlos, ohne Premium. Wenig eingetragen? Dann wird er kürzer.',
     vorschau: [karten.bilanz(), karten.voll(), karten.cover()],
+    farbe: 'var(--gv-blue)',
+  },
+  {
+    slug: 'jahresrueckblick',
+    name: 'Jahresrückblick',
+    titel: 'Dein Jahr in ein paar Seiten.',
+    text: 'Ab dem 1. Januar feiert die Auswertung dein Jahr mit dem Haushaltsbuch – was du geschafft hast, was übrig blieb und was sich verändert hat.',
+    fakten: 'Kommt am 1. Januar für das vergangene Jahr, in der Auswertung unter „Jahr“, kostenlos, ohne Premium. Es kommen nur die Karten, die zu deinem Jahr passen.',
+    vorschau: [jahr.bilanz(), jahr.serie(), jahr.cover()],
     farbe: 'var(--gv-blue)',
   },
   {
