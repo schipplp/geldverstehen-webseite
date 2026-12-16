@@ -30,10 +30,16 @@ export interface Props {
   themen?: string[];
   /** Suchbegriffe für die strukturierten Daten */
   stichworte?: string[];
+  /** Themen-Seite außerhalb des Haushaltsbuch-Ratgebers (z. B. „Geldprobleme“):
+   *  eigene Rubrik, keine Brotkrume und kein Zurück-Link zu „Haushaltsbuch führen“. */
+  thema?: boolean;
 }
 
-const { seite, kapitel, faq = [], bild, bildAlt, datePublished, dateModified, buchKapitel, schemaExtra = [], themen = [], stichworte = [] } = Astro.props;
+const { seite, kapitel, faq = [], bild, bildAlt, datePublished, dateModified, buchKapitel, schemaExtra = [], themen = [], stichworte = [], thema = false } = Astro.props;
 const istHaupt = seite.pfad === HAUPTARTIKEL.pfad;
+// Themen-Seiten stehen für sich, wie der Hauptartikel.
+const eigenstaendig = istHaupt || thema;
+const rubrik = thema ? 'Ratgeber Geld' : 'Ratgeber Haushaltsbuch';
 const seitenUrl = new URL(seite.pfad, Astro.site).href;
 const abs = (p: string) => new URL(p, Astro.site).href;
 
@@ -55,7 +61,7 @@ const buchId = abs('/buch/#buch');
 
 const brotkrumen = [
   { name: 'Startseite', pfad: '/' },
-  ...(istHaupt ? [] : [{ name: HAUPTARTIKEL.name, pfad: HAUPTARTIKEL.pfad }]),
+  ...(eigenstaendig ? [] : [{ name: HAUPTARTIKEL.name, pfad: HAUPTARTIKEL.pfad }]),
   { name: seite.name, pfad: seite.pfad },
 ];
 
@@ -74,7 +80,7 @@ const graph: Record<string, unknown>[] = [
     mainEntityOfPage: { '@type': 'WebPage', '@id': seitenUrl, url: seitenUrl, name: seite.titel, inLanguage: 'de' },
     author: { '@id': person['@id'] },
     publisher: { '@id': organisation['@id'] },
-    articleSection: 'Ratgeber Haushaltsbuch',
+    articleSection: rubrik,
     wordCount: woerter,
     timeRequired: `PT${lesezeit}M`,
     isAccessibleForFree: true,
@@ -84,7 +90,9 @@ const graph: Record<string, unknown>[] = [
     speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.ra-h1', '.gv-kurz'] },
     ...(istHaupt
       ? { hasPart: unterseiten.map((s) => ({ '@id': `${abs(s.pfad)}#artikel` })) }
-      : { isPartOf: { '@id': `${abs(HAUPTARTIKEL.pfad)}#artikel` } }),
+      : thema
+        ? {}
+        : { isPartOf: { '@id': `${abs(HAUPTARTIKEL.pfad)}#artikel` } }),
   },
   person,
   organisation,
@@ -134,7 +142,7 @@ const graph: Record<string, unknown>[] = [
     <meta property="article:published_time" content={datePublished} />
     <meta property="article:modified_time" content={dateModified} />
     <meta property="article:author" content={abs('/ueber/')} />
-    <meta property="article:section" content="Ratgeber Haushaltsbuch" />
+    <meta property="article:section" content={rubrik} />
     {seitenBegriffe.map((b) => <meta property="article:tag" content={b.name} />)}
     <link rel="alternate" type="text/markdown" href={u(`${seite.pfad.replace(/\/$/, '')}.md`)} title="Dieser Artikel als Markdown" />
     <slot name="head" />
@@ -144,7 +152,7 @@ const graph: Record<string, unknown>[] = [
   <div class="ra-kopf">
     <div class="ra-wrap">
       <div class="ra-kopf-text">
-        {istHaupt
+        {eigenstaendig
           ? <div class="ra-eyebrow">RATGEBER</div>
           : (
             <nav class="ra-crumbs" aria-label="Brotkrumen">
@@ -167,7 +175,7 @@ const graph: Record<string, unknown>[] = [
     <div class="ra-wrap ra-raster">
       <aside class="ra-seite" aria-label="Inhalt">
         <div class="ra-seite-innen">
-          {!istHaupt && (
+          {!eigenstaendig && (
             <a class="ra-zurueck" href={u(HAUPTARTIKEL.pfad)}>← {HAUPTARTIKEL.name}</a>
           )}
           <p class="ra-seite-kopf">Inhalt</p>

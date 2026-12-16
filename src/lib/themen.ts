@@ -1,0 +1,41 @@
+// Themen-Seiten: Ratgeber zu den Fragen, mit denen Menschen nach Hilfe mit
+// ihrem Geld suchen („Geldprobleme“, „Finanzen in der Partnerschaft“ …).
+// Die Texte stammen aus Pers Podcast-Folgen (Transkripte unter
+// src/transkripte/), jede Themen-Seite verlinkt die Folgen, auf denen sie
+// beruht – und diese Folgen verlinken zurück.
+import type { RatgeberSeite } from './ratgeber';
+
+export interface ThemenSeite extends RatgeberSeite {
+  /** Folgen, auf denen die Seite beruht (Slug wie unter /podcast/, Titel wie im Feed) */
+  folgen: { slug: string; titel: string }[];
+}
+
+export const GELDPROBLEME: ThemenSeite = {
+  pfad: '/geldprobleme/',
+  name: 'Geldprobleme',
+  h1: 'Geldprobleme: Warum am Monatsende kein Geld übrig bleibt – und was wirklich hilft',
+  titel: 'Geldprobleme: Warum am Monatsende kein Geld übrig bleibt',
+  beschreibung:
+    'Geldprobleme liegen selten am Einkommen. Warum am Ende des Monats nichts übrig bleibt, was dahintersteckt und welche drei Schritte wirklich helfen.',
+  teaser: 'Warum es selten am Einkommen liegt – und drei Schritte, mit denen am Monatsende etwas übrig bleibt.',
+  folgen: [
+    { slug: 'warum-bleibt-am-ende-des-monats-kein-geld-uebrig', titel: 'Warum bleibt am Ende des Monats kein Geld übrig?' },
+    { slug: 'der-grund-fuer-80-prozent-der-geldprobleme', titel: 'Der Grund für 80 Prozent der Geldprobleme' },
+    { slug: 'die-haeufigste-ursache-fuer-geldprobleme', titel: 'Die häufigste Ursache für Geldprobleme' },
+    { slug: 'warum-ist-am-ende-des-geldes-noch-so-viel-monat-uebrig', titel: 'Warum ist am Ende des Geldes noch so viel Monat übrig?' },
+    { slug: 'ein-haeufiger-planungsfehler-warum-trotz-disziplin-kein-geld-bei-dir-bleibt', titel: 'Ein häufiger Planungsfehler: Warum trotz Disziplin kein Geld bei dir bleibt' },
+    { slug: 'mein-kontostand-faehrt-achterbahn-was-tun', titel: 'Mein Kontostand fährt Achterbahn – was tun?' },
+    { slug: 'immer-wieder-konto-leer-was-ist-bloss-los-mit-mir', titel: 'Immer wieder Konto leer: Was ist bloß los mit mir?' },
+    { slug: 'mehr-gehalt-und-trotzdem-nicht-mehr-uebrig-der-fehler-den-fast-alle-machen', titel: 'Mehr Gehalt – und trotzdem nicht mehr übrig? Der Fehler, den fast alle machen' },
+    { slug: 'so-bleibt-endlich-mehr-geld-am-monatsende-uebrig', titel: 'So bleibt endlich (mehr) Geld am Monatsende übrig' },
+    { slug: 'mehr-uebrig-am-monatsende-3-quick-wins-ohne-verzicht', titel: 'Mehr übrig am Monatsende: 3 Quick Wins ohne Verzicht' },
+    { slug: 'woher-weiss-ich-was-ich-mir-leisten-kann', titel: 'Woher weiß ich, was ich mir leisten kann?' },
+    { slug: 'gebe-ich-zu-viel-geld-aus-eine-einfache-faustregel', titel: 'Gebe ich zu viel Geld aus? – Eine einfache Faustregel' },
+    { slug: 'wieder-zu-viel-geld-ausgegeben-was-du-jetzt-tun-solltest', titel: 'Wieder zu viel Geld ausgegeben? Was du jetzt tun solltest.' },
+  ],
+};
+
+export const themenseiten: ThemenSeite[] = [GELDPROBLEME];
+
+/** Die Themen-Seite, die auf einer Folge beruht (für „Passend zur Folge“). */
+export const themaZurFolge = (slug: string) => themenseiten.find((t) => t.folgen.some((f) => f.slug === slug));
