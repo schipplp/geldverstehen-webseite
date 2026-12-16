@@ -1,0 +1,158 @@
+---
+// Übersicht aller Ratgeber: der Haushaltsbuch-Ratgeber (lib/ratgeber.ts) und
+// die Themen-Seiten aus dem Podcast (lib/themen.ts). Neue Seiten erscheinen
+// hier automatisch. Keine eigenen Inhalte: Titel und Kurztexte kommen aus den
+// beiden Listen. Bewusst nicht in der Navigation (Per, 16.12.2026: Themen-Seiten
+// „nicht so krass vorne“); verlinkt aus Footer und Kopf jedes Ratgebers.
+import Base from '../layouts/Base.astro';
+import { ratgeber, HAUPTARTIKEL } from '../lib/ratgeber';
+import { themenseiten } from '../lib/themen';
+import { u } from '../lib/url';
+
+const titel = 'Ratgeber: Haushaltsbuch, Sparen und Rücklagen';
+const beschreibung =
+  'Alle Ratgeber von Per Schippl an einem Ort: Haushaltsbuch führen, Monatsbilanz, Sparen, Rücklagen, Finanzen zu zweit und mehr.';
+
+const haushaltsbuch = ratgeber.filter((s) => s.pfad !== HAUPTARTIKEL.pfad);
+const abs = (p: string) => new URL(p, Astro.site).href;
+const seitenUrl = abs('/ratgeber/');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${seitenUrl}#seite`,
+      url: seitenUrl,
+      name: titel,
+      description: beschreibung,
+      inLanguage: 'de',
+      publisher: { '@id': abs('/#organisation') },
+      author: { '@id': abs('/ueber/#person') },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: [...ratgeber, ...themenseiten].map((s, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: s.name,
+          url: abs(s.pfad),
+        })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Startseite', item: abs('/') },
+        { '@type': 'ListItem', position: 2, name: 'Ratgeber', item: seitenUrl },
+      ],
+    },
+  ],
+};
+---
+<Base
+  title={titel}
+  description={beschreibung}
+  bild="/og/ratgeber.png"
+  bildAlt="Ratgeber von GELD VERSTEHEN: Haushaltsbuch, Sparen, Rücklagen und mehr"
+  crashkurs="ratgeber-uebersicht"
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <section class="rg-kopf">
+    <div class="gv-wrap rg-kopf-in">
+      <p class="rg-kicker rg-kicker-gelb">RATGEBER</p>
+      <h1 class="rg-h1">Alle Ratgeber <span>an einem Ort.</span></h1>
+      <p class="rg-lead">Von Per Schippl, Finanzcoach und Gründer von GELD VERSTEHEN: wie du ein Haushaltsbuch führst, und Antworten auf die Geldfragen, die im Podcast immer wieder kommen.</p>
+    </div>
+  </section>
+
+  <section class="gv-sec" style="background:#fff;">
+    <div class="gv-wrap">
+      <div class="gv-bar"></div>
+      <p class="rg-kicker">RATGEBER HAUSHALTSBUCH</p>
+      <h2 class="gv-h2">Rund ums Haushaltsbuch</h2>
+      <p class="rg-intro">Die Methode Schritt für Schritt: erst erfassen, dann bilanzieren, dann auswerten.</p>
+
+      <a class="rg-start" href={u(HAUPTARTIKEL.pfad)}>
+        <span class="rg-marke">Hier anfangen</span>
+        <span class="rg-start-titel">{HAUPTARTIKEL.name}</span>
+        <span class="rg-teaser">{HAUPTARTIKEL.teaser}</span>
+        <span class="rg-pfeil" aria-hidden="true">Lesen →</span>
+      </a>
+
+      <ul class="rg-gitter">
+        {haushaltsbuch.map((s) => (
+          <li>
+            <a class="rg-karte" href={u(s.pfad)}>
+              <span class="rg-name">{s.name}</span>
+              <span class="rg-teaser">{s.teaser}</span>
+              <span class="rg-pfeil" aria-hidden="true">Lesen →</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="gv-sec rg-surface">
+    <div class="gv-wrap">
+      <div class="gv-bar"></div>
+      <p class="rg-kicker">RATGEBER GELD</p>
+      <h2 class="gv-h2">Themen rund ums Geld</h2>
+      <p class="rg-intro">Jede Seite fasst zusammen, was Per im <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a> zu einem Thema sagt, mit Links zu den Folgen.</p>
+
+      <ul class="rg-gitter">
+        {themenseiten.map((s) => (
+          <li>
+            <a class="rg-karte" href={u(s.pfad)}>
+              <span class="rg-name">{s.name}</span>
+              <span class="rg-teaser">{s.teaser}</span>
+              <span class="rg-meta">Aus {s.folgen.length} Podcast-Folgen</span>
+              <span class="rg-pfeil" aria-hidden="true">Lesen →</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rg-kopf { background: var(--gv-blue); }
+  .rg-kopf-in { padding-top: 72px; padding-bottom: 80px; }
+  .rg-kicker { font-family: var(--font-display); font-size: 17px; letter-spacing: .12em; color: var(--gv-blue); margin: 18px 0 10px; }
+  .rg-kicker-gelb { color: var(--gv-yellow); margin-top: 0; }
+  .rg-h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; line-height: .98; font-size: clamp(52px, 6vw, 92px); color: #fff; margin: 0; }
+  .rg-h1 span { color: var(--gv-yellow); display: block; }
+  .rg-lead { font-size: 19px; line-height: 1.6; color: #fff; max-width: 620px; margin: 24px 0 0; }
+
+  .rg-surface { background: var(--gv-surface); border-top: 1px solid var(--gv-border); border-bottom: 1px solid var(--gv-border); }
+  .rg-intro { font-size: 18px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 680px; margin: 14px 0 0; }
+  .rg-intro a { color: var(--gv-blue); }
+
+  .rg-start { display: block; margin-top: 36px; background: var(--gv-blue); color: #fff; border-radius: 18px; padding: 30px 32px; text-decoration: none; }
+  .rg-start .rg-teaser { color: #fff; font-size: 17px; max-width: 640px; }
+  .rg-start .rg-pfeil { color: var(--gv-yellow); }
+  .rg-start:hover .rg-start-titel { text-decoration: underline; }
+  .rg-marke { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--gv-yellow); color: var(--gv-ink); font-size: 13px; font-weight: 800; letter-spacing: .02em; margin-bottom: 12px; }
+  .rg-start-titel { display: block; font-family: var(--font-display); font-size: clamp(32px, 3.4vw, 44px); line-height: 1; margin-bottom: 8px; }
+
+  .rg-gitter { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .rg-start + .rg-gitter { margin-top: 20px; }
+  .rg-gitter li { display: flex; }
+  .rg-karte { display: flex; flex-direction: column; width: 100%; background: #fff; border: 1px solid var(--gv-border); border-radius: 16px; padding: 24px; text-decoration: none; color: var(--gv-ink); transition: border-color .15s, box-shadow .15s; }
+  .rg-surface .rg-gitter { margin-top: 36px; }
+  .rg-karte:hover { border-color: var(--gv-blue); box-shadow: 0 10px 28px rgba(20, 40, 70, .08); }
+  .rg-name { display: block; font-size: 19px; line-height: 1.3; font-weight: 800; color: var(--gv-ink); margin-bottom: 8px; }
+  .rg-teaser { display: block; font-size: 16px; line-height: 1.55; color: var(--gv-ink-soft); }
+  .rg-meta { display: block; font-size: 14px; color: var(--gv-muted); margin-top: 12px; }
+  .rg-pfeil { display: block; margin-top: auto; padding-top: 16px; font-weight: 700; font-size: 15px; color: var(--gv-blue); }
+
+  @media (max-width: 900px) {
+    .rg-gitter { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .rg-gitter { grid-template-columns: 1fr; }
+    .rg-start { padding: 24px; }
+  }
+</style>

@@ -16,6 +16,7 @@ import { themenseiten } from '../lib/themen';
 
 const seiten = [
   '/',
+  '/ratgeber/',
   '/haushaltsbuch-fuehren/',
   ...unterseiten.map((s) => s.pfad),
   ...themenseiten.map((s) => s.pfad),

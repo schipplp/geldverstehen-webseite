@@ -61,6 +61,7 @@ const buchId = abs('/buch/#buch');
 
 const brotkrumen = [
   { name: 'Startseite', pfad: '/' },
+  { name: 'Ratgeber', pfad: '/ratgeber/' },
   ...(eigenstaendig ? [] : [{ name: HAUPTARTIKEL.name, pfad: HAUPTARTIKEL.pfad }]),
   { name: seite.name, pfad: seite.pfad },
 ];
@@ -153,10 +154,12 @@ const graph: Record<string, unknown>[] = [
     <div class="ra-wrap">
       <div class="ra-kopf-text">
         {eigenstaendig
-          ? <div class="ra-eyebrow">RATGEBER</div>
+          ? <div class="ra-eyebrow"><a href={u('/ratgeber')}>RATGEBER</a></div>
           : (
             <nav class="ra-crumbs" aria-label="Brotkrumen">
-              <a href={u(HAUPTARTIKEL.pfad)}>Ratgeber: {HAUPTARTIKEL.name}</a>
+              <a href={u('/ratgeber')}>Ratgeber</a>
+              <span aria-hidden="true">/</span>
+              <a href={u(HAUPTARTIKEL.pfad)}>{HAUPTARTIKEL.name}</a>
               <span aria-hidden="true">/</span>
               <span aria-current="page">{seite.name}</span>
             </nav>
@@ -264,6 +267,8 @@ const graph: Record<string, unknown>[] = [
   .ra-kopf .ra-wrap { padding-top: 56px; padding-bottom: 64px; }
   .ra-kopf-text { max-width: 860px; }
   .ra-eyebrow { font-family: var(--font-display); font-size: 16px; letter-spacing: .16em; color: var(--gv-yellow); margin-bottom: 16px; }
+  .ra-eyebrow a { color: inherit; text-decoration: none; }
+  .ra-eyebrow a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .ra-crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: #FFFFFF; margin-bottom: 18px; }
   .ra-crumbs a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
   .ra-crumbs a:hover { color: var(--gv-yellow); }
