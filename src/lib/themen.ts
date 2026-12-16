@@ -144,7 +144,24 @@ export const KEINE_LUST: ThemenSeite = {
   ],
 };
 
-export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN, RUECKLAGEN, SPONTANKAEUFE, KEINE_LUST];
+export const GELDFRESSER: ThemenSeite = {
+  pfad: '/geldfresser-finden/',
+  name: 'Geldfresser finden',
+  h1: 'Geldfresser finden: So erkennst du, wo dein Geld wirklich verloren geht',
+  titel: 'Geldfresser finden: der eine Indikator, der zählt',
+  beschreibung:
+    'Geldfresser sind nicht dein Auto oder dein Hobby, sondern Ausgaben, die dir weniger bedeuten als das Geld. So findest du deine – ganz ohne Verzicht.',
+  teaser: 'Was Geldfresser wirklich sind, der Denkfehler dabei – und wie du deine findest, ohne auf Liebgewonnenes zu verzichten.',
+  folgen: [
+    { slug: 'geldfresser-finden-der-denkfehler-den-fast-alle-machen', titel: 'Geldfresser finden: Der Denkfehler, den fast alle machen' },
+    { slug: 'versteckte-geldfresser-aufdecken-der-einfachste-weg', titel: 'Versteckte Geldfresser aufdecken - der einfachste Weg' },
+    { slug: 'was-sind-deine-geldfresser', titel: 'Was sind deine Geldfresser?' },
+    { slug: 'die-goldene-regel-fuers-geldausgeben', titel: 'Die goldene Regel fürs Geldausgeben' },
+    { slug: 'ploetzlich-700-euro-weniger-im-monat-was-du-jetzt-tun-solltest', titel: 'Plötzlich 700 Euro weniger im Monat? Was du jetzt tun solltest' },
+  ],
+};
+
+export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN, RUECKLAGEN, SPONTANKAEUFE, KEINE_LUST, GELDFRESSER];
 
 /** Die Themen-Seite, die auf einer Folge beruht (für „Passend zur Folge“). */
 export const themaZurFolge = (slug: string) => themenseiten.find((t) => t.folgen.some((f) => f.slug === slug));
