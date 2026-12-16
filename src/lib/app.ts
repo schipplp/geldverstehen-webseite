@@ -8,9 +8,11 @@ export const PLAY_STORE = 'https://play.google.com/store/apps/details?id=app.one
 export const BILD_ARTIKEL =
   'https://www.bild.de/bild-plus/ratgeber/2023/ratgeber/digitales-haushaltsbuch-bild-testet-apps-im-vergleich-83484730.bild.html';
 
-export const titel = 'Haushaltsbuch-App — das Haushaltsbuch, das du wirklich führst';
+// Titel und Beschreibung folgen den häufigsten Suchanfragen (Search Console,
+// 10–12/2026): „haushaltsbuch app“, „… kostenlos“, „… testsieger“.
+export const titel = 'Haushaltsbuch-App: kostenlos, BILD-Testsieger';
 export const beschreibung =
-  'Kostenlose Haushaltsbuch-App ohne Kontoanbindung und ohne Registrierung: Ausgaben in zwei Sekunden eintragen und sehen, was übrig bleibt. BILD-Testsieger, früher OnePeek.';
+  'Kostenlose Haushaltsbuch-App für iPhone und Android – ohne Kontoanbindung, ohne Registrierung. Ausgaben in zwei Sekunden eintragen. BILD-Testsieger, früher OnePeek.';
 
 // Die App in Kürze — für die Markdown-Fassung und KI-Systeme.
 export const kurz = [

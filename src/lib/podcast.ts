@@ -268,13 +268,17 @@ export function alleFolgen(): Promise<Folge[]> {
   return cache;
 }
 
-/** Kurzbeschreibung (max. ~155 Zeichen) für meta description. */
+/** Kurzbeschreibung (max. 160 Zeichen) für meta description. */
+// Für Suchergebnisse: zuerst die Kernaussage der Folge (erste Zeile von
+// `kurz` im Transkript) – sie beantwortet die Frage aus dem Titel. Erst ohne
+// Transkript greift der Anfang der Feed-Beschreibung.
 export function kurzbeschreibung(f: Folge): string {
-  const quelle = f.beschreibung.join(' ') || f.transkript?.text || '';
+  const kern = f.transkript?.kurz[0];
+  const quelle = kern || f.beschreibung.join(' ') || f.transkript?.text || '';
   const text = quelle.replace(/\s+/g, ' ').trim();
   if (!text) return `${f.title} – eine Folge des GELD VERSTEHEN Podcasts von Per Schippl.`;
-  if (text.length <= 155) return text;
-  const schnitt = text.slice(0, 152);
+  if (text.length <= 160) return text;
+  const schnitt = text.slice(0, 157);
   return schnitt.slice(0, schnitt.lastIndexOf(' ')) + ' …';
 }
 
