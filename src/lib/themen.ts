@@ -72,7 +72,27 @@ export const UEBERBLICK: ThemenSeite = {
   ],
 };
 
-export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK];
+export const SPAREN: ThemenSeite = {
+  pfad: '/wie-viel-geld-sparen/',
+  name: 'Wie viel Geld sparen?',
+  h1: 'Wie viel Geld solltest du sparen? Eine Orientierung – ohne Verzicht',
+  titel: 'Wie viel Geld sparen? Eine Orientierung ohne Verzicht',
+  beschreibung:
+    'Keine Formel, keine Prozentzahl: Spar so viel, wie es zu deinem Leben passt. Warum Verzicht nicht funktioniert und wie du konstant Geld zur Seite legst.',
+  teaser: 'Keine Formel, sondern deine eigene Sparquote – und wie du konstant Geld zur Seite legst, ohne zu verzichten.',
+  folgen: [
+    { slug: 'wie-viel-geld-solltest-du-sparen-eine-orientierung-die-zu-dir-passt', titel: 'Wie viel Geld solltest du sparen? – Eine Orientierung, die zu dir passt' },
+    { slug: 'wie-viel-geld-sollte-ich-sparen', titel: 'Wie viel Geld sollte ich sparen?' },
+    { slug: 'warum-du-dein-erspartes-immer-wieder-zurueckholst-der-denkfehler-hinter-dem-spar-jojo', titel: 'Warum du dein Erspartes immer wieder zurückholst – der Denkfehler hinter dem Spar-Jojo' },
+    { slug: 'muss-ich-wirklich-verzichten-um-geld-zu-sparen', titel: 'Muss ich wirklich verzichten, um Geld zu sparen?' },
+    { slug: 'dieses-system-zum-sparen-schlaegt-jeden-spartipp', titel: 'Dieses System zum Sparen schlägt JEDEN Spartipp' },
+    { slug: 'jetzt-leben-oder-sparen-der-denkfehler-den-fast-alle-machen', titel: 'Jetzt leben oder sparen? Der Denkfehler, den fast alle machen' },
+    { slug: 'das-goenn-dir-alles-prinzip-alles-goennen-und-trotzdem-sparen', titel: 'Das Gönn-dir-alles Prinzip: Alles gönnen und trotzdem sparen?' },
+    { slug: 'vermoegensaufbau-fuer-extra-faule-tue-diese-eine-sache', titel: 'Vermögensaufbau für extra Faule: Tue diese EINE Sache' },
+  ],
+};
+
+export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN];
 
 /** Die Themen-Seite, die auf einer Folge beruht (für „Passend zur Folge“). */
 export const themaZurFolge = (slug: string) => themenseiten.find((t) => t.folgen.some((f) => f.slug === slug));

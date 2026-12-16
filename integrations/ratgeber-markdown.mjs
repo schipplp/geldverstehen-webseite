@@ -21,6 +21,7 @@ const RATGEBER = [
   'geldprobleme',
   'finanzen-in-der-partnerschaft',
   'finanzen-im-ueberblick',
+  'wie-viel-geld-sparen',
 ];
 
 // Elemente, die im Markdown nichts zu suchen haben
