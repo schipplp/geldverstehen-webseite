@@ -96,6 +96,7 @@ const seite = new URL('/app/monatsbilanz/', Astro.site).href;
           {suche.map((s) => <li>{s}</li>)}
         </ul>
         <p class="mb-export">Auch mit Premium: deine Bilanz als PDF, Excel oder CSV – mit denselben Zahlen wie in der App.</p>
+        <p style="margin:20px 0 0;"><a href={u('/app/premium')} style="color:#F2DFA8; text-decoration:underline; text-underline-offset:3px;">Alles, was Premium kann</a></p>
       </div>
     </div>
   </section>

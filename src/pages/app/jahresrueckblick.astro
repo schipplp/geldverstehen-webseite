@@ -1,0 +1,224 @@
+---
+// Funktionsseite „Jahresrückblick“. Aufbau wie /app/monatsrueckblick: Kopf,
+// Beispieljahr Seite für Seite, wo die Kachel steht, Fragen.
+//
+// Quellen der Texte: Store-Text zur Einführung (swoo-digital/onepeek,
+// fastlane/release-notes/issue-939.json), Texte der Karten und der Kachel aus
+// der App (src/Localization/de.json), Verhalten aus src/Containers/YearReview.
+// Karten und Beispieljahr in src/lib/jahresrueckblick.ts.
+import '@fontsource/manrope/600.css';
+import '@fontsource/manrope/800.css';
+import '../../styles/telefon.css';
+import Base from '../../layouts/Base.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import { u } from '../../lib/url';
+import { jahr, storyboard, auswertungJahr, titel, beschreibung, schritte, faq } from '../../lib/jahresrueckblick';
+import { organisation, app } from '../../lib/strukturdaten';
+
+const seite = new URL('/app/jahresrueckblick/', Astro.site).href;
+
+---
+<Base
+  title={titel}
+  description={beschreibung}
+  active="app"
+  crashkurs="app-jahresrueckblick"
+  bild="/og/jahresrueckblick.png"
+  bildAlt="Der Jahresrückblick der GELD VERSTEHEN App: drei Karten eines Beispieljahres auf dem Handy"
+>
+  <link slot="head" rel="alternate" type="text/markdown" href={u('/app/jahresrueckblick.md')} title="Diese Seite als Markdown" />
+  <!-- KOPF -->
+  <section class="rb-hero">
+    <div class="gv-wrap rb-hero-in">
+      <div class="rb-hero-text">
+        <nav aria-label="Brotkrumen" class="rb-crumbs">
+          <a href={u('/app')}>App</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Jahresrückblick</span>
+        </nav>
+        <p class="rb-kicker">JAHRESRÜCKBLICK</p>
+        <h1 class="rb-h1">Dein Jahr in <span>ein paar Seiten.</span></h1>
+        <p class="rb-lead">Ab dem 1. Januar feiert die GELD VERSTEHEN App dein Jahr mit dem Haushaltsbuch – was du geschafft hast, was übrig blieb und was sich verändert hat.</p>
+        <StoreButtons />
+      </div>
+      <div class="rb-fan">
+        <div class="rb-fan-l" set:html={jahr.bilanz()} />
+        <div class="rb-fan-r" set:html={jahr.serie()} />
+        <div class="rb-fan-m" set:html={jahr.cover()} />
+      </div>
+    </div>
+  </section>
+
+  <!-- STORYBOARD -->
+  <section class="rb-story">
+    <div class="gv-wrap rb-pad">
+      <div class="gv-bar"></div>
+      <p class="rb-kicker rb-kicker-b">SO LIEST SICH DEIN JAHR</p>
+      <h2 class="rb-h2">Erst, was du geschafft hast. Dann, was dein Geld erzählt.</h2>
+      <p class="rb-intro">Der Jahresrückblick zeigt nur die Karten, die zu deinem Jahr passen. Was gut lief, was übrig blieb, was sich verändert hat – Seite für Seite.</p>
+      <div class="rb-grid">
+        {storyboard.map((s, i) => (
+          <figure>
+            <Fragment set:html={s.html} />
+            <figcaption>
+              <p class="rb-step">{String(i + 1).padStart(2, '0')} · {s.titel.toUpperCase()}</p>
+              <p class="rb-step-text">{s.text}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="rb-note">Acht Seiten aus einem Beispieljahr. Welche Karten kommen, hängt von deinem Jahr ab.</p>
+    </div>
+  </section>
+
+  <!-- SO KOMMST DU HIN -->
+  <section style="background:#fff;">
+    <div class="gv-wrap rb-pad rb-start">
+      <div class="rb-start-phone" set:html={auswertungJahr} />
+      <div class="rb-start-text">
+        <div class="gv-bar"></div>
+        <p class="rb-kicker rb-kicker-b">SO KOMMST DU HIN</p>
+        <h2 class="rb-h2">Am 1. Januar ist er da.</h2>
+        <ol class="rb-steps">
+          {schritte.map((s, i) => (
+            <li>
+              <span class="rb-num">{i + 1}</span>
+              <span><b>{s.titel}</b><span>{s.text}</span></span>
+            </li>
+          ))}
+        </ol>
+        <p class="rb-facts">Kostenlos, ohne Premium · Für jedes vergangene Jahr mit Einträgen · Mitteilungen von uns bringen dich direkt hin</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRAGEN -->
+  <section id="faq" style="background:var(--gv-surface);">
+    <div class="gv-wrap rb-pad rb-faq-wrap">
+      <div class="gv-bar"></div>
+      <p class="rb-kicker rb-kicker-b">HÄUFIGE FRAGEN</p>
+      <h2 class="rb-h2" style="margin-bottom:32px;">Fragen zum Jahresrückblick</h2>
+      <div class="rb-faq">
+        {faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.frage}</summary>
+            <p>{f.antwort}</p>
+          </details>
+        ))}
+      </div>
+      <p style="margin:32px 0 0; font-size:17px; line-height:1.6; color:var(--gv-ink-soft); max-width:640px;">Jeden Monat dazwischen erzählt dir der <a href={u('/app/monatsrueckblick')} style="color:var(--gv-blue); text-decoration:underline;">Monatsrückblick</a>.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:var(--gv-blue);">
+    <div class="gv-wrap" style="padding-top:96px; padding-bottom:96px; text-align:center;">
+      <h2 class="rb-h2" style="color:#fff; margin:0 auto 18px; max-width:none;">Dein Jahresrückblick kommt am 1. Januar.</h2>
+      <p style="font-size:19px; line-height:1.6; color:#FFFFFF; margin:0 auto 34px; max-width:480px;">Lade die GELD VERSTEHEN App und führ dein Haushaltsbuch. Den Rest erzählt dir dein Jahresrückblick.</p>
+      <div style="display:flex; justify-content:center;">
+        <StoreButtons />
+      </div>
+      <p style="margin:28px 0 0;"><a href={u('/app')} style="color:#fff; text-decoration:underline; text-underline-offset:3px;">Alles über die GELD VERSTEHEN App</a></p>
+    </div>
+  </section>
+
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': `${seite}#seite`,
+          url: seite,
+          name: titel,
+          description: beschreibung,
+          inLanguage: 'de',
+          image: new URL('/og/jahresrueckblick.png', Astro.site).href,
+          isPartOf: { '@id': new URL('/app/#seite', Astro.site).href },
+          about: { '@id': app['@id'] },
+          publisher: { '@id': organisation['@id'] },
+          breadcrumb: { '@id': `${seite}#brotkrumen` },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${seite}#brotkrumen`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'GELD VERSTEHEN', item: new URL('/', Astro.site).href },
+            { '@type': 'ListItem', position: 2, name: 'Die App', item: new URL('/app/', Astro.site).href },
+            { '@type': 'ListItem', position: 3, name: 'Jahresrückblick', item: seite },
+          ],
+        },
+        {
+          '@type': 'HowTo',
+          name: 'So öffnest du den Jahresrückblick in der GELD VERSTEHEN App',
+          step: schritte.map((st, i) => ({ '@type': 'HowToStep', position: i + 1, name: st.titel, text: st.text })),
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faq.map((q) => ({
+            '@type': 'Question',
+            name: q.frage,
+            acceptedAnswer: { '@type': 'Answer', text: q.antwort },
+          })),
+        },
+        app,
+        organisation,
+      ],
+    })}
+  />
+</Base>
+
+<style>
+  .rb-hero { background: var(--gv-blue); overflow: hidden; }
+  .rb-hero-in { display: flex; flex-wrap: wrap; gap: 56px 48px; align-items: center; padding-top: 72px; padding-bottom: 88px; }
+  .rb-hero-text { flex: 1 1 380px; min-width: 0; }
+  .rb-crumbs { font-size: 14px; color: #fff; margin-bottom: 26px; display: flex; gap: 8px; }
+  .rb-crumbs a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .rb-kicker { font-family: var(--font-display); font-size: 18px; letter-spacing: .14em; color: var(--gv-yellow); margin: 0 0 14px; }
+  .rb-kicker-b { color: var(--gv-blue); margin-top: 18px; }
+  .rb-h1 { font-family: var(--font-display); font-weight: 400; line-height: .96; letter-spacing: .01em; color: #fff; margin: 0; font-size: clamp(56px, 7.4vw, 100px); }
+  .rb-h1 span { color: var(--gv-yellow); white-space: nowrap; }
+  .rb-lead { font-size: 20px; line-height: 1.6; color: #fff; max-width: 460px; margin: 26px 0 34px; }
+  .rb-h2 { font-family: var(--font-display); font-weight: 400; line-height: 1; color: var(--gv-ink); margin: 0; font-size: clamp(40px, 5.2vw, 64px); max-width: 720px; }
+  .rb-pad { padding-top: 104px; padding-bottom: 112px; }
+
+  .rb-fan { flex: 1 1 360px; min-width: 0; }
+
+  .rb-story { background: var(--gv-surface); border-bottom: 1px solid var(--gv-border); }
+  .rb-intro { font-size: 19px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 620px; margin: 22px 0 0; }
+  .rb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 40%), 1fr)); gap: 48px 24px; margin-top: 56px; }
+  .rb-grid figure { margin: 0; display: flex; flex-direction: column; gap: 18px; }
+  .rb-grid figcaption { padding-left: 4px; }
+  .rb-step { margin: 0; font-family: var(--font-display); font-size: 15px; letter-spacing: .14em; color: var(--gv-blue); }
+  .rb-step-text { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: var(--gv-ink-soft); }
+  .rb-note { margin: 40px 0 0; font-size: 14px; color: #5F6878; }
+
+  .rb-start { display: flex; flex-wrap: wrap-reverse; gap: 56px 80px; align-items: center; }
+  .rb-start-phone { flex: 0 1 320px; min-width: 220px; margin: 0 auto; }
+  .rb-start-phone :global(.rb-phone) { box-shadow: 0 30px 60px rgba(16,39,65,.25); }
+  .rb-start-text { flex: 1 1 420px; min-width: 0; }
+  .rb-steps { list-style: none; padding: 0; margin: 36px 0 0; display: flex; flex-direction: column; gap: 28px; max-width: 480px; }
+  .rb-steps li { display: flex; gap: 20px; align-items: flex-start; }
+  .rb-num { flex: none; width: 34px; font-family: var(--font-display); font-size: 56px; line-height: .8; color: var(--gv-yellow); }
+  .rb-steps b { display: block; font-size: 19px; color: var(--gv-ink); }
+  .rb-steps b + span { display: block; margin-top: 4px; font-size: 17px; line-height: 1.55; color: var(--gv-ink-soft); }
+  .rb-facts { margin: 36px 0 0; padding-top: 24px; border-top: 1px solid var(--gv-border); font-size: 15px; line-height: 1.7; color: var(--gv-ink-soft); max-width: 480px; }
+
+  .rb-faq-wrap { max-width: 880px; }
+  .rb-faq details { border-bottom: 1px solid var(--gv-border); }
+  .rb-faq summary {
+    cursor: pointer; font-family: var(--font-display); font-weight: 400; font-size: 21px; letter-spacing: .01em; line-height: 1.15;
+    color: var(--gv-ink); padding: 22px 0; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .rb-faq summary::-webkit-details-marker { display: none; }
+  .rb-faq summary::after { content: "+"; flex: none; font-size: 26px; color: var(--gv-blue); transition: transform .15s ease; }
+  .rb-faq details[open] summary::after { transform: rotate(45deg); }
+  .rb-faq p { margin: 0 0 26px; font-size: 16px; line-height: 1.6; color: var(--gv-ink-soft); max-width: 720px; }
+
+  @media (max-width: 600px) {
+    .rb-hero-in { padding-top: 40px; padding-bottom: 64px; }
+    .rb-pad { padding-top: 72px; padding-bottom: 80px; }
+  }
+</style>

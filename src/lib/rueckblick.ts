@@ -38,12 +38,12 @@ const TOTAL = 8;
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
-function telefon(t: Theme, inner: string, label: string, pos?: number): string {
+function telefon(t: Theme, inner: string, label: string, pos?: number, total = TOTAL): string {
   const balken =
     pos === undefined
       ? ''
       : `<div aria-hidden="true" class="rb-bars" style="top:${P(53)};left:${P(16)};right:${P(16)};gap:${P(4)}">` +
-        range(TOTAL)
+        range(total)
           .map((i) => `<span style="height:${P(3)};border-radius:${P(2)};background:${t.fg};opacity:${i <= pos ? 1 : 0.25}"></span>`)
           .join('') +
         '</div>';
@@ -197,8 +197,10 @@ const karten = {
 
 export { karten };
 
-// Bausteine auch für andere Funktionsseiten (src/lib/bilanzblatt.ts).
-export { P, T, telefon };
+// Bausteine auch für andere Funktionsseiten (src/lib/bilanzblatt.ts,
+// src/lib/jahresrueckblick.ts).
+export { P, T, telefon, karte, kalender, saeulen };
+export type { Theme };
 
 // Storyboard: der ganze Rückblick des Beispielmonats in seiner Reihenfolge.
 export const storyboard = [
