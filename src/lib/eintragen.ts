@@ -158,3 +158,6 @@ export const fertig = {
   titel: 'Fertig',
   text: 'Die App zeigt dir die Liste deiner Flexkosten – mit dem neuen Eintrag.',
 };
+
+// Bausteine für die Premium-Seite (src/lib/premium-telefone.ts).
+export { ring, zurueck, kopf, knopf, zeile, kalender, stift, kamera, haken };

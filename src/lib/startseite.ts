@@ -34,17 +34,26 @@ export interface Monat {
   fix: string;
   flex: string;
   summe: string;
+  /** Mit Premium: ohne „Hol dir Premium“ oben rechts */
+  premium?: boolean;
+  /** Pfeil zum nächsten Monat (mit der Zukunfts-Ansicht auch in die Zukunft) */
+  weiter?: boolean;
 }
 
 export const startseiteInhalt = (m: Monat) =>
   // „Hol dir Premium“ oben rechts
-  `<span style="position:absolute;top:${P(75)};right:${P(16)};padding:${P(6)} ${P(12)};border-radius:${P(14)};background:linear-gradient(180deg,#F3CB62,#DFA733);color:#3A2C0E;font-size:${P(12.5)};font-weight:800;white-space:nowrap">Hol dir Premium</span>` +
+  (m.premium
+    ? ''
+    : `<span style="position:absolute;top:${P(75)};right:${P(16)};padding:${P(6)} ${P(12)};border-radius:${P(14)};background:linear-gradient(180deg,#F3CB62,#DFA733);color:#3A2C0E;font-size:${P(12.5)};font-weight:800;white-space:nowrap">Hol dir Premium</span>`) +
   // Name des Haushaltsbuchs
   `<div style="position:absolute;top:${P(167)};left:0;right:0;display:flex;justify-content:center">` +
   `<span style="display:inline-flex;align-items:center;gap:${P(12)};height:${P(58)};padding:0 ${P(26)};border-radius:${P(29)};background:#2A85CD;font-size:${P(17)};font-weight:800;color:#FFFFFF;white-space:nowrap">${pflanze}${m.buch}</span></div>` +
   // Karte des Monats
   `<div style="position:absolute;top:${P(272)};left:${P(16)};right:${P(16)};height:${P(377)};border-radius:${P(22)};background:#FFFFFF">` +
   `<div style="position:absolute;top:${P(23)};left:${P(23)};width:${P(38)};height:${P(38)};border-radius:${P(10)};background:#F2F4F7;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:${P(16)};height:${P(16)}" fill="none" stroke="${TEXT}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></div>` +
+  (m.weiter
+    ? `<div style="position:absolute;top:${P(23)};right:${P(23)};width:${P(38)};height:${P(38)};border-radius:${P(10)};background:#F2F4F7;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:${P(16)};height:${P(16)}" fill="none" stroke="${TEXT}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></div>`
+    : '') +
   `<p style="position:absolute;top:${P(28)};left:0;right:0;margin:0;text-align:center;font-size:${P(21)};line-height:${P(28)};font-weight:800;color:${TEXT}">${m.monat}</p>` +
   linie(78) +
   zeile(92, 'Einkommen', m.ein) +
