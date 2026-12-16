@@ -107,7 +107,6 @@ const schema = {
             <a class="rg-karte" href={u(s.pfad)}>
               <span class="rg-name">{s.name}</span>
               <span class="rg-teaser">{s.teaser}</span>
-              <span class="rg-meta">Aus {s.folgen.length} Podcast-Folgen</span>
               <span class="rg-pfeil" aria-hidden="true">Lesen →</span>
             </a>
           </li>
@@ -145,7 +144,6 @@ const schema = {
   .rg-karte:hover { border-color: var(--gv-blue); box-shadow: 0 10px 28px rgba(20, 40, 70, .08); }
   .rg-name { display: block; font-size: 19px; line-height: 1.3; font-weight: 800; color: var(--gv-ink); margin-bottom: 8px; }
   .rg-teaser { display: block; font-size: 16px; line-height: 1.55; color: var(--gv-ink-soft); }
-  .rg-meta { display: block; font-size: 14px; color: var(--gv-muted); margin-top: 12px; }
   .rg-pfeil { display: block; margin-top: auto; padding-top: 16px; font-weight: 700; font-size: 15px; color: var(--gv-blue); }
 
   @media (max-width: 900px) {
