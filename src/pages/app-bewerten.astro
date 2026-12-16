@@ -1,0 +1,65 @@
+---
+// Kurzlink zum Bewerten der App: https://geldverstehen.de/app-bewerten
+//
+// Ziel der Werbekachel in der App (Firestore-Sammlung `ads`, Feld `href`).
+// Die Kachel hat pro Sprache nur einen Link, iPhone und Android sehen also
+// dieselbe Anzeige. Dieses Skript schickt jedes Gerät in seinen Store:
+//   iPhone/iPad  → App Store, direkt ins Formular „Bewertung schreiben“
+//   Android      → Google Play, Seite der App (dort unten „Bewerten“;
+//                  ein direktes Bewertungsformular per Link gibt es nicht)
+//   alles andere → App-Seite (/app)
+//
+// Aufbau wie /app-download: ohne Base-Layout, Weiterleitung im <head>,
+// ohne JavaScript per <noscript> auf die App-Seite.
+import StoreButtons from '../components/StoreButtons.astro';
+import { u } from '../lib/url';
+const appSeite = u('/app');
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>App bewerten · GELD VERSTEHEN</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#1E73BE" />
+  <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+  <script is:inline define:vars={{ appSeite }}>
+    (function () {
+      var ua = navigator.userAgent || '';
+      // iPadOS meldet sich als „Macintosh" — erkennbar am Touchscreen.
+      var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      var android = /Android/i.test(ua);
+
+      var ziel;
+      if (ios) {
+        ziel = 'https://apps.apple.com/de/app/id1571656912?action=write-review';
+      } else if (android) {
+        ziel = 'https://play.google.com/store/apps/details?id=app.onepeek';
+      } else {
+        ziel = appSeite;
+      }
+      // replace statt assign: „Zurück" führt nicht wieder auf diese Seite.
+      window.location.replace(ziel);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content={`0;url=${appSeite}`} /></noscript>
+  <style>
+    body {
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 24px; padding: 24px;
+      box-sizing: border-box; text-align: center;
+      background: #1E73BE; color: #FFFFFF;
+      font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    p { margin: 0; }
+    a.seite { color: #FFFFFF; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  {/* Nur sichtbar, falls die Weiterleitung nicht greift. */}
+  <p>Du wirst weitergeleitet …</p>
+  <StoreButtons />
+  <p><a class="seite" href={appSeite}>Zur App-Seite</a></p>
+</body>
+</html>
