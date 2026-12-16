@@ -27,6 +27,7 @@ const RATGEBER = [
   'keine-lust-auf-finanzen',
   'geldfresser-finden',
   'budget-planen',
+  'umgang-mit-geld-lernen',
 ];
 
 // Elemente, die im Markdown nichts zu suchen haben
