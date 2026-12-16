@@ -1,0 +1,144 @@
+---
+// Themen-Seite „Rücklagen bilden“. Alle Aussagen stammen aus Pers
+// Podcast-Folgen (Transkripte 007, 045, 046, 054, 082). Die Folgen stehen in
+// lib/themen.ts und werden am Ende verlinkt; sie verlinken zurück.
+import RatgeberArtikel from '../layouts/RatgeberArtikel.astro';
+import ArtikelInhalt from '../components/ArtikelInhalt.astro';
+import MehrDazu from '../components/MehrDazu.astro';
+import { MONATSBILANZ, FIXKOSTEN } from '../lib/ratgeber';
+import { RUECKLAGEN, SPAREN, UEBERBLICK, GELDPROBLEME } from '../lib/themen';
+import { u } from '../lib/url';
+
+const kapitel = [
+  { id: 'showstopper', titel: 'Warum große Ausgaben den Monat sprengen' },
+  { id: 'was-ruecklagen-sind', titel: 'Was Rücklagen sind – und was nicht' },
+  { id: 'minimalvariante', titel: 'Die Minimalvariante: 10 Prozent' },
+  { id: 'drei-schritte', titel: 'Rücklagen planen in drei Schritten' },
+  { id: 'puffer', titel: 'Lieber großzügig planen' },
+  { id: 'nachjustieren', titel: 'Einmal im Jahr nachjustieren' },
+  { id: 'weiterhoeren', titel: 'Zum Weiterhören' },
+  { id: 'faq', titel: 'Häufige Fragen' },
+];
+
+const faq = [
+  {
+    frage: 'Was sind Rücklagen?',
+    antwort: 'Rücklagen sind Geld, das du zur Seite legst, um es später bewusst wieder auszugeben. Zum Beispiel für den Urlaub, eine Autoreparatur, Dinge, die kaputtgehen, oder Zahlungen, die nur einmal im Jahr kommen. Sie sind kein Vermögensaufbau, sondern schützen ihn: Wenn eine große Ausgabe kommt, musst du nicht an dein Erspartes.',
+  },
+  {
+    frage: 'Wie viel Rücklagen sollte ich bilden?',
+    antwort: 'Das hängt davon ab, was in deinem Leben an größeren Ausgaben anfällt. Am besten machst du eine Liste, setzt für jeden Punkt einen Jahresbetrag an und teilst die Summe durch zwölf. Dann weißt du, wie viel du jeden Monat zur Seite legen solltest. Wenn du dich damit gar nicht beschäftigen willst, sind pauschal 10 Prozent deines Einkommens für die meisten ein guter und realistischer Wert.',
+  },
+  {
+    frage: 'Brauche ich ein eigenes Konto für Rücklagen?',
+    antwort: 'Ich empfehle es. Mit einem extra Konto oder Unterkonto hältst du die Rücklagen sauber von deinem Alltagsgeld und deinem Vermögensaufbau getrennt. Du schiebst kein Geld hin und her, sondern greifst nur darauf zurück, wenn wirklich eine Sache von deiner Liste ansteht.',
+  },
+  {
+    frage: 'Was mache ich, wenn meine Liste zu lang ist und die Summe unrealistisch?',
+    antwort: 'Dann streich ein bisschen und fang erst mal klein an: mit den wichtigsten Dingen. Es geht zuerst darum, eine Routine zu schaffen. Die Rücklagenplanung ist nichts, was du einmal fix machst, sondern du justierst sie immer wieder nach.',
+  },
+  {
+    frage: 'Wofür bilde ich Rücklagen, wenn mir nichts einfällt?',
+    antwort: 'Schau zurück: auf deine letzten Kontoauszüge oder in dein Haushaltsbuch. Welche Ausgaben haben im letzten Jahr oder in den letzten Monaten deinen Monat gesprengt? Das ist ein guter Hinweis darauf, wofür du in Zukunft Rücklagen brauchst. Typisch sind Urlaub, Auto, Haus, Hobbys und Kinder.',
+  },
+  {
+    frage: 'Wie genau muss ich die Beträge kennen?',
+    antwort: 'Gar nicht genau. Wenn du keine klare Idee hast, schau, was du im letzten Jahr dafür ausgegeben hast, oder schätz einfach. Wichtig ist, dass du überhaupt einen Betrag einplanst. Und setz ihn lieber etwas großzügiger an: Ob es aufs Jahr 100 Euro mehr oder weniger sind, macht auf den Monat gerechnet kaum einen Unterschied.',
+  },
+];
+---
+<RatgeberArtikel
+  seite={RUECKLAGEN}
+  thema
+  themen={['ruecklage', 'fixkosten', 'monatsbilanz', 'haushaltsbuch']}
+  stichworte={['Rücklagen bilden', 'Rücklagenplanung', 'große Ausgaben planen', 'Rücklagenkonto', 'unerwartete Ausgaben', 'jährliche Kosten', 'Puffer', 'Notgroschen', 'Vermögensaufbau']}
+  kapitel={kapitel}
+  faq={faq}
+  bild="/og/ratgeber/ruecklagen-bilden.png"
+  bildAlt="Rücklagen bilden: Liste, Jahresbetrag durch zwölf, eigenes Konto mit Dauerauftrag"
+  datePublished="2026-12-16"
+  dateModified="2026-12-16"
+>
+  <p>Das kennt wahrscheinlich jeder. Ein paar Monate läuft es gut, dein Kontostand wächst, du hast ein kleines Polster aufgebaut. Und dann passiert irgendetwas: Das Auto muss in die Werkstatt, im Haushalt geht etwas kaputt, eine jährliche Zahlung trudelt ein. Zack, der Monat ist hinüber. Und nicht nur der Monat, sondern auch dein Erspartes, weil du wieder dranmusst.</p>
+  <p>Das ist super ärgerlich. Aber es lässt sich lösen, und zwar ziemlich einfach. Die Lösung heißt Rücklagen. Aus meiner Sicht bringt kaum etwas so viel Ruhe in dein finanzielles Leben wie eine gute Rücklagenplanung.</p>
+
+  <aside class="gv-kurz" aria-label="Kurz gesagt">
+    <p class="gv-kurz-kopf">Kurz gesagt</p>
+    <ul>
+      <li>Große Ausgaben kommen nicht jeden Monat, aber sie kommen sicher. <strong>Plan sie ein wie deine Fixkosten</strong>, statt dich jedes Mal überraschen zu lassen.</li>
+      <li>So geht’s: <strong>Liste</strong> deiner größeren Ausgaben, <strong>Jahresbetrag</strong> pro Punkt, <strong>durch zwölf</strong> teilen und monatlich auf ein <strong>eigenes Rücklagenkonto</strong> legen.</li>
+      <li>Keine Lust auf Planung? Dann leg <strong>pauschal 10 Prozent</strong> deines Einkommens per Dauerauftrag zur Seite. Und plan lieber <strong>etwas großzügiger</strong> als zu knapp.</li>
+    </ul>
+  </aside>
+
+  <ArtikelInhalt kapitel={kapitel} />
+
+  <h2 id="showstopper">Warum große Ausgaben den Monat sprengen</h2>
+  <p>Wir denken beim Thema Geld fast immer in Monaten. Das ist logisch, denn das Gehalt kommt ja auch jeden Monat. Das Problem: Alles, was nicht in diesen Rhythmus fällt, vergessen wir. Der Urlaub, die Versicherung, die einmal im Jahr abgebucht wird, die Reparatur, größere Anschaffungen. Diese Dinge kommen nur von Zeit zu Zeit, aber sie haben ein sehr großes Potenzial, deinen Vermögensaufbau wieder kaputtzumachen.</p>
+  <p>Für mich ist das der Showstopper Nummer eins beim Sparen. Nicht, dass Vermögensaufbau zu kompliziert wäre, sondern dass die Rücklagenplanung fehlt. Dann musst du in der Not an dein Erspartes, und alles, was du aufgebaut hast, ist wieder weg.</p>
+  <p>Eine große Summe einfach im laufenden Monat zu stemmen, funktioniert meistens nicht. Dahinter steckt das <a href={u(GELDPROBLEME.pfad)}>Gesetz der Verschwendung</a>: Deine Ausgaben steigen ganz automatisch bis an den Rand deines Einkommens. Ein Puffer für die große Rechnung bleibt da nicht zufällig übrig.</p>
+  <p>Und im Moment, in dem die Rechnung kommt, ist es zu spät. Dann kannst du nur noch improvisieren. Für die Zukunft geht es aber anders: Solche Ausgaben gehören auf den Zettel, genauso wie Miete, Strom und Gas. Plan sie ein wie deine Fixkosten und leg jeden Monat ein bisschen dafür zur Seite.</p>
+  <MehrDazu seite={FIXKOSTEN} />
+
+  <h2 id="was-ruecklagen-sind">Was Rücklagen sind – und was nicht</h2>
+  <p><strong>Rücklagen sind Geld, das du zur Seite legst, um es später bewusst wieder auszugeben.</strong> Nicht sofort, sondern dann, wenn die große Ausgabe tatsächlich ansteht. Damit sind sie etwas anderes als dein Vermögensaufbau, also Geld, das du gar nicht mehr ausgeben willst.</p>
+  <p>Rücklagen helfen dir doppelt:</p>
+  <ul>
+    <li><strong>Dein Alltag wird entspannter.</strong> Wenn eine Reparatur oder etwas Unerwartetes kommt, weißt du: Das Geld ist da.</li>
+    <li><strong>Dein Vermögensaufbau bleibt geschützt.</strong> Du musst in der Not nicht mehr an das Geld, das eigentlich wachsen soll.</li>
+  </ul>
+  <p>Wichtig ist, beides nicht zu vermischen. Liegen Rücklagen und Vermögensaufbau auf einem Konto, holst du dir für jede größere Rechnung wieder Geld zurück, und das Konto wird nie größer. Mehr dazu, und wie viel du überhaupt sparen solltest, steht unter <a href={u(SPAREN.pfad)}>Wie viel Geld sparen?</a></p>
+
+  <h2 id="minimalvariante">Die Minimalvariante: 10 Prozent</h2>
+  <p>Für alle, die überhaupt keine Lust haben, sich mit ihren Finanzen auseinanderzusetzen, gibt es eine ganz einfache Lösung: <strong>Leg dir ein Konto für deine Rücklagen an und überweis jeden Monat pauschal 10 Prozent deines Einkommens dorthin</strong>, am besten per Dauerauftrag direkt am Tag deines Geldeingangs. Einmal einrichten, fertig. Dann hast du Rücklagen.</p>
+  <p>Warum 10 Prozent? Das ist für die meisten ein realistischer Wert, und es fängt schon eine ganze Menge auf. Wichtig ist nur, dass du das Geld auch wirklich nur dann nimmst, wenn es sinnvoll ist, also für die großen Dinge, für die es gedacht ist.</p>
+  <p>Meine klare Empfehlung ist aber: Investier ein paar Minuten mehr. Es sind wirklich nur ein paar Minuten. Wenn du die Planung einmal vernünftig aufgesetzt hast, profitierst du davon über Jahre.</p>
+
+  <h2 id="drei-schritte">Rücklagen planen in drei Schritten</h2>
+
+  <h3>1. Mach eine Liste</h3>
+  <p>Ich bin ein großer Freund von einfachen Listen, weil sie sehr viel Klarheit bringen. Und genau die fehlt meistens. Wenn du dir einmal vernünftig Gedanken gemacht hast und die Liste steht, ist das Thema wahrscheinlich schon zu 80 Prozent sortiert.</p>
+  <p>Schreib auf, wofür du in Zukunft Rücklagen brauchen könntest. Das ist bei jedem anders. Ein paar Beispiele: Urlaub. Das Auto, wenn du eins fährst. Das Haus, wenn du eins hast. Hobbys. Kinder. Große Anschaffungen. Und am besten auch ein allgemeiner Puffer für Dinge, die du nicht vorhersehen kannst.</p>
+  <p>Wenn dir nichts einfällt, schau zurück: auf deine letzten Kontoauszüge oder in dein Haushaltsbuch. Welche Ausgaben haben im letzten Jahr deinen Rahmen gesprengt? Das ist ein guter Hinweis. Und mach dir in diesem Schritt noch keine Gedanken über die Machbarkeit. Erst mal nur sammeln.</p>
+
+  <h3>2. Setz für jeden Punkt einen Jahresbetrag an</h3>
+  <p>Überleg dir für jeden Punkt auf der Liste, wie viel Geld du dafür im Jahr brauchst. Wenn du keine klare Idee hast: Was hast du im letzten Jahr dafür ausgegeben? Das ist ein guter Anhaltspunkt. Und wo es schwerfällt, darfst du einfach schätzen und später nachjustieren. Es kommt nicht darauf an, den perfekten Betrag zu kennen, sondern überhaupt einen einzuplanen.</p>
+
+  <h3>3. Teil durch zwölf – und leg es auf ein eigenes Konto</h3>
+  <p>Den Jahresbedarf teilst du durch zwölf. Schon weißt du, wie viel du jeden Monat zur Seite legen solltest. Wenn du das konsequent machst, hast du ziemlich bald einen gefüllten Rücklagentopf, auf den du zurückgreifen kannst, wenn eine der Ausgaben tatsächlich kommt. Den Urlaub buchst du dann einfach vom Rücklagenkonto.</p>
+  <p>Am besten richtest du dafür ein <strong>extra Konto</strong> ein. So hältst du alles sauber auseinander, schiebst kein Geld hin und her und greifst nur dann darauf zurück, wenn wirklich eine Sache von deiner Liste ansteht. Wie du deine Konten insgesamt aufteilst, steht unter <a href={u(UEBERBLICK.pfad)}>Finanzen im Überblick</a>.</p>
+  <p>Ist die Liste sehr lang geworden und die Summe unrealistisch? Dann streich ein bisschen und fang mit den wichtigsten Dingen an. Es geht zuerst darum, eine Routine zu schaffen. Nach ein paar Monaten merkst du, wie viel Rückenwind dir das gibt.</p>
+  <p>In der kostenlosen <a href={u('/app')}>GELD VERSTEHEN App</a> kannst du übrigens Fixkosten eintragen, die jährlich oder vierteljährlich anfallen. Die App rechnet sie auf den Monat um. So siehst du deine wahre Monatsbilanz, also wie dein Monat wirklich gelaufen ist.</p>
+  <MehrDazu seite={MONATSBILANZ} />
+
+  <h2 id="puffer">Lieber großzügig planen</h2>
+  <p>In meinen Coachings habe ich immer wieder gesehen: Menschen, die schwer mit ihrem Geld auskommen, planen ihren Rahmen oft einen Tick zu eng. Die Zahl im Kopf ist ein bisschen zu klein, beim Einkauf, bei Geschenken, beim Urlaub. Am Ende sind es hier 10 Euro mehr und da 20 Euro. Das fällt im Einzelnen kaum auf. Aufs Jahr gerechnet kommen aber große Beträge zusammen, ohne dass man sich etwas Besonderes geleistet hat.</p>
+  <p>Andere planen von vornherein mit einem kleinen Puffer und bleiben meistens etwas unter ihrem Plan. In der einzelnen Situation sieht man kaum einen Unterschied. Über die Distanz laufen die beiden Wege aber komplett auseinander: Beim einen entsteht immer wieder ein Loch, beim anderen sammelt sich Geld an.</p>
+  <p>Wenn du eher zur ersten Gruppe gehörst, beobachte dich zuerst. Vergleich bei den nächsten Ausgaben kurz, was du vorher im Kopf hattest und was daraus geworden ist. Nicht, um dich zu ärgern, sondern um dein Muster kennenzulernen. Im zweiten Schritt schätzt du bewusst eine Obergrenze und achtest darauf, dass du darunter bleibst.</p>
+  <p>Bei Rücklagen macht das besonders viel aus. Was dich dein Auto im Jahr mit Werkstatt und TÜV kostet, weißt du nie genau. Ob du 100 Euro mehr oder weniger ansetzt, macht auf den Monat gerechnet kaum einen Unterschied. Also setz lieber etwas großzügiger an als zu knapp, sonst geht deine Planung nicht auf. Und damit es nicht falsch ankommt: <strong>Großzügig planen heißt nicht großzügig ausgeben.</strong> Es geht darum, ehrlicher und realistischer zu planen.</p>
+
+  <h2 id="nachjustieren">Einmal im Jahr nachjustieren</h2>
+  <p>Deine Rücklagenplanung ist nichts, was du einmal fix festlegst. Ich schaue sie mir zum Jahreswechsel kurz an, das dauert nur ein paar Minuten:</p>
+  <ul>
+    <li>Ist die Planung aufgegangen?</li>
+    <li>Habe ich etwas vergessen, oder brauche ich neue Rücklagen?</li>
+    <li>Muss ich bei einzelnen Summen nachjustieren?</li>
+  </ul>
+  <p>Dabei schaue ich auch in mein Haushaltsbuch: Wo gab es Engpässe, und warum? Die wichtigste Frage ist am Ende aber eine andere: <strong>Konnte ich mit dieser Planung entspannt leben?</strong> Denn darum geht es. Um eine Strategie, mit der du deinen Vermögensaufbau und deine Rücklagen gut einkalkuliert hast und trotzdem in deinem Alltag nicht eingeschränkt bist.</p>
+
+  <h2 id="weiterhoeren">Zum Weiterhören</h2>
+  <p>Alle Gedanken auf dieser Seite stammen aus meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Wenn du tiefer einsteigen willst, findest du sie hier in voller Länge, jeweils mit Transkript:</p>
+  <ul>
+    {RUECKLAGEN.folgen.map((f) => <li><a href={u(`/podcast/${f.slug}`)}>{f.titel}</a></li>)}
+  </ul>
+
+  <h2 id="faq">Häufige Fragen zu Rücklagen</h2>
+  <div class="gv-faq">
+    {faq.map((f) => (
+      <details class="gv-faq-item">
+        <summary>{f.frage}</summary>
+        <div class="gv-faq-body"><p>{f.antwort}</p></div>
+      </details>
+    ))}
+  </div>
+</RatgeberArtikel>
