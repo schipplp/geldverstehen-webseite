@@ -177,7 +177,24 @@ export const BUDGET: ThemenSeite = {
   ],
 };
 
-export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN, RUECKLAGEN, SPONTANKAEUFE, KEINE_LUST, GELDFRESSER, BUDGET];
+export const UMGANG: ThemenSeite = {
+  pfad: '/umgang-mit-geld-lernen/',
+  name: 'Umgang mit Geld lernen',
+  h1: 'Umgang mit Geld lernen: Worauf es wirklich ankommt',
+  titel: 'Umgang mit Geld lernen: 3 Stellschrauben, 5 Regeln',
+  beschreibung:
+    'Mit Geld umgehen lernt man selten in der Schule. Warum eine Finanz-Diät nicht hilft – und welche kleinen Stellschrauben und Regeln wirklich zählen.',
+  teaser: 'Warum eine Finanz-Diät nicht hilft – drei kleine Stellschrauben, fünf Regeln und ein Prinzip für die Reihenfolge.',
+  folgen: [
+    { slug: 'umgang-mit-geld-lernen-nur-eine-sache-musst-du-wirklich-verstehen', titel: 'Umgang mit Geld lernen: Nur eine Sache musst du wirklich verstehen' },
+    { slug: 'was-finanziell-erfolgreiche-menschen-anders-machen-3-kleine-stellschrauben', titel: 'Was finanziell erfolgreiche Menschen anders machen (3 kleine Stellschrauben)' },
+    { slug: '3-typische-fehler-die-menschen-arm-halten', titel: '3 typische Fehler, die Menschen arm halten' },
+    { slug: '5-finanzregeln-die-du-nie-brechen-solltest', titel: '5 Finanzregeln, die du nie brechen solltest' },
+    { slug: 'das-flaschenhalsprinzip-fuer-deine-finanzen', titel: 'Das Flaschenhalsprinzip für deine Finanzen' },
+  ],
+};
+
+export const themenseiten: ThemenSeite[] = [GELDPROBLEME, PARTNERSCHAFT, UEBERBLICK, SPAREN, RUECKLAGEN, SPONTANKAEUFE, KEINE_LUST, GELDFRESSER, BUDGET, UMGANG];
 
 /** Die Themen-Seite, die auf einer Folge beruht (für „Passend zur Folge“). */
 export const themaZurFolge = (slug: string) => themenseiten.find((t) => t.folgen.some((f) => f.slug === slug));

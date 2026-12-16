@@ -1,0 +1,139 @@
+---
+// Themen-Seite „Umgang mit Geld lernen“. Alle Aussagen stammen aus Pers
+// Podcast-Folgen (Transkripte 043, 059, 071, 073, 078). Die Folgen stehen in
+// lib/themen.ts und werden am Ende verlinkt; sie verlinken zurück.
+// Geldanlage nur als Haltung (erst verstehen, erst wenn Geld übrig bleibt),
+// keine Produktempfehlung.
+import RatgeberArtikel from '../layouts/RatgeberArtikel.astro';
+import ArtikelInhalt from '../components/ArtikelInhalt.astro';
+import MehrDazu from '../components/MehrDazu.astro';
+import { HAUPTARTIKEL, MONATSBILANZ } from '../lib/ratgeber';
+import { UMGANG, RUECKLAGEN, SPAREN, GELDFRESSER, SPONTANKAEUFE } from '../lib/themen';
+import { u } from '../lib/url';
+
+const kapitel = [
+  { id: 'die-falle', titel: 'Die Falle: eine Diät für deine Finanzen' },
+  { id: 'verstehen', titel: 'Worauf es wirklich ankommt: verstehen' },
+  { id: 'stellschrauben', titel: 'Drei kleine Stellschrauben, die den Unterschied machen' },
+  { id: 'finanzregeln', titel: 'Fünf Finanzregeln, die du nie brechen solltest' },
+  { id: 'flaschenhals', titel: 'Eins nach dem anderen: das Flaschenhalsprinzip' },
+  { id: 'weiterhoeren', titel: 'Zum Weiterhören' },
+  { id: 'faq', titel: 'Häufige Fragen' },
+];
+
+const faq = [
+  {
+    frage: 'Wie lerne ich, besser mit Geld umzugehen?',
+    antwort: 'Indem du deine Finanzen verstehst, statt deine Ausgaben mit Härte zusammenzustreichen. Schreib mit System auf, wohin dein Geld fließt, und mach deine Ausgaben vergleichbar, am besten auf den Monat gerechnet. Mit dieser Klarheit passt du deinen Kurs fast beiläufig an.',
+  },
+  {
+    frage: 'Warum ist mein Geld immer weg, obwohl ich gut verdiene?',
+    antwort: 'Meistens nicht, weil zu wenig Geld da ist, sondern weil der Überblick fehlt. Ohne ihn gibt man fast automatisch immer einen kleinen Tick zu viel aus. Ausgaben steigen bis an die Grenze dessen, was zur Verfügung steht. Wer sieht, wohin sein Geld fließt, tappt seltener in diese Falle.',
+  },
+  {
+    frage: 'Was machen Menschen anders, die gut mit Geld umgehen?',
+    antwort: 'Meistens keine großen Dinge, sondern drei kleine: Sie haben einen klaren Überblick, wohin ihr Geld fließt. Sie haben eine Rücklagenplanung für größere und unerwartete Ausgaben. Und sie bauen bewusst Vermögen auf, zum Beispiel mit einem Dauerauftrag auf ein eigenes Konto.',
+  },
+  {
+    frage: 'Welche Finanzregeln sollte man kennen?',
+    antwort: 'Fünf Grundregeln: Schau immer hin. Gib nur das Geld aus, das du wirklich hast, also keine Konsumschulden. Lebe nach deinem eigenen Standard. Investiere nur in das, was du verstehst, und erst, wenn konstant Geld übrig bleibt. Und denke langfristig.',
+  },
+  {
+    frage: 'Soll ich erst investieren oder erst meine Ausgaben in den Griff bekommen?',
+    antwort: 'Erst die Ausgaben. Solange nicht verlässlich Geld übrig bleibt, bringt eine Anlagestrategie wenig, weil du eigentlich nichts anzulegen hast. Der größere Hebel ist dann, dafür zu sorgen, dass regelmäßig Geld bei dir bleibt. Danach kannst du dich mit Geldanlage beschäftigen.',
+  },
+  {
+    frage: 'Was ist das Flaschenhalsprinzip bei den Finanzen?',
+    antwort: 'Du kümmerst dich nicht um alles gleichzeitig, sondern nur um die eine Sache, die dich gerade am meisten ausbremst. Wenn die gelöst ist, nimmst du dir die nächste vor. Bei den Finanzen liegt dieser Engpass oft woanders, als es sich anfühlt, meistens beim fehlenden Überblick.',
+  },
+];
+---
+<RatgeberArtikel
+  seite={UMGANG}
+  thema
+  themen={['haushaltsbuch', 'monatsbilanz', 'ruecklage']}
+  stichworte={['Umgang mit Geld lernen', 'mit Geld umgehen lernen', 'besser mit Geld umgehen', 'Finanzregeln', 'Geldregeln', 'Flaschenhalsprinzip', 'Gesetz der Verschwendung', 'Konsumschulden', 'Vermögensaufbau', 'finanziell erfolgreich']}
+  kapitel={kapitel}
+  faq={faq}
+  bild="/og/ratgeber/umgang-mit-geld-lernen.png"
+  bildAlt="Umgang mit Geld lernen: Überblick, Rücklagen, bewusster Vermögensaufbau"
+  datePublished="2026-12-16"
+  dateModified="2026-12-16"
+>
+  <p>Wie man mit Geld so umgeht, dass es entspannt ist, Ruhe gibt und vielleicht sogar Spaß macht, zeigt uns leider kaum jemand. Nicht in der Schule und meistens auch sonst nirgendwo.</p>
+  <p>Vielleicht verdienst du eigentlich gut, und trotzdem ist das Geld am Monatsende weg. Vielleicht rutschst du ab und zu in den Dispo, schaffst es nicht, etwas zur Seite zu legen, oder hast einfach immer wieder Stress mit dem Thema. Dann lohnt es sich, deinen Umgang mit Geld anders zu gestalten. Die gute Nachricht: Es sind keine großen Dinge, auf die es ankommt.</p>
+
+  <aside class="gv-kurz" aria-label="Kurz gesagt">
+    <p class="gv-kurz-kopf">Kurz gesagt</p>
+    <ul>
+      <li>Ausgaben mit Härte zusammenzustreichen hilft kurz, endet aber meist im <strong>Jo-Jo-Effekt</strong>. Was wirklich fehlt, ist Klarheit.</li>
+      <li>Wer gut mit Geld umgeht, dreht an <strong>drei kleinen Stellschrauben</strong>: Überblick, Rücklagenplanung und bewusster Vermögensaufbau.</li>
+      <li>Nicht alles auf einmal: Kümmere dich zuerst um die <strong>eine Sache, die dich gerade am meisten ausbremst</strong>. Meistens ist das der Überblick.</li>
+    </ul>
+  </aside>
+
+  <ArtikelInhalt kapitel={kapitel} />
+
+  <h2 id="die-falle">Die Falle: eine Diät für deine Finanzen</h2>
+  <p>Der naheliegende Gedanke ist: Wenn das Geld immer weg ist, gebe ich zu viel aus. Also streiche ich meine Ausgaben zusammen, suche überall nach Einsparmöglichkeiten und zwinge mich, weniger auszugeben. Eine Art Diät für die Finanzen.</p>
+  <p>Das ist nachvollziehbar. Meistens geht man das Thema ja erst an, wenn es akut ist und wehtut. Dann will man eine schnelle Lösung. Und am Anfang hilft das vielleicht auch. Aber es kostet sehr viel Anstrengung, macht keinen Spaß und ist in den allermeisten Fällen mit einem <strong>Jo-Jo-Effekt</strong> verbunden. Irgendwann stehst du wieder an derselben Stelle.</p>
+  <p>In meinen Coachings habe ich gelernt: Gerade diese Härte killt meistens das Ergebnis. Und weil dich das Thema Geld dein ganzes Leben begleitet, brauchst du einen Weg, der auf Dauer funktioniert.</p>
+
+  <h2 id="verstehen">Worauf es wirklich ankommt: verstehen</h2>
+  <p>Deshalb heißt das hier GELD VERSTEHEN. Statt den Fokus darauf zu legen, was wegkann, lernst du, deine Finanzen <strong>besser zu lesen</strong>. Meistens sehen wir gar nicht, wo unser Geld tagtäglich wirklich hinfließt. Was fehlt, ist der Blick auf das große Ganze. Was fehlt, ist Klarheit.</p>
+  <p>Wenn du diese Klarheit hast, passiert etwas Spannendes: Du passt deinen Kurs <strong>beiläufig</strong> an. Du korrigierst deine Ausgaben, ohne dich zu zwingen, und es kommt immer mehr Leichtigkeit rein.</p>
+  <p>Konkret heißt das: Schreib mit System auf, wohin dein Geld geht, und bau dir dafür eine Routine. Was den meisten dabei fehlt, ist eine vernünftige <strong>Vergleichbarkeit</strong> ihrer Ausgaben. Erst wenn du sie nebeneinanderstellen kannst, am besten auf den Monat gerechnet, kannst du entscheiden, welche Ausgabe dir was bedeutet.</p>
+  <MehrDazu seite={HAUPTARTIKEL} />
+
+  <h2 id="stellschrauben">Drei kleine Stellschrauben, die den Unterschied machen</h2>
+  <p>Was unterscheidet Menschen, die entspannt Geld zur Seite legen und auch unangenehme Rechnungen locker wegstecken, von denen, die immer wieder in dieselben Probleme rutschen? Mehr Geld ist es meistens nicht. Es sind drei kleine Dinge, die sich gut in den Alltag einbauen lassen.</p>
+
+  <h3>1. Überblick statt immer einen Tick zu viel</h3>
+  <p>Wer keinen Überblick hat, gibt fast automatisch immer einen kleinen Tick zu viel aus. Dafür gibt es einen Begriff: das <strong>Parkinsonsche Gesetz der Verschwendung</strong>. Ausgaben steigen bis an den Rand dessen, was zur Verfügung steht. Beim Thema Zeit kennen wir das alle: Wer viel Zeit für eine Aufgabe hat, erledigt sie trotzdem auf den letzten Drücker. Und mit jeder Gehaltserhöhung steigt meist auch der Lebensstandard, ganz unbewusst.</p>
+  <p>Wer dagegen sieht, wohin sein Geld fließt, tappt gar nicht erst in diese Falle. Er erkennt, wo das Geld verloren geht, und muss dafür in den allermeisten Fällen auf keine Lebensqualität verzichten. Wie du solche Stellen erkennst, steht unter <a href={u(GELDFRESSER.pfad)}>Geldfresser finden</a>.</p>
+  <MehrDazu seite={MONATSBILANZ} />
+
+  <h3>2. Eine Rücklagenplanung</h3>
+  <p>Im Leben kommen immer wieder größere Ausgaben auf dich zu, die du nicht aus dem laufenden Monat bezahlen kannst. Etwas geht kaputt, das Auto braucht eine Reparatur, eine Rechnung kommt, mit der du nicht gerechnet hast. Ohne Planung wirft dich das jedes Mal aus der Bahn, und oft ist das, was du gerade angespart hast, gleich wieder weg.</p>
+  <p>Menschen, die gut aufgestellt sind, haben dafür vorgesorgt, auch wenn es nur kleine Beträge sind, die sie jeden Monat zur Seite legen. Der erste Schritt: eine Liste, wofür du Rücklagen brauchst. Ich sage gern: Eine vernünftige Rücklagenplanung ist das <strong>Herzstück deiner Finanzen</strong>. Sie schützt deinen Alltag und deinen Vermögensaufbau. Wie das geht, steht unter <a href={u(RUECKLAGEN.pfad)}>Rücklagen bilden</a>.</p>
+
+  <h3>3. Bewusster Vermögensaufbau</h3>
+  <p>Vielen, die es nicht schaffen, Vermögen aufzubauen, fehlt schlicht die klare Absicht. Das Thema wird in die Zukunft verschoben, oder das Ersparte vermischt sich mit den Rücklagen und wird bei der nächsten Gelegenheit wieder aufgebraucht.</p>
+  <p>Wer Vermögen aufbaut, hat sich bewusst dafür entschieden. Der wichtigste Schritt: eine glasklare Trennung zwischen deinen Alltagsfinanzen und deinem Vermögensaufbau. Ein <strong>eigenes Konto nur für den Vermögensaufbau</strong>, ein Dauerauftrag darauf, und im besten Fall gehst du da nie wieder ran. Fang ruhig klein an, steigern kannst du immer noch. Wie viel für dich passt, steht unter <a href={u(SPAREN.pfad)}>Wie viel Geld sparen?</a></p>
+
+  <h2 id="finanzregeln">Fünf Finanzregeln, die du nie brechen solltest</h2>
+  <p>Finanziell gut aufgestellt zu sein ist kein Hexenwerk. Es geht darum, die Basics auf Dauer richtig umzusetzen und dranzubleiben. Diese fünf Regeln halte ich für die wichtigsten:</p>
+  <ol>
+    <li><strong>Schau immer hin.</strong> Verdräng nicht, was in deinen Finanzen passiert, auch wenn es gerade wehtut. Bezahl deine Rechnungen, statt sie wegzuschieben. Nur wer die Realität kennt, kann seine Weichen neu stellen.</li>
+    <li><strong>Gib nur das Geld aus, das du wirklich hast.</strong> Also keine Konsumschulden, egal wie klein die angebotene Rate ist. Wer heute für Konsum in Vorleistung geht, belastet seine Zukunft. Eine sinnvolle Finanzierung, die sich später rentiert, ist etwas anderes. Mehr zu Ratenkauf und 0-Prozent-Finanzierung unter <a href={u(SPONTANKAEUFE.pfad)}>Spontankäufe vermeiden</a>.</li>
+    <li><strong>Lebe nach deinem eigenen Standard.</strong> Schau so wenig wie möglich darauf, was andere sich leisten. Sonst fährst du vielleicht ein größeres Auto, weil alle im Umfeld eins fahren, und das Geld fehlt dann für Rücklagen oder Vermögensaufbau. Wenn dir das Auto gar nicht so wichtig ist, ist ein kleineres cleverer.</li>
+    <li><strong>Investiere nur in das, was du verstehst, und erst, wenn konstant Geld übrig bleibt.</strong> Nicht auf blauen Dunst und nicht auf irgendwelche Empfehlungen hin. Solange es dir schwerfällt, Geld bei dir zu behalten, kümmerst du dich zuerst darum.</li>
+    <li><strong>Denke langfristig.</strong> Rücklagen und Vermögen brauchen Zeit, und Zeit ist der größte Faktor, der für dich arbeitet. Auch beim Konsum lohnt die Frage: Hilft mir diese Ausgabe auch langfristig, oder ist sie nur eine kurze Befriedigung?</li>
+  </ol>
+
+  <h2 id="flaschenhals">Eins nach dem anderen: das Flaschenhalsprinzip</h2>
+  <p>Egal, wie viel in einer Flasche ist: Wie schnell du sie ausgießen kannst, hängt immer an der engsten Stelle, dem Hals. Nach diesem Prinzip versuche ich selbst überall vorzugehen. Statt alles gleichzeitig zu verbessern, kümmerst du dich nur um die <strong>eine Sache, die dich gerade am meisten ausbremst</strong>. Ist sie gelöst, nimmst du dir die nächste vor.</p>
+  <p>Bei den Finanzen liegt dieser Flaschenhals oft woanders, als es sich anfühlt. Zwei Beispiele:</p>
+  <ul>
+    <li>Viele haben schon lange das Gefühl: Ich müsste mich mal um Geldanlage und Altersvorsorge kümmern. Wenn aber noch gar nicht verlässlich Geld übrig bleibt, bringt eine Anlagestrategie wenig, weil eigentlich nichts da ist, das sich anlegen lässt. Wer trotzdem Sparpläne anlegt, fällt oft wieder zurück. Der größere Hebel ist dann: dafür sorgen, dass regelmäßig Geld übrig bleibt.</li>
+    <li>Am Ende des Monats bleibt nichts übrig? Der erste Impuls ist meistens: Ich habe zu wenig Geld. In den allermeisten Fällen fehlt aber der Überblick, wohin das Geld fließt. Wer seine Geldfresser nicht kennt, kann sie auch nicht abstellen.</li>
+  </ul>
+  <p>Und wenn der Überblick der Flaschenhals ist, liegt der nächste oft direkt dahinter: Wie bekomme ich einen Überblick, den ich nie wieder verliere? Dann konzentrierst du dich erst mal nur darauf, eine einfache Routine zum Aufschreiben zu finden. Am einfachsten geht das mit der kostenlosen <a href={u('/app')}>GELD VERSTEHEN App</a>, die deine Ausgaben auf den Monat gerechnet vergleichbar macht.</p>
+  <p>Die größte Gefahr beim Einstieg ist, sich zu verzetteln: zu viel auf einmal wollen, schauen, was andere machen, und sich davon anstecken lassen. Stell dir lieber nur eine Frage: <strong>Was ist mein wirklicher Flaschenhals?</strong> Dann kümmerst du dich nur darum. Nicht alles auf einmal, sondern Schritt für Schritt.</p>
+
+  <h2 id="weiterhoeren">Zum Weiterhören</h2>
+  <p>Mehr zu diesem Thema hörst du in meinem <a href={u('/podcast')}>GELD VERSTEHEN Podcast</a>. Diese Folgen passen dazu, jeweils mit Transkript zum Nachlesen:</p>
+  <ul>
+    {UMGANG.folgen.map((f) => <li><a href={u(`/podcast/${f.slug}`)}>{f.titel}</a></li>)}
+  </ul>
+
+  <h2 id="faq">Häufige Fragen</h2>
+  <div class="gv-faq">
+    {faq.map((f) => (
+      <details class="gv-faq-item">
+        <summary>{f.frage}</summary>
+        <div class="gv-faq-body"><p>{f.antwort}</p></div>
+      </details>
+    ))}
+  </div>
+</RatgeberArtikel>
