@@ -6,11 +6,15 @@ import Base from '../layouts/Base.astro';
 import KontaktForm from '../components/KontaktForm.astro';
 import { img } from '../lib/images';
 import { WHATSAPP, EMAIL } from '../lib/kontakt.js';
+import { organisation } from '../lib/strukturdaten';
+const abs = (p: string) => new URL(p, Astro.site).href;
 ---
 <Base
   title="Kontakt"
   description="Schreib uns: per WhatsApp, per E-Mail an mail@geldverstehen.de oder über das Kontaktformular. Wir freuen uns, von dir zu hören."
   active=""
+  bild="/og/kontakt.png"
+  bildAlt="Kontakt zu GELD VERSTEHEN: per WhatsApp, per E-Mail oder über das Kontaktformular."
 >
   <!-- KOPF -->
   <section class="kt-hero">
@@ -52,6 +56,18 @@ import { WHATSAPP, EMAIL } from '../lib/kontakt.js';
       <KontaktForm />
     </div>
   </section>
+
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'ContactPage', '@id': abs('/kontakt/#seite'), url: abs('/kontakt/'), name: 'Kontakt', inLanguage: 'de', about: { '@id': organisation['@id'] }, publisher: { '@id': organisation['@id'] } },
+        { ...organisation, email: EMAIL, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: EMAIL, availableLanguage: 'de', url: abs('/kontakt/') } },
+        { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Startseite', item: abs('/') }, { '@type': 'ListItem', position: 2, name: 'Kontakt', item: abs('/kontakt/') } ] },
+      ],
+    })}
+  />
 </Base>
 
 <style>
