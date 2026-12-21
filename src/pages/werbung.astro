@@ -6,21 +6,18 @@
 //
 // Beispiel-Platzierung: Anzeige in der Flexkosten-Liste (Ausgabenübersicht),
 // nachgebaut nach dem App-Code (siehe lib/premium-telefone.ts, listeMitAnzeige).
-// Das Motiv ist ein Platzhalter im Format der Werbekacheln (public/app-werbung/).
+// Motiv: die Werbeplatz-Kachel, die auch in der App läuft (public/app-werbung/werbeplatz-de.png).
 import '@fontsource/manrope/600.css';
 import '@fontsource/manrope/800.css';
 import '../styles/telefon.css';
 import Base from '../layouts/Base.astro';
 import { EMAIL } from '../lib/kontakt.js';
+import { u } from '../lib/url';
 import { listeMitAnzeige } from '../lib/premium-telefone';
 
 const MAIL_WERBUNG = `mailto:${EMAIL}?subject=${encodeURIComponent('Werbung in der GELD VERSTEHEN App')}`;
 
-const motiv =
-  'data:image/svg+xml,' +
-  encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1074 492"><rect width="1074" height="492" rx="24" fill="#FFD000"/><rect x="18" y="18" width="1038" height="456" rx="16" fill="none" stroke="#15233A" stroke-width="5" stroke-dasharray="22 16" opacity=".35"/><text x="537" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="96" fill="#15233A">DEINE ANZEIGE</text><text x="537" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="58" fill="#15233A" opacity=".75">Bild plus Link</text></svg>`,
-  );
+const motiv = u('/app-werbung/werbeplatz-de.png');
 const telefon = listeMitAnzeige(motiv);
 ---
 <Base
