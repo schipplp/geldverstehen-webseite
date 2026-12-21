@@ -1,316 +1,38 @@
 ---
-// ENTWURF (Aufriss, 21.12.2026): Unterseite für Werbebuchungen in der
-// GELD VERSTEHEN App. Noch nicht verlinkt, nicht in der Sitemap, noindex.
-// Wo sie im Menü/Footer hängt, entscheidet Per.
-//
-// Quellen der Inhalte:
-// - Regeln von Petra Partner (Supabase, rolle 'petra', Stand 16.12.2026):
-//   Festpreis je Quartal, exklusiv je Branche, keine Provision; Pakete App,
-//   mit Stimme (Podcast), mit Push-Nachricht; Fixkostenbezug als Hebel;
-//   Datenschutz nur aggregiert. Preise NICHT öffentlich (nur im Angebot).
-// - Doc „Partnerpaket GELD VERSTEHEN“ (Stand 30.09.2026, laut Petra überholt):
-//   Platzierungen, Content-Strecke, Motivwechsel, Report, Kennzeichnung.
-// - Kurzprofil/Fakten von der Presseseite (lib/fakten.ts).
-// - Telefon mit Anzeige: lib/premium-telefone.ts (nach dem App-Code).
-//
-// Alles mit class="wb-offen" ist eine Lücke: TODO(Per) – vor dem Livegang
-// mit echten Angaben füllen oder streichen, danach Entwurfs-Hinweis entfernen.
-import '@fontsource/manrope/600.css';
-import '@fontsource/manrope/800.css';
-import '../styles/telefon.css';
+// Werbung in der GELD VERSTEHEN App – bewusst schlanke Kontaktseite
+// (Per, 21.12.2026): Es gibt die Möglichkeit, bitte meldet euch. Details zu
+// Platzierungen, Paketen und Zahlen kommen später dazu. Noch nicht im Menü
+// verlinkt; wo sie hängt, entscheidet Per.
 import Base from '../layouts/Base.astro';
 import { EMAIL } from '../lib/kontakt.js';
-import { fakten } from '../lib/fakten';
-import { listeMitAnzeige } from '../lib/premium-telefone';
 
-// TODO(Per): Ansprechpartner und Adresse für Werbeanfragen (Christoph? eigene Adresse?)
-const MAIL_WERBUNG = `mailto:${EMAIL}?subject=${encodeURIComponent('Werbeplatz in der GELD VERSTEHEN App')}`;
-
-// Platzhalter-Motiv im Format der bestehenden Werbekacheln (1074 × 492 px,
-// public/app-werbung/). TODO(Per): Motivformat bestätigen.
-const motiv =
-  'data:image/svg+xml,' +
-  encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1074 492"><rect width="1074" height="492" rx="24" fill="#FFD000"/><rect x="18" y="18" width="1038" height="456" rx="16" fill="none" stroke="#15233A" stroke-width="5" stroke-dasharray="22 16" opacity=".35"/><text x="537" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="96" fill="#15233A">DEIN MOTIV</text><text x="537" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="58" fill="#15233A" opacity=".75">Bild plus Link</text></svg>`,
-  );
-const telefon = listeMitAnzeige(motiv);
-
-const umfeld = [
-  ...fakten.filter((f) => f.wert !== '2016'),
-  { wert: 'Kostenlos', text: 'ohne Kontoanbindung und ohne Registrierung' },
-];
-
-// TODO(Per): aktuelle, belegte Zahlen mit Stand (Zara Zahlen / GA4).
-// Die Werte aus dem Partnerpaket (09/2026) sind bewusst nicht übernommen.
-const reichweite = [
-  { label: 'Aktive Nutzer im Monat' },
-  { label: 'öffnen monatlich das Dashboard' },
-  { label: 'Interaktionszeit pro Nutzer und Monat' },
-];
-
-// Platzierungen laut Partnerpaket (09/2026). TODO(Per): aktuellen Stand bestätigen.
-const plaetze = [
-  { name: 'Dashboard', text: 'Die Startseite der App. Hier schauen Nutzer zuerst hin, wenn sie ihren Monat prüfen.' },
-  { name: 'Ausgabenübersicht', text: 'Die Liste der Flexkosten, also der täglichen Ausgaben. Die Anzeige steht zwischen den Einträgen.' },
-  { name: 'Fixkostenübersicht', text: 'Miete, Strom, Versicherung, Abos: alles, was jeden Monat wiederkommt.' },
-  { name: 'Content-Bereich', text: 'Eine redaktionelle Strecke im Ratgeberbereich der App, mit Per Schippl als Absender und in Abstimmung mit dir.' },
-];
-
-// Pakete aus Petras Regel 5 – Namen ohne Preise (Preise nur im Angebot).
-const pakete = [
-  { name: 'App', text: 'Deine Platzierungen in der GELD VERSTEHEN App.' },
-  { name: 'App + Stimme', text: 'Dazu eine Erwähnung im GELD VERSTEHEN Podcast.' },
-  { name: 'App + Push', text: 'Dazu eine Push-Nachricht an die Nutzer der App.' },
-];
-
-const enthalten = [
-  { titel: 'Exklusiv je Branche', text: 'Während der Laufzeit wirbt kein zweites Unternehmen aus deiner Branche in der App.' },
-  { titel: 'Festpreis je Quartal', text: 'Keine Provision, kein Affiliate. Du weißt vorher, was es kostet.' },
-  { titel: 'Motivwechsel nach sechs Wochen', text: 'Damit die Anzeige bei Nutzern, die täglich reinschauen, frisch bleibt.' },
-  { titel: 'Monatlicher Report', text: 'Einblendungen, Klicks, Klickrate und Verweildauer auf der Strecke.' },
-  { titel: 'Messbar auf deiner Seite', text: 'Der Weg zu dir trägt eine Kampagnenkennzeichnung. Der Traffic erscheint in deinem eigenen Tracking.' },
-];
-
-const grundsaetze = [
-  'Jede Platzierung ist als Anzeige gekennzeichnet.',
-  'Die redaktionelle Strecke bleibt inhaltlich unabhängig. Wir geben keine Produktempfehlungen ab und treten nicht als Vermittler auf.',
-  'Daten einzelner Nutzer geben wir nie heraus. Du bekommst nur zusammengefasste Kennzahlen.',
-];
-
-// TODO(Per): Ablauf bestätigen (abgeleitet aus Petras Vorgehen: Gespräch mit
-// Partnerpräsentation, danach Angebot).
-const ablauf = [
-  { titel: 'Anfrage', text: 'Du schreibst uns kurz, wer ihr seid und was ihr anbietet.' },
-  { titel: 'Gespräch', text: 'Wir zeigen dir die App, die Platzierungen und die aktuellen Zahlen.' },
-  { titel: 'Angebot', text: 'Du bekommst ein Angebot mit Paket, Laufzeit und Preis.' },
-  { titel: 'Start', text: 'Motiv rein, Strecke abgestimmt – und los.' },
-];
+const MAIL_WERBUNG = `mailto:${EMAIL}?subject=${encodeURIComponent('Werbung in der GELD VERSTEHEN App')}`;
 ---
 <Base
-  title="Werben in der App"
-  description="Werbeplätze in der GELD VERSTEHEN App: exklusiv je Branche, zum Festpreis je Quartal, in einem Umfeld, in dem Menschen regelmäßig auf ihr Geld schauen."
+  title="Werbung in der App"
+  description="Werbeplätze in der GELD VERSTEHEN App: Schreib uns, wenn du dein Unternehmen dort zeigen möchtest."
   active=""
-  noindex
 >
-  <!-- ENTWURFS-HINWEIS: vor dem Livegang entfernen -->
-  <div class="wb-entwurf" role="note">
-    <div class="gv-wrap"><b>Entwurf.</b> Nicht verlinkt, nicht in der Suche. Gelb markierte Stellen sind offen und warten auf Angaben von Per.</div>
-  </div>
-
-  <!-- KOPF -->
   <section class="wb-hero">
-    <div class="gv-wrap wb-hero-in">
-      <div>
-        <p class="wb-kicker">WERBEN IN DER APP</p>
-        <h1 class="wb-h1">Dein Platz im <span>Haushaltsbuch.</span></h1>
-        <p class="wb-lead">In der GELD VERSTEHEN App schauen Menschen freiwillig und regelmäßig auf ihr Geld. Dort vergeben wir Werbeplätze – nicht über Werbenetzwerke, sondern an ein Unternehmen je Branche.</p>
-        <div class="wb-hero-ctas">
-          <a class="gv-btn" href={MAIL_WERBUNG}>Werbeplatz anfragen</a>
-          <a class="gv-btn-ghost" href="#platzierungen">Platzierungen ansehen</a>
-        </div>
-      </div>
-      <figure class="wb-tel">
-        <Fragment set:html={telefon} />
-        <figcaption>So steht deine Anzeige in der Ausgabenübersicht</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- DIE APP -->
-  <section class="wb-sec">
-    <div class="gv-wrap">
-      <div class="gv-bar"></div>
-      <p class="gv-eyebrow-plain wb-eyebrow">DIE APP</p>
-      <h2 class="gv-h2">Ein Umfeld, das Vertrauen hat</h2>
-      <p class="wb-text">Hinter der GELD VERSTEHEN App steht Finanzcoach Per Schippl. Die App ist Teil eines Ökosystems aus App, Podcast und Buch. Nutzer begegnen der Marke also nicht nur als Werkzeug, sondern als Ratgeber.</p>
-      <ul class="wb-zahlen">
-        {umfeld.map((z) => (
-          <li class="wb-zahl"><span class="wb-zahl-wert">{z.wert}</span><span class="wb-zahl-text">{z.text}</span></li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <!-- DIE NUTZER -->
-  <section class="wb-sec wb-sec-surface">
-    <div class="gv-wrap">
-      <div class="gv-bar"></div>
-      <p class="gv-eyebrow-plain wb-eyebrow">DIE NUTZER</p>
-      <h2 class="gv-h2">Kein Vorbeiscrollen</h2>
-      <p class="wb-text">Entscheidender als die Größe ist die Art der Nutzung. Wer ein Haushaltsbuch führt, tut das freiwillig und regelmäßig.</p>
-      <ul class="wb-zahlen">
-        {reichweite.map((z) => (
-          <li class="wb-zahl"><span class="wb-zahl-wert wb-offen">Zahl folgt</span><span class="wb-zahl-text">{z.label}</span></li>
-        ))}
-      </ul>
-      <p class="wb-hinweis"><span class="wb-offen">OFFEN: aktuelle Zahlen mit Stand (GA4 / Zara Zahlen). Welche Kennzahlen dürfen öffentlich stehen?</span></p>
-    </div>
-  </section>
-
-  <!-- PLATZIERUNGEN -->
-  <section class="wb-sec" id="platzierungen">
-    <div class="gv-wrap">
-      <div class="gv-bar"></div>
-      <p class="gv-eyebrow-plain wb-eyebrow">PLATZIERUNGEN</p>
-      <h2 class="gv-h2">Wo deine Anzeige steht</h2>
-      <p class="wb-text">Ein Klick auf eine Platzierung führt in eine redaktionelle Strecke, nicht direkt nach außen. Am Ende der Strecke steht der Weg zu dir. Wer dort ankommt, hat sich bewusst für das Thema entschieden.</p>
-      <ul class="wb-plaetze">
-        {plaetze.map((p, i) => (
-          <li class="wb-platz">
-            <span class="wb-platz-nr">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="wb-h3">{p.name}</h3>
-            <p>{p.text}</p>
-          </li>
-        ))}
-      </ul>
-      <p class="wb-hinweis"><span class="wb-offen">OFFEN: Stand aus dem Partnerpaket (09/2026) – gelten diese Platzierungen noch? Gehört die Dashboard-Bubble dazu?</span></p>
-    </div>
-  </section>
-
-  <!-- WARUM ES PASST -->
-  <section class="wb-band">
-    <div class="gv-wrap wb-band-in">
-      <p class="wb-band-kicker">WARUM ES PASST</p>
-      <p class="wb-band-text">Strom, Konto, Krankenkasse, Abos, Miete: Bei unseren Nutzern stehen diese Kosten als Fixkosten in der App – sichtbar, benannt und regelmäßig angesehen. Wer hier wirbt, stört nicht. Er gehört zum Thema.</p>
-    </div>
-  </section>
-
-  <!-- MODELL & PAKETE -->
-  <section class="wb-sec">
-    <div class="gv-wrap">
-      <div class="gv-bar"></div>
-      <p class="gv-eyebrow-plain wb-eyebrow">MODELL &amp; PAKETE</p>
-      <h2 class="gv-h2">Klar geregelt</h2>
-      <ul class="wb-pakete">
-        {pakete.map((p) => (
-          <li class="wb-paket">
-            <h3 class="wb-h3">{p.name}</h3>
-            <p>{p.text}</p>
-            <span class="wb-paket-preis">Preis im Angebot</span>
-          </li>
-        ))}
-      </ul>
-      <h3 class="wb-h3 wb-h3-abstand">In jedem Paket</h3>
-      <ul class="wb-enthalten">
-        {enthalten.map((e) => (
-          <li><b>{e.titel}.</b> {e.text}</li>
-        ))}
-      </ul>
-      <p class="wb-hinweis"><span class="wb-offen">OFFEN: Gehören Strecke, Motivwechsel und Report noch zu jedem Paket? Paketnamen für die Website? Preise bleiben bewusst draußen (nur im Angebot).</span></p>
-    </div>
-  </section>
-
-  <!-- GRUNDSÄTZE -->
-  <section class="wb-sec wb-sec-surface">
-    <div class="gv-wrap">
-      <div class="gv-bar"></div>
-      <p class="gv-eyebrow-plain wb-eyebrow">UNSERE GRUNDSÄTZE</p>
-      <h2 class="gv-h2">Was sich nicht ändert</h2>
-      <ul class="wb-grundsaetze">
-        {grundsaetze.map((g) => <li>{g}</li>)}
-      </ul>
-    </div>
-  </section>
-
-  <!-- ABLAUF -->
-  <section class="wb-sec">
-    <div class="gv-wrap">
-      <div class="gv-bar"></div>
-      <p class="gv-eyebrow-plain wb-eyebrow">SO LÄUFT ES AB</p>
-      <h2 class="gv-h2">In vier Schritten</h2>
-      <ol class="wb-ablauf">
-        {ablauf.map((s, i) => (
-          <li>
-            <span class="wb-ablauf-nr">{i + 1}</span>
-            <h3 class="wb-h3">{s.titel}</h3>
-            <p>{s.text}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- KONTAKT -->
-  <section class="wb-cta">
-    <div class="gv-wrap" style="text-align:center;">
-      <h2 class="wb-cta-h">Lass uns sprechen.</h2>
-      <p class="wb-cta-p">Schreib uns, wer ihr seid und was ihr anbietet. Wir melden uns mit allem, was du für die Entscheidung brauchst.</p>
+    <div class="gv-wrap"><div class="wb-in">
+      <p class="wb-kicker">WERBUNG</p>
+      <h1 class="wb-h1">Werben in der <span>GELD VERSTEHEN App.</span></h1>
+      <p class="wb-lead">In der GELD VERSTEHEN App schauen Menschen regelmäßig auf ihr Geld. Dort bieten wir Unternehmen Werbeplätze an.</p>
+      <p class="wb-lead">Du hast Interesse? Schreib uns kurz, wer ihr seid – wir melden uns.</p>
       <a class="gv-btn" href={MAIL_WERBUNG}>{EMAIL}</a>
-      <p class="wb-cta-offen"><span class="wb-offen">OFFEN: Ansprechpartner (Christoph Weise-Onnen namentlich?) und eigene Adresse für Werbeanfragen?</span></p>
-    </div>
+    </div></div>
   </section>
 </Base>
 
 <style>
-  .wb-entwurf { background: var(--gv-yellow-050); border-bottom: 1px solid var(--gv-yellow-600); padding: 12px 0; font-size: 15px; color: var(--gv-ink); }
-  .wb-offen { background: var(--gv-yellow-050); outline: 1.5px dashed var(--gv-yellow-700); border-radius: 4px; padding: 1px 6px; color: var(--gv-ink); }
-
-  .wb-hero { background: var(--gv-blue); overflow: hidden; }
-  .wb-hero-in { display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: center; padding-top: 64px; padding-bottom: 72px; }
+  .wb-hero { background: var(--gv-blue); }
+  .wb-in { padding-top: 96px; padding-bottom: 112px; max-width: 760px; }
   .wb-kicker { font-family: var(--font-display); font-size: 17px; letter-spacing: .12em; color: var(--gv-yellow); margin: 0 0 14px; }
-  .wb-h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; line-height: .98; font-size: clamp(56px, 7vw, 104px); color: #fff; margin: 0; }
+  .wb-h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; line-height: .98; font-size: clamp(52px, 7vw, 96px); color: #fff; margin: 0 0 26px; }
   .wb-h1 span { color: var(--gv-yellow); }
-  .wb-lead { font-size: 19px; line-height: 1.6; color: #fff; max-width: 540px; margin: 22px 0 30px; }
-  .wb-hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
-  .wb-tel { margin: 0; width: 100%; max-width: 300px; justify-self: center; }
-  .wb-tel :global(.rb-phone) { box-shadow: 0 26px 56px rgba(8, 24, 48, .4); }
-  .wb-tel figcaption { margin-top: 16px; text-align: center; font-size: 15px; color: #fff; }
-
-  .wb-sec { background: #fff; padding: 84px 0; }
-  .wb-sec-surface { background: var(--gv-surface); }
-  .wb-eyebrow { color: var(--gv-blue); margin: 16px 0 8px; }
-  .wb-text { font-size: 17px; line-height: 1.6; color: var(--gv-ink-soft); margin: 14px 0 0; max-width: 680px; }
-  .wb-hinweis { margin: 24px 0 0; font-size: 15px; line-height: 1.8; }
-  .wb-h3 { font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1.1; color: var(--gv-ink); margin: 0; }
-  .wb-h3-abstand { margin-top: 48px; }
-
-  .wb-zahlen { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
-  .wb-zahl { background: #fff; border: 1px solid var(--gv-border); border-radius: 16px; padding: 26px 28px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-  .wb-zahl-wert { font-family: var(--font-display); font-size: 44px; line-height: 1; color: var(--gv-blue); }
-  .wb-zahl-wert.wb-offen { font-size: 30px; color: var(--gv-ink); }
-  .wb-zahl-text { font-size: 16px; line-height: 1.5; color: var(--gv-ink-soft); }
-
-  .wb-plaetze { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-  .wb-platz { background: var(--gv-surface); border: 1px solid var(--gv-border); border-radius: 16px; padding: 24px; }
-  .wb-platz-nr { display: block; font-family: var(--font-display); font-size: 17px; letter-spacing: .12em; color: var(--gv-blue); margin-bottom: 10px; }
-  .wb-platz p, .wb-paket p, .wb-ablauf p { margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: var(--gv-ink-soft); }
-
-  .wb-band { background: var(--gv-blue); padding: 72px 0; }
-  .wb-band-in { max-width: 860px; }
-  .wb-band-kicker { font-family: var(--font-display); font-size: 17px; letter-spacing: .12em; color: var(--gv-yellow); margin: 0 0 14px; }
-  .wb-band-text { font-size: clamp(21px, 2.4vw, 28px); line-height: 1.45; font-weight: 700; color: #fff; margin: 0; }
-
-  .wb-pakete { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .wb-paket { border: 1px solid var(--gv-border); border-top: 5px solid var(--gv-yellow); border-radius: 16px; padding: 24px 26px; display: flex; flex-direction: column; }
-  .wb-paket-preis { margin-top: auto; padding-top: 18px; font-size: 14px; font-weight: 700; color: var(--gv-blue); }
-  .wb-enthalten { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 32px; max-width: 980px; }
-  .wb-enthalten li { position: relative; padding-left: 30px; font-size: 17px; line-height: 1.55; color: var(--gv-ink-soft); }
-  .wb-enthalten li::before { content: ''; position: absolute; left: 0; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: var(--gv-blue); box-shadow: inset 0 0 0 5px var(--gv-blue-100); }
-  .wb-enthalten b { color: var(--gv-ink); }
-
-  .wb-grundsaetze { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; max-width: 760px; }
-  .wb-grundsaetze li { background: #fff; border: 1px solid var(--gv-border); border-left: 5px solid var(--gv-blue); border-radius: 12px; padding: 18px 22px; font-size: 17px; line-height: 1.55; color: var(--gv-ink); }
-
-  .wb-ablauf { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: none; }
-  .wb-ablauf li { padding: 0 8px 0 0; }
-  .wb-ablauf-nr { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--gv-yellow); color: var(--gv-ink); font-weight: 800; font-size: 18px; margin-bottom: 14px; }
-
-  .wb-cta { background: var(--gv-blue); padding: 80px 0; }
-  .wb-cta-h { font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 4.6vw, 56px); line-height: 1; color: #fff; margin: 0 0 14px; }
-  .wb-cta-p { font-size: 18px; line-height: 1.6; color: #fff; margin: 0 auto 28px; max-width: 520px; }
-  .wb-cta-offen { margin: 24px 0 0; font-size: 15px; line-height: 1.8; }
-
-  @media (max-width: 980px) {
-    .wb-plaetze, .wb-ablauf { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 900px) {
-    .wb-hero-in { grid-template-columns: 1fr; gap: 40px; }
-    .wb-tel { max-width: 260px; }
-    .wb-pakete { grid-template-columns: 1fr; }
-    .wb-enthalten { grid-template-columns: 1fr; }
-    .wb-sec { padding: 64px 0; }
-  }
-  @media (max-width: 560px) {
-    .wb-plaetze, .wb-ablauf { grid-template-columns: 1fr; }
+  .wb-lead { font-size: 19px; line-height: 1.6; color: #fff; max-width: 560px; margin: 0 0 16px; }
+  .wb-lead:last-of-type { margin-bottom: 32px; }
+  @media (max-width: 600px) {
+    .wb-in { padding-top: 64px; padding-bottom: 80px; }
   }
 </style>

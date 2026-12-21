@@ -35,6 +35,7 @@ const seiten = [
   '/neu-hier/',
   '/kontakt/',
   '/presse/',
+  '/werbung/',
   '/buch/',
   '/podcast/',
   '/podcast/folgen/',
